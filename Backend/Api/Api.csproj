@@ -16,7 +16,7 @@
     <PackageReference Include="dbup-postgresql" Version="7.0.1" />
     <PackageReference Include="linq2db.Extensions" Version="6.6.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" Version="11.0.1" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.23" />
     <PackageReference Include="Npgsql" Version="10.0.4" />
