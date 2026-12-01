@@ -53,7 +53,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   bloc: ^9.2.2
-  health: ^13.3.1
+  health: ^14.0.0
   permission_handler: ^13.0.0
   table_calendar: ^3.1.2
   graphic: ^2.7.0
