@@ -37,7 +37,7 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^2.0.0
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.2
   chopper: ^8.6.0
   json_annotation: ^4.12.0
   intl: any
@@ -52,7 +52,7 @@ dependencies:
   app_links: ^7.2.1
   flutter_localizations:
     sdk: flutter
-  bloc: ^9.2.0
+  bloc: ^9.2.2
   health: ^13.3.1
   permission_handler: ^13.0.0
   table_calendar: ^3.1.2
@@ -61,7 +61,7 @@ dependencies:
   workmanager: ^0.10.7
   simple_icons: ^16.23.0
   flutter_colorpicker: ^1.1.0
-  flutter_local_notifications: ^23.0.3
+  flutter_local_notifications: ^23.0.4
   open_file: ^4.0.0
   drift: ^2.34.3
   drift_flutter: ^0.3.1
