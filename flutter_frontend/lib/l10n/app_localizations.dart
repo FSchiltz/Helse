@@ -104,6 +104,36 @@ abstract class AppLocalizations {
   /// **'Administration'**
   String get administration;
 
+  /// No description provided for @administrationOnlineOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration settings are only available online.'**
+  String get administrationOnlineOnly;
+
+  /// No description provided for @offlineLoginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline sign-in could not create a local session.'**
+  String get offlineLoginFailed;
+
+  /// No description provided for @peopleWithCredentialsOnlineOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'People with account credentials can only be created online.'**
+  String get peopleWithCredentialsOnlineOnly;
+
+  /// No description provided for @createdRecordIdMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not return an ID for the created item.'**
+  String get createdRecordIdMissing;
+
+  /// No description provided for @groupIdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A group ID is required.'**
+  String get groupIdRequired;
+
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
@@ -602,11 +632,41 @@ abstract class AppLocalizations {
   /// **'Connections'**
   String get sessions;
 
+  /// No description provided for @sessionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sessions'**
+  String sessionCount(int count);
+
+  /// No description provided for @timeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left: {time}'**
+  String timeLeft(String time);
+
+  /// No description provided for @expired.
+  ///
+  /// In en, this message translates to:
+  /// **'expired'**
+  String get expired;
+
+  /// No description provided for @accessTokenExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Access token time left: {time}'**
+  String accessTokenExpires(String time);
+
   /// No description provided for @cleanSessions.
   ///
   /// In en, this message translates to:
   /// **'Remove all sessions'**
   String get cleanSessions;
+
+  /// No description provided for @confirmCleanSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to remove all sessions?'**
+  String get confirmCleanSessions;
 
   /// No description provided for @constants.
   ///
@@ -764,6 +824,30 @@ abstract class AppLocalizations {
   /// **'Use the app offline'**
   String get offline;
 
+  /// No description provided for @offlineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline mode'**
+  String get offlineBanner;
+
+  /// No description provided for @savedToServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to server'**
+  String get savedToServer;
+
+  /// No description provided for @localOnlyCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Local only copy'**
+  String get localOnlyCopy;
+
+  /// No description provided for @syncStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync status'**
+  String get syncStatus;
+
   /// No description provided for @export.
   ///
   /// In en, this message translates to:
@@ -775,6 +859,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep Connected'**
   String get keepConnected;
+
+  /// No description provided for @repairLocalChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair local changes'**
+  String get repairLocalChanges;
+
+  /// No description provided for @noLocalChangesToRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'No invalid local records need repair.'**
+  String get noLocalChangesToRepair;
+
+  /// No description provided for @offlineFileDataMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The local file data is missing.'**
+  String get offlineFileDataMissing;
+
+  /// No description provided for @replaceMissingFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Select replacement file'**
+  String get replaceMissingFile;
+
+  /// No description provided for @retrySync.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry synchronization'**
+  String get retrySync;
 }
 
 class _AppLocalizationsDelegate

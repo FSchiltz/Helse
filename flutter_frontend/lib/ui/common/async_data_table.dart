@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:helse/logic/event.dart';
 import 'package:helse/ui/common/loader.dart';
 import 'package:helse/ui/common/pagination.dart';
@@ -96,6 +96,7 @@ abstract class AsyncDataTableState<U, T extends AsyncDataTable<U>>
         (_status == SubmissionStatus.inProgress)
             ? HelseLoader(color: Theme.of(context).colorScheme.primary)
             : DataTable(
+                dataRowMaxHeight: double.infinity,
                 showCheckboxColumn: true,
                 onSelectAll: (value) {
                   if (value == true) {

@@ -6,12 +6,13 @@ using Helse.Models.Treatments;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using Microsoft.Extensions.Caching.Hybrid;
 
 namespace Helse.Api.Data;
 
 internal record PersonFromDb(User User, Models.Persons.Person Person);
 
-internal class UserContext(DataConnection db, SlowQueryLogInterceptor interceptor) : BaseContext(db, interceptor), IUserContext
+internal class UserContext(DataConnection db, SlowQueryLogInterceptor interceptor, HybridCache cache) : BaseContext(db, interceptor), IUserContext
 {
     /// <summary>
     /// Check that a user has the given right over someone
@@ -22,13 +23,16 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
     /// <param name="time"></param>
     /// <returns></returns>
     public async Task<Helse.Models.Persons.Right?> HasRightAsync(long user, long person, RightType type, DateTime time)
-     => (await Db.GetTable<Models.Persons.Right>()
-        .Where(x => x.UserId == user
-            && x.PersonId == person
-            && x.Type == (int)type
-            && x.Start <= time
-            && (x.Stop == null || x.Stop >= time))
-        .FirstOrDefaultAsync())?.FromDb();
+        => await cache.GetOrCreateAsync(
+            $"UserContext:Right:{user}:{person}:{type}:{time.Ticks / TimeSpan.TicksPerSecond}",
+            async cancellationToken => (await Db.GetTable<Models.Persons.Right>()
+                .Where(x => x.UserId == user
+                    && x.PersonId == person
+                    && x.Type == (int)type
+                    && x.Start <= time
+                    && (x.Stop == null || x.Stop >= time))
+                .FirstOrDefaultAsync(cancellationToken))?.FromDb(),
+            new HybridCacheEntryOptions { Expiration = TimeSpan.FromSeconds(1) });
 
     public async Task UpdatePatient(UpdatePatient update)
     {
@@ -87,7 +91,11 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
         if (identifier is null)
             return null;
 
-        return await Db.GetTable<User>().FirstOrDefaultAsync(x => x.Identifier == identifier);
+        return await cache.GetOrCreateAsync(
+            $"UserContext:Identifier:{identifier}",
+            async cancellationToken => await Db.GetTable<User>()
+                .FirstOrDefaultAsync(x => x.Identifier == identifier, cancellationToken),
+            new HybridCacheEntryOptions { Expiration = TimeSpan.FromSeconds(1) });
     }
 
     public async Task<User?> Get(string? identifier, string issuer)
@@ -209,9 +217,9 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
     public Task<PersonFromDb?> Get(long id)
     {
         return (from u in Db.GetTable<User>()
-                join p in Db.GetTable<Models.Persons.Person>() on u.PersonId equals p.Id
-                where u.Id == id
-                select new PersonFromDb(u, p))
+                                               join p in Db.GetTable<Models.Persons.Person>() on u.PersonId equals p.Id
+                                               where u.Id == id
+                                               select new PersonFromDb(u, p))
                                  .FirstOrDefaultAsync();
     }
 
@@ -232,7 +240,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task<Sessions[]> GetSessions(long id)
     {
-        return Db.GetTable<Sessions>().Where(x => x.UserId == id).ToArrayAsync();
+        return Db.GetTable<Sessions>().Where(x => x.UserId == id && x.Stop >= DateTime.Now).ToArrayAsync();
     }
 
     public Task AddSession(Sessions session)

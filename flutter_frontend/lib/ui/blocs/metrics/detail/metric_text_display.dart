@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:helse/helpers/metrics/metric_helper.dart';
 import 'package:helse/helpers/translation.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
@@ -13,13 +13,11 @@ import 'package:helse/ui/common/ui_constants.dart';
 
 class MetricTextDisplay extends MetricDetails {
   const MetricTextDisplay(
-    List<Metric> metrics,
-    DateTimeRange date,
-    void Function() reset, {
+    DateTimeRange date, {
     super.key,
     super.person,
     required super.type,
-  }) : super(metrics, date, GraphKind.text, reset);
+  }) : super(date, GraphKind.text);
 
   @override
   State<MetricTextDisplay> createState() => _MetricTextDisplayState();
@@ -27,7 +25,7 @@ class MetricTextDisplay extends MetricDetails {
 
 class _MetricTextDisplayState extends MetricDetailsState<MetricTextDisplay> {
   @override
-  Widget build(BuildContext context) {
+  Widget buildContent(BuildContext context, void Function() reset) {
     final locale = Translation.of(context);
 
     return Column(
@@ -35,15 +33,16 @@ class _MetricTextDisplayState extends MetricDetailsState<MetricTextDisplay> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ...buildHeader(),
-        SizedBox(
-          height: 120,
-          child: MetricTimelineGraph(
-            filteredMetrics.values,
-            widget.date,
-            widget.type,
-            selection: selection,
+        if (withStats)
+          SizedBox(
+            height: 120,
+            child: MetricTimelineGraph(
+              filteredMetrics.values,
+              widget.initialDate,
+              widget.type,
+              selection: selection,
+            ),
           ),
-        ),
         Flexible(
           child: SingleChildScrollView(
             child: Wrap(
@@ -51,29 +50,30 @@ class _MetricTextDisplayState extends MetricDetailsState<MetricTextDisplay> {
               spacing: UIConstants.formPad,
               alignment: WrapAlignment.start,
               children: [
-                CommonCard(
-                  child: Column(
-                    spacing: UIConstants.headerPad,
-                    children: [
-                      MetricInformation([
-                        KeyValue(
-                          locale.total,
-                          value: filteredMetrics.values.length.toString(),
-                          icon: Icons.numbers_sharp,
+                if (withStats)
+                  CommonCard(
+                    child: Column(
+                      spacing: UIConstants.headerPad,
+                      children: [
+                        MetricInformation([
+                          KeyValue(
+                            locale.total,
+                            value: filteredMetrics.values.length.toString(),
+                            icon: Icons.numbers_sharp,
+                          ),
+                        ], type: widget.type),
+                        MetricTextHistogram(
+                          MetricHelper.groupText(filteredMetrics.values),
+                          widget.type,
+                          onselect: selection.select,
                         ),
-                      ], type: widget.type),
-                      MetricTextHistogram(
-                        MetricHelper.groupText(filteredMetrics.values),
-                        widget.type,
-                        onselect: selection.select,
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
                 MetricSelected(
                   selection: selection,
                   type: widget.type,
-                  reset: widget.reset,
+                  reset: reset,
                 ),
               ],
             ),

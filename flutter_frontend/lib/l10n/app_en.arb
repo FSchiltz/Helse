@@ -2,6 +2,16 @@
     "@@locale": "en",
     "administration": "Administration",
     "@administration": {},
+    "administrationOnlineOnly": "Administration settings are only available online.",
+    "@administrationOnlineOnly": {},
+    "offlineLoginFailed": "Offline sign-in could not create a local session.",
+    "@offlineLoginFailed": {},
+    "peopleWithCredentialsOnlineOnly": "People with account credentials can only be created online.",
+    "@peopleWithCredentialsOnlineOnly": {},
+    "createdRecordIdMissing": "The server did not return an ID for the created item.",
+    "@createdRecordIdMissing": {},
+    "groupIdRequired": "A group ID is required.",
+    "@groupIdRequired": {},
     "logout": "Logout",
     "@logout": {},
     "settings": "Settings",
@@ -219,8 +229,36 @@
     "@syncHistoryToggle": {},
     "sessions": "Connections",
     "@sessions": {},
+    "sessionCount": "{count} sessions",
+    "@sessionCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "timeLeft": "Time left: {time}",
+    "@timeLeft": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "expired": "expired",
+    "@expired": {},
+    "accessTokenExpires": "Access token time left: {time}",
+    "@accessTokenExpires": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
     "cleanSessions": "Remove all sessions",
     "@cleanSessions": {},
+    "confirmCleanSessions": "Are you sure you want to remove all sessions?",
+    "@confirmCleanSessions": {},
     "constants": "Constants",
     "@constants": {},
     "id": "Id",
@@ -303,8 +341,26 @@
     "@fromExisting": {},
     "offline": "Use the app offline",
     "@offline": {},
+    "offlineBanner": "Offline mode",
+    "@offlineBanner": {},
+    "savedToServer": "Saved to server",
+    "@savedToServer": {},
+    "localOnlyCopy": "Local only copy",
+    "@localOnlyCopy": {},
+    "syncStatus": "Sync status",
+    "@syncStatus": {},
     "export": "Export",
     "@export": {},
     "keepConnected" : "Keep Connected",
-    "@keepConnected": {}
+    "@keepConnected": {},
+    "repairLocalChanges": "Repair local changes",
+    "@repairLocalChanges": {},
+    "noLocalChangesToRepair": "No invalid local records need repair.",
+    "@noLocalChangesToRepair": {},
+    "offlineFileDataMissing": "The local file data is missing.",
+    "@offlineFileDataMissing": {},
+    "replaceMissingFile": "Select replacement file",
+    "@replaceMissingFile": {},
+    "retrySync": "Retry synchronization",
+    "@retrySync": {}
 }

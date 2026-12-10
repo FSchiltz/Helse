@@ -12,6 +12,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get administration => 'Administration';
 
   @override
+  String get administrationOnlineOnly =>
+      'Administration settings are only available online.';
+
+  @override
+  String get offlineLoginFailed =>
+      'Offline sign-in could not create a local session.';
+
+  @override
+  String get peopleWithCredentialsOnlineOnly =>
+      'People with account credentials can only be created online.';
+
+  @override
+  String get createdRecordIdMissing =>
+      'The server did not return an ID for the created item.';
+
+  @override
+  String get groupIdRequired => 'A group ID is required.';
+
+  @override
   String get logout => 'Logout';
 
   @override
@@ -277,7 +296,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessions => 'Connections';
 
   @override
+  String sessionCount(int count) {
+    return '$count sessions';
+  }
+
+  @override
+  String timeLeft(String time) {
+    return 'Time left: $time';
+  }
+
+  @override
+  String get expired => 'expired';
+
+  @override
+  String accessTokenExpires(String time) {
+    return 'Access token time left: $time';
+  }
+
+  @override
   String get cleanSessions => 'Remove all sessions';
+
+  @override
+  String get confirmCleanSessions =>
+      'Are you sure you want to remove all sessions?';
 
   @override
   String get constants => 'Constants';
@@ -367,8 +408,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offline => 'Use the app offline';
 
   @override
+  String get offlineBanner => 'Offline mode';
+
+  @override
+  String get savedToServer => 'Saved to server';
+
+  @override
+  String get localOnlyCopy => 'Local only copy';
+
+  @override
+  String get syncStatus => 'Sync status';
+
+  @override
   String get export => 'Export';
 
   @override
   String get keepConnected => 'Keep Connected';
+
+  @override
+  String get repairLocalChanges => 'Repair local changes';
+
+  @override
+  String get noLocalChangesToRepair => 'No invalid local records need repair.';
+
+  @override
+  String get offlineFileDataMissing => 'The local file data is missing.';
+
+  @override
+  String get replaceMissingFile => 'Select replacement file';
+
+  @override
+  String get retrySync => 'Retry synchronization';
 }

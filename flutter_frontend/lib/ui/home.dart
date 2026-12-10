@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helse/helpers/translation.dart';
 import 'package:helse/ui/common/progress_icon_button.dart';
@@ -12,6 +12,7 @@ import '../services/swagger/generated_code/helseapi.swagger.dart';
 import 'administration.dart';
 import 'blocs/imports/file_import.dart';
 import 'common/notification.dart';
+import 'common/offline_app_bar_title.dart';
 import 'dashboard.dart';
 import 'local_settings.dart';
 
@@ -82,6 +83,7 @@ class _HomeState extends State<Home> {
             scrolledUnderElevation: 10,
             elevation: 1,
             centerTitle: true,
+            title: OfflineAppBarTitle(server: Dependencies.blocs.server),
             actions: [
               IconButton(
                 onPressed: () {
@@ -141,7 +143,9 @@ class _HomeState extends State<Home> {
                           title: Text(locale.export),
                         ),
                       ),
-                    if (types.contains(UserType.admin) == true)
+                    if (types.contains(UserType.admin) == true &&
+                        (!Dependencies.blocs.server.isOffline ||
+                            Dependencies.blocs.server.isUserInitiatedOffline))
                       PopupMenuItem<int>(
                         value: 2,
                         child: ListTile(
@@ -195,7 +199,7 @@ class _HomeState extends State<Home> {
                     case 3:
                       Dependencies.logics.authentication.logOut(false);
                       break;
-                      case 4:
+                    case 4:
                       Dependencies.logics.import.export();
                       break;
                   }

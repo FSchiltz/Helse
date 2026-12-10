@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:helse/di/dependencies.dart';
 import 'package:helse/helpers/date_helper.dart';
 import 'package:helse/helpers/event_helper.dart';
@@ -17,6 +17,7 @@ class EventDataTable extends AsyncDataTable<Event> {
     required this.type,
     required super.reset,
     required super.callback,
+    super.state = false,
   });
   final EventType type;
   final int? person;

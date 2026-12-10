@@ -12,6 +12,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get administration => 'Administration';
 
   @override
+  String get administrationOnlineOnly =>
+      'Les paramètres d’administration sont uniquement disponibles en ligne.';
+
+  @override
+  String get offlineLoginFailed =>
+      'La connexion hors ligne n’a pas pu créer une session locale.';
+
+  @override
+  String get peopleWithCredentialsOnlineOnly =>
+      'Les personnes disposant d’identifiants de connexion ne peuvent être créées qu’en ligne.';
+
+  @override
+  String get createdRecordIdMissing =>
+      'Le serveur n’a pas renvoyé d’identifiant pour l’élément créé.';
+
+  @override
+  String get groupIdRequired => 'Un identifiant de groupe est requis.';
+
+  @override
   String get logout => 'Déconnexion';
 
   @override
@@ -277,7 +296,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessions => 'Connexions';
 
   @override
+  String sessionCount(int count) {
+    return '$count sessions';
+  }
+
+  @override
+  String timeLeft(String time) {
+    return 'Temps restant : $time';
+  }
+
+  @override
+  String get expired => 'expirée';
+
+  @override
+  String accessTokenExpires(String time) {
+    return 'Temps restant du jeton d\'accès : $time';
+  }
+
+  @override
   String get cleanSessions => 'Supprimer toutes les sessions';
+
+  @override
+  String get confirmCleanSessions =>
+      'Êtes-vous sûr de vouloir supprimer toutes les sessions ?';
 
   @override
   String get constants => 'Constantes';
@@ -364,11 +405,40 @@ class AppLocalizationsFr extends AppLocalizations {
   String get fromExisting => 'From existing';
 
   @override
-  String get offline => 'Use the app offline';
+  String get offline => 'Utiliser l’application hors ligne';
+
+  @override
+  String get offlineBanner => 'Mode hors ligne';
+
+  @override
+  String get savedToServer => 'Sauvegardé sur le serveur';
+
+  @override
+  String get localOnlyCopy => 'Copie locale uniquement';
+
+  @override
+  String get syncStatus => 'Statut de synchronisation';
 
   @override
   String get export => 'Export';
 
   @override
   String get keepConnected => 'Keep Connected';
+
+  @override
+  String get repairLocalChanges => 'Réparer les modifications locales';
+
+  @override
+  String get noLocalChangesToRepair =>
+      'Aucun enregistrement local invalide à réparer.';
+
+  @override
+  String get offlineFileDataMissing =>
+      'Les données locales du fichier sont manquantes.';
+
+  @override
+  String get replaceMissingFile => 'Sélectionner un fichier de remplacement';
+
+  @override
+  String get retrySync => 'Relancer la synchronisation';
 }

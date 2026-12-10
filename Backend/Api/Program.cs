@@ -38,6 +38,7 @@ builder.Services.AddSingleton((_) => new TokenConfig(issuer, audience, key)
 });
 
 builder.Services.AddTransient<SlowQueryLogInterceptor>();
+builder.Services.AddHybridCache();
 
 builder.Services.AddSingleton<TokenService>()
     .AddTransient<IUserContext, UserContext>()
@@ -65,6 +66,7 @@ builder.Services.AddAuthentication(options =>
           ValidateIssuer = true,
           ValidateAudience = true,
           ValidateLifetime = true,
+          LifetimeValidator = TokenHelper.ValidateLifetime,
           ValidateIssuerSigningKey = false,
           ClockSkew = TimeSpan.Zero
       };
@@ -82,11 +84,7 @@ builder.Services.AddHostedService<ImporterService>()
     .AddSingleton<IImportQueue, ImportQueue>();
 
 builder.Services.AddHttpClient();
-
-builder.Services.AddHttpLogging(o =>
-{
-    o.LoggingFields = HttpLoggingFields.Request;
-});
+builder.Services.AddHttpLogging(o => o.LoggingFields = HttpLoggingFields.Request);
 
 var app = builder.Build();
 

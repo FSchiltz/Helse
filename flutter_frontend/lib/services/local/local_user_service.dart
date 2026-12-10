@@ -1,12 +1,23 @@
 import 'package:drift/drift.dart';
+import 'package:helse/helpers/translation.dart';
 import 'package:helse/services/local/database/database.dart';
 import 'package:helse/services/local/local_service.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 import 'package:helse/services/user_service.dart';
 
 class LocalUserService extends LocalService implements UserService {
+  LocalUserService(super.account);
+
   @override
   Future<UserId?> addPerson(PersonCreation person) async {
+    if (person.userName?.trim().isNotEmpty == true ||
+        person.password?.isNotEmpty == true ||
+        person.types?.any((type) => type != UserType.patient) == true) {
+      throw UnsupportedError(
+        Translation.current.peopleWithCredentialsOnlineOnly,
+      );
+    }
+
     final newRow = await database
         .into(database.person)
         .insertReturning(
@@ -17,11 +28,13 @@ class LocalUserService extends LocalService implements UserService {
             email: Value(person.email),
             phone: Value(person.phone),
             surname: Value(person.surname),
+            profilePicture: Value(person.profilePicture),
             types: Value(person.types?.join(';')),
             created: DateTime.now().toUtc(),
           ),
         );
 
+    await markChanged();
     return UserId(person: newRow.id);
   }
 
@@ -30,9 +43,7 @@ class LocalUserService extends LocalService implements UserService {
 
   @override
   Future<void> deletePerson(int id) async {
-    await (database.delete(
-      database.person,
-    )..where((x) => x.id.equals(id))).go();
+    onlineOnly();
   }
 
   @override
@@ -53,6 +64,14 @@ class LocalUserService extends LocalService implements UserService {
   }
 
   @override
+  Future<String?> patientProfilePicture(int patient) async {
+    final result = await (database.select(
+      database.person,
+    )..where((e) => e.id.equals(patient))).getSingleOrNull();
+    return result?.profilePicture;
+  }
+
+  @override
   Future<List<Person>?> persons() async {
     final result = await database.select(database.person).get();
 
@@ -68,36 +87,25 @@ class LocalUserService extends LocalService implements UserService {
 
   @override
   Future<void> updatePatient(UpdatePatient update) async {
-    await database
-        .update(database.person)
-        .replace(
-          PersonCompanion(
-            id: Value(update.id!),
-            identifier: Value(update.identifier!),
-            birth: Value(update.birth),
-            name: Value(update.name),
-            profilePicture: Value(update.profilePicture),
-            surname: Value(update.surname),
-          ),
-        );
+    await (database.update(
+      database.person,
+    )..where((person) => person.id.equals(update.id!))).write(
+      PersonCompanion(
+        id: Value(update.id!),
+        identifier: Value(update.identifier!),
+        birth: Value(update.birth),
+        name: Value(update.name),
+        profilePicture: Value(update.profilePicture),
+        surname: Value(update.surname),
+        synced: const Value(false),
+      ),
+    );
+    await markChanged();
   }
 
   @override
   Future<void> updatePerson(UpdatePerson update) async {
-    await database
-        .update(database.person)
-        .write(
-          PersonCompanion(
-            id: Value(update.id!),
-            identifier: Value(update.identifier!),
-            birth: Value(update.birth),
-            email: Value(update.email),
-            name: Value(update.name),
-            phone: Value(update.phone),
-            profilePicture: Value(update.profilePicture),
-            surname: Value(update.surname),
-          ),
-        );
+    onlineOnly();
   }
 
   Person toModel(PersonData e) {
@@ -109,8 +117,12 @@ class LocalUserService extends LocalService implements UserService {
       identifier: e.identifier,
       name: e.name,
       phone: e.phone,
-      profilePicture: e.profilePicture,
       surname: e.surname,
+      types: e.types
+          ?.split(';')
+          .map((type) => UserType.values.asNameMap()[type])
+          .whereType<UserType>()
+          .toList(),
     );
   }
 }

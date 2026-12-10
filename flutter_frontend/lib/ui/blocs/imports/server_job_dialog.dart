@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helse/di/dependencies.dart';
 import 'package:helse/helpers/translation.dart';
@@ -15,10 +15,14 @@ class ServerJobDialog extends StatelessWidget {
     return BlocProvider<TaskBloc>.value(
       value: Dependencies.blocs.jobs,
       child: BlocBuilder<TaskBloc, Execution>(
-        builder: (context, state) => TaskStatusDialog(
-          Dependencies.logics.import.executions(),
-          Translation.of(context).importHistory,
-        ),
+        builder: (context, state) {
+          final jobs = Dependencies.blocs.jobs;
+          return TaskStatusDialog([
+            if (jobs.isReporting) state,
+            ...jobs.reportedExecutions,
+            ...Dependencies.logics.import.executions(),
+          ], Translation.of(context).importHistory);
+        },
       ),
     );
   }
