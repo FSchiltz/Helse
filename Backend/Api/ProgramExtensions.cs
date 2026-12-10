@@ -9,6 +9,7 @@ using LinqToDB.Mapping;
 using Microsoft.Extensions.Options;
 using LinqToDB;
 using LinqToDB.Extensions.Logging;
+using Microsoft.Data.Sqlite;
 
 namespace Helse.Api;
 
@@ -23,8 +24,10 @@ public static class ProgramExtensions
 
             if (settings.Provider == DatabaseProvider.Sqlite)
             {
-                // TODO if the string is empty, use a default system location
-                return options.UseSQLite(settings.ConnectionString).UseDefaultLogging(provider).UseMappingSchema(mapper);
+                return options
+                    .UseSQLite(GetSqliteConnectionString(settings.ConnectionString))
+                    .UseDefaultLogging(provider)
+                    .UseMappingSchema(mapper);
             }
 
             return options
@@ -35,6 +38,29 @@ public static class ProgramExtensions
                 .UseDefaultLogging(provider)
                 .UseMappingSchema(mapper);
         });
+    }
+
+    internal static string GetSqliteConnectionString(string sqlite)
+    {
+        if (!string.IsNullOrWhiteSpace(sqlite))
+        {
+            return sqlite;
+        }
+
+        var localApplicationData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        if (string.IsNullOrWhiteSpace(localApplicationData))
+        {
+            throw new InvalidOperationException("The local application data directory could not be determined.");
+        }
+
+        var databaseDirectory = Path.Combine(localApplicationData, "Helse");
+        Directory.CreateDirectory(databaseDirectory);
+
+        return new SqliteConnectionStringBuilder
+        {
+            DataSource = Path.Combine(databaseDirectory, "helse.db"),
+            ForeignKeys = true,
+        }.ToString();
     }
 
     internal static MappingSchema CreateMappingSchema(DatabaseProvider provider)

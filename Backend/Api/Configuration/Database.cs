@@ -1,3 +1,5 @@
+using Microsoft.Data.Sqlite;
+
 namespace Helse.Api.Configuration;
 
 internal enum DatabaseProvider

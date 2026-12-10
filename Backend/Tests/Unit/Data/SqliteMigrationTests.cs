@@ -28,6 +28,21 @@ public class SqliteMigrationTests
         Assert.Equal("Host=postgres", settings.ConnectionString);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("  ")]
+    public void EmptySqliteConfigurationUsesSystemDatabaseLocation(string sqlite)
+    {
+        var settings = new DatabaseConfig { Sqlite = sqlite }.GetSettings();
+        var connectionString = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(settings.ConnectionString);
+
+        Assert.Equal(DatabaseProvider.Sqlite, settings.Provider);
+        Assert.True(Path.IsPathFullyQualified(connectionString.DataSource));
+        Assert.Equal("helse.db", Path.GetFileName(connectionString.DataSource));
+        Assert.True(connectionString.ForeignKeys);
+        Assert.True(Directory.Exists(Path.GetDirectoryName(connectionString.DataSource)));
+    }
+
     [Fact]
     public async Task SqliteMigrationsCreateSchemaAndSupportSummaryQueries()
     {
