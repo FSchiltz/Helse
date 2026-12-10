@@ -148,8 +148,8 @@ class AuthenticationLogic {
     Dependencies.logics.settings.init = false;
   }
 
-  Future<void> logOutLocal() async {
-    await account.clear();
+  Future<void> logOutLocal({bool preserveHealthSettings = false}) async {
+    await account.clear(preserveHealthSettings: preserveHealthSettings);
     Dependencies.logics.settings.init = false;
     setNoAuth();
   }

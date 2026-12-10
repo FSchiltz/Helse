@@ -31,6 +31,7 @@ class Account {
   static const id = "id";
   static const offline = "offline";
   static const keepConnected = "keepConnected";
+  static const healthSettings = "health";
   static const pendingUserSettings = "pendingUserSettings";
   static const pendingPatientSettings = "pendingPatientSettings";
 
@@ -58,11 +59,19 @@ class Account {
     await s.remove(refresh);
   }
 
-  Future<void> clear() async {
+  Future<void> clear({bool preserveHealthSettings = false}) async {
     var s = storage;
     var oldUrl = s.getString(url);
+    var oldId = preserveHealthSettings ? s.getString(id) : null;
+    var oldHealthSettings = preserveHealthSettings
+        ? s.getString(healthSettings)
+        : null;
     await s.clear();
     if (oldUrl != null) await s.setString(url, oldUrl);
+    if (oldId != null) await s.setString(id, oldId);
+    if (oldHealthSettings != null) {
+      await s.setString(healthSettings, oldHealthSettings);
+    }
   }
 
   ConnectionResponse? getToken() {
