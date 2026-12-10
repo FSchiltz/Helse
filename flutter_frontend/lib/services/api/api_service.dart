@@ -36,7 +36,9 @@ abstract class ApiService {
       appLogger.w(
         '[Authentication] API request remained unauthorized after refresh',
       );
-      await Dependencies.logics.authentication.logOutLocal();
+      await Dependencies.logics.authentication.logOutLocal(
+        preserveHealthSettings: true,
+      );
       return null;
     }
 

@@ -27,7 +27,7 @@ class SettingsLogic extends BaseSettingsLogic {
   static const fitBackground = "fitBackground";
   static const fitStatus = 'fitStatus';
   static const fitRun = "fitLastRun";
-  static const health = 'health';
+  static const health = Account.healthSettings;
 
   final SettingsBloc<ThemeMode> themebloc = SettingsBloc(ThemeMode.system);
   final SettingsBloc<bool> events = SettingsBloc(false);
