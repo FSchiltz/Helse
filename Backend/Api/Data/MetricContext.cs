@@ -106,9 +106,12 @@ internal class MetricContext(DataConnection db, SlowQueryLogInterceptor intercep
     public async Task<Metric[]> GetSummaryMetrics(int tile, long id, int type, Helse.Models.Metrics.MetricSummary action, DateTime start, DateTime end)
     {
         // Use a manual command to use the SQL function NTILE
-        var groups = Db.FromSql<ChunkedMetric>($"SELECT NTILE({tile}) OVER (ORDER BY date) as chunk,* FROM health.metric m WHERE m.PersonId = {id} AND m.Type = {type} AND m.Date <= {end} AND m.Date >= {start}")
-         .AsSubQuery()
-         .GroupBy(x => x.Chunk);
+        var isSqlite = IsSqlite();
+        var groups = (isSqlite
+            ? Db.FromSql<ChunkedMetric>($"SELECT NTILE({tile}) OVER (ORDER BY date) as chunk,* FROM \"Metric\" m WHERE m.PersonId = {id} AND m.Type = {type} AND m.Date <= {end} AND m.Date >= {start}")
+            : Db.FromSql<ChunkedMetric>($"SELECT NTILE({tile}) OVER (ORDER BY date) as chunk,* FROM health.metric m WHERE m.PersonId = {id} AND m.Type = {type} AND m.Date <= {end} AND m.Date >= {start}"))
+            .AsSubQuery()
+            .GroupBy(x => x.Chunk);
         IQueryable<Chunked> query = action switch
         {
             Helse.Models.Metrics.MetricSummary.Mean => groups.Select(x => new Chunked
@@ -140,6 +143,8 @@ internal class MetricContext(DataConnection db, SlowQueryLogInterceptor intercep
             Tag = x.Chunk.ToString(),
         })];
     }
+
+    private bool IsSqlite() => Db.DataProvider.Name.Contains("SQLite", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// <inheritdoc/>

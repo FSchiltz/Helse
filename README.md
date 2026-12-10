@@ -84,7 +84,7 @@ services:
     ports:
       - 8080:8080
     environment:
-      - ConnectionStrings__Default=Server=database;Port=5432;Database=helse;User Id=postgres;Password=somethinglong
+      - Database__Postgres=Server=database;Port=5432;Database=helse;User Id=postgres;Password=somethinglong
       - Jwt__Issuer=health.yoursite.com
       - Jwt__Audience=health.yoursite.com
       - Jwt__Key=asuperlongrandomkey
@@ -118,6 +118,8 @@ services:
 ```
 
 Start Helse with `docker compose up -d`, then open `http://localhost:8080`.
+
+The API uses SQLite by default (`Data Source=helse.db;Foreign Keys=True`). To use a custom SQLite database, set `Database__Sqlite` to its connection string. PostgreSQL can be selected with `Database__Postgres`; when both are configured, PostgreSQL takes precedence.
 
 ## Local debugging
 

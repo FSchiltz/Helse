@@ -8,7 +8,7 @@ internal class Address
     [PrimaryKey]
     public long Id { get; set; }
 
-    [Column, NotNull]
+    [Column(Name = "PersonId"), NotNull]
     public long Person { get; set; }
 
     [Column]

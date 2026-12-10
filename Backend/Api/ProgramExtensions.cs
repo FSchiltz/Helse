@@ -1,4 +1,8 @@
 using Helse.Api.Configuration;
+using Helse.Api.Data.Models.Common;
+using Helse.Api.Data.Models.File;
+using Helse.Api.Data.Models.Health;
+using Helse.Api.Data.Models.Persons;
 using LinqToDB.Data;
 using LinqToDB.Extensions.DependencyInjection;
 using LinqToDB.Mapping;
@@ -14,33 +18,54 @@ public static class ProgramExtensions
     {
         builder.Services.AddLinqToDBContext<DataConnection>((provider, options) =>
         {
-            var logging = provider.GetRequiredService<ILoggerFactory>().CreateLogger("Database");
-            var mapper = new MappingSchema();
-            mapper.SetConverter<DateTime, DateTime>(x => DateTime.SpecifyKind(x, DateTimeKind.Utc));
-            var config = provider.GetRequiredService<IOptions<DatabaseConfig>>();
-            if (config.Value.Sqlite is not null)
-            {
-                // Using sqllite
-                return options.UseSQLite(config.Value.Sqlite).UseDefaultLogging(provider).UseMappingSchema(mapper);
-            }
-            else if (config.Value.Postgres is not null)
-            {
-                return options
-                        .UsePostgreSQL(config.Value.Postgres, LinqToDB.DataProvider.PostgreSQL.PostgreSQLVersion.v15, (x) => new()
-                        {
-                            IdentifierQuoteMode = LinqToDB.DataProvider.PostgreSQL.PostgreSQLIdentifierQuoteMode.None
-                        })
+            var settings = provider.GetRequiredService<IOptions<DatabaseConfig>>().Value.GetSettings();
+            var mapper = CreateMappingSchema(settings.Provider);
 
-                        //default logging will log everything using the ILoggerFactory configured in the provider
-                        .UseDefaultLogging(provider)
-                        .UseMappingSchema(mapper);
-            }
-            else
+            if (settings.Provider == DatabaseProvider.Sqlite)
             {
-                // Todo fallback to a sqlite database
-                throw new InvalidOperationException("Missing database config");
+                // TODO if the string is empty, use a default system location
+                return options.UseSQLite(settings.ConnectionString).UseDefaultLogging(provider).UseMappingSchema(mapper);
             }
+
+            return options
+                .UsePostgreSQL(settings.ConnectionString, LinqToDB.DataProvider.PostgreSQL.PostgreSQLVersion.v15, _ => new()
+                {
+                    IdentifierQuoteMode = LinqToDB.DataProvider.PostgreSQL.PostgreSQLIdentifierQuoteMode.None
+                })
+                .UseDefaultLogging(provider)
+                .UseMappingSchema(mapper);
         });
+    }
 
+    internal static MappingSchema CreateMappingSchema(DatabaseProvider provider)
+    {
+        var mapper = new MappingSchema();
+        mapper.SetConverter<DateTime, DateTime>(x => DateTime.SpecifyKind(x, DateTimeKind.Utc));
+
+        if (provider == DatabaseProvider.Sqlite)
+        {
+            var mappings = new FluentMappingBuilder(mapper);
+            mappings.Entity<Person>().HasSchemaName(string.Empty);
+            mappings.Entity<User>().HasSchemaName(string.Empty);
+            mappings.Entity<Right>().HasSchemaName(string.Empty);
+            mappings.Entity<Address>().HasSchemaName(string.Empty);
+            mappings.Entity<Helse.Api.Data.Models.Persons.Settings>().HasSchemaName(string.Empty).HasTableName("PersonSettings");
+            mappings.Entity<Sessions>().HasSchemaName(string.Empty);
+            mappings.Entity<OauthUser>().HasSchemaName(string.Empty);
+            mappings.Entity<Event>().HasSchemaName(string.Empty);
+            mappings.Entity<EventType>().HasSchemaName(string.Empty);
+            mappings.Entity<Metric>().HasSchemaName(string.Empty);
+            mappings.Entity<MetricType>().HasSchemaName(string.Empty);
+            mappings.Entity<MetricGroup>().HasSchemaName(string.Empty);
+            mappings.Entity<Prescription>().HasSchemaName(string.Empty);
+            mappings.Entity<Files>().HasSchemaName(string.Empty);
+            mappings.Entity<MetricFiles>().HasSchemaName(string.Empty);
+            mappings.Entity<EventFiles>().HasSchemaName(string.Empty);
+            mappings.Entity<Helse.Api.Data.Models.Admin.Settings>().HasSchemaName(string.Empty);
+            mappings.Entity<Units>().HasSchemaName(string.Empty);
+            mappings.Build();
+        }
+
+        return mapper;
     }
 }

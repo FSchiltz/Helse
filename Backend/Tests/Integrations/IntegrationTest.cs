@@ -39,12 +39,15 @@ public abstract class IntegrationTest : IClassFixture<WebApplicationFactory<Prog
         return factory
                  .WithWebHostBuilder(builder =>
                     builder
-                        .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection([new("ConnectionStrings:Default", connection)]))
+                        .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection([
+                            new("Database:Postgres", connection),
+                            new("Database:Sqlite", null),
+                        ]))
                         .ConfigureTestServices(services =>
                         {
                             var db = services.Single(d => d.ServiceType == typeof(DataConnection));
                             services.Remove(db);
-                            // Create open SqliteConnection so EF won't automatically close it.
+                            // Keep the API connection pointed at this test's PostgreSQL database.
                             services.AddSingleton(new DataConnection(new DataOptions().UsePostgreSQL(connection, LinqToDB.DataProvider.PostgreSQL.PostgreSQLVersion.v15, (x) => new()
                             {
                                 IdentifierQuoteMode = LinqToDB.DataProvider.PostgreSQL.PostgreSQLIdentifierQuoteMode.None

@@ -1,5 +1,6 @@
 using System.Reflection;
 using DbUp;
+using DbUp.Builder;
 using DbUp.Engine;
 using Helse.Api.Configuration;
 using Microsoft.Extensions.Options;
@@ -8,32 +9,28 @@ namespace Helse.Api.Data;
 
 internal class MigrationHelper(IOptions<DatabaseConfig> settings, ILogger<MigrationHelper> logger) : IHostedService
 {
-    public async Task StartAsync(CancellationToken cancellationToken)
+    public Task StartAsync(CancellationToken cancellationToken)
     {
-        DatabaseUpgradeResult result;
-        if (settings.Value.Postgres is not null)
+        var database = settings.Value.GetSettings();
+        UpgradeEngineBuilder upgrade = database.Provider switch
         {
-            EnsureDatabase.For.PostgresqlDatabase(settings.Value.Postgres);
+            DatabaseProvider.Postgres => GetPostgresUpgrader(database.ConnectionString),
+            DatabaseProvider.Sqlite => DeployChanges.To.SqliteDatabase(database.ConnectionString),
+            _ => throw new InvalidOperationException("Unsupported database provider."),
+        };
 
-            result = DeployChanges.To.PostgresqlDatabase(settings.Value.Postgres)
-           .WithScriptNameComparer(new AssemblyInvariantComparer())
-           .WithScriptsEmbeddedInAssembly(Assembly.GetExecutingAssembly())
-           .LogTo(logger)
-           .WithTransactionPerScript()
-           .Build()
-           .PerformUpgrade();
-        }
-        else if (settings.Value.Sqlite is not null)
-        {
-            result = DeployChanges.To.SqliteDatabase(settings.Value.Sqlite)
-           .WithScriptNameComparer(new AssemblyInvariantComparer())
-           .WithScriptsEmbeddedInAssembly(Assembly.GetExecutingAssembly())
-           .LogTo(logger)
-           .WithTransactionPerScript()
-           .Build()
-           .PerformUpgrade();
-        }
-        else { throw new InvalidDataException("Invalid database"); }
+        var scriptPrefix = database.Provider == DatabaseProvider.Sqlite
+            ? ".Data.SqliteScripts."
+            : ".Data.Scripts.";
+        var result = upgrade
+            .WithScriptNameComparer(new AssemblyInvariantComparer())
+            .WithScriptsEmbeddedInAssembly(
+                Assembly.GetExecutingAssembly(),
+                resourceName => resourceName.Contains(scriptPrefix, StringComparison.Ordinal))
+            .LogTo(logger)
+            .WithTransactionPerScript()
+            .Build()
+            .PerformUpgrade();
 
         if (result.Successful)
         {
@@ -43,6 +40,14 @@ internal class MigrationHelper(IOptions<DatabaseConfig> settings, ILogger<Migrat
         {
             throw new InvalidOperationException("Migration error" + result.Error);
         }
+
+        return Task.CompletedTask;
+    }
+
+    private static UpgradeEngineBuilder GetPostgresUpgrader(string connectionString)
+    {
+        EnsureDatabase.For.PostgresqlDatabase(connectionString);
+        return DeployChanges.To.PostgresqlDatabase(connectionString);
     }
 
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;

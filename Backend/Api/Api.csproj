@@ -18,6 +18,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
     <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.23" />
     <PackageReference Include="Npgsql" Version="10.0.4" />
     <PackageReference Include="roslynator.analyzers" Version="4.16.1" />
     <PackageReference Include="roslynator.codefixes" Version="4.16.1" />
@@ -27,6 +28,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Data/Scripts/*.sql" />
+    <EmbeddedResource Include="Data/SqliteScripts/*.sql" />
   </ItemGroup>
   <PropertyGroup>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
