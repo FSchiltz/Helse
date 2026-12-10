@@ -157,6 +157,8 @@ void main() {
         port: server.port,
       ).toString();
       await account.set(Account.url, url);
+      await account.set(Account.id, 'user-1');
+      await account.set(Account.healthSettings, '{"syncHealth":true}');
       await account.setToken(
         ConnectionResponse(
           accessToken: _jwt({'exp': 1}),
@@ -190,6 +192,8 @@ void main() {
 
       expect(oauthAttempted, isTrue);
       expect(account.getToken(), isNull);
+      expect(account.get(Account.id), 'user-1');
+      expect(account.get(Account.healthSettings), '{"syncHealth":true}');
     },
   );
 
