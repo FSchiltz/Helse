@@ -1,19 +1,27 @@
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Helse.Api.Configuration;
+using Helse.Api.Helpers.Auth;
+using Helse.Api.Logic;
 using Helse.Models;
 using Helse.Models.Persons;
 using LinqToDB;
 using LinqToDB.Data;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Tests.Integrations;
 
 public abstract class IntegrationTest : IClassFixture<WebApplicationFactory<Program>>
 {
+    private const string TestIssuer = "https://tests.helse.local/";
+    private const string TestAudience = "https://tests.helse.local/";
+    private const string TestKey = "integration-test-key";
+
     protected const string personUrl = "/api/person";
     protected const string statusUrl = "/api/status";
     protected const string authUrl = "/api/auth";
@@ -38,18 +46,37 @@ public abstract class IntegrationTest : IClassFixture<WebApplicationFactory<Prog
         var connection = await fixture.GetTempDB();
         return factory
                  .WithWebHostBuilder(builder =>
-                    builder
-                        .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection([new("ConnectionStrings:Default", connection)]))
-                        .ConfigureTestServices(services =>
+                    builder.ConfigureTestServices(services =>
+                    {
+                        services.Configure<DatabaseConfig>(database =>
                         {
-                            var db = services.Single(d => d.ServiceType == typeof(DataConnection));
-                            services.Remove(db);
-                            // Create open SqliteConnection so EF won't automatically close it.
-                            services.AddSingleton(new DataConnection(new DataOptions().UsePostgreSQL(connection, LinqToDB.DataProvider.PostgreSQL.PostgreSQLVersion.v15, (x) => new()
-                            {
-                                IdentifierQuoteMode = LinqToDB.DataProvider.PostgreSQL.PostgreSQLIdentifierQuoteMode.None
-                            })));
-                        }))
+                            database.Postgres = connection;
+                            database.Sqlite = null;
+                        });
+
+                        var tokenKey = AuthLogic.GenerateKey(TestKey);
+                        services.RemoveAll<TokenConfig>();
+                        services.AddSingleton(new TokenConfig(TestIssuer, TestAudience, tokenKey)
+                        {
+                            Validity = 60,
+                            RefreshValidity = 60,
+                            KeepAliveRefreshValidity = 60,
+                        });
+                        services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
+                        {
+                            options.TokenValidationParameters.ValidIssuer = TestIssuer;
+                            options.TokenValidationParameters.ValidAudience = TestAudience;
+                            options.TokenValidationParameters.IssuerSigningKey = tokenKey;
+                        });
+
+                        var db = services.Single(d => d.ServiceType == typeof(DataConnection));
+                        services.Remove(db);
+                        // Keep the API connection pointed at this test's PostgreSQL database.
+                        services.AddSingleton(new DataConnection(new DataOptions().UsePostgreSQL(connection, LinqToDB.DataProvider.PostgreSQL.PostgreSQLVersion.v15, (x) => new()
+                        {
+                            IdentifierQuoteMode = LinqToDB.DataProvider.PostgreSQL.PostgreSQLIdentifierQuoteMode.None
+                        })));
+                    }))
                  .CreateClient();
     }
 

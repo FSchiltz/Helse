@@ -23,7 +23,10 @@ public class MetricGroup(WebApplicationFactory<Program> factory, DatabaseFixture
             ShowTitle = true,
         }, cancellationToken: TestContext.Current.CancellationToken);
         Assert.NotNull(response);
+        Assert.Equal(System.Net.HttpStatusCode.Created, response.StatusCode); 
+        
         var text = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
-        Assert.True(response.IsSuccessStatusCode);
+        Assert.True(long.TryParse(text, out var id), $"Return text was not the id: {text}");
+        Assert.True(id > 0);
     }
 }

@@ -2,6 +2,7 @@ using Helse.Api.Data.Models.Common;
 using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.Persons;
 using DotNet.Testcontainers.Containers;
+using DotNet.Testcontainers.Configurations;
 using LinqToDB;
 using LinqToDB.Data;
 using Testcontainers.PostgreSql;
@@ -33,6 +34,8 @@ public class DatabaseFixture : IAsyncLifetime
 
     public async ValueTask InitializeAsync()
     {
+        TestcontainersSettings.ResourceReaperEnabled = false;
+
         // Create a new instance of a container.
         container = new PostgreSqlBuilder("postgres:15.1")
           .WithPortBinding(5432, true)

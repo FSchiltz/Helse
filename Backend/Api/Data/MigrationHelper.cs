@@ -1,27 +1,40 @@
 using System.Reflection;
 using DbUp;
-using DbUp.Engine;
-using LinqToDB;
+using DbUp.Builder;
+using Helse.Api.Configuration;
+using Helse.Api.Data.Helpers;
 using Microsoft.Extensions.Options;
 
 namespace Helse.Api.Data;
 
-internal class MigrationSettings
+internal class MigrationHelper(IOptions<DatabaseConfig> settings, ILogger<MigrationHelper> logger) : IHostedService
 {
-    public static string Name => "ConnectionStrings";
-
-    public required string Default { get; set; }
-}
-
-internal class MigrationHelper(IOptions<MigrationSettings> settings, ILogger<MigrationHelper> logger) : IHostedService
-{
-    public async Task StartAsync(CancellationToken cancellationToken)
+    public Task StartAsync(CancellationToken cancellationToken)
     {
-        EnsureDatabase.For.PostgresqlDatabase(settings.Value.Default);
+        string scriptPrefix;
+        UpgradeEngineBuilder upgrade;
+        string database;
 
-        var result = DeployChanges.To.PostgresqlDatabase(settings.Value.Default)
+        switch (settings.Value.DatabaseType)
+        {
+            case DatabaseProvider.Postgres:
+                database = settings.Value.Postgres;
+                upgrade = GetPostgresUpgrader(database);
+                scriptPrefix = ".Data.Scripts.";
+                break;
+            case DatabaseProvider.Sqlite:
+                database = settings.Value.Sqlite.GetSqliteConnectionString();
+                upgrade = DeployChanges.To.SqliteDatabase(database);
+                scriptPrefix = ".Data.SqliteScripts.";
+                break;
+            default: throw new InvalidOperationException("Unsupported database provider.");
+        }
+
+        var result = upgrade
             .WithScriptNameComparer(new AssemblyInvariantComparer())
-            .WithScriptsEmbeddedInAssembly(Assembly.GetExecutingAssembly())
+            .WithScriptsEmbeddedInAssembly(
+                Assembly.GetExecutingAssembly(),
+                resourceName => resourceName.Contains(scriptPrefix, StringComparison.Ordinal))
             .LogTo(logger)
             .WithTransactionPerScript()
             .Build()
@@ -29,12 +42,20 @@ internal class MigrationHelper(IOptions<MigrationSettings> settings, ILogger<Mig
 
         if (result.Successful)
         {
-            logger.LogInformation("Migration Db");
+            logger.LogInformation("Migration Db successful for database {Database}", database);
         }
         else
         {
             throw new InvalidOperationException("Migration error" + result.Error);
         }
+
+        return Task.CompletedTask;
+    }
+
+    private static UpgradeEngineBuilder GetPostgresUpgrader(string connectionString)
+    {
+        EnsureDatabase.For.PostgresqlDatabase(connectionString);
+        return DeployChanges.To.PostgresqlDatabase(connectionString);
     }
 
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;

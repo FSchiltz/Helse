@@ -6,19 +6,24 @@ This is a simple work in progress selfhosted app for logging health data.
 The app is composed of a c# webapi and a flutter app that can be run on Web or Android/iOS.
 
 > # Help wanted
+>
 > If you want to help the project, don't hesitate to open a new issue about any idea, bugs or application you want to integrate with.
-> 
+>
 > This project is looking for help about the UI design and also a new logo.
 >
 
 ## Screenshot
+
 ### Homepage
+
 <img width="1917" height="841" alt="image" src="https://github.com/user-attachments/assets/940dd068-0294-4143-b6b3-d9b6c5989353" />
 
 ### Details
+
 <img width="1914" height="680" alt="image" src="https://github.com/user-attachments/assets/9130d1a6-f83c-446c-8dce-90608d409cb2" />
 
 ### Managing other users
+
 <img width="1920" height="650" alt="image" src="https://github.com/user-attachments/assets/647139bf-92d7-4e94-91fe-838b0a6344bc" />
 
 ## Usage
@@ -84,7 +89,7 @@ services:
     ports:
       - 8080:8080
     environment:
-      - ConnectionStrings__Default=Server=database;Port=5432;Database=helse;User Id=postgres;Password=somethinglong
+      - Database__Postgres=Server=database;Port=5432;Database=helse;User Id=postgres;Password=somethinglong
       - Jwt__Issuer=health.yoursite.com
       - Jwt__Audience=health.yoursite.com
       - Jwt__Key=asuperlongrandomkey
@@ -118,6 +123,8 @@ services:
 ```
 
 Start Helse with `docker compose up -d`, then open `http://localhost:8080`.
+
+The API uses SQLite by default (`Data Source=helse.db;Foreign Keys=True`). To use a custom SQLite database, set `Database__Sqlite` to its connection string. PostgreSQL can be selected with `Database__Postgres`; when both are configured, PostgreSQL takes precedence.
 
 ## Local debugging
 
