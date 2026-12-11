@@ -184,7 +184,7 @@ internal static class AuthLogic
 
         var proxy = await settings.GetSettings<Proxy>(Proxy.Name);
         var oauth = await settings.GetSettings<Oauth>(Oauth.Name);
-        bool logged = false;
+        var logged = false;
         User? fromDb = null;
 
         // Unauth call
@@ -209,7 +209,9 @@ internal static class AuthLogic
         }
 
         if (!logged || fromDb is null)
+        {
             return TypedResults.Unauthorized();
+        }
 
         log.LogDebug("Connexion validated");
         var roles = GetRoles(fromDb.Type);
