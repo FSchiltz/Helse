@@ -10,9 +10,9 @@ internal sealed class DatabaseConfig
 {
     public const string Name = "Database";
 
-    public string? Postgres { get; set; }
+    public string Postgres { get; set; } = string.Empty;
 
-    public string? Sqlite { get; set; }
+    public string Sqlite { get; set; } = string.Empty;
 
     public DatabaseProvider DatabaseType
     {

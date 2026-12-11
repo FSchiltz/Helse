@@ -2,6 +2,7 @@ using System.Reflection;
 using DbUp;
 using DbUp.Builder;
 using Helse.Api.Configuration;
+using Helse.Api.Data.Helpers;
 using Microsoft.Extensions.Options;
 
 namespace Helse.Api.Data;
@@ -10,17 +11,24 @@ internal class MigrationHelper(IOptions<DatabaseConfig> settings, ILogger<Migrat
 {
     public Task StartAsync(CancellationToken cancellationToken)
     {
-        var database = settings.Value;
-        var upgrade = database.DatabaseType switch
-        {
-            DatabaseProvider.Postgres => GetPostgresUpgrader(database.Postgres),
-            DatabaseProvider.Sqlite => DeployChanges.To.SqliteDatabase(database.Sqlite),
-            _ => throw new InvalidOperationException("Unsupported database provider."),
-        };
+        string scriptPrefix;
+        UpgradeEngineBuilder upgrade;
+        string database;
 
-        var scriptPrefix = database.DatabaseType == DatabaseProvider.Sqlite
-            ? ".Data.SqliteScripts."
-            : ".Data.Scripts.";
+        switch (settings.Value.DatabaseType)
+        {
+            case DatabaseProvider.Postgres:
+                database = settings.Value.Postgres;
+                upgrade = GetPostgresUpgrader(database);
+                scriptPrefix = ".Data.Scripts.";
+                break;
+            case DatabaseProvider.Sqlite:
+                database = settings.Value.Sqlite.GetSqliteConnectionString();
+                upgrade = DeployChanges.To.SqliteDatabase(database);
+                scriptPrefix = ".Data.SqliteScripts.";
+                break;
+            default: throw new InvalidOperationException("Unsupported database provider.");
+        }
 
         var result = upgrade
             .WithScriptNameComparer(new AssemblyInvariantComparer())
@@ -34,7 +42,7 @@ internal class MigrationHelper(IOptions<DatabaseConfig> settings, ILogger<Migrat
 
         if (result.Successful)
         {
-            logger.LogInformation("Migration Db");
+            logger.LogInformation("Migration Db successful for database {Database}", database);
         }
         else
         {

@@ -1,6 +1,7 @@
 using Helse.Api;
 using Helse.Api.Configuration;
 using Helse.Api.Data;
+using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.Persons;
 using LinqToDB;
@@ -36,7 +37,7 @@ public class SqliteMigrationTests
     {
         var settings = new DatabaseConfig { Sqlite = sqlite };
         var connectionString = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(
-            ProgramExtensions.GetSqliteConnectionString(settings.Sqlite));
+           settings.Sqlite.GetSqliteConnectionString());
 
         Assert.Equal(DatabaseProvider.Sqlite, settings.DatabaseType);
         Assert.True(Path.IsPathFullyQualified(connectionString.DataSource));
@@ -66,7 +67,7 @@ public class SqliteMigrationTests
             await using var db = new DataConnection(
                 new DataOptions()
                     .UseSQLite(connectionString)
-                    .UseMappingSchema(ProgramExtensions.GetSqliteMappingSchema(mapper)));
+                    .UseMappingSchema(mapper.GetSqliteMappingSchema()));
 
             Assert.Equal(19, await db.GetTable<MetricType>().CountAsync(TestContext.Current.CancellationToken));
             Assert.Equal(6, await db.GetTable<MetricGroup>().CountAsync(TestContext.Current.CancellationToken));
