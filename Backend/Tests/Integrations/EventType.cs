@@ -23,9 +23,9 @@ public class EventType(WebApplicationFactory<Program> factory, DatabaseFixture f
         }, cancellationToken: TestContext.Current.CancellationToken);
         Assert.NotNull(response);
         Assert.Equal(System.Net.HttpStatusCode.Created, response.StatusCode);
-        var id = await response.Content.ReadFromJsonAsync<long>(
-            cancellationToken: TestContext.Current.CancellationToken
-        );
+
+        var text = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+        Assert.True(long.TryParse(text, out var id), $"Return text was not the id: {text}");
         Assert.True(id > 0);
     }
 }

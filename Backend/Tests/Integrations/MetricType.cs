@@ -24,7 +24,10 @@ public class MetricType(WebApplicationFactory<Program> factory, DatabaseFixture 
             Unit = 1,
         }, cancellationToken: TestContext.Current.CancellationToken);
         Assert.NotNull(response);
+        Assert.Equal(System.Net.HttpStatusCode.Created, response.StatusCode);
+
         var text = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
-        Assert.True(response.IsSuccessStatusCode);
+        Assert.True(long.TryParse(text, out var id), $"Return text was not the id: {text}");
+        Assert.True(id > 0);
     }
 }
