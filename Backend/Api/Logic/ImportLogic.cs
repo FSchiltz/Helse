@@ -131,10 +131,11 @@ internal static class ImportLogic
         await stream.CopyToAsync(ms);
         ms.Position = 0;
         var fileType = (ImportTypes)type;
+        var description = $"Import from {fileType}{(patient is not null ? $" for {patient}" : string.Empty)}";
 
-        queue.Enqueue(jobId.Value, new BackgroundTask(id, user.Id,
-        $"Import from {fileType}{(patient is not null ? $" for {patient}" : string.Empty)}",
-        (scope, userId, progress, token) => Process(scope, userId, progress, new(fileType, ms, null, person), token)));
+        var task = new BackgroundTask(id, user.Id, description,
+                (scope, userId, progress, token) => Process(scope, userId, progress, new(fileType, ms, null, person), token));
+        queue.Enqueue(jobId.Value, description, task);
 
         // return the jobid
         return TypedResults.Created(default(string), new TaskId(id, jobId.Value));
@@ -183,10 +184,11 @@ internal static class ImportLogic
         // generate a task id
         var id = Guid.NewGuid();
         jobId ??= Guid.NewGuid();
-
-        queue.Enqueue(jobId.Value, new BackgroundTask(id, user.Id,
-        $"Import raw {(patient is not null ? $" for {patient}" : string.Empty)}",
-        (scope, userId, progress, token) => Process(scope, userId, progress, new(ImportTypes.Raw, null, file, person), token)));
+        var description =
+                $"Import raw {(patient is not null ? $" for {patient}" : string.Empty)}";
+        var task = new BackgroundTask(id, user.Id, description,
+            (scope, userId, progress, token) => Process(scope, userId, progress, new(ImportTypes.Raw, null, file, person), token));
+        queue.Enqueue(jobId.Value, description, task);
 
         // return the jobid
         return TypedResults.Created(default(string), new TaskId(id, jobId.Value));

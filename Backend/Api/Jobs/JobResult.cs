@@ -28,11 +28,13 @@ internal class TaskResult
 
 internal class JobResult
 {
+    public required string Description { get; set; }
+    
     public required long UserId { get; set; }
 
     public JobStatus Status { get; set; }
 
     public required DateTime Enque { get; set; }
 
-    public Dictionary<Guid, TaskResult> Tasks { get; set; } = [];
+    public required Dictionary<Guid, TaskResult> Tasks { get; set; } = [];
 }

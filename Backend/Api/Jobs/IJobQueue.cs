@@ -2,7 +2,7 @@ namespace Helse.Api.Jobs;
 
 internal interface IJobQueue
 {
-    void Enqueue(Guid jobId, BackgroundTask value);
+    void Enqueue(Guid jobId, string description, BackgroundTask value);
 
     ValueTask<BackgroundTask> DequeueAsync(CancellationToken token);
 

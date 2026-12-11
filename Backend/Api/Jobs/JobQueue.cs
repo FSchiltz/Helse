@@ -16,7 +16,7 @@ internal sealed class JobQueue : IJobQueue
         return _queue.Reader.ReadAsync(token);
     }
 
-    public void Enqueue(Guid jobId, BackgroundTask value)
+    public void Enqueue(Guid jobId, string description, BackgroundTask value)
     {
         _queue.Writer.TryWrite(value);
         if (!_jobs.TryGetValue(jobId, out var job))
@@ -26,6 +26,8 @@ internal sealed class JobQueue : IJobQueue
                 UserId = value.UserId,
                 Enque = DateTime.UtcNow,
                 Status = JobStatus.NotStarted,
+                Tasks = [],
+                Description = description,
             };
             _jobs.Add(jobId, job);
         }
@@ -49,6 +51,7 @@ internal sealed class JobQueue : IJobQueue
 
     public void Start(Guid id)
     {
+        // todo check if the job sttaus needs to change
         _results[id].Status = JobStatus.InProgress;
         _results[id].Progress = 0;
         _results[id].Start = DateTime.Now;
@@ -56,6 +59,7 @@ internal sealed class JobQueue : IJobQueue
 
     public void Stop(Guid id)
     {
+        // todo check if the job sttaus needs to change
         _results[id].Status = JobStatus.Done;
         _results[id].Progress = 100;
         _results[id].Stop = DateTime.Now;
@@ -63,6 +67,7 @@ internal sealed class JobQueue : IJobQueue
 
     public void Error(Guid id, Exception error)
     {
+        // todo check if the job sttaus needs to change
         _results[id].Status = JobStatus.InError;
         _results[id].Error = error.Message;
         _results[id].Stop = DateTime.Now;
@@ -74,12 +79,14 @@ internal sealed class JobQueue : IJobQueue
 
     public void Cancel(Guid id)
     {
+        // todo check if the job sttaus needs to change
         _results[id].Status = JobStatus.Cancel;
         _results[id].Stop = DateTime.Now;
     }
 
     public void Status(Guid id, string status)
     {
+        // todo check if the job sttaus needs to change
         _results[id].Result = status;
     }
 }
