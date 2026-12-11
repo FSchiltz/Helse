@@ -47,13 +47,28 @@ public static class ProgramExtensions
             return sqlite;
         }
 
-        var localApplicationData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        if (string.IsNullOrWhiteSpace(localApplicationData))
+        var databaseDirectory = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
+        if (string.IsNullOrWhiteSpace(databaseDirectory))
         {
-            throw new InvalidOperationException("The local application data directory could not be determined.");
+            databaseDirectory = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
         }
 
-        var databaseDirectory = Path.Combine(localApplicationData, "Helse");
+        if (string.IsNullOrWhiteSpace(databaseDirectory))
+        {
+            var homeDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if (!string.IsNullOrWhiteSpace(homeDirectory))
+            {
+                databaseDirectory = Path.Combine(homeDirectory, ".local", "share");
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(databaseDirectory))
+        {
+            databaseDirectory = Path.Combine(Path.GetTempPath(), "Helse");
+        }
+
+        databaseDirectory = Path.Combine(databaseDirectory, "Helse");
         Directory.CreateDirectory(databaseDirectory);
 
         return new SqliteConnectionStringBuilder

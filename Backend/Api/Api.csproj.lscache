@@ -57,6 +57,8 @@ TemporaryDependencyNodeTargetIdentifier=net11.0
 /utf8output
 /deterministic+
 /langversion:15.0
+/skipanalyzers+
+/features:run-nullable-analysis=never
 /features:use-roslyn-tokenizer=true
 /warnaserror+:NU1605,SYSLIB0011
 
@@ -172,6 +174,7 @@ obj/Debug/net11.0/
  .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
  Api.AssemblyInfo.cs
  Api.GlobalUsings.g.cs
+ Api.MvcApplicationPartsAssemblyInfo.cs
 Program.cs
 ProgramExtensions.cs
 
@@ -287,7 +290,6 @@ Microsoft.NET.Sdk/codestyle/cs|AnalysisMode=Minimum
 [analyzerConfigFiles]
 ../../.editorconfig
 obj/Debug/net11.0/Api.GeneratedMSBuildEditorConfig.editorconfig
-.editorconfig
 
 [embeddedResources]
 Data/
