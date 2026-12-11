@@ -6,6 +6,7 @@ using Helse.Api.Data.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using LinqToDB.Mapping;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -34,7 +35,8 @@ public class SqliteMigrationTests
     public void EmptySqliteConfigurationUsesSystemDatabaseLocation(string sqlite)
     {
         var settings = new DatabaseConfig { Sqlite = sqlite };
-        var connectionString = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(settings.Sqlite);
+        var connectionString = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(
+            ProgramExtensions.GetSqliteConnectionString(settings.Sqlite));
 
         Assert.Equal(DatabaseProvider.Sqlite, settings.DatabaseType);
         Assert.True(Path.IsPathFullyQualified(connectionString.DataSource));
@@ -58,8 +60,13 @@ public class SqliteMigrationTests
             var migration = new MigrationHelper(Options.Create(config), NullLogger<MigrationHelper>.Instance);
             await migration.StartAsync(TestContext.Current.CancellationToken);
 
+            var mapper = new MappingSchema();
+            mapper.SetConverter<DateTime, DateTime>(x => DateTime.SpecifyKind(x, DateTimeKind.Utc));
+
             await using var db = new DataConnection(
-                new DataOptions().UseSQLite(connectionString));
+                new DataOptions()
+                    .UseSQLite(connectionString)
+                    .UseMappingSchema(ProgramExtensions.GetSqliteMappingSchema(mapper)));
 
             Assert.Equal(19, await db.GetTable<MetricType>().CountAsync(TestContext.Current.CancellationToken));
             Assert.Equal(6, await db.GetTable<MetricGroup>().CountAsync(TestContext.Current.CancellationToken));
