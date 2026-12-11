@@ -1,14 +1,10 @@
-using Helse.Api.Data;
 using Helse.Models.Imports;
-using Helse.Api.Logic.Import;
-using Helse.Api.Logic.Import.Redmi;
-using Helse.Api.Logic.Import.Clue;
-using Helse.Api.Logic.Import.BabyTracker;
-using Helse.Api.Logic.Import.Google;
 
 namespace Helse.Api.Jobs;
 
-internal class ImporterService(IServiceProvider serviceProvider, IImportQueue queue, ILogger<ImporterService> logger) : BackgroundService
+internal record BackgroundTask(Guid Id, long UserId, string Description, Func<IServiceScope, long, Action<double>, CancellationToken, Task<string>> Action);
+
+internal class ImporterService(IServiceProvider serviceProvider, IJobQueue queue, ILogger<ImporterService> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -17,22 +13,10 @@ internal class ImporterService(IServiceProvider serviceProvider, IImportQueue qu
             var job = await queue.DequeueAsync(stoppingToken);
             try
             {
-
                 using var scope = serviceProvider.CreateScope();
-                var eventDb = scope.ServiceProvider.GetRequiredService<IEventContext>();
-                var metricDb = scope.ServiceProvider.GetRequiredService<IMetricContext>();
-                using Importer importer = job.Type switch
-                {
-                    ImportTypes.Clue => new ClueImporter(job.Input.FromFile, eventDb, metricDb, job.UserId, job.Patient),
-                    ImportTypes.RedmiWatch => new RedmiWatchImporter(job.Input.FromFile, eventDb, metricDb, job.UserId, job.Patient),
-                    ImportTypes.GoogleHealthConnect => new GoogleImporter(job.Input.FromFile, eventDb, metricDb, job.UserId, job.Patient),
-                    ImportTypes.BabyTracker => new BabyTrackerImporter(job.Input.FromFile, eventDb, metricDb, job.UserId, job.Patient),
-                    ImportTypes.Raw => new ListImporter(job.Input.FromData, eventDb, metricDb, job.UserId, job.Patient),
-                    _ => throw new NotSupportedException("Invalid file type"),
-                };
                 queue.Start(job.Id);
-                var results = await importer.Import(queue, job.Id);
-                queue.Status(job.Id, $"Imported {results.Metrics.Imported} and skipped {results.Metrics.Skipped}. Imported {results.Events.Imported} and skipped {results.Events.Skipped}");
+                var result = await job.Action(scope, job.UserId, (x) => queue.Progress(job.Id, x), stoppingToken);
+                queue.Status(job.Id, result);
                 queue.Stop(job.Id);
 
             }
@@ -49,9 +33,7 @@ internal class ImporterService(IServiceProvider serviceProvider, IImportQueue qu
         }
     }
 
-    internal record Job(Guid Id, JobInput Input, ImportTypes Type, long UserId, long Patient);
-
-    internal record JobInput(Stream? File, ImportData? Data)
+    internal record JobInput(ImportTypes Type, Stream? File, ImportData? Data, long Person)
     {
         public Stream FromFile => File ?? throw new InvalidDataException();
 

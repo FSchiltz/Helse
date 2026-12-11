@@ -1,6 +1,5 @@
 using System.Text.Json;
 using Helse.Api.Data;
-using Helse.Api.Jobs;
 using Helse.Models.Imports;
 using Helse.Models.Metrics;
 
@@ -13,20 +12,25 @@ internal class ClueImporter(Stream file, IEventContext eventDb, IMetricContext m
         PropertyNameCaseInsensitive = true
     };
 
-    public override async Task<ImportsResult> Import(IImportQueue queue, Guid id)
+    public override async Task<ImportsResult> Import(Action<double> progress, CancellationToken token)
     {
         // parse the file as an arry of json object
-        var json = await JsonSerializer.DeserializeAsync<ClueItem[]>(File, _options);
+        var json = await JsonSerializer.DeserializeAsync<ClueItem[]>(File, _options, token);
         if (json is null)
         {
             return new(new(0, 0, 0), new(0, 0, 0));
         }
 
-        int i = 0;
+        var i = 0;
         long skips = 0;
         long adds = 0;
         foreach (var node in json)
         {
+            if (token.IsCancellationRequested)
+            {
+                break;
+            }
+
             if (node.Date is null || node.Value is null || node.Value.Count > 0)
             {
                 i++;
@@ -57,7 +61,7 @@ internal class ClueImporter(Stream file, IEventContext eventDb, IMetricContext m
                 }
             }
 
-            queue.Progress(id, i / json.Length * 100);
+            progress(i / json.Length * 100);
             i++;
         }
 

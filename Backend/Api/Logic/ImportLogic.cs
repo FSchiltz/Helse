@@ -4,9 +4,13 @@ using Helse.Models.Imports;
 using Helse.Models.Persons;
 using LinqToDB;
 using Microsoft.AspNetCore.Mvc;
-using Helse.Api.Logic.Import;
 using Helse.Api.Jobs;
 using System.Net;
+using Helse.Api.Logic.Import;
+using Helse.Api.Logic.Import.Clue;
+using Helse.Api.Logic.Import.Redmi;
+using Helse.Api.Logic.Import.Google;
+using Helse.Api.Logic.Import.BabyTracker;
 
 namespace Helse.Api.Logic;
 
@@ -25,7 +29,7 @@ internal static class ImportLogic
 
         import.MapPost("/{type}", PostFileAsync)
             .DisableAntiforgery()
-            .Produces<JobId>((int)HttpStatusCode.Accepted)
+            .Produces<TaskId>((int)HttpStatusCode.Accepted)
             .Produces((int)HttpStatusCode.Unauthorized);
 
         import.MapGet("/jobs/all", GetAllJobsAsync)
@@ -42,7 +46,7 @@ internal static class ImportLogic
             .Produces((int)HttpStatusCode.Unauthorized);
 
         import.MapPost("/list", PostListAsync)
-            .Produces<JobId>((int)HttpStatusCode.OK)
+            .Produces<TaskId>((int)HttpStatusCode.OK)
             .Produces((int)HttpStatusCode.Unauthorized);
 
         return api;
@@ -51,11 +55,13 @@ internal static class ImportLogic
     public static IResult GetImportTypes()
       => TypedResults.Ok(Enum.GetValues<ImportTypes>().Select(x => new ImportType((int)x, x.DescriptionAttr())));
 
-    public static async Task<IResult> GetJobResultAsync([FromRoute] Guid id, IImportQueue queue, IUserContext users, HttpContext context)
+    public static async Task<IResult> GetJobResultAsync([FromRoute] Guid id, IJobQueue queue, IUserContext users, HttpContext context)
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         var result = queue.GetResult(id);
         if (result.UserId != user.Id)
@@ -66,33 +72,39 @@ internal static class ImportLogic
         return TypedResults.Ok(result);
     }
 
-    public static async Task<IResult> GetJobsAsync(IImportQueue queue, IUserContext users, HttpContext context)
+    public static async Task<IResult> GetJobsAsync(IJobQueue queue, IUserContext users, HttpContext context)
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         var results = queue.GetJobs().Where(x => x.Result.UserId == user.Id);
 
         return TypedResults.Ok(results);
     }
 
-    public static async Task<IResult> GetAllJobsAsync(IImportQueue queue, IUserContext users, HttpContext context)
+    public static async Task<IResult> GetAllJobsAsync(IJobQueue queue, IUserContext users, HttpContext context)
     {
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
+        {
             return admin;
+        }
 
         var results = queue.GetJobs();
 
         return TypedResults.Ok(results);
     }
 
-    public static async Task<IResult> PostFileAsync([FromForm] IFormFile file, [FromRoute] int type, [FromQuery] long? patient, IUserContext users, IImportQueue queue, HttpContext context)
+    public static async Task<IResult> PostFileAsync([FromForm] IFormFile file, [FromRoute] int type, [FromQuery] long? patient, [FromQuery] Guid? jobId, IUserContext users, IJobQueue queue, HttpContext context)
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         long person;
         if (patient is not null)
@@ -110,6 +122,7 @@ internal static class ImportLogic
 
         // generate a task id
         var id = Guid.NewGuid();
+        jobId ??= Guid.NewGuid();
 
         // add the job in the queue  
         await using var stream = file.OpenReadStream();
@@ -119,17 +132,39 @@ internal static class ImportLogic
         ms.Position = 0;
         var fileType = (ImportTypes)type;
 
-        queue.Enqueue(new ImporterService.Job(id, new ImporterService.JobInput(ms, null), fileType, user.Id, person), $"Import from {fileType}{(patient is not null ? $" for {patient}" : string.Empty)}");
+        queue.Enqueue(jobId.Value, new BackgroundTask(id, user.Id,
+        $"Import from {fileType}{(patient is not null ? $" for {patient}" : string.Empty)}",
+        (scope, userId, progress, token) => Process(scope, userId, progress, new(fileType, ms, null, person), token)));
 
         // return the jobid
-        return TypedResults.Created(default(string), new JobId(id));
+        return TypedResults.Created(default(string), new TaskId(id, jobId.Value));
     }
 
-    public static async Task<IResult> PostListAsync([FromBody] ImportData file, [FromQuery] long? patient, IUserContext users, IMetricContext metricDb, IEventContext eventDb, IImportQueue queue, HttpContext context)
+    private static async Task<string> Process(IServiceScope scope, long userId, Action<double> progress, ImporterService.JobInput input, CancellationToken token)
+    {
+        var eventDb = scope.ServiceProvider.GetRequiredService<IEventContext>();
+        var metricDb = scope.ServiceProvider.GetRequiredService<IMetricContext>();
+        using Importer importer = input.Type switch
+        {
+            ImportTypes.Clue => new ClueImporter(input.FromFile, eventDb, metricDb, userId, input.Person),
+            ImportTypes.RedmiWatch => new RedmiWatchImporter(input.FromFile, eventDb, metricDb, userId, input.Person),
+            ImportTypes.GoogleHealthConnect => new GoogleImporter(input.FromFile, eventDb, metricDb, userId, input.Person),
+            ImportTypes.BabyTracker => new BabyTrackerImporter(input.FromFile, eventDb, metricDb, userId, input.Person),
+            ImportTypes.Raw => new ListImporter(input.FromData, eventDb, metricDb, userId, input.Person),
+            _ => throw new NotSupportedException("Invalid file type"),
+        };
+
+        var results = await importer.Import(progress, token);
+        return $"Imported {results.Metrics.Imported} and skipped {results.Metrics.Skipped}. Imported {results.Events.Imported} and skipped {results.Events.Skipped}";
+    }
+
+    public static async Task<IResult> PostListAsync([FromBody] ImportData file, [FromQuery] long? patient, [FromQuery] Guid? jobId, IUserContext users, IMetricContext metricDb, IEventContext eventDb, IJobQueue queue, HttpContext context)
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         long person;
         if (patient is not null)
@@ -145,14 +180,15 @@ internal static class ImportLogic
             person = user.Id;
         }
 
-        Importer importer = new ListImporter(file, eventDb, metricDb, user.Id, person);
-
         // generate a task id
         var id = Guid.NewGuid();
+        jobId ??= Guid.NewGuid();
 
-        queue.Enqueue(new ImporterService.Job(id, new ImporterService.JobInput(null, file), ImportTypes.Raw, user.Id, person), $"Import raw {(patient is not null ? $" for {patient}" : string.Empty)}");
+        queue.Enqueue(jobId.Value, new BackgroundTask(id, user.Id,
+        $"Import raw {(patient is not null ? $" for {patient}" : string.Empty)}",
+        (scope, userId, progress, token) => Process(scope, userId, progress, new(ImportTypes.Raw, null, file, person), token)));
 
         // return the jobid
-        return TypedResults.Created(default(string), new JobId(id));
+        return TypedResults.Created(default(string), new TaskId(id, jobId.Value));
     }
 }

@@ -4,7 +4,12 @@ namespace Helse.Models.Imports;
 
 public record ImportType(int Type, string? Name);
 
-public record JobId(Guid Id);
+/// <summary>
+/// Represent the Id of a task and it's parent job
+/// </summary>
+/// <param name="Id">The Id of the subtask</param>
+/// <param name="JobId">the Id of the running job</param>
+public record TaskId(Guid Id, Guid JobId);
 
 /// <summary>
 /// Import file type supported by the app

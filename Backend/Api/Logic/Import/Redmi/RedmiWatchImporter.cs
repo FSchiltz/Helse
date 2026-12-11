@@ -8,7 +8,6 @@ using Helse.Models.Events;
 using Helse.Models.Imports;
 using Helse.Models.Metrics;
 using Api.Logic.Import.Redmi;
-using Helse.Api.Jobs;
 
 namespace Helse.Api.Logic.Import.Redmi;
 
@@ -58,7 +57,7 @@ internal class RedmiWatchImporter(Stream file, IEventContext eventDb, IMetricCon
         }
     }
 
-    public override async Task<ImportsResult> Import(IImportQueue queue, Guid id)
+    public override async Task<ImportsResult> Import(Action<double> progress, CancellationToken token)
     {
         // Remdi fiel are csv, we first convert them
         using var reader = new StreamReader(File);
@@ -74,8 +73,13 @@ internal class RedmiWatchImporter(Stream file, IEventContext eventDb, IMetricCon
         long eventAdds = 0;
         long eventSkips = 0;
         // for each record, find the type
-        await foreach (var record in csv.GetRecordsAsync<RedmiRecord>())
+        await foreach (var record in csv.GetRecordsAsync<RedmiRecord>(token))
         {
+            if (token.IsCancellationRequested)
+            {
+                break;
+            }
+
             CreateEvent[] createEvent = [];
             CreateMetric[] createMetric = [];
 
@@ -83,12 +87,15 @@ internal class RedmiWatchImporter(Stream file, IEventContext eventDb, IMetricCon
             {
                 case Sleep:
                     if (record.Value == null)
+                    {
                         continue;
+                    }
 
                     var sleep = JsonSerializer.Deserialize<SleepRecord>(record.Value, _options);
                     if (sleep?.Items == null)
+                    {
                         continue;
-
+                    }
 
                     createEvent = [.. sleep.Items.Select(item => new CreateEvent()
                     {
@@ -103,11 +110,15 @@ internal class RedmiWatchImporter(Stream file, IEventContext eventDb, IMetricCon
                     break;
                 case Weight:
                     if (record.Value == null)
+                    {
                         continue;
+                    }
 
                     var weight = JsonSerializer.Deserialize<WeightRecord>(record.Value, _options);
                     if (weight?.Weight == null)
+                    {
                         continue;
+                    }
 
                     createMetric = [new CreateMetric()
                     {
@@ -120,11 +131,15 @@ internal class RedmiWatchImporter(Stream file, IEventContext eventDb, IMetricCon
                     break;
                 case Steps:
                     if (record.Value == null)
+                    {
                         continue;
+                    }
 
                     var steps = JsonSerializer.Deserialize<StepRecord>(record.Value, _options);
                     if (steps?.Steps == null)
+                    {
                         continue;
+                    }
 
                     createMetric = [new CreateMetric()
                     {
@@ -137,11 +152,15 @@ internal class RedmiWatchImporter(Stream file, IEventContext eventDb, IMetricCon
                     break;
                 case Calories:
                     if (record.Value == null)
+                    {
                         continue;
+                    }
 
                     var calorie = JsonSerializer.Deserialize<CalorieRecord>(record.Value, _options);
                     if (calorie?.Calories == null)
+                    {
                         continue;
+                    }
 
                     createMetric = [
                         new CreateMetric()
@@ -159,11 +178,15 @@ internal class RedmiWatchImporter(Stream file, IEventContext eventDb, IMetricCon
                 case HeartRate:
                 case SingleHeart:
                     if (record.Value == null)
+                    {
                         continue;
+                    }
 
                     var heart = JsonSerializer.Deserialize<HeartRecord>(record.Value, _options);
                     if (heart?.Bpm == null)
+                    {
                         continue;
+                    }
 
                     createMetric = [new CreateMetric()
                     {
@@ -179,11 +202,15 @@ internal class RedmiWatchImporter(Stream file, IEventContext eventDb, IMetricCon
                 case Spo:
                 case SingleSpo:
                     if (record.Value == null)
+                    {
                         continue;
+                    }
 
                     var spo = JsonSerializer.Deserialize<SpoRecord>(record.Value, _options);
                     if (spo?.Spo2 == null)
+                    {
                         continue;
+                    }
 
                     createMetric = [new CreateMetric()
                     {
@@ -222,7 +249,7 @@ internal class RedmiWatchImporter(Stream file, IEventContext eventDb, IMetricCon
                 }
             }
             read = File.Position;
-            queue.Progress(id, read / (double)File.Length * 100);
+            progress(read / (double)File.Length * 100);
         }
 
         return new(new(metricAdds, metricSkips, 0), new(eventAdds, eventSkips, 0));

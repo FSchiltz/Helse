@@ -3,29 +3,42 @@ using Helse.Api.Logic.Import;
 
 namespace Helse.Api.Jobs;
 
-internal sealed class ImportQueue : IImportQueue
+internal sealed class JobQueue : IJobQueue
 {
-    private readonly Channel<ImporterService.Job> _queue = Channel.CreateUnbounded<ImporterService.Job>();
+    private readonly Channel<BackgroundTask> _queue = Channel.CreateUnbounded<BackgroundTask>();
 
-    private readonly Dictionary<Guid, JobResult> _results = [];
+    private readonly Dictionary<Guid, TaskResult> _results = [];
 
-    public ValueTask<ImporterService.Job> DequeueAsync(CancellationToken token)
+    private readonly Dictionary<Guid, JobResult> _jobs = [];
+
+    public ValueTask<BackgroundTask> DequeueAsync(CancellationToken token)
     {
         return _queue.Reader.ReadAsync(token);
     }
 
-    public void Enqueue(ImporterService.Job value, string description)
+    public void Enqueue(Guid jobId, BackgroundTask value)
     {
         _queue.Writer.TryWrite(value);
-        _results.Add(value.Id, new JobResult()
+        if (!_jobs.TryGetValue(jobId, out var job))
         {
-            UserId = value.UserId,
+            job = new()
+            {
+                UserId = value.UserId,
+                Enque = DateTime.UtcNow,
+                Status = JobStatus.NotStarted,
+            };
+            _jobs.Add(jobId, job);
+        }
+
+        var result = new TaskResult()
+        {
             Progress = 0,
             Status = JobStatus.NotStarted,
             Start = DateTime.MinValue,
-            Description = description,
-            Enque = DateTime.UtcNow,
-        });
+            Description = value.Description,
+        };
+        job.Tasks.Add(value.Id, result);
+        _results.Add(value.Id, result);
     }
 
     public void Progress(Guid id, double progress)
@@ -55,9 +68,9 @@ internal sealed class ImportQueue : IImportQueue
         _results[id].Stop = DateTime.Now;
     }
 
-    public JobResult GetResult(Guid id) => _results[id];
+    public JobResult GetResult(Guid id) => _jobs[id];
 
-    public JobResultInfo[] GetJobs() => [.. _results.Select(x => new JobResultInfo(x.Key, x.Value))];
+    public JobResultInfo[] GetJobs() => [.. _jobs.Select(x => new JobResultInfo(x.Key, x.Value))];
 
     public void Cancel(Guid id)
     {
