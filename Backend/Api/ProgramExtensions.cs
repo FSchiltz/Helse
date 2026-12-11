@@ -19,19 +19,41 @@ public static class ProgramExtensions
     {
         builder.Services.AddLinqToDBContext<DataConnection>((provider, options) =>
         {
-            var settings = provider.GetRequiredService<IOptions<DatabaseConfig>>().Value.GetSettings();
-            var mapper = CreateMappingSchema(settings.Provider);
+            var settings = provider.GetRequiredService<IOptions<DatabaseConfig>>().Value;
+            var mapper = new MappingSchema();
+            mapper.SetConverter<DateTime, DateTime>(x => DateTime.SpecifyKind(x, DateTimeKind.Utc));
 
-            if (settings.Provider == DatabaseProvider.Sqlite)
+            if (settings.DatabaseType == DatabaseProvider.Sqlite)
             {
+                var mappings = new FluentMappingBuilder(mapper);
+                mappings.Entity<Person>().HasSchemaName(string.Empty);
+                mappings.Entity<User>().HasSchemaName(string.Empty);
+                mappings.Entity<Right>().HasSchemaName(string.Empty);
+                mappings.Entity<Address>().HasSchemaName(string.Empty);
+                mappings.Entity<Helse.Api.Data.Models.Persons.Settings>().HasSchemaName(string.Empty).HasTableName("PersonSettings");
+                mappings.Entity<Sessions>().HasSchemaName(string.Empty);
+                mappings.Entity<OauthUser>().HasSchemaName(string.Empty);
+                mappings.Entity<Event>().HasSchemaName(string.Empty);
+                mappings.Entity<EventType>().HasSchemaName(string.Empty);
+                mappings.Entity<Metric>().HasSchemaName(string.Empty);
+                mappings.Entity<MetricType>().HasSchemaName(string.Empty);
+                mappings.Entity<MetricGroup>().HasSchemaName(string.Empty);
+                mappings.Entity<Prescription>().HasSchemaName(string.Empty);
+                mappings.Entity<Files>().HasSchemaName(string.Empty);
+                mappings.Entity<MetricFiles>().HasSchemaName(string.Empty);
+                mappings.Entity<EventFiles>().HasSchemaName(string.Empty);
+                mappings.Entity<Helse.Api.Data.Models.Admin.Settings>().HasSchemaName(string.Empty);
+                mappings.Entity<Units>().HasSchemaName(string.Empty);
+                mappings.Build();
+
                 return options
-                    .UseSQLite(GetSqliteConnectionString(settings.ConnectionString))
+                    .UseSQLite(GetSqliteConnectionString(settings.Sqlite))
                     .UseDefaultLogging(provider)
                     .UseMappingSchema(mapper);
             }
 
             return options
-                .UsePostgreSQL(settings.ConnectionString, LinqToDB.DataProvider.PostgreSQL.PostgreSQLVersion.v15, _ => new()
+                .UsePostgreSQL(settings.Postgres, LinqToDB.DataProvider.PostgreSQL.PostgreSQLVersion.v15, _ => new()
                 {
                     IdentifierQuoteMode = LinqToDB.DataProvider.PostgreSQL.PostgreSQLIdentifierQuoteMode.None
                 })
@@ -76,37 +98,5 @@ public static class ProgramExtensions
             DataSource = Path.Combine(databaseDirectory, "helse.db"),
             ForeignKeys = true,
         }.ToString();
-    }
-
-    internal static MappingSchema CreateMappingSchema(DatabaseProvider provider)
-    {
-        var mapper = new MappingSchema();
-        mapper.SetConverter<DateTime, DateTime>(x => DateTime.SpecifyKind(x, DateTimeKind.Utc));
-
-        if (provider == DatabaseProvider.Sqlite)
-        {
-            var mappings = new FluentMappingBuilder(mapper);
-            mappings.Entity<Person>().HasSchemaName(string.Empty);
-            mappings.Entity<User>().HasSchemaName(string.Empty);
-            mappings.Entity<Right>().HasSchemaName(string.Empty);
-            mappings.Entity<Address>().HasSchemaName(string.Empty);
-            mappings.Entity<Helse.Api.Data.Models.Persons.Settings>().HasSchemaName(string.Empty).HasTableName("PersonSettings");
-            mappings.Entity<Sessions>().HasSchemaName(string.Empty);
-            mappings.Entity<OauthUser>().HasSchemaName(string.Empty);
-            mappings.Entity<Event>().HasSchemaName(string.Empty);
-            mappings.Entity<EventType>().HasSchemaName(string.Empty);
-            mappings.Entity<Metric>().HasSchemaName(string.Empty);
-            mappings.Entity<MetricType>().HasSchemaName(string.Empty);
-            mappings.Entity<MetricGroup>().HasSchemaName(string.Empty);
-            mappings.Entity<Prescription>().HasSchemaName(string.Empty);
-            mappings.Entity<Files>().HasSchemaName(string.Empty);
-            mappings.Entity<MetricFiles>().HasSchemaName(string.Empty);
-            mappings.Entity<EventFiles>().HasSchemaName(string.Empty);
-            mappings.Entity<Helse.Api.Data.Models.Admin.Settings>().HasSchemaName(string.Empty);
-            mappings.Entity<Units>().HasSchemaName(string.Empty);
-            mappings.Build();
-        }
-
-        return mapper;
     }
 }

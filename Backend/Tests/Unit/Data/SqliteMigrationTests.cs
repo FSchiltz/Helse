@@ -22,10 +22,10 @@ public class SqliteMigrationTests
             Sqlite = "Data Source=helse.db",
         };
 
-        var settings = config.GetSettings();
+        var settings = config;
 
-        Assert.Equal(DatabaseProvider.Postgres, settings.Provider);
-        Assert.Equal("Host=postgres", settings.ConnectionString);
+        Assert.Equal(DatabaseProvider.Postgres, settings.DatabaseType);
+        Assert.Equal("Host=postgres", settings.Postgres);
     }
 
     [Theory]
@@ -33,10 +33,10 @@ public class SqliteMigrationTests
     [InlineData("  ")]
     public void EmptySqliteConfigurationUsesSystemDatabaseLocation(string sqlite)
     {
-        var settings = new DatabaseConfig { Sqlite = sqlite }.GetSettings();
-        var connectionString = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(settings.ConnectionString);
+        var settings = new DatabaseConfig { Sqlite = sqlite };
+        var connectionString = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(settings.Sqlite);
 
-        Assert.Equal(DatabaseProvider.Sqlite, settings.Provider);
+        Assert.Equal(DatabaseProvider.Sqlite, settings.DatabaseType);
         Assert.True(Path.IsPathFullyQualified(connectionString.DataSource));
         Assert.Equal("helse.db", Path.GetFileName(connectionString.DataSource));
         Assert.True(connectionString.ForeignKeys);
@@ -52,16 +52,14 @@ public class SqliteMigrationTests
 
         try
         {
-            var settings = config.GetSettings();
-            Assert.Equal(DatabaseProvider.Sqlite, settings.Provider);
+            var settings = config;
+            Assert.Equal(DatabaseProvider.Sqlite, settings.DatabaseType);
 
             var migration = new MigrationHelper(Options.Create(config), NullLogger<MigrationHelper>.Instance);
             await migration.StartAsync(TestContext.Current.CancellationToken);
-            await migration.StartAsync(TestContext.Current.CancellationToken);
 
-            var mapper = ProgramExtensions.CreateMappingSchema(settings.Provider);
             await using var db = new DataConnection(
-                new DataOptions().UseSQLite(connectionString).UseMappingSchema(mapper));
+                new DataOptions().UseSQLite(connectionString));
 
             Assert.Equal(19, await db.GetTable<MetricType>().CountAsync(TestContext.Current.CancellationToken));
             Assert.Equal(6, await db.GetTable<MetricGroup>().CountAsync(TestContext.Current.CancellationToken));

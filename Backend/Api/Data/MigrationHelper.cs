@@ -1,7 +1,6 @@
 using System.Reflection;
 using DbUp;
 using DbUp.Builder;
-using DbUp.Engine;
 using Helse.Api.Configuration;
 using Microsoft.Extensions.Options;
 
@@ -11,17 +10,18 @@ internal class MigrationHelper(IOptions<DatabaseConfig> settings, ILogger<Migrat
 {
     public Task StartAsync(CancellationToken cancellationToken)
     {
-        var database = settings.Value.GetSettings();
-        UpgradeEngineBuilder upgrade = database.Provider switch
+        var database = settings.Value;
+        var upgrade = database.DatabaseType switch
         {
-            DatabaseProvider.Postgres => GetPostgresUpgrader(database.ConnectionString),
-            DatabaseProvider.Sqlite => DeployChanges.To.SqliteDatabase(database.ConnectionString),
+            DatabaseProvider.Postgres => GetPostgresUpgrader(database.Postgres),
+            DatabaseProvider.Sqlite => DeployChanges.To.SqliteDatabase(database.Sqlite),
             _ => throw new InvalidOperationException("Unsupported database provider."),
         };
 
-        var scriptPrefix = database.Provider == DatabaseProvider.Sqlite
+        var scriptPrefix = database.DatabaseType == DatabaseProvider.Sqlite
             ? ".Data.SqliteScripts."
             : ".Data.Scripts.";
+
         var result = upgrade
             .WithScriptNameComparer(new AssemblyInvariantComparer())
             .WithScriptsEmbeddedInAssembly(
