@@ -1,5 +1,5 @@
 {
-    "dotnet.defaultSolution": "Backend/API.sln",
+    "dotnet.defaultSolution": "Backend/API.slnx",
     "dart.offline": true,
     "cmake.ignoreCMakeListsMissing": true
 }
