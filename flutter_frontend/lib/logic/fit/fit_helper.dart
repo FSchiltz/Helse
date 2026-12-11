@@ -153,6 +153,51 @@ class FitHelper {
         case HealthDataType.ELECTRODERMAL_ACTIVITY:
         case HealthDataType.ELECTROCARDIOGRAM:
         case HealthDataType.ACTIVITY_INTENSITY:
+        case HealthDataType.POWER:
+        case HealthDataType.CYCLING_CADENCE:
+        case HealthDataType.VO2_MAX:
+        case HealthDataType.TIME_IN_DAYLIGHT:
+        case HealthDataType.WALKING_DOUBLE_SUPPORT_PERCENTAGE:
+        case HealthDataType.WALKING_STEP_LENGTH:
+        case HealthDataType.WALKING_ASYMMETRY_PERCENTAGE:
+        case HealthDataType.APPLE_WALKING_STEADINESS:
+        case HealthDataType.STAIR_ASCENT_SPEED:
+        case HealthDataType.STAIR_DESCENT_SPEED:
+        case HealthDataType.SIX_MINUTE_WALK_TEST_DISTANCE:
+        case HealthDataType.RUNNING_POWER:
+        case HealthDataType.RUNNING_SPEED:
+        case HealthDataType.RUNNING_STRIDE_LENGTH:
+        case HealthDataType.RUNNING_VERTICAL_OSCILLATION:
+        case HealthDataType.RUNNING_GROUND_CONTACT_TIME:
+        case HealthDataType.HEART_RATE_RECOVERY_ONE_MINUTE:
+        case HealthDataType.PHYSICAL_EFFORT:
+        case HealthDataType.ENVIRONMENTAL_AUDIO_EXPOSURE:
+        case HealthDataType.HEADPHONE_AUDIO_EXPOSURE:
+        case HealthDataType.NUMBER_OF_TIMES_FALLEN:
+        case HealthDataType.BASAL_BODY_TEMPERATURE:
+        case HealthDataType.PEAK_EXPIRATORY_FLOW:
+        case HealthDataType.FORCED_VITAL_CAPACITY:
+        case HealthDataType.INHALER_USAGE:
+        case HealthDataType.BLOOD_ALCOHOL_CONTENT:
+        case HealthDataType.NUMBER_OF_ALCOHOLIC_BEVERAGES:
+        case HealthDataType.PUSH_COUNT:
+        case HealthDataType.SWIMMING_STROKE_COUNT:
+        case HealthDataType.DISTANCE_WHEELCHAIR:
+        case HealthDataType.DISTANCE_DOWNHILL_SNOW_SPORTS:
+        case HealthDataType.DISTANCE_CROSS_COUNTRY_SKIING:
+        case HealthDataType.DISTANCE_PADDLE_SPORTS:
+        case HealthDataType.DISTANCE_ROWING:
+        case HealthDataType.DISTANCE_SKATING_SPORTS:
+        case HealthDataType.CYCLING_SPEED:
+        case HealthDataType.CYCLING_FUNCTIONAL_THRESHOLD_POWER:
+        case HealthDataType.CROSS_COUNTRY_SKIING_SPEED:
+        case HealthDataType.PADDLE_SPORTS_SPEED:
+        case HealthDataType.ROWING_SPEED:
+        case HealthDataType.ENVIRONMENTAL_SOUND_REDUCTION:
+        case HealthDataType.WORKOUT_EFFORT_SCORE:
+        case HealthDataType.ESTIMATED_WORKOUT_EFFORT_SCORE:
+        case HealthDataType.APPLE_SLEEPING_BREATHING_DISTURBANCES:
+        case HealthDataType.SEXUAL_ACTIVITY:
         // do nothing for now
       }
 

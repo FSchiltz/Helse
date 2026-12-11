@@ -56,7 +56,7 @@ class HealthConnectLogic {
   }
 
   Future<void> requestBackgroundPermission() async {
-    var health = Health();
+    final health = Health();
     await health.configure();
     bool background = false;
     bool backgroundAvailable = await health.isHealthDataInBackgroundAvailable();
@@ -80,9 +80,9 @@ class HealthConnectLogic {
       return Execution.skipped(status: "Not enabled");
     }
 
-    var now = DateTime.now();
+    final now = DateTime.now();
     // each sync we have to get the last 5 days because the apps can add metrics in the pasts
-    var start = run == null
+    final start = run == null
         ? now.add(
             (history)
                 ? const Duration(days: -30 * 12 * 10)
@@ -90,15 +90,14 @@ class HealthConnectLogic {
           )
         : now.add(Duration(days: -5));
 
-    var firstRun = run == null;
     appLogger.d("Syncing from $start");
 
     // don't sync if in the future
     if (start.compareTo(now) >= 0) return Execution.skipped();
 
-    var health = Health();
+    final health = Health();
     await health.configure();
-    var existingTypes = FitConstants.types
+    final existingTypes = FitConstants.types
         .where(
           (e) =>
               settings.records[e.name]?.sync == true &&
@@ -106,30 +105,29 @@ class HealthConnectLogic {
         )
         .toList();
 
-    List<HealthDataPoint> healthData = await health.getHealthDataFromTypes(
+    final healthStream = health.getHealthDataPages(
       startTime: start,
       endTime: now,
       types: existingTypes,
+      pageSize: 20000,
     );
 
-    // convert to import data
-    ImportData converted = FitHelper.convert(healthData);
+    await for (final page in healthStream) {
+      // convert to import data
+      ImportData converted = FitHelper.convert(page.points);
 
-    appLogger.d(
-      "Sending ${converted.metrics?.length} metrics and ${converted.events?.length} events since $start",
-    );
+      appLogger.d(
+        "Sending ${converted.metrics?.length} metrics and ${converted.events?.length} events since $start",
+      );
 
-    // import to the server
-    final result = await Dependencies.services.import.importData(converted);
-    if (result != null) {
-      Dependencies.logics.import.add(result.id);
+      // import to the server
+      final result = await Dependencies.services.import.importData(converted);
+      if (result != null) {
+        Dependencies.logics.import.add(result.id);
+      }
     }
 
     settingsLogic.setFitRun(now.toString());
-
-    if (firstRun) {
-      firstRun = false;
-    }
 
     return Execution(DateTime.now(), SubmissionStatus.initial);
   }
