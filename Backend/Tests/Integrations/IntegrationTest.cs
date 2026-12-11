@@ -42,6 +42,7 @@ public abstract class IntegrationTest : IClassFixture<WebApplicationFactory<Prog
                         .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection([
                             new("Database:Postgres", connection),
                             new("Database:Sqlite", null),
+                            new("Jwt:Validity", "60"),
                         ]))
                         .ConfigureTestServices(services =>
                         {
