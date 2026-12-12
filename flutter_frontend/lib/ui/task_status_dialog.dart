@@ -43,17 +43,17 @@ class TaskStatusDialog extends StatelessWidget {
         childrenPadding: const EdgeInsets.fromLTRB(UIConstants.formPad, 0, UIConstants.formPad, UIConstants.formPad),
         title: Text(job.title ?? job.state.name, style: Theme.of(context).textTheme.titleMedium),
         subtitle: Text('at ${DateHelper.format(job.date, context: context)}'),
-        children: [for (final task in job.tasks) _taskCard(job, task, context)],
+        children: [for (final task in job.tasks) _taskCard(task, context)],
       ),
     );
   }
 
-  Container _taskCard(Execution job, TaskExecution task, BuildContext context, {bool nested = true}) {
+  Container _taskCard(TaskExecution task, BuildContext context, {bool nested = true}) {
     var theme = Theme.of(context).textTheme;
     var colorScheme = Theme.of(context).colorScheme;
     Color color = colorScheme.surfaceContainerHighest;
     IconData icon;
-    final state = task.state ?? job.state;
+    final state = task.state ?? SubmissionStatus.initial;
     switch (state) {
       case SubmissionStatus.failure:
         color = colorScheme.errorContainer;
@@ -138,7 +138,6 @@ class TaskStatusDialog extends StatelessWidget {
         children: [
           Icon(icon),
           Text(task.title ?? state.name, style: theme.bodyMedium),
-          Text('at ${DateHelper.format(job.date, context: context)}', style: theme.bodyMedium),
           Text(task.status ?? '', style: theme.bodySmall),
           if (task.status?.contains('Skipped invalid local records') == true)
             TextButton.icon(
