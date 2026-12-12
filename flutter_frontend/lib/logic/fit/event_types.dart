@@ -8,5 +8,5 @@ enum EventTypes {
 
   final int? value;
 
-  const EventTypes(this.value);
+  EventTypes(this.value);
 }

@@ -51,7 +51,7 @@ public abstract class IntegrationTest : IClassFixture<WebApplicationFactory<Prog
                         services.Configure<DatabaseConfig>(database =>
                         {
                             database.Postgres = connection;
-                            database.Sqlite = null;
+                            database.Sqlite = "";
                         });
 
                         var tokenKey = AuthLogic.GenerateKey(TestKey);
