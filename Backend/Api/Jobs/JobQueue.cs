@@ -51,26 +51,26 @@ internal sealed class JobQueue : IJobQueue
 
     public void Start(Guid id)
     {
-        // todo check if the job sttaus needs to change
         _results[id].Status = JobStatus.InProgress;
         _results[id].Progress = 0;
         _results[id].Start = DateTime.Now;
+        GetJob(id).Status = JobStatus.InProgress;
     }
 
     public void Stop(Guid id)
     {
-        // todo check if the job sttaus needs to change
         _results[id].Status = JobStatus.Done;
         _results[id].Progress = 100;
         _results[id].Stop = DateTime.Now;
+        UpdateJobStatus(GetJob(id));
     }
 
     public void Error(Guid id, Exception error)
     {
-        // todo check if the job sttaus needs to change
         _results[id].Status = JobStatus.InError;
         _results[id].Error = error.Message;
         _results[id].Stop = DateTime.Now;
+        UpdateJobStatus(GetJob(id));
     }
 
     public JobResult GetResult(Guid id) => _jobs[id];
@@ -79,14 +79,42 @@ internal sealed class JobQueue : IJobQueue
 
     public void Cancel(Guid id)
     {
-        // todo check if the job sttaus needs to change
         _results[id].Status = JobStatus.Cancel;
         _results[id].Stop = DateTime.Now;
+        GetJob(id).Status = JobStatus.Cancel;
     }
 
     public void Status(Guid id, string status)
     {
-        // todo check if the job sttaus needs to change
         _results[id].Result = status;
+    }
+
+    private JobResult GetJob(Guid taskId) =>
+        _jobs.Values.Single(job => job.Tasks.ContainsKey(taskId));
+
+    private static void UpdateJobStatus(JobResult job)
+    {
+        var statuses = job.Tasks.Values.Select(task => task.Status).ToArray();
+
+        if (statuses.Any(status => status == JobStatus.InProgress))
+        {
+            job.Status = JobStatus.InProgress;
+        }
+        else if (statuses.Any(status => status == JobStatus.NotStarted))
+        {
+            job.Status = JobStatus.InProgress;
+        }
+        else if (statuses.Any(status => status == JobStatus.InError))
+        {
+            job.Status = JobStatus.InError;
+        }
+        else if (statuses.Any(status => status == JobStatus.Cancel))
+        {
+            job.Status = JobStatus.Cancel;
+        }
+        else
+        {
+            job.Status = JobStatus.Done;
+        }
     }
 }

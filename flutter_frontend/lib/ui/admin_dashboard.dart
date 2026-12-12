@@ -3,6 +3,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:helse/helpers/date_helper.dart';
 import 'package:helse/di/dependencies.dart';
+import 'package:helse/logic/task_result.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 import 'package:helse/ui/common/layout/common_card.dart';
 import 'package:helse/ui/common/ui_constants.dart';
@@ -133,7 +134,7 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
               var theme = Theme.of(context).textTheme;
 
               final progress = task.tasks.values
-                  .cast<TaskResult>()
+                  .map(parseTaskResult)
                   .sortedBy((x) => x.progress ?? 0)
                   .first
                   .progress;

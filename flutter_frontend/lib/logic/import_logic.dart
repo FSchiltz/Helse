@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:helse/di/dependencies.dart';
 import 'package:helse/logic/event.dart';
 import 'package:helse/logic/task_bloc.dart';
+import 'package:helse/logic/task_result.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 import 'package:helse/ui/common/notification.dart';
 import 'package:open_file/open_file.dart';
@@ -28,7 +29,7 @@ class ImportLogic {
         var status = await Dependencies.services.import.status(serverJob.key);
         if (status != null) {
           for (final value in status.tasks.values) {
-            final TaskResult task = value as TaskResult;
+            final task = parseTaskResult(value);
             if (task.status == JobStatus.done) {
               Notify.showSystem(
                 '${task.description} done',
@@ -88,7 +89,7 @@ class ImportLogic {
     }
 
     // todo better description
-    add(id.id, id.id, "Import data");
+    add(id.jobId, id.id, "Import data");
   }
 
   List<Execution> executions() {
@@ -99,7 +100,7 @@ class ImportLogic {
             e.value.enque,
             _getStatus(e.value.status),
             e.value.tasks.values
-                .cast<TaskResult>()
+                .map(parseTaskResult)
                 .map(
                   (t) => TaskExecution(
                     progress: t.progress,
