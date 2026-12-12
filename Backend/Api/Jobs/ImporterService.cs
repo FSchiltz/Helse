@@ -33,7 +33,7 @@ internal class ImporterService(IServiceProvider serviceProvider, IJobQueue queue
         }
     }
 
-    internal record JobInput(ImportTypes Type, Stream? File, ImportData? Data, long Person)
+    internal record JobInput(ImportTypes Type, Stream? File, ImportData? Data, long Person, string Kind)
     {
         public Stream FromFile => File ?? throw new InvalidDataException();
 

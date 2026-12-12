@@ -132,6 +132,7 @@ class TaskStatusDialog extends StatelessWidget {
         spacing: UIConstants.tablePad,
         children: [
           Icon(icon),
+          if (task.title?.isNotEmpty == true) Text(task.title!, style: theme.bodyMedium),
           Text(task.status?.isNotEmpty == true ? task.status! : state.name, style: theme.bodyMedium),
           if (task.status?.contains('Skipped invalid local records') == true)
             TextButton.icon(

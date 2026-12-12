@@ -2347,23 +2347,32 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param patient
   ///@param jobId
+  ///@param taskName
   Future<chopper.Response<TaskId>> apiImportListPost({
     int? patient,
     String? jobId,
+    String? taskName,
     required ImportData? body,
   }) {
     generatedMapping.putIfAbsent(TaskId, () => TaskId.fromJsonFactory);
 
-    return _apiImportListPost(patient: patient, jobId: jobId, body: body);
+    return _apiImportListPost(
+      patient: patient,
+      jobId: jobId,
+      taskName: taskName,
+      body: body,
+    );
   }
 
   ///
   ///@param patient
   ///@param jobId
+  ///@param taskName
   @POST(path: '/api/import/list', optionalBody: true)
   Future<chopper.Response<TaskId>> _apiImportListPost({
     @Query('patient') int? patient,
     @Query('jobId') String? jobId,
+    @Query('taskName') String? taskName,
     @Body() required ImportData? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(

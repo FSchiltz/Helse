@@ -116,7 +116,11 @@ class HealthConnectLogic {
       appLogger.d(description);
 
       // import to the server
-      final result = await Dependencies.services.import.importData(converted, jobId);
+      final result = await Dependencies.services.import.importData(
+        converted,
+        jobId,
+        taskName: FitHelper.taskNameForTypes(page.points.map((point) => point.type)),
+      );
       if (result != null) {
         jobId = result.jobId;
         Dependencies.logics.import.add(result.jobId, result.id, description);

@@ -17,14 +17,7 @@ class ImportInput {
   final JobResult initial;
   final String id;
 
-  ImportInput(
-    this.sendPort,
-    this.connection,
-    this.file,
-    this.person,
-    this.initial,
-    this.id,
-  );
+  ImportInput(this.sendPort, this.connection, this.file, this.person, this.initial, this.id);
 }
 
 class LocalImportService extends LocalService implements ImportService {
@@ -39,9 +32,7 @@ class LocalImportService extends LocalService implements ImportService {
 
   @override
   Future<List<JobResultInfo>> getJobs() async {
-    return _jobs.entries
-        .map((e) => JobResultInfo(id: e.key, result: e.value))
-        .toList();
+    return _jobs.entries.map((e) => JobResultInfo(id: e.key, result: e.value)).toList();
   }
 
   @override
@@ -50,11 +41,7 @@ class LocalImportService extends LocalService implements ImportService {
   }
 
   @override
-  Future<TaskId?> importData(
-    ImportData file,
-    String? jobId, {
-    int? patient,
-  }) async {
+  Future<TaskId?> importData(ImportData file, String? jobId, {int? patient, String? taskName}) async {
     final id = jobId ?? _jobs.length.toString();
     JobResult result;
     if (!_jobs.containsKey(id)) {
@@ -71,10 +58,7 @@ class LocalImportService extends LocalService implements ImportService {
     }
 
     final taskId = result.tasks.length.toString();
-    result.tasks[taskId] = TaskResult(
-      start: DateTime.now(),
-      description: "Import subtask",
-    );
+    result.tasks[taskId] = TaskResult(start: DateTime.now(), description: taskName ?? "Import subtask");
 
     final connection = await database.serializableConnection();
 
@@ -87,17 +71,7 @@ class LocalImportService extends LocalService implements ImportService {
       }
     });
 
-    Isolate.spawn(
-      _import,
-      ImportInput(
-        receivePort.sendPort,
-        connection,
-        file,
-        patient,
-        result,
-        taskId,
-      ),
-    );
+    Isolate.spawn(_import, ImportInput(receivePort.sendPort, connection, file, patient, result, taskId));
 
     return TaskId(id: taskId, jobId: id);
   }
@@ -112,8 +86,7 @@ class LocalImportService extends LocalService implements ImportService {
     // is fine!
     final databaseForIsolate = Database(await input.connection.connect());
     var initial = input.initial;
-    final total =
-        (input.file.metrics?.length ?? 0) + (input.file.events?.length ?? 0);
+    final total = (input.file.metrics?.length ?? 0) + (input.file.events?.length ?? 0);
     var count = 0;
 
     var skippedMetric = 0;
@@ -129,9 +102,7 @@ class LocalImportService extends LocalService implements ImportService {
                       x.person.equals(input.person ?? 0) &
                       x.type.equals(metric.type) &
                       x.sourceId.equals(metric.sourceId) &
-                      x.source.equals(
-                        metric.source?.name ?? ImportTypes.none.name,
-                      ),
+                      x.source.equals(metric.source?.name ?? ImportTypes.none.name),
                 ))
                 .getSingleOrNull();
 
@@ -154,9 +125,7 @@ class LocalImportService extends LocalService implements ImportService {
 
         count++;
 
-        initial.tasks[input.id] = initial.tasks[input.id].copyWith(
-          progress: (count / total.toDouble()) * 100,
-        );
+        initial.tasks[input.id] = initial.tasks[input.id].copyWith(progress: (count / total.toDouble()) * 100);
         input.sendPort.send(initial);
       }
 
@@ -165,9 +134,7 @@ class LocalImportService extends LocalService implements ImportService {
             await (databaseForIsolate.event.select()..where(
                   (x) =>
                       x.person.equals(input.person ?? 0) &
-                      x.source.equals(
-                        event.source?.name ?? ImportTypes.none.name,
-                      ) &
+                      x.source.equals(event.source?.name ?? ImportTypes.none.name) &
                       x.sourceId.equals(event.sourceId) &
                       x.type.equals(event.type),
                 ))
@@ -195,9 +162,7 @@ class LocalImportService extends LocalService implements ImportService {
 
         count++;
 
-        initial.tasks[input.id] = initial.tasks[input.id].copyWith(
-          progress: (count / total.toDouble()) * 100,
-        );
+        initial.tasks[input.id] = initial.tasks[input.id].copyWith(progress: (count / total.toDouble()) * 100);
         input.sendPort.send(initial);
       }
 

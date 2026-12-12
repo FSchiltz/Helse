@@ -2217,6 +2217,7 @@ final class _$Helseapi extends Helseapi {
   Future<Response<TaskId>> _apiImportListPost({
     int? patient,
     String? jobId,
+    String? taskName,
     required ImportData? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -2233,6 +2234,7 @@ final class _$Helseapi extends Helseapi {
     final Map<String, dynamic> $params = <String, dynamic>{
       'patient': patient,
       'jobId': jobId,
+      'taskName': taskName,
     };
     final $body = body;
     final Request $request = Request(

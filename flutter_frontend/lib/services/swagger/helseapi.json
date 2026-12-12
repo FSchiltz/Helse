@@ -3064,6 +3064,13 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "taskName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {

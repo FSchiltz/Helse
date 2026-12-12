@@ -134,7 +134,7 @@ internal static class ImportLogic
         var description = $"Import from {fileType}{(patient is not null ? $" for {patient}" : string.Empty)}";
 
         var task = new BackgroundTask(id, user.Id, description,
-                (scope, userId, progress, token) => Process(scope, userId, progress, new(fileType, ms, null, person), token));
+                (scope, userId, progress, token) => Process(scope, userId, progress, new(fileType, ms, null, person, ""), token));
         queue.Enqueue(jobId.Value, description, task);
 
         // return the jobid
@@ -159,18 +159,18 @@ internal static class ImportLogic
         var report = "";
         if (results.Metrics.Skipped != 0 || results.Metrics.Imported != 0)
         {
-            report = $"Imported {results.Metrics.Imported} and skipped {results.Metrics.Skipped} metrics.";
+            report = $"Imported {results.Metrics.Imported} and skipped {results.Metrics.Skipped} {input.Kind} metrics.";
         }
 
         if (results.Events.Skipped != 0 || results.Events.Imported != 0)
         {
-            report += $" Imported {results.Events.Imported} and skipped {results.Events.Skipped} events.";
+            report += $" Imported {results.Events.Imported} and skipped {results.Events.Skipped} {input.Kind} events.";
         }
 
         return report;
     }
 
-    public static async Task<IResult> PostListAsync([FromBody] ImportData file, [FromQuery] long? patient, [FromQuery] Guid? jobId, IUserContext users, IMetricContext metricDb, IEventContext eventDb, IJobQueue queue, HttpContext context)
+    public static async Task<IResult> PostListAsync([FromBody] ImportData file, [FromQuery] long? patient, [FromQuery] Guid? jobId, [FromQuery] string taskName, IUserContext users, IJobQueue queue, HttpContext context)
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
@@ -195,10 +195,9 @@ internal static class ImportLogic
         // generate a task id
         var id = Guid.NewGuid();
         jobId ??= Guid.NewGuid();
-        var description =
-                $"Import raw {(patient is not null ? $" for {patient}" : string.Empty)}";
-        var task = new BackgroundTask(id, user.Id, description,
-            (scope, userId, progress, token) => Process(scope, userId, progress, new(ImportTypes.Raw, null, file, person), token));
+        var description = $"Import raw {(patient is not null ? $" for {patient}" : string.Empty)}";
+        var task = new BackgroundTask(id, user.Id, taskName,
+            (scope, userId, progress, token) => Process(scope, userId, progress, new(ImportTypes.Raw, null, file, person, taskName), token));
         queue.Enqueue(jobId.Value, description, task);
 
         // return the jobid
