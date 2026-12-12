@@ -105,7 +105,8 @@ class ImportLogic {
                   (t) => TaskExecution(
                     progress: t.progress,
                     title: t.description,
-                    status: t.result,
+                    status: t.error ?? t.result,
+                    state: _getStatus(t.status),
                   ),
                 )
                 .toList(),

@@ -6,7 +6,7 @@ import 'package:helse/di/app_logger.dart';
 
 import 'event.dart';
 
-class TaskExecution({final double? progress, final String? status, final String? title});
+class TaskExecution({final double? progress, final String? status, final String? title, final SubmissionStatus? state});
 
 class Execution(
   final DateTime date,
