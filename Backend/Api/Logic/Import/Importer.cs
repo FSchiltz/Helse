@@ -1,5 +1,4 @@
 using Helse.Api.Data;
-using Helse.Api.Jobs;
 using Helse.Models.Events;
 using Helse.Models.Imports;
 using Helse.Models.Metrics;
@@ -21,11 +20,11 @@ internal abstract class Importer(IEventContext eventDb, IMetricContext metricDb,
         GC.SuppressFinalize(this);
     }
 
-    public abstract Task<ImportsResult> Import(IImportQueue queue, Guid id);
+    public abstract Task<ImportsResult> Import(Action<double> progress, CancellationToken token);
 
     protected async Task<bool> ImportEvent(CreateEvent e)
     {
-        bool added = false;
+        var added = false;
 
         // check if the event exists
         var fromDb = await eventDb.ExistingEvent(patient, e.Type, (int)e.Source, e.SourceId);
@@ -56,7 +55,7 @@ internal abstract class Importer(IEventContext eventDb, IMetricContext metricDb,
 
     protected async Task<bool> ImportMetric(CreateMetric metric)
     {
-        bool added = false;
+        var added = false;
 
         // check if the metric exists
         var fromDb = await metricDb.ExistsMetric(patient, metric.Type, (int)metric.Source, metric.SourceId);

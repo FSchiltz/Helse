@@ -1,5 +1,4 @@
 using Helse.Api.Data;
-using Helse.Api.Jobs;
 using Helse.Models.Imports;
 
 namespace Helse.Api.Logic.Import;
@@ -8,16 +7,21 @@ internal class ListImporter(ImportData file, IEventContext eventDb, IMetricConte
 {
     public ImportData Data { get; } = file;
 
-    public override async Task<ImportsResult> Import(IImportQueue queue, Guid id)
+    public override async Task<ImportsResult> Import(Action<double> progress, CancellationToken token)
     {
         ImportResult metrics;
         if (Data.Metrics is not null)
         {
-            int i = 0;
+            var i = 0;
             long adds = 0;
             long skips = 0;
             foreach (var metric in Data.Metrics)
             {
+                if (token.IsCancellationRequested)
+                {
+                    break;
+                }
+
                 var added = await ImportMetric(metric);
                 if (added)
                 {
@@ -27,25 +31,30 @@ internal class ListImporter(ImportData file, IEventContext eventDb, IMetricConte
                 {
                     skips++;
                 }
-                queue.Progress(id, i / Data.Metrics.Count * 100 / 2);
+                progress(i / Data.Metrics.Count * 100 / 2);
                 i++;
             }
             metrics = new(adds, skips, 0);
         }
         else
         {
-            queue.Progress(id, 50);
+            progress(50);
             metrics = new(0, 0, 0);
         }
 
         ImportResult events;
         if (Data.Events is not null)
         {
-            int i = 0;
+            var i = 0;
             long adds = 0;
             long skips = 0;
             foreach (var value in Data.Events)
             {
+                if (token.IsCancellationRequested)
+                {
+                    break;
+                }
+
                 var added = await ImportEvent(value);
                 if (added)
                 {
@@ -55,7 +64,7 @@ internal class ListImporter(ImportData file, IEventContext eventDb, IMetricConte
                 {
                     skips++;
                 }
-                queue.Progress(id, (i / Data.Events.Count * 100 / 2) + 50);
+                progress((i / Data.Events.Count * 100 / 2) + 50);
                 i++;
             }
             events = new(adds, skips, 0);
@@ -65,7 +74,6 @@ internal class ListImporter(ImportData file, IEventContext eventDb, IMetricConte
             events = new(0, 0, 0);
         }
 
-        queue.Stop(id);
         return new(metrics, events);
     }
 

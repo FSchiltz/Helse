@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:helse/di/dependencies.dart';
 import 'package:helse/logic/event.dart';
 import 'package:helse/logic/task_bloc.dart';
+import 'package:helse/logic/task_result.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 import 'package:helse/ui/common/notification.dart';
 import 'package:open_file/open_file.dart';
@@ -13,57 +14,70 @@ class ImportLogic {
   ImportLogic();
 
   bool isEnabled() {
-    return jobs.isNotEmpty;
+    return jobs.values.any(
+      (job) => job.status == JobStatus.inprogress || job.status == JobStatus.notstarted,
+    );
   }
 
   Future<Execution> sync() async {
     var entries = jobs.entries.toList();
     SubmissionStatus result = SubmissionStatus.initial;
-    double? progress;
+    double progress = 0;
+    int count = 0;
 
-    for (var job in entries) {
-      if (job.value.status == JobStatus.inprogress ||
-          job.value.status == JobStatus.notstarted) {
-        var status = await Dependencies.services.import.status(job.key);
+    for (var serverJob in entries) {
+      if (serverJob.value.status == JobStatus.inprogress || serverJob.value.status == JobStatus.notstarted) {
+        var status = await Dependencies.services.import.status(serverJob.key);
         if (status != null) {
           if (status.status == JobStatus.done) {
-            Notify.showSystem(
-              '${status.description} done',
-              description: status.result,
-              channel: "Imports",
-            );
-          } else if (status.status == JobStatus.inerror) {
-            Notify.showSystem(
-              '${status.description} failed',
-              description: '${status.error}',
-              kind: NotificationKind.error,
-              channel: "Imports",
-            );
-          } else if (status.status == JobStatus.inprogress) {
-            result = SubmissionStatus.inProgress;
-            progress = status.progress;
+            Notify.showSystem('${status.description} done', description: status.description, channel: "Imports");
           }
 
-          jobs[job.key] = status;
+          for (final value in status.tasks.values) {
+            final task = parseTaskResult(value);
+            if (status.status == JobStatus.inerror) {
+              Notify.showSystem(
+                '${task.description} failed',
+                description: '${task.error}',
+                kind: NotificationKind.error,
+                channel: "Imports",
+              );
+            } else if (status.status == JobStatus.inprogress) {
+              count++;
+              result = SubmissionStatus.inProgress;
+              progress = progress + (task.progress ?? 0);
+            }
+          }
+          jobs[serverJob.key] = status;
         }
       }
     }
 
-    return Execution(DateTime.now(), result, progress: progress);
+    return Execution(DateTime.now(), result, [TaskExecution(progress: (count > 0) ? progress / count : 100)]);
   }
 
-  void add(String id) {
-    jobs.putIfAbsent(
+  void add(String id, String taskId, String description) {
+    var job = jobs.putIfAbsent(
       id,
       () => JobResult(
         status: JobStatus.notstarted,
-        progress: null,
         userId: 0,
-        description: "",
         enque: DateTime.now(),
-        start: DateTime.now(),
+        tasks: {},
+        description: description,
       ),
     );
+
+    final isNewTask = !job.tasks.containsKey(taskId);
+    job.tasks.putIfAbsent(
+      taskId,
+      () => TaskResult(status: JobStatus.notstarted, progress: null, description: "", start: DateTime.now()),
+    );
+
+    if (isNewTask &&
+        (job.status == JobStatus.done || job.status == JobStatus.inerror || job.status == JobStatus.cancel)) {
+      jobs[id] = job.copyWith(status: JobStatus.notstarted);
+    }
   }
 
   Future<void> import(XFile content, int type, int? patient) async {
@@ -72,7 +86,8 @@ class ImportLogic {
       throw StateError("Incorrect job id");
     }
 
-    add(id.id);
+    // todo better description
+    add(id.jobId, id.id, "Import data");
   }
 
   List<Execution> executions() {
@@ -82,9 +97,18 @@ class ImportLogic {
           (e) => Execution(
             e.value.enque,
             _getStatus(e.value.status),
-            status: e.value.result,
+            e.value.tasks.values
+                .map(parseTaskResult)
+                .map(
+                  (t) => TaskExecution(
+                    progress: t.progress,
+                    title: t.description,
+                    status: t.error ?? t.result,
+                    state: _getStatus(t.status),
+                  ),
+                )
+                .toList(),
             title: e.value.description,
-            progress: e.value.progress,
           ),
         )
         .toList();
@@ -119,11 +143,7 @@ class ImportLogic {
       return;
     }
 
-    final XFile textFile = XFile(
-      path,
-      mimeType: "application/vnd.sqlite3",
-      name: "Helse.sqlite",
-    );
+    final XFile textFile = XFile(path, mimeType: "application/vnd.sqlite3", name: "Helse.sqlite");
     await textFile.saveTo(dir);
     Notify.showSystem(
       'Database exported',

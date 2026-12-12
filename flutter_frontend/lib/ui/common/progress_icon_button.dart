@@ -3,14 +3,7 @@ import 'package:helse/logic/event.dart';
 import 'package:helse/ui/common/loader.dart';
 
 class ProgressIconButton extends StatelessWidget {
-  const ProgressIconButton({
-    super.key,
-    required this.state,
-    this.icon,
-    this.onOpen,
-    this.progress,
-    this.info,
-  });
+  const ProgressIconButton({super.key, required this.state, this.icon, this.onOpen, this.progress, this.info});
 
   final SubmissionStatus state;
   final IconData? icon;
@@ -36,27 +29,19 @@ class ProgressIconButton extends StatelessWidget {
         color = null;
     }
 
+    final progressValue = progress;
+
     return Stack(
       children: [
         if (info != null) Positioned(top: 0, child: Text(info ?? '')),
-        if (progress != null)
+        if (state == SubmissionStatus.inProgress && progressValue != null)
           Positioned(
             left: 0,
             right: 0,
             bottom: 0,
-            child: SizedBox(
-              width: 40,
-              height: 6,
-              child: LinearProgressIndicator(value: (progress ?? 0) / 100),
-            ),
+            child: SizedBox(width: 40, height: 6, child: LinearProgressIndicator(value: progressValue / 100)),
           ),
-        HelseLoader(
-          static: static,
-          color: color,
-          size: 22,
-          onTouch: onOpen,
-          icon: icon,
-        ),
+        HelseLoader(static: static, color: color, size: 22, onTouch: onOpen, icon: icon),
       ],
     );
   }
