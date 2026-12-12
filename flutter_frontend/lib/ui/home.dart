@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helse/helpers/translation.dart';
@@ -50,9 +51,7 @@ class _HomeState extends State<Home> {
   }
 
   DeviceType getDevice() {
-    return MediaQuery.of(context).size.width <= 800
-        ? DeviceType.mobile
-        : DeviceType.desktop;
+    return MediaQuery.of(context).size.width <= 800 ? DeviceType.mobile : DeviceType.desktop;
   }
 
   void _getUser() {
@@ -63,11 +62,7 @@ class _HomeState extends State<Home> {
         user = model;
       });
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: mounted ? context : null, kind: NotificationKind.error);
     }
   }
 
@@ -87,65 +82,49 @@ class _HomeState extends State<Home> {
             actions: [
               IconButton(
                 onPressed: () {
-                  final uri = Uri.parse(
-                    'https://github.com/FSchiltz/Helse/issues/new',
-                  );
+                  final uri = Uri.parse('https://github.com/FSchiltz/Helse/issues/new');
 
                   launchUrl(uri, mode: LaunchMode.externalApplication);
                 },
-                icon: Icon(
-                  SimpleIcons.github,
-                  color: theme.colorScheme.onPrimaryContainer,
-                ),
+                icon: Icon(SimpleIcons.github, color: theme.colorScheme.onPrimaryContainer),
               ),
               BlocProvider<TaskBloc>.value(
                 value: Dependencies.blocs.jobs,
                 child: BlocBuilder<TaskBloc, Execution>(
-                  builder: (context, data) => ProgressIconButton(
-                    state: data.state,
-                    progress: data.progress,
-                    icon: Icons.list_alt_sharp,
-                    onOpen: () => showDialog<void>(
-                      context: context,
-                      builder: (context) => ServerJobDialog(context: context),
-                    ),
-                  ),
+                  builder: (context, data) {
+                    return ProgressIconButton(
+                      state: data.state,
+                      progress: data.progress,
+                      icon: Icons.list_alt_sharp,
+                      onOpen: () => showDialog<void>(
+                        context: context,
+                        builder: (context) => ServerJobDialog(context: context),
+                      ),
+                    );
+                  },
                 ),
               ),
               PopupMenuButton(
-                icon: Icon(
-                  Icons.menu_sharp,
-                  color: theme.colorScheme.onSurface,
-                ),
+                icon: Icon(Icons.menu_sharp, color: theme.colorScheme.onSurface),
                 itemBuilder: (context) {
                   var locale = Translation.of(context);
                   return [
                     if (!Dependencies.blocs.server.isOffline)
                       PopupMenuItem<int>(
                         value: 0,
-                        child: ListTile(
-                          leading: Icon(Icons.upload_file_sharp),
-                          title: Text(locale.import),
-                        ),
+                        child: ListTile(leading: Icon(Icons.upload_file_sharp), title: Text(locale.import)),
                       ),
                     PopupMenuItem<int>(
                       value: 1,
-                      child: ListTile(
-                        leading: Icon(Icons.settings_sharp),
-                        title: Text(locale.settings),
-                      ),
+                      child: ListTile(leading: Icon(Icons.settings_sharp), title: Text(locale.settings)),
                     ),
                     if (Dependencies.blocs.server.isOffline)
                       PopupMenuItem<int>(
                         value: 4,
-                        child: ListTile(
-                          leading: Icon(Icons.download_for_offline_sharp),
-                          title: Text(locale.export),
-                        ),
+                        child: ListTile(leading: Icon(Icons.download_for_offline_sharp), title: Text(locale.export)),
                       ),
                     if (types.contains(UserType.admin) == true &&
-                        (!Dependencies.blocs.server.isOffline ||
-                            Dependencies.blocs.server.isUserInitiatedOffline))
+                        (!Dependencies.blocs.server.isOffline || Dependencies.blocs.server.isUserInitiatedOffline))
                       PopupMenuItem<int>(
                         value: 2,
                         child: ListTile(
@@ -155,10 +134,7 @@ class _HomeState extends State<Home> {
                       ),
                     PopupMenuItem<int>(
                       value: 3,
-                      child: ListTile(
-                        leading: Icon(Icons.logout_sharp),
-                        title: Text(locale.logout),
-                      ),
+                      child: ListTile(leading: Icon(Icons.logout_sharp), title: Text(locale.logout)),
                     ),
                   ];
                 },
@@ -175,9 +151,7 @@ class _HomeState extends State<Home> {
                     case 1:
                       Navigator.push(
                         context,
-                        MaterialPageRoute<void>(
-                          builder: (context) => const LocalSettingsPage(),
-                        ),
+                        MaterialPageRoute<void>(builder: (context) => const LocalSettingsPage()),
                       ).then(
                         (c) => setState(() {
                           _refreshKey = UniqueKey();
@@ -187,9 +161,7 @@ class _HomeState extends State<Home> {
                     case 2:
                       Navigator.push(
                         context,
-                        MaterialPageRoute<void>(
-                          builder: (context) => const AdministrationPage(),
-                        ),
+                        MaterialPageRoute<void>(builder: (context) => const AdministrationPage()),
                       ).then(
                         (c) => setState(() {
                           _refreshKey = UniqueKey();

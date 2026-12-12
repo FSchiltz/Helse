@@ -1,33 +1,30 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:collection/collection.dart';
 import 'package:helse/di/app_logger.dart';
+
 import 'event.dart';
 
-class Execution {
-  final DateTime date;
-  final SubmissionStatus state;
-  final String? status;
-  final double? progress;
-  final String? title;
+class TaskExecution({final double? progress, final String? status, final String? title});
 
-  const Execution(
-    this.date,
-    this.state, {
-    this.status,
-    this.progress,
-    this.title,
-  });
+class Execution(
+  final DateTime date,
+  final SubmissionStatus state,
+  final List<TaskExecution> tasks, {
+  final String? title,
+}) {
+  double get progress => tasks.sortedBy((x) => x.progress ?? 0).firstOrNull?.progress ?? 0;
+  String? get status => tasks.firstOrNull?.status;
 
-  Execution.empty() : this(DateTime.now(), SubmissionStatus.initial);
+  Execution.empty() : this(DateTime.now(), SubmissionStatus.initial, []);
 
   Execution.progress({double? progress})
-    : this(DateTime.now(), SubmissionStatus.inProgress, progress: progress);
+    : this(DateTime.now(), SubmissionStatus.inProgress, [TaskExecution(progress: progress)]);
 
-  Execution.failure() : this(DateTime.now(), SubmissionStatus.failure);
+  Execution.failure() : this(DateTime.now(), SubmissionStatus.failure, []);
 
-  Execution.skipped({String? status})
-    : this(DateTime.now(), SubmissionStatus.skipped, status: status);
+  Execution.skipped({String? status}) : this(DateTime.now(), SubmissionStatus.skipped, [TaskExecution(status: status)]);
 }
 
 class TaskBloc extends Cubit<Execution> {
@@ -55,13 +52,9 @@ class TaskBloc extends Cubit<Execution> {
     _reportTitle = title;
     _reportProgress = 0;
     emit(
-      Execution(
-        DateTime.now(),
-        SubmissionStatus.inProgress,
-        title: title,
-        status: status,
-        progress: 0,
-      ),
+      Execution(DateTime.now(), SubmissionStatus.inProgress, [
+        TaskExecution(status: status, progress: 0),
+      ], title: title),
     );
   }
 
@@ -72,13 +65,9 @@ class TaskBloc extends Cubit<Execution> {
 
     _reportProgress = progress;
     emit(
-      Execution(
-        DateTime.now(),
-        SubmissionStatus.inProgress,
-        title: _reportTitle,
-        status: status,
-        progress: progress,
-      ),
+      Execution(DateTime.now(), SubmissionStatus.inProgress, [
+        TaskExecution(status: status, progress: progress),
+      ], title: _reportTitle),
     );
   }
 
@@ -87,13 +76,9 @@ class TaskBloc extends Cubit<Execution> {
       throw StateError('No task report is in progress');
     }
 
-    final execution = Execution(
-      DateTime.now(),
-      success ? SubmissionStatus.success : SubmissionStatus.failure,
-      title: _reportTitle,
-      status: status,
-      progress: success ? 100 : _reportProgress,
-    );
+    final execution = Execution(DateTime.now(), success ? SubmissionStatus.success : SubmissionStatus.failure, [
+      TaskExecution(status: status, progress: success ? 100 : _reportProgress),
+    ], title: _reportTitle);
     reportedExecutions.insert(0, execution);
     _reporting = false;
     _reportTitle = null;
@@ -128,14 +113,7 @@ class TaskBloc extends Cubit<Execution> {
       }
     } catch (ex) {
       _running = false;
-      executions.insert(
-        0,
-        Execution(
-          DateTime.now(),
-          SubmissionStatus.failure,
-          status: ex.toString(),
-        ),
-      );
+      executions.insert(0, Execution(DateTime.now(), SubmissionStatus.failure, [TaskExecution(status: ex.toString())]));
       if (!_reporting) emit(Execution.failure());
       appLogger.e("Task execution failed", error: ex);
     }

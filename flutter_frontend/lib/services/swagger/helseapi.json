@@ -1,12 +1,12 @@
 {
-  "openapi": "3.1.1",
+  "openapi": "3.2.0",
   "info": {
     "title": "Api | helseapi",
     "version": "1.0.0"
   },
   "servers": [
     {
-      "url": "http://localhost:5059/"
+      "url": "http://localhost:5059"
     }
   ],
   "paths": {
@@ -2908,6 +2908,14 @@
               ],
               "format": "int64"
             }
+          },
+          {
+            "name": "jobId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "requestBody": {
@@ -2934,7 +2942,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobId"
+                  "$ref": "#/components/schemas/TaskId"
                 }
               }
             }
@@ -3048,6 +3056,14 @@
               ],
               "format": "int64"
             }
+          },
+          {
+            "name": "jobId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "requestBody": {
@@ -3066,7 +3082,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobId"
+                  "$ref": "#/components/schemas/TaskId"
                 }
               }
             }
@@ -3894,24 +3910,12 @@
           }
         }
       },
-      "JobId": {
-        "required": [
-          "id"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          }
-        }
-      },
       "JobResult": {
         "required": [
           "description",
           "userId",
-          "start",
-          "enque"
+          "enque",
+          "tasks"
         ],
         "type": "object",
         "properties": {
@@ -3926,43 +3930,18 @@
             ],
             "format": "int64"
           },
-          "progress": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
           "status": {
             "$ref": "#/components/schemas/JobStatus"
-          },
-          "error": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "start": {
-            "type": "string",
-            "format": "date-time"
           },
           "enque": {
             "type": "string",
             "format": "date-time"
           },
-          "stop": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "result": {
-            "type": [
-              "null",
-              "string"
-            ]
+          "tasks": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TaskResult"
+            }
           }
         }
       },
@@ -4106,7 +4085,8 @@
               "$ref": "#/components/schemas/OrderedItem"
             }
           }
-        }
+        },
+        "deprecated": true
       },
       "MetricSettings": {
         "required": [
@@ -4126,6 +4106,7 @@
                 "type": "null"
               },
               {
+                "deprecated": true,
                 "$ref": "#/components/schemas/MetricGroupSettings"
               }
             ]
@@ -4574,19 +4555,22 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrderedItem"
-            }
+            },
+            "deprecated": true
           },
           "metricGroups": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrderedItem"
-            }
+            },
+            "deprecated": true
           },
           "events": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrderedItem"
-            }
+            },
+            "deprecated": true
           },
           "eventSettings": {
             "$ref": "#/components/schemas/EventSettings"
@@ -5043,6 +5027,73 @@
             "items": {
               "$ref": "#/components/schemas/OauthConnection"
             }
+          }
+        }
+      },
+      "TaskId": {
+        "required": [
+          "id",
+          "jobId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "jobId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "TaskResult": {
+        "required": [
+          "start",
+          "description"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "progress": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "result": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "error": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stop": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "description": {
+            "type": "string"
           }
         }
       },
@@ -5576,19 +5627,22 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrderedItem"
-            }
+            },
+            "deprecated": true
           },
           "metricGroups": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrderedItem"
-            }
+            },
+            "deprecated": true
           },
           "events": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrderedItem"
-            }
+            },
+            "deprecated": true
           },
           "eventSettings": {
             "$ref": "#/components/schemas/EventSettings"
@@ -5613,31 +5667,31 @@
   },
   "tags": [
     {
+      "name": "AdminLogic"
+    },
+    {
       "name": "AuthLogic"
     },
     {
       "name": "CommonLogic"
     },
     {
-      "name": "PersonLogic"
-    },
-    {
-      "name": "PatientsLogic"
+      "name": "EventsLogic"
     },
     {
       "name": "FilesLogics"
     },
     {
+      "name": "ImportLogic"
+    },
+    {
       "name": "MetricsLogic"
     },
     {
-      "name": "EventsLogic"
+      "name": "PatientsLogic"
     },
     {
-      "name": "AdminLogic"
-    },
-    {
-      "name": "ImportLogic"
+      "name": "PersonLogic"
     }
   ]
 }

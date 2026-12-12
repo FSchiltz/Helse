@@ -29,7 +29,7 @@ internal class TaskResult
 internal class JobResult
 {
     public required string Description { get; set; }
-    
+
     public required long UserId { get; set; }
 
     public JobStatus Status { get; set; }

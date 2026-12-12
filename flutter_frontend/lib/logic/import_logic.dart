@@ -19,48 +19,63 @@ class ImportLogic {
   Future<Execution> sync() async {
     var entries = jobs.entries.toList();
     SubmissionStatus result = SubmissionStatus.initial;
-    double? progress;
+    double progress = 0;
+    int count = 0;
 
-    for (var job in entries) {
-      if (job.value.status == JobStatus.inprogress ||
-          job.value.status == JobStatus.notstarted) {
-        var status = await Dependencies.services.import.status(job.key);
+    for (var serverJob in entries) {
+      if (serverJob.value.status == JobStatus.inprogress ||
+          serverJob.value.status == JobStatus.notstarted) {
+        var status = await Dependencies.services.import.status(serverJob.key);
         if (status != null) {
-          if (status.status == JobStatus.done) {
-            Notify.showSystem(
-              '${status.description} done',
-              description: status.result,
-              channel: "Imports",
-            );
-          } else if (status.status == JobStatus.inerror) {
-            Notify.showSystem(
-              '${status.description} failed',
-              description: '${status.error}',
-              kind: NotificationKind.error,
-              channel: "Imports",
-            );
-          } else if (status.status == JobStatus.inprogress) {
-            result = SubmissionStatus.inProgress;
-            progress = status.progress;
+          for (final value in status.tasks.values) {
+            final TaskResult task = value as TaskResult;
+            if (task.status == JobStatus.done) {
+              Notify.showSystem(
+                '${task.description} done',
+                description: task.result,
+                channel: "Imports",
+              );
+            } else if (status.status == JobStatus.inerror) {
+              Notify.showSystem(
+                '${task.description} failed',
+                description: '${task.error}',
+                kind: NotificationKind.error,
+                channel: "Imports",
+              );
+            } else if (status.status == JobStatus.inprogress) {
+              count++;
+              result = SubmissionStatus.inProgress;
+              progress = progress + (task.progress ?? 0);
+            }
           }
-
-          jobs[job.key] = status;
+          jobs[serverJob.key] = status;
         }
       }
     }
 
-    return Execution(DateTime.now(), result, progress: progress);
+    return Execution(DateTime.now(), result, [
+      TaskExecution(progress: (count > 0) ? progress / count : 100),
+    ]);
   }
 
-  void add(String id) {
-    jobs.putIfAbsent(
+  void add(String id, String taskId, String description) {
+    var job = jobs.putIfAbsent(
       id,
       () => JobResult(
         status: JobStatus.notstarted,
-        progress: null,
         userId: 0,
-        description: "",
         enque: DateTime.now(),
+        tasks: {},
+        description: description,
+      ),
+    );
+
+    job.tasks.putIfAbsent(
+      taskId,
+      () => TaskResult(
+        status: JobStatus.notstarted,
+        progress: null,
+        description: "",
         start: DateTime.now(),
       ),
     );
@@ -72,7 +87,8 @@ class ImportLogic {
       throw StateError("Incorrect job id");
     }
 
-    add(id.id);
+    // todo better description
+    add(id.id, id.id, "Import data");
   }
 
   List<Execution> executions() {
@@ -82,9 +98,17 @@ class ImportLogic {
           (e) => Execution(
             e.value.enque,
             _getStatus(e.value.status),
-            status: e.value.result,
+            e.value.tasks.values
+                .cast<TaskResult>()
+                .map(
+                  (t) => TaskExecution(
+                    progress: t.progress,
+                    title: t.description,
+                    status: t.result,
+                  ),
+                )
+                .toList(),
             title: e.value.description,
-            progress: e.value.progress,
           ),
         )
         .toList();

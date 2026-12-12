@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -12,20 +13,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get administration => 'Administration';
 
   @override
-  String get administrationOnlineOnly =>
-      'Administration settings are only available online.';
+  String get administrationOnlineOnly => 'Administration settings are only available online.';
 
   @override
-  String get offlineLoginFailed =>
-      'Offline sign-in could not create a local session.';
+  String get offlineLoginFailed => 'Offline sign-in could not create a local session.';
 
   @override
-  String get peopleWithCredentialsOnlineOnly =>
-      'People with account credentials can only be created online.';
+  String get peopleWithCredentialsOnlineOnly => 'People with account credentials can only be created online.';
 
   @override
-  String get createdRecordIdMissing =>
-      'The server did not return an ID for the created item.';
+  String get createdRecordIdMissing => 'The server did not return an ID for the created item.';
 
   @override
   String get groupIdRequired => 'A group ID is required.';
@@ -317,8 +314,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cleanSessions => 'Remove all sessions';
 
   @override
-  String get confirmCleanSessions =>
-      'Are you sure you want to remove all sessions?';
+  String get confirmCleanSessions => 'Are you sure you want to remove all sessions?';
 
   @override
   String get constants => 'Constants';

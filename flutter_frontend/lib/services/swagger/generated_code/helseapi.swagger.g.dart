@@ -415,35 +415,20 @@ Map<String, dynamic> _$IntervalToJson(Interval instance) => <String, dynamic>{
   'stop': instance.stop.toIso8601String(),
 };
 
-JobId _$JobIdFromJson(Map<String, dynamic> json) =>
-    JobId(id: json['id'] as String);
-
-Map<String, dynamic> _$JobIdToJson(JobId instance) => <String, dynamic>{
-  'id': instance.id,
-};
-
 JobResult _$JobResultFromJson(Map<String, dynamic> json) => JobResult(
   description: json['description'] as String,
   userId: (json['userId'] as num).toInt(),
-  progress: (json['progress'] as num?)?.toDouble(),
   status: jobStatusNullableFromJson(json['status']),
-  error: json['error'] as String?,
-  start: DateTime.parse(json['start'] as String),
   enque: DateTime.parse(json['enque'] as String),
-  stop: json['stop'] == null ? null : DateTime.parse(json['stop'] as String),
-  result: json['result'] as String?,
+  tasks: json['tasks'] as Map<String, dynamic>,
 );
 
 Map<String, dynamic> _$JobResultToJson(JobResult instance) => <String, dynamic>{
   'description': instance.description,
   'userId': instance.userId,
-  'progress': instance.progress,
   'status': jobStatusNullableToJson(instance.status),
-  'error': instance.error,
-  'start': instance.start.toIso8601String(),
   'enque': instance.enque.toIso8601String(),
-  'stop': instance.stop?.toIso8601String(),
-  'result': instance.result,
+  'tasks': instance.tasks,
 };
 
 JobResultInfo _$JobResultInfoFromJson(Map<String, dynamic> json) =>
@@ -1016,6 +1001,37 @@ Map<String, dynamic> _$StatusToJson(Status instance) => <String, dynamic>{
   'error': instance.error,
   'oauths': instance.oauths.map((e) => e.toJson()).toList(),
 };
+
+TaskId _$TaskIdFromJson(Map<String, dynamic> json) =>
+    TaskId(id: json['id'] as String, jobId: json['jobId'] as String);
+
+Map<String, dynamic> _$TaskIdToJson(TaskId instance) => <String, dynamic>{
+  'id': instance.id,
+  'jobId': instance.jobId,
+};
+
+TaskResult _$TaskResultFromJson(Map<String, dynamic> json) => TaskResult(
+  id: json['id'] as String?,
+  progress: (json['progress'] as num?)?.toDouble(),
+  result: json['result'] as String?,
+  error: json['error'] as String?,
+  start: DateTime.parse(json['start'] as String),
+  stop: json['stop'] == null ? null : DateTime.parse(json['stop'] as String),
+  status: jobStatusNullableFromJson(json['status']),
+  description: json['description'] as String,
+);
+
+Map<String, dynamic> _$TaskResultToJson(TaskResult instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'progress': instance.progress,
+      'result': instance.result,
+      'error': instance.error,
+      'start': instance.start.toIso8601String(),
+      'stop': instance.stop?.toIso8601String(),
+      'status': jobStatusNullableToJson(instance.status),
+      'description': instance.description,
+    };
 
 Unit _$UnitFromJson(Map<String, dynamic> json) => Unit(
   type: unitTypeFromJson(json['type']),

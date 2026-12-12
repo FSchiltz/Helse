@@ -2107,9 +2107,10 @@ final class _$Helseapi extends Helseapi {
   }
 
   @override
-  Future<Response<JobId>> _apiImportTypePost({
+  Future<Response<TaskId>> _apiImportTypePost({
     required int? type,
     int? patient,
+    String? jobId,
     required dynamic file,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -2123,7 +2124,10 @@ final class _$Helseapi extends Helseapi {
     ),
   }) {
     final Uri $url = Uri.parse('/api/import/${type}');
-    final Map<String, dynamic> $params = <String, dynamic>{'patient': patient};
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'patient': patient,
+      'jobId': jobId,
+    };
     final List<PartValue> $parts = <PartValue>[
       PartValue<dynamic>('file', file),
     ];
@@ -2136,7 +2140,7 @@ final class _$Helseapi extends Helseapi {
       parameters: $params,
       tag: swaggerMetaData,
     );
-    return client.send<JobId, JobId>($request);
+    return client.send<TaskId, TaskId>($request);
   }
 
   @override
@@ -2210,8 +2214,9 @@ final class _$Helseapi extends Helseapi {
   }
 
   @override
-  Future<Response<JobId>> _apiImportListPost({
+  Future<Response<TaskId>> _apiImportListPost({
     int? patient,
+    String? jobId,
     required ImportData? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -2225,7 +2230,10 @@ final class _$Helseapi extends Helseapi {
     ),
   }) {
     final Uri $url = Uri.parse('/api/import/list');
-    final Map<String, dynamic> $params = <String, dynamic>{'patient': patient};
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'patient': patient,
+      'jobId': jobId,
+    };
     final $body = body;
     final Request $request = Request(
       'POST',
@@ -2235,6 +2243,6 @@ final class _$Helseapi extends Helseapi {
       parameters: $params,
       tag: swaggerMetaData,
     );
-    return client.send<JobId, JobId>($request);
+    return client.send<TaskId, TaskId>($request);
   }
 }

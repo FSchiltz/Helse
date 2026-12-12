@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -12,20 +13,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get administration => 'Administration';
 
   @override
-  String get administrationOnlineOnly =>
-      'Les paramètres d’administration sont uniquement disponibles en ligne.';
+  String get administrationOnlineOnly => 'Les paramètres d’administration sont uniquement disponibles en ligne.';
 
   @override
-  String get offlineLoginFailed =>
-      'La connexion hors ligne n’a pas pu créer une session locale.';
+  String get offlineLoginFailed => 'La connexion hors ligne n’a pas pu créer une session locale.';
 
   @override
   String get peopleWithCredentialsOnlineOnly =>
       'Les personnes disposant d’identifiants de connexion ne peuvent être créées qu’en ligne.';
 
   @override
-  String get createdRecordIdMissing =>
-      'Le serveur n’a pas renvoyé d’identifiant pour l’élément créé.';
+  String get createdRecordIdMissing => 'Le serveur n’a pas renvoyé d’identifiant pour l’élément créé.';
 
   @override
   String get groupIdRequired => 'Un identifiant de groupe est requis.';
@@ -317,8 +315,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cleanSessions => 'Supprimer toutes les sessions';
 
   @override
-  String get confirmCleanSessions =>
-      'Êtes-vous sûr de vouloir supprimer toutes les sessions ?';
+  String get confirmCleanSessions => 'Êtes-vous sûr de vouloir supprimer toutes les sessions ?';
 
   @override
   String get constants => 'Constantes';
@@ -429,12 +426,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get repairLocalChanges => 'Réparer les modifications locales';
 
   @override
-  String get noLocalChangesToRepair =>
-      'Aucun enregistrement local invalide à réparer.';
+  String get noLocalChangesToRepair => 'Aucun enregistrement local invalide à réparer.';
 
   @override
-  String get offlineFileDataMissing =>
-      'Les données locales du fichier sont manquantes.';
+  String get offlineFileDataMissing => 'Les données locales du fichier sont manquantes.';
 
   @override
   String get replaceMissingFile => 'Sélectionner un fichier de remplacement';

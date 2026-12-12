@@ -4,15 +4,11 @@ import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 abstract interface class ImportService {
   Future<List<ImportType>?> fileTypes();
 
-  Future<JobId?> import(
-    XFile file,
-    int type,
-    int? patient,
-  );
+  Future<TaskId?> import(XFile file, int type, int? patient);
 
   Future<JobResult?> status(String id);
 
-  Future<JobId?> importData(ImportData file);
+  Future<TaskId?> importData(ImportData file, String? jobId, {int? patient});
 
   Future<List<JobResultInfo>> getJobs();
 

@@ -109,27 +109,31 @@ class HealthConnectLogic {
       startTime: start,
       endTime: now,
       types: existingTypes,
-      pageSize: 20000,
+      pageSize: 50000,
     );
 
+    String? jobId;
     await for (final page in healthStream) {
       // convert to import data
       ImportData converted = FitHelper.convert(page.points);
-
-      appLogger.d(
-        "Sending ${converted.metrics?.length} metrics and ${converted.events?.length} events since $start",
-      );
+      final description =
+          "Sending ${converted.metrics?.length} metrics and ${converted.events?.length} events since $start";
+      appLogger.d(description);
 
       // import to the server
-      final result = await Dependencies.services.import.importData(converted);
+      final result = await Dependencies.services.import.importData(
+        converted,
+        jobId,
+      );
       if (result != null) {
-        Dependencies.logics.import.add(result.id);
+        jobId = result.jobId;
+        Dependencies.logics.import.add(result.jobId, result.id, description);
       }
     }
 
     settingsLogic.setFitRun(now.toString());
 
-    return Execution(DateTime.now(), SubmissionStatus.initial);
+    return Execution(DateTime.now(), SubmissionStatus.initial, []);
   }
 
   bool isEnabled() {

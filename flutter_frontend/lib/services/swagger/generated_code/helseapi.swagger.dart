@@ -2225,24 +2225,33 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param type
   ///@param patient
-  Future<chopper.Response<JobId>> apiImportTypePost({
+  ///@param jobId
+  Future<chopper.Response<TaskId>> apiImportTypePost({
     required int? type,
     int? patient,
+    String? jobId,
     required dynamic file,
   }) {
-    generatedMapping.putIfAbsent(JobId, () => JobId.fromJsonFactory);
+    generatedMapping.putIfAbsent(TaskId, () => TaskId.fromJsonFactory);
 
-    return _apiImportTypePost(type: type, patient: patient, file: file);
+    return _apiImportTypePost(
+      type: type,
+      patient: patient,
+      jobId: jobId,
+      file: file,
+    );
   }
 
   ///
   ///@param type
   ///@param patient
+  ///@param jobId
   @POST(path: '/api/import/{type}', optionalBody: true)
   @Multipart()
-  Future<chopper.Response<JobId>> _apiImportTypePost({
+  Future<chopper.Response<TaskId>> _apiImportTypePost({
     @Path('type') required int? type,
     @Query('patient') int? patient,
+    @Query('jobId') String? jobId,
     @Part('file') required dynamic file,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -2337,20 +2346,24 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param patient
-  Future<chopper.Response<JobId>> apiImportListPost({
+  ///@param jobId
+  Future<chopper.Response<TaskId>> apiImportListPost({
     int? patient,
+    String? jobId,
     required ImportData? body,
   }) {
-    generatedMapping.putIfAbsent(JobId, () => JobId.fromJsonFactory);
+    generatedMapping.putIfAbsent(TaskId, () => TaskId.fromJsonFactory);
 
-    return _apiImportListPost(patient: patient, body: body);
+    return _apiImportListPost(patient: patient, jobId: jobId, body: body);
   }
 
   ///
   ///@param patient
+  ///@param jobId
   @POST(path: '/api/import/list', optionalBody: true)
-  Future<chopper.Response<JobId>> _apiImportListPost({
+  Future<chopper.Response<TaskId>> _apiImportListPost({
     @Query('patient') int? patient,
+    @Query('jobId') String? jobId,
     @Body() required ImportData? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -4506,56 +4519,13 @@ extension $IntervalExtension on Interval {
 }
 
 @JsonSerializable(explicitToJson: true)
-class JobId {
-  const JobId({required this.id});
-
-  factory JobId.fromJson(Map<String, dynamic> json) => _$JobIdFromJson(json);
-
-  static const toJsonFactory = _$JobIdToJson;
-  Map<String, dynamic> toJson() => _$JobIdToJson(this);
-
-  @JsonKey(name: 'id')
-  final String id;
-  static const fromJsonFactory = _$JobIdFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is JobId &&
-            (identical(other.id, id) ||
-                const DeepCollectionEquality().equals(other.id, id)));
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(id) ^ runtimeType.hashCode;
-}
-
-extension $JobIdExtension on JobId {
-  JobId copyWith({String? id}) {
-    return JobId(id: id ?? this.id);
-  }
-
-  JobId copyWithWrapped({Wrapped<String>? id}) {
-    return JobId(id: (id != null ? id.value : this.id));
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
 class JobResult {
   const JobResult({
     required this.description,
     required this.userId,
-    this.progress,
     this.status,
-    this.error,
-    required this.start,
     required this.enque,
-    this.stop,
-    this.result,
+    required this.tasks,
   });
 
   factory JobResult.fromJson(Map<String, dynamic> json) =>
@@ -4568,24 +4538,16 @@ class JobResult {
   final String description;
   @JsonKey(name: 'userId')
   final int userId;
-  @JsonKey(name: 'progress')
-  final double? progress;
   @JsonKey(
     name: 'status',
     toJson: jobStatusNullableToJson,
     fromJson: jobStatusNullableFromJson,
   )
   final enums.JobStatus? status;
-  @JsonKey(name: 'error')
-  final String? error;
-  @JsonKey(name: 'start')
-  final DateTime start;
   @JsonKey(name: 'enque')
   final DateTime enque;
-  @JsonKey(name: 'stop')
-  final DateTime? stop;
-  @JsonKey(name: 'result')
-  final String? result;
+  @JsonKey(name: 'tasks')
+  final Map<String, dynamic> tasks;
   static const fromJsonFactory = _$JobResultFromJson;
 
   @override
@@ -4599,23 +4561,12 @@ class JobResult {
                 )) &&
             (identical(other.userId, userId) ||
                 const DeepCollectionEquality().equals(other.userId, userId)) &&
-            (identical(other.progress, progress) ||
-                const DeepCollectionEquality().equals(
-                  other.progress,
-                  progress,
-                )) &&
             (identical(other.status, status) ||
                 const DeepCollectionEquality().equals(other.status, status)) &&
-            (identical(other.error, error) ||
-                const DeepCollectionEquality().equals(other.error, error)) &&
-            (identical(other.start, start) ||
-                const DeepCollectionEquality().equals(other.start, start)) &&
             (identical(other.enque, enque) ||
                 const DeepCollectionEquality().equals(other.enque, enque)) &&
-            (identical(other.stop, stop) ||
-                const DeepCollectionEquality().equals(other.stop, stop)) &&
-            (identical(other.result, result) ||
-                const DeepCollectionEquality().equals(other.result, result)));
+            (identical(other.tasks, tasks) ||
+                const DeepCollectionEquality().equals(other.tasks, tasks)));
   }
 
   @override
@@ -4625,13 +4576,9 @@ class JobResult {
   int get hashCode =>
       const DeepCollectionEquality().hash(description) ^
       const DeepCollectionEquality().hash(userId) ^
-      const DeepCollectionEquality().hash(progress) ^
       const DeepCollectionEquality().hash(status) ^
-      const DeepCollectionEquality().hash(error) ^
-      const DeepCollectionEquality().hash(start) ^
       const DeepCollectionEquality().hash(enque) ^
-      const DeepCollectionEquality().hash(stop) ^
-      const DeepCollectionEquality().hash(result) ^
+      const DeepCollectionEquality().hash(tasks) ^
       runtimeType.hashCode;
 }
 
@@ -4639,48 +4586,32 @@ extension $JobResultExtension on JobResult {
   JobResult copyWith({
     String? description,
     int? userId,
-    double? progress,
     enums.JobStatus? status,
-    String? error,
-    DateTime? start,
     DateTime? enque,
-    DateTime? stop,
-    String? result,
+    Map<String, dynamic>? tasks,
   }) {
     return JobResult(
       description: description ?? this.description,
       userId: userId ?? this.userId,
-      progress: progress ?? this.progress,
       status: status ?? this.status,
-      error: error ?? this.error,
-      start: start ?? this.start,
       enque: enque ?? this.enque,
-      stop: stop ?? this.stop,
-      result: result ?? this.result,
+      tasks: tasks ?? this.tasks,
     );
   }
 
   JobResult copyWithWrapped({
     Wrapped<String>? description,
     Wrapped<int>? userId,
-    Wrapped<double?>? progress,
     Wrapped<enums.JobStatus?>? status,
-    Wrapped<String?>? error,
-    Wrapped<DateTime>? start,
     Wrapped<DateTime>? enque,
-    Wrapped<DateTime?>? stop,
-    Wrapped<String?>? result,
+    Wrapped<Map<String, dynamic>>? tasks,
   }) {
     return JobResult(
       description: (description != null ? description.value : this.description),
       userId: (userId != null ? userId.value : this.userId),
-      progress: (progress != null ? progress.value : this.progress),
       status: (status != null ? status.value : this.status),
-      error: (error != null ? error.value : this.error),
-      start: (start != null ? start.value : this.start),
       enque: (enque != null ? enque.value : this.enque),
-      stop: (stop != null ? stop.value : this.stop),
-      result: (result != null ? result.value : this.result),
+      tasks: (tasks != null ? tasks.value : this.tasks),
     );
   }
 }
@@ -6242,16 +6173,20 @@ class PatientSettings {
   )
   final enums.InterfaceTheme? theme;
   @JsonKey(name: 'metrics', defaultValue: <OrderedItem>[])
+  @deprecated
   final List<OrderedItem>? metrics;
   @JsonKey(name: 'metricGroups', defaultValue: <OrderedItem>[])
+  @deprecated
   final List<OrderedItem>? metricGroups;
   @JsonKey(name: 'events', defaultValue: <OrderedItem>[])
+  @deprecated
   final List<OrderedItem>? events;
   @JsonKey(name: 'eventSettings')
   final EventSettings? eventSettings;
   @JsonKey(name: 'metricSettings')
   final MetricSettings? metricSettings;
   @JsonKey(name: 'groups')
+  @deprecated
   final MetricGroupSettings? groups;
   static const fromJsonFactory = _$PatientSettingsFromJson;
 
@@ -7568,6 +7503,185 @@ extension $StatusExtension on Status {
 }
 
 @JsonSerializable(explicitToJson: true)
+class TaskId {
+  const TaskId({required this.id, required this.jobId});
+
+  factory TaskId.fromJson(Map<String, dynamic> json) => _$TaskIdFromJson(json);
+
+  static const toJsonFactory = _$TaskIdToJson;
+  Map<String, dynamic> toJson() => _$TaskIdToJson(this);
+
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'jobId')
+  final String jobId;
+  static const fromJsonFactory = _$TaskIdFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is TaskId &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.jobId, jobId) ||
+                const DeepCollectionEquality().equals(other.jobId, jobId)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(jobId) ^
+      runtimeType.hashCode;
+}
+
+extension $TaskIdExtension on TaskId {
+  TaskId copyWith({String? id, String? jobId}) {
+    return TaskId(id: id ?? this.id, jobId: jobId ?? this.jobId);
+  }
+
+  TaskId copyWithWrapped({Wrapped<String>? id, Wrapped<String>? jobId}) {
+    return TaskId(
+      id: (id != null ? id.value : this.id),
+      jobId: (jobId != null ? jobId.value : this.jobId),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class TaskResult {
+  const TaskResult({
+    this.id,
+    this.progress,
+    this.result,
+    this.error,
+    required this.start,
+    this.stop,
+    this.status,
+    required this.description,
+  });
+
+  factory TaskResult.fromJson(Map<String, dynamic> json) =>
+      _$TaskResultFromJson(json);
+
+  static const toJsonFactory = _$TaskResultToJson;
+  Map<String, dynamic> toJson() => _$TaskResultToJson(this);
+
+  @JsonKey(name: 'id')
+  final String? id;
+  @JsonKey(name: 'progress')
+  final double? progress;
+  @JsonKey(name: 'result')
+  final String? result;
+  @JsonKey(name: 'error')
+  final String? error;
+  @JsonKey(name: 'start')
+  final DateTime start;
+  @JsonKey(name: 'stop')
+  final DateTime? stop;
+  @JsonKey(
+    name: 'status',
+    toJson: jobStatusNullableToJson,
+    fromJson: jobStatusNullableFromJson,
+  )
+  final enums.JobStatus? status;
+  @JsonKey(name: 'description')
+  final String description;
+  static const fromJsonFactory = _$TaskResultFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is TaskResult &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.progress, progress) ||
+                const DeepCollectionEquality().equals(
+                  other.progress,
+                  progress,
+                )) &&
+            (identical(other.result, result) ||
+                const DeepCollectionEquality().equals(other.result, result)) &&
+            (identical(other.error, error) ||
+                const DeepCollectionEquality().equals(other.error, error)) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(progress) ^
+      const DeepCollectionEquality().hash(result) ^
+      const DeepCollectionEquality().hash(error) ^
+      const DeepCollectionEquality().hash(start) ^
+      const DeepCollectionEquality().hash(stop) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(description) ^
+      runtimeType.hashCode;
+}
+
+extension $TaskResultExtension on TaskResult {
+  TaskResult copyWith({
+    String? id,
+    double? progress,
+    String? result,
+    String? error,
+    DateTime? start,
+    DateTime? stop,
+    enums.JobStatus? status,
+    String? description,
+  }) {
+    return TaskResult(
+      id: id ?? this.id,
+      progress: progress ?? this.progress,
+      result: result ?? this.result,
+      error: error ?? this.error,
+      start: start ?? this.start,
+      stop: stop ?? this.stop,
+      status: status ?? this.status,
+      description: description ?? this.description,
+    );
+  }
+
+  TaskResult copyWithWrapped({
+    Wrapped<String?>? id,
+    Wrapped<double?>? progress,
+    Wrapped<String?>? result,
+    Wrapped<String?>? error,
+    Wrapped<DateTime>? start,
+    Wrapped<DateTime?>? stop,
+    Wrapped<enums.JobStatus?>? status,
+    Wrapped<String>? description,
+  }) {
+    return TaskResult(
+      id: (id != null ? id.value : this.id),
+      progress: (progress != null ? progress.value : this.progress),
+      result: (result != null ? result.value : this.result),
+      error: (error != null ? error.value : this.error),
+      start: (start != null ? start.value : this.start),
+      stop: (stop != null ? stop.value : this.stop),
+      status: (status != null ? status.value : this.status),
+      description: (description != null ? description.value : this.description),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class Unit {
   const Unit({
     required this.type,
@@ -8855,16 +8969,20 @@ class UserSettings {
   )
   final enums.InterfaceTheme? theme;
   @JsonKey(name: 'metrics', defaultValue: <OrderedItem>[])
+  @deprecated
   final List<OrderedItem>? metrics;
   @JsonKey(name: 'metricGroups', defaultValue: <OrderedItem>[])
+  @deprecated
   final List<OrderedItem>? metricGroups;
   @JsonKey(name: 'events', defaultValue: <OrderedItem>[])
+  @deprecated
   final List<OrderedItem>? events;
   @JsonKey(name: 'eventSettings')
   final EventSettings? eventSettings;
   @JsonKey(name: 'metricSettings')
   final MetricSettings? metricSettings;
   @JsonKey(name: 'groups')
+  @deprecated
   final MetricGroupSettings? groups;
   static const fromJsonFactory = _$UserSettingsFromJson;
 

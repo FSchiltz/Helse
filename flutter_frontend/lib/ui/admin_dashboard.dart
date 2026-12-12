@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:helse/helpers/date_helper.dart';
@@ -130,6 +131,12 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
               var job = _jobs[index];
               var task = job.result;
               var theme = Theme.of(context).textTheme;
+
+              final progress = task.tasks.values
+                  .cast<TaskResult>()
+                  .sortedBy((x) => x.progress ?? 0)
+                  .first
+                  .progress;
               return CommonCard(
                 child: Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
@@ -137,7 +144,7 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Text(
-                        '${task.description} at ${DateHelper.format(task.start, context: context)}',
+                        '${task.description} at ${DateHelper.format(task.enque, context: context)}',
                         style: theme.bodyLarge,
                       ),
                     ),
@@ -149,26 +156,22 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
                       ),
                     ),
 
-                    if (task.progress != null &&
-                        (task.progress ?? 0) < 100) ...[
+                    if (progress != null && progress < 100) ...[
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
-                          '${task.progress?.toStringAsFixed(2)}%',
+                          '${progress.toStringAsFixed(2)}%',
                           style: theme.bodyLarge,
                         ),
                       ),
-                      if (task.progress != null)
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: SizedBox(
-                            width: 200,
-                            height: 12,
-                            child: LinearProgressIndicator(
-                              value: (task.progress ?? 0) / 100,
-                            ),
-                          ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: SizedBox(
+                          width: 200,
+                          height: 12,
+                          child: LinearProgressIndicator(value: progress / 100),
                         ),
+                      ),
                     ],
                   ],
                 ),
