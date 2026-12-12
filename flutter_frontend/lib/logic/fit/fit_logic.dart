@@ -19,9 +19,7 @@ class HealthConnectLogic {
   Future<void> requestPermissions() async {
     var health = Health();
     await health.configure();
-    var existingTypes = FitConstants.types
-        .where((e) => health.isDataTypeAvailable(e))
-        .toList();
+    var existingTypes = FitConstants.types.where((e) => health.isDataTypeAvailable(e)).toList();
 
     try {
       await health.requestAuthorization(
@@ -83,11 +81,7 @@ class HealthConnectLogic {
     final now = DateTime.now();
     // each sync we have to get the last 5 days because the apps can add metrics in the pasts
     final start = run == null
-        ? now.add(
-            (history)
-                ? const Duration(days: -30 * 12 * 10)
-                : const Duration(days: -35),
-          )
+        ? now.add((history) ? const Duration(days: -30 * 12 * 10) : const Duration(days: -35))
         : now.add(Duration(days: -5));
 
     appLogger.d("Syncing from $start");
@@ -98,11 +92,7 @@ class HealthConnectLogic {
     final health = Health();
     await health.configure();
     final existingTypes = FitConstants.types
-        .where(
-          (e) =>
-              settings.records[e.name]?.sync == true &&
-              health.isDataTypeAvailable(e),
-        )
+        .where((e) => settings.records[e.name]?.sync == true && health.isDataTypeAvailable(e))
         .toList();
 
     final healthStream = health.getHealthDataPages(
@@ -116,15 +106,17 @@ class HealthConnectLogic {
     await for (final page in healthStream) {
       // convert to import data
       ImportData converted = FitHelper.convert(page.points);
+
+      if ((converted.events?.isEmpty ?? true) && (converted.metrics?.isEmpty ?? true)) {
+        continue;
+      }
+
       final description =
           "Sending ${converted.metrics?.length} metrics and ${converted.events?.length} events since $start";
       appLogger.d(description);
 
       // import to the server
-      final result = await Dependencies.services.import.importData(
-        converted,
-        jobId,
-      );
+      final result = await Dependencies.services.import.importData(converted, jobId);
       if (result != null) {
         jobId = result.jobId;
         Dependencies.logics.import.add(result.jobId, result.id, description);

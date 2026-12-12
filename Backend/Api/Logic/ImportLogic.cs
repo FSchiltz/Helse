@@ -156,7 +156,18 @@ internal static class ImportLogic
         };
 
         var results = await importer.Import(progress, token);
-        return $"Imported {results.Metrics.Imported} and skipped {results.Metrics.Skipped}. Imported {results.Events.Imported} and skipped {results.Events.Skipped}";
+        var report = "";
+        if (results.Metrics.Skipped != 0 || results.Metrics.Imported != 0)
+        {
+            report = $"Imported {results.Metrics.Imported} and skipped {results.Metrics.Skipped} metrics.";
+        }
+
+        if (results.Events.Skipped != 0 || results.Events.Imported != 0)
+        {
+            report += $" Imported {results.Events.Imported} and skipped {results.Events.Skipped} events.";
+        }
+
+        return report;
     }
 
     public static async Task<IResult> PostListAsync([FromBody] ImportData file, [FromQuery] long? patient, [FromQuery] Guid? jobId, IUserContext users, IMetricContext metricDb, IEventContext eventDb, IJobQueue queue, HttpContext context)
