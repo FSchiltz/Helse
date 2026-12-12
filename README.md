@@ -76,26 +76,68 @@ Represent a list of recurring events. Exemple: take a medicine every 2 day at 12
 
 ## Installation
 
-The easiest way to use the app is to use docker-compose
-exemple config:
+The easiest way to run Helse is with Docker Compose. SQLite is the default database and is suitable for a small, single-server installation.
 
-``` yaml
-volumes:
-  data:
+### Docker Compose with SQLite
 
+Save this as `compose.yaml`:
+
+```yaml
 services:
   helse:
     image: ghcr.io/fschiltz/helse:latest
     ports:
-      - 8080:8080
+      - "8080:8080"
     environment:
-      - Database__Postgres=Server=database;Port=5432;Database=helse;User Id=postgres;Password=somethinglong
-      - Jwt__Issuer=health.yoursite.com
-      - Jwt__Audience=health.yoursite.com
-      - Jwt__Key=asuperlongrandomkey
-    restart: always
+      Database__Sqlite: "Data Source=/data/helse.db;Foreign Keys=True"
+      Jwt__Issuer: "health.example.com"
+      Jwt__Audience: "health.example.com"
+      Jwt__Key: "replace-with-a-long-random-secret"
+    volumes:
+      - helse-data:/data
+    restart: unless-stopped
+
+volumes:
+  helse-data:
+```
+
+Start Helse and follow its logs:
+
+```bash
+docker compose up -d
+docker compose logs -f helse
+```
+
+Open `http://localhost:8080`. The named `helse-data` volume persists `helse.db` across container restarts and upgrades.
+
+Change `Jwt__Issuer`, `Jwt__Audience`, and `Jwt__Key` before the first start. Keep `Jwt__Key` secret and unchanged after users have created sessions, otherwise existing refresh tokens may become invalid.
+
+To use a host directory instead of a named volume, replace the volume configuration with a bind mount:
+
+```yaml
+    volumes:
+      - ./data:/data
+```
+
+### Docker Compose with PostgreSQL
+
+PostgreSQL can be used instead by configuring `Database__Postgres` and adding a PostgreSQL service:
+
+```yaml
+services:
+  helse:
+    image: ghcr.io/fschiltz/helse:latest
+    ports:
+      - "8080:8080"
+    environment:
+      Database__Postgres: "Server=database;Port=5432;Database=helse;User Id=postgres;Password=somethinglong"
+      Jwt__Issuer: "health.example.com"
+      Jwt__Audience: "health.example.com"
+      Jwt__Key: "replace-with-a-long-random-secret"
+    restart: unless-stopped
     depends_on:
-      - database
+      database:
+        condition: service_healthy
 
   database:
     image: postgres:15-alpine
@@ -103,28 +145,20 @@ services:
       POSTGRES_PASSWORD: somethinglong
       POSTGRES_USER: postgres
       POSTGRES_DB: helse
-    restart: always
     volumes:
-      - data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
     healthcheck:
-      test:
-        [
-          "CMD",
-          "pg_isready",
-          "-q",
-          "-d",
-          "helse",
-          "-U",
-          "postgres"
-        ]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d helse"]
       interval: 5s
       timeout: 5s
+      retries: 5
 
+volumes:
+  postgres-data:
 ```
 
-Start Helse with `docker compose up -d`, then open `http://localhost:8080`.
-
-The API uses SQLite by default (`Data Source=helse.db;Foreign Keys=True`). To use a custom SQLite database, set `Database__Sqlite` to its connection string. PostgreSQL can be selected with `Database__Postgres`; when both are configured, PostgreSQL takes precedence.
+PostgreSQL takes precedence when both `Database__Postgres` and `Database__Sqlite` are configured.
 
 ## Local debugging
 
