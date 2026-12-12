@@ -37,13 +37,15 @@ class TaskStatusDialog extends StatelessWidget {
 
     return Container(
       margin: const EdgeInsets.all(UIConstants.tablePad),
-      color: Theme.of(context).colorScheme.surfaceContainerHighest,
-      child: ExpansionTile(
-        tilePadding: const EdgeInsets.symmetric(horizontal: UIConstants.formPad),
-        childrenPadding: const EdgeInsets.fromLTRB(UIConstants.formPad, 0, UIConstants.formPad, UIConstants.formPad),
-        title: Text(job.title ?? job.state.name, style: Theme.of(context).textTheme.titleMedium),
-        subtitle: Text('at ${DateHelper.format(job.date, context: context)}'),
-        children: [for (final task in job.tasks) _taskCard(task, context)],
+      child: Material(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        child: ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: UIConstants.formPad),
+          childrenPadding: const EdgeInsets.fromLTRB(UIConstants.formPad, 0, UIConstants.formPad, UIConstants.formPad),
+          title: Text(job.title ?? job.state.name, style: Theme.of(context).textTheme.titleMedium),
+          subtitle: Text('at ${DateHelper.format(job.date, context: context)}'),
+          children: [for (final task in job.tasks) _taskCard(task, context)],
+        ),
       ),
     );
   }
