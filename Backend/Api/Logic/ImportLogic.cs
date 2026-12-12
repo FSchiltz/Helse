@@ -4,7 +4,6 @@ using Helse.Models.Imports;
 using Helse.Models.Persons;
 using LinqToDB;
 using Microsoft.AspNetCore.Mvc;
-using Helse.Api.Logic.Import;
 using Helse.Api.Jobs;
 using System.Net;
 
@@ -55,7 +54,9 @@ internal static class ImportLogic
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         var result = queue.GetResult(id);
         if (result.UserId != user.Id)
@@ -70,7 +71,9 @@ internal static class ImportLogic
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         var results = queue.GetJobs().Where(x => x.Result.UserId == user.Id);
 
@@ -81,7 +84,9 @@ internal static class ImportLogic
     {
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
+        {
             return admin;
+        }
 
         var results = queue.GetJobs();
 
@@ -92,7 +97,9 @@ internal static class ImportLogic
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         long person;
         if (patient is not null)
@@ -129,7 +136,9 @@ internal static class ImportLogic
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         long person;
         if (patient is not null)
@@ -144,8 +153,6 @@ internal static class ImportLogic
         {
             person = user.Id;
         }
-
-        Importer importer = new ListImporter(file, eventDb, metricDb, user.Id, person);
 
         // generate a task id
         var id = Guid.NewGuid();

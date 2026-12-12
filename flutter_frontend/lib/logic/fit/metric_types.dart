@@ -20,5 +20,5 @@ enum MetricTypes {
 
   final int? value;
 
-  const MetricTypes(this.value);
+  MetricTypes(this.value);
 }

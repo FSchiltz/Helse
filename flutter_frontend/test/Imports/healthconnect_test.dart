@@ -8,9 +8,9 @@ import 'package:helse/services/account.dart';
 import 'package:helse/services/import_service.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockImportService extends Mock implements ImportService {}
+class MockImportService extends Mock implements ImportService;
 
-class MockSettingsLogic extends Mock implements SettingsLogic {}
+class MockSettingsLogic extends Mock implements SettingsLogic;
 
 void main() {
   late HealthConnectLogic fitLogic;
