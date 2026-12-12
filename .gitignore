@@ -399,3 +399,4 @@ FodyWeavers.xsd
 
 appsettings.*.json
 *.csproj.lscache
+*.salive

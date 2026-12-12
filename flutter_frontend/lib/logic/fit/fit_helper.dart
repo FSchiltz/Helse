@@ -10,6 +10,11 @@ class FitHelper {
     return !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
   }
 
+  static String? taskNameForTypes(Iterable<HealthDataType> types) {
+    final names = types.map((type) => type.name.split('_').toCamel()).toSet().toList()..sort();
+    return names.isEmpty ? null : names.join(', ');
+  }
+
   static ImportData convert(List<HealthDataPoint> healthData) {
     List<CreateMetric> metrics = [];
     List<CreateEvent> events = [];
@@ -218,10 +223,7 @@ class FitHelper {
         var event = CreateEvent(
           start: point.dateFrom.toUtc(),
           stop: point.dateTo.toUtc(),
-          description:
-              description ??
-              _convertValue(point.value) ??
-              point.typeString.split('_').toCamel(),
+          description: description ?? _convertValue(point.value) ?? point.typeString.split('_').toCamel(),
           source: ImportTypes.googlehealthconnect,
           sourceId: '${point.uuid}_${point.type.name}_${point.dateFrom}',
           tag: point.recordingMethod.name,

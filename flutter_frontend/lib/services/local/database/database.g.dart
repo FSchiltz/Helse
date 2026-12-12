@@ -17,9 +17,7 @@ class $GroupTable extends Group with TableInfo<$GroupTable, GroupData> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -29,14 +27,10 @@ class $GroupTable extends Group with TableInfo<$GroupTable, GroupData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -45,9 +39,7 @@ class $GroupTable extends Group with TableInfo<$GroupTable, GroupData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -56,9 +48,7 @@ class $GroupTable extends Group with TableInfo<$GroupTable, GroupData> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -76,9 +66,7 @@ class $GroupTable extends Group with TableInfo<$GroupTable, GroupData> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _descriptionMeta = const VerificationMeta(
-    'description',
-  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta('description');
   @override
   late final GeneratedColumn<String> description = GeneratedColumn<String>(
     'description',
@@ -87,9 +75,7 @@ class $GroupTable extends Group with TableInfo<$GroupTable, GroupData> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _showOnDashboardMeta = const VerificationMeta(
-    'showOnDashboard',
-  );
+  static const VerificationMeta _showOnDashboardMeta = const VerificationMeta('showOnDashboard');
   @override
   late final GeneratedColumn<bool> showOnDashboard = GeneratedColumn<bool>(
     'show_on_dashboard',
@@ -97,13 +83,9 @@ class $GroupTable extends Group with TableInfo<$GroupTable, GroupData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("show_on_dashboard" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("show_on_dashboard" IN (0, 1))'),
   );
-  static const VerificationMeta _showTitleMeta = const VerificationMeta(
-    'showTitle',
-  );
+  static const VerificationMeta _showTitleMeta = const VerificationMeta('showTitle');
   @override
   late final GeneratedColumn<bool> showTitle = GeneratedColumn<bool>(
     'show_title',
@@ -111,9 +93,7 @@ class $GroupTable extends Group with TableInfo<$GroupTable, GroupData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("show_title" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("show_title" IN (0, 1))'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -133,76 +113,46 @@ class $GroupTable extends Group with TableInfo<$GroupTable, GroupData> {
   String get actualTableName => $name;
   static const String $name = 'group';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<GroupData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<GroupData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('description')) {
-      context.handle(
-        _descriptionMeta,
-        description.isAcceptableOrUnknown(
-          data['description']!,
-          _descriptionMeta,
-        ),
-      );
+      context.handle(_descriptionMeta, description.isAcceptableOrUnknown(data['description']!, _descriptionMeta));
     } else if (isInserting) {
       context.missing(_descriptionMeta);
     }
     if (data.containsKey('show_on_dashboard')) {
       context.handle(
         _showOnDashboardMeta,
-        showOnDashboard.isAcceptableOrUnknown(
-          data['show_on_dashboard']!,
-          _showOnDashboardMeta,
-        ),
+        showOnDashboard.isAcceptableOrUnknown(data['show_on_dashboard']!, _showOnDashboardMeta),
       );
     } else if (isInserting) {
       context.missing(_showOnDashboardMeta);
     }
     if (data.containsKey('show_title')) {
-      context.handle(
-        _showTitleMeta,
-        showTitle.isAcceptableOrUnknown(data['show_title']!, _showTitleMeta),
-      );
+      context.handle(_showTitleMeta, showTitle.isAcceptableOrUnknown(data['show_title']!, _showTitleMeta));
     } else if (isInserting) {
       context.missing(_showTitleMeta);
     }
@@ -215,42 +165,18 @@ class $GroupTable extends Group with TableInfo<$GroupTable, GroupData> {
   GroupData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return GroupData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
-      description: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}description'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      description: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}description'])!,
       showOnDashboard: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}show_on_dashboard'],
       )!,
-      showTitle: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}show_title'],
-      )!,
+      showTitle: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}show_title'])!,
     );
   }
 
@@ -304,12 +230,8 @@ class GroupData extends DataClass implements Insertable<GroupData> {
     return GroupCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
       name: Value(name),
       description: Value(description),
@@ -318,10 +240,7 @@ class GroupData extends DataClass implements Insertable<GroupData> {
     );
   }
 
-  factory GroupData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory GroupData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return GroupData(
       id: serializer.fromJson<int>(json['id']),
@@ -380,12 +299,8 @@ class GroupData extends DataClass implements Insertable<GroupData> {
       serverId: data.serverId.present ? data.serverId.value : this.serverId,
       created: data.created.present ? data.created.value : this.created,
       name: data.name.present ? data.name.value : this.name,
-      description: data.description.present
-          ? data.description.value
-          : this.description,
-      showOnDashboard: data.showOnDashboard.present
-          ? data.showOnDashboard.value
-          : this.showOnDashboard,
+      description: data.description.present ? data.description.value : this.description,
+      showOnDashboard: data.showOnDashboard.present ? data.showOnDashboard.value : this.showOnDashboard,
       showTitle: data.showTitle.present ? data.showTitle.value : this.showTitle,
     );
   }
@@ -407,17 +322,8 @@ class GroupData extends DataClass implements Insertable<GroupData> {
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    synced,
-    syncTime,
-    serverId,
-    created,
-    name,
-    description,
-    showOnDashboard,
-    showTitle,
-  );
+  int get hashCode =>
+      Object.hash(id, synced, syncTime, serverId, created, name, description, showOnDashboard, showTitle);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -581,9 +487,7 @@ class $UnitTable extends Unit with TableInfo<$UnitTable, UnitData> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -593,14 +497,10 @@ class $UnitTable extends Unit with TableInfo<$UnitTable, UnitData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -609,9 +509,7 @@ class $UnitTable extends Unit with TableInfo<$UnitTable, UnitData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -620,9 +518,7 @@ class $UnitTable extends Unit with TableInfo<$UnitTable, UnitData> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -640,9 +536,7 @@ class $UnitTable extends Unit with TableInfo<$UnitTable, UnitData> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _descriptionMeta = const VerificationMeta(
-    'description',
-  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta('description');
   @override
   late final GeneratedColumn<String> description = GeneratedColumn<String>(
     'description',
@@ -660,9 +554,7 @@ class $UnitTable extends Unit with TableInfo<$UnitTable, UnitData> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _conversionFactorMeta = const VerificationMeta(
-    'conversionFactor',
-  );
+  static const VerificationMeta _conversionFactorMeta = const VerificationMeta('conversionFactor');
   @override
   late final GeneratedColumn<double> conversionFactor = GeneratedColumn<double>(
     'conversion_factor',
@@ -671,9 +563,7 @@ class $UnitTable extends Unit with TableInfo<$UnitTable, UnitData> {
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _baseUnitMeta = const VerificationMeta(
-    'baseUnit',
-  );
+  static const VerificationMeta _baseUnitMeta = const VerificationMeta('baseUnit');
   @override
   late final GeneratedColumn<int> baseUnit = GeneratedColumn<int>(
     'base_unit',
@@ -681,9 +571,7 @@ class $UnitTable extends Unit with TableInfo<$UnitTable, UnitData> {
     true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES unit (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES unit (id)'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -704,82 +592,49 @@ class $UnitTable extends Unit with TableInfo<$UnitTable, UnitData> {
   String get actualTableName => $name;
   static const String $name = 'unit';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<UnitData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<UnitData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
     if (data.containsKey('code')) {
-      context.handle(
-        _codeMeta,
-        code.isAcceptableOrUnknown(data['code']!, _codeMeta),
-      );
+      context.handle(_codeMeta, code.isAcceptableOrUnknown(data['code']!, _codeMeta));
     } else if (isInserting) {
       context.missing(_codeMeta);
     }
     if (data.containsKey('description')) {
-      context.handle(
-        _descriptionMeta,
-        description.isAcceptableOrUnknown(
-          data['description']!,
-          _descriptionMeta,
-        ),
-      );
+      context.handle(_descriptionMeta, description.isAcceptableOrUnknown(data['description']!, _descriptionMeta));
     } else if (isInserting) {
       context.missing(_descriptionMeta);
     }
     if (data.containsKey('type')) {
-      context.handle(
-        _typeMeta,
-        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
-      );
+      context.handle(_typeMeta, type.isAcceptableOrUnknown(data['type']!, _typeMeta));
     } else if (isInserting) {
       context.missing(_typeMeta);
     }
     if (data.containsKey('conversion_factor')) {
       context.handle(
         _conversionFactorMeta,
-        conversionFactor.isAcceptableOrUnknown(
-          data['conversion_factor']!,
-          _conversionFactorMeta,
-        ),
+        conversionFactor.isAcceptableOrUnknown(data['conversion_factor']!, _conversionFactorMeta),
       );
     }
     if (data.containsKey('base_unit')) {
-      context.handle(
-        _baseUnitMeta,
-        baseUnit.isAcceptableOrUnknown(data['base_unit']!, _baseUnitMeta),
-      );
+      context.handle(_baseUnitMeta, baseUnit.isAcceptableOrUnknown(data['base_unit']!, _baseUnitMeta));
     }
     return context;
   }
@@ -790,46 +645,19 @@ class $UnitTable extends Unit with TableInfo<$UnitTable, UnitData> {
   UnitData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return UnitData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
-      code: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}code'],
-      )!,
-      description: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}description'],
-      )!,
-      type: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}type'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
+      code: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}code'])!,
+      description: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}description'])!,
+      type: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}type'])!,
       conversionFactor: attachedDatabase.typeMapping.read(
         DriftSqlType.double,
         data['${effectivePrefix}conversion_factor'],
       ),
-      baseUnit: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}base_unit'],
-      ),
+      baseUnit: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}base_unit']),
     );
   }
 
@@ -890,29 +718,18 @@ class UnitData extends DataClass implements Insertable<UnitData> {
     return UnitCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
       code: Value(code),
       description: Value(description),
       type: Value(type),
-      conversionFactor: conversionFactor == null && nullToAbsent
-          ? const Value.absent()
-          : Value(conversionFactor),
-      baseUnit: baseUnit == null && nullToAbsent
-          ? const Value.absent()
-          : Value(baseUnit),
+      conversionFactor: conversionFactor == null && nullToAbsent ? const Value.absent() : Value(conversionFactor),
+      baseUnit: baseUnit == null && nullToAbsent ? const Value.absent() : Value(baseUnit),
     );
   }
 
-  factory UnitData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory UnitData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return UnitData(
       id: serializer.fromJson<int>(json['id']),
@@ -964,9 +781,7 @@ class UnitData extends DataClass implements Insertable<UnitData> {
     code: code ?? this.code,
     description: description ?? this.description,
     type: type ?? this.type,
-    conversionFactor: conversionFactor.present
-        ? conversionFactor.value
-        : this.conversionFactor,
+    conversionFactor: conversionFactor.present ? conversionFactor.value : this.conversionFactor,
     baseUnit: baseUnit.present ? baseUnit.value : this.baseUnit,
   );
   UnitData copyWithCompanion(UnitCompanion data) {
@@ -977,13 +792,9 @@ class UnitData extends DataClass implements Insertable<UnitData> {
       serverId: data.serverId.present ? data.serverId.value : this.serverId,
       created: data.created.present ? data.created.value : this.created,
       code: data.code.present ? data.code.value : this.code,
-      description: data.description.present
-          ? data.description.value
-          : this.description,
+      description: data.description.present ? data.description.value : this.description,
       type: data.type.present ? data.type.value : this.type,
-      conversionFactor: data.conversionFactor.present
-          ? data.conversionFactor.value
-          : this.conversionFactor,
+      conversionFactor: data.conversionFactor.present ? data.conversionFactor.value : this.conversionFactor,
       baseUnit: data.baseUnit.present ? data.baseUnit.value : this.baseUnit,
     );
   }
@@ -1006,18 +817,8 @@ class UnitData extends DataClass implements Insertable<UnitData> {
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    synced,
-    syncTime,
-    serverId,
-    created,
-    code,
-    description,
-    type,
-    conversionFactor,
-    baseUnit,
-  );
+  int get hashCode =>
+      Object.hash(id, synced, syncTime, serverId, created, code, description, type, conversionFactor, baseUnit);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1178,8 +979,7 @@ class UnitCompanion extends UpdateCompanion<UnitData> {
   }
 }
 
-class $MetricTypeTable extends MetricType
-    with TableInfo<$MetricTypeTable, MetricTypeData> {
+class $MetricTypeTable extends MetricType with TableInfo<$MetricTypeTable, MetricTypeData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1193,9 +993,7 @@ class $MetricTypeTable extends MetricType
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -1205,14 +1003,10 @@ class $MetricTypeTable extends MetricType
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -1221,9 +1015,7 @@ class $MetricTypeTable extends MetricType
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -1232,9 +1024,7 @@ class $MetricTypeTable extends MetricType
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -1252,9 +1042,7 @@ class $MetricTypeTable extends MetricType
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _descriptionMeta = const VerificationMeta(
-    'description',
-  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta('description');
   @override
   late final GeneratedColumn<String> description = GeneratedColumn<String>(
     'description',
@@ -1263,9 +1051,7 @@ class $MetricTypeTable extends MetricType
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _groupIdMeta = const VerificationMeta(
-    'groupId',
-  );
+  static const VerificationMeta _groupIdMeta = const VerificationMeta('groupId');
   @override
   late final GeneratedColumn<int> groupId = GeneratedColumn<int>(
     'group_id',
@@ -1273,13 +1059,9 @@ class $MetricTypeTable extends MetricType
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES "group" (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES "group" (id)'),
   );
-  static const VerificationMeta _timeDifferenceMeta = const VerificationMeta(
-    'timeDifference',
-  );
+  static const VerificationMeta _timeDifferenceMeta = const VerificationMeta('timeDifference');
   @override
   late final GeneratedColumn<String> timeDifference = GeneratedColumn<String>(
     'time_difference',
@@ -1288,9 +1070,7 @@ class $MetricTypeTable extends MetricType
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _visibleMeta = const VerificationMeta(
-    'visible',
-  );
+  static const VerificationMeta _visibleMeta = const VerificationMeta('visible');
   @override
   late final GeneratedColumn<bool> visible = GeneratedColumn<bool>(
     'visible',
@@ -1298,13 +1078,9 @@ class $MetricTypeTable extends MetricType
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("visible" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("visible" IN (0, 1))'),
   );
-  static const VerificationMeta _valueCountMeta = const VerificationMeta(
-    'valueCount',
-  );
+  static const VerificationMeta _valueCountMeta = const VerificationMeta('valueCount');
   @override
   late final GeneratedColumn<int> valueCount = GeneratedColumn<int>(
     'value_count',
@@ -1313,9 +1089,7 @@ class $MetricTypeTable extends MetricType
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _showOnDashboardMeta = const VerificationMeta(
-    'showOnDashboard',
-  );
+  static const VerificationMeta _showOnDashboardMeta = const VerificationMeta('showOnDashboard');
   @override
   late final GeneratedColumn<bool> showOnDashboard = GeneratedColumn<bool>(
     'show_on_dashboard',
@@ -1323,13 +1097,9 @@ class $MetricTypeTable extends MetricType
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("show_on_dashboard" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("show_on_dashboard" IN (0, 1))'),
   );
-  static const VerificationMeta _userEditableMeta = const VerificationMeta(
-    'userEditable',
-  );
+  static const VerificationMeta _userEditableMeta = const VerificationMeta('userEditable');
   @override
   late final GeneratedColumn<bool> userEditable = GeneratedColumn<bool>(
     'user_editable',
@@ -1337,13 +1107,9 @@ class $MetricTypeTable extends MetricType
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("user_editable" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("user_editable" IN (0, 1))'),
   );
-  static const VerificationMeta _summaryTypeMeta = const VerificationMeta(
-    'summaryType',
-  );
+  static const VerificationMeta _summaryTypeMeta = const VerificationMeta('summaryType');
   @override
   late final GeneratedColumn<String> summaryType = GeneratedColumn<String>(
     'summary_type',
@@ -1369,9 +1135,7 @@ class $MetricTypeTable extends MetricType
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES unit (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES unit (id)'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -1398,135 +1162,78 @@ class $MetricTypeTable extends MetricType
   String get actualTableName => $name;
   static const String $name = 'metric_type';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<MetricTypeData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<MetricTypeData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('description')) {
-      context.handle(
-        _descriptionMeta,
-        description.isAcceptableOrUnknown(
-          data['description']!,
-          _descriptionMeta,
-        ),
-      );
+      context.handle(_descriptionMeta, description.isAcceptableOrUnknown(data['description']!, _descriptionMeta));
     }
     if (data.containsKey('group_id')) {
-      context.handle(
-        _groupIdMeta,
-        groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta),
-      );
+      context.handle(_groupIdMeta, groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta));
     } else if (isInserting) {
       context.missing(_groupIdMeta);
     }
     if (data.containsKey('time_difference')) {
       context.handle(
         _timeDifferenceMeta,
-        timeDifference.isAcceptableOrUnknown(
-          data['time_difference']!,
-          _timeDifferenceMeta,
-        ),
+        timeDifference.isAcceptableOrUnknown(data['time_difference']!, _timeDifferenceMeta),
       );
     }
     if (data.containsKey('visible')) {
-      context.handle(
-        _visibleMeta,
-        visible.isAcceptableOrUnknown(data['visible']!, _visibleMeta),
-      );
+      context.handle(_visibleMeta, visible.isAcceptableOrUnknown(data['visible']!, _visibleMeta));
     } else if (isInserting) {
       context.missing(_visibleMeta);
     }
     if (data.containsKey('value_count')) {
-      context.handle(
-        _valueCountMeta,
-        valueCount.isAcceptableOrUnknown(data['value_count']!, _valueCountMeta),
-      );
+      context.handle(_valueCountMeta, valueCount.isAcceptableOrUnknown(data['value_count']!, _valueCountMeta));
     }
     if (data.containsKey('show_on_dashboard')) {
       context.handle(
         _showOnDashboardMeta,
-        showOnDashboard.isAcceptableOrUnknown(
-          data['show_on_dashboard']!,
-          _showOnDashboardMeta,
-        ),
+        showOnDashboard.isAcceptableOrUnknown(data['show_on_dashboard']!, _showOnDashboardMeta),
       );
     } else if (isInserting) {
       context.missing(_showOnDashboardMeta);
     }
     if (data.containsKey('user_editable')) {
-      context.handle(
-        _userEditableMeta,
-        userEditable.isAcceptableOrUnknown(
-          data['user_editable']!,
-          _userEditableMeta,
-        ),
-      );
+      context.handle(_userEditableMeta, userEditable.isAcceptableOrUnknown(data['user_editable']!, _userEditableMeta));
     } else if (isInserting) {
       context.missing(_userEditableMeta);
     }
     if (data.containsKey('summary_type')) {
-      context.handle(
-        _summaryTypeMeta,
-        summaryType.isAcceptableOrUnknown(
-          data['summary_type']!,
-          _summaryTypeMeta,
-        ),
-      );
+      context.handle(_summaryTypeMeta, summaryType.isAcceptableOrUnknown(data['summary_type']!, _summaryTypeMeta));
     } else if (isInserting) {
       context.missing(_summaryTypeMeta);
     }
     if (data.containsKey('type')) {
-      context.handle(
-        _typeMeta,
-        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
-      );
+      context.handle(_typeMeta, type.isAcceptableOrUnknown(data['type']!, _typeMeta));
     } else if (isInserting) {
       context.missing(_typeMeta);
     }
     if (data.containsKey('unit')) {
-      context.handle(
-        _unitMeta,
-        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
-      );
+      context.handle(_unitMeta, unit.isAcceptableOrUnknown(data['unit']!, _unitMeta));
     } else if (isInserting) {
       context.missing(_unitMeta);
     }
@@ -1539,70 +1246,25 @@ class $MetricTypeTable extends MetricType
   MetricTypeData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return MetricTypeData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
-      description: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}description'],
-      ),
-      groupId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}group_id'],
-      )!,
-      timeDifference: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}time_difference'],
-      ),
-      visible: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}visible'],
-      )!,
-      valueCount: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}value_count'],
-      ),
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      description: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}description']),
+      groupId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}group_id'])!,
+      timeDifference: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}time_difference']),
+      visible: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}visible'])!,
+      valueCount: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}value_count']),
       showOnDashboard: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}show_on_dashboard'],
       )!,
-      userEditable: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}user_editable'],
-      )!,
-      summaryType: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}summary_type'],
-      )!,
-      type: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}type'],
-      )!,
-      unit: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}unit'],
-      )!,
+      userEditable: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}user_editable'])!,
+      summaryType: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}summary_type'])!,
+      type: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}type'])!,
+      unit: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}unit'])!,
     );
   }
 
@@ -1683,25 +1345,15 @@ class MetricTypeData extends DataClass implements Insertable<MetricTypeData> {
     return MetricTypeCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
       name: Value(name),
-      description: description == null && nullToAbsent
-          ? const Value.absent()
-          : Value(description),
+      description: description == null && nullToAbsent ? const Value.absent() : Value(description),
       groupId: Value(groupId),
-      timeDifference: timeDifference == null && nullToAbsent
-          ? const Value.absent()
-          : Value(timeDifference),
+      timeDifference: timeDifference == null && nullToAbsent ? const Value.absent() : Value(timeDifference),
       visible: Value(visible),
-      valueCount: valueCount == null && nullToAbsent
-          ? const Value.absent()
-          : Value(valueCount),
+      valueCount: valueCount == null && nullToAbsent ? const Value.absent() : Value(valueCount),
       showOnDashboard: Value(showOnDashboard),
       userEditable: Value(userEditable),
       summaryType: Value(summaryType),
@@ -1710,10 +1362,7 @@ class MetricTypeData extends DataClass implements Insertable<MetricTypeData> {
     );
   }
 
-  factory MetricTypeData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory MetricTypeData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return MetricTypeData(
       id: serializer.fromJson<int>(json['id']),
@@ -1783,9 +1432,7 @@ class MetricTypeData extends DataClass implements Insertable<MetricTypeData> {
     name: name ?? this.name,
     description: description.present ? description.value : this.description,
     groupId: groupId ?? this.groupId,
-    timeDifference: timeDifference.present
-        ? timeDifference.value
-        : this.timeDifference,
+    timeDifference: timeDifference.present ? timeDifference.value : this.timeDifference,
     visible: visible ?? this.visible,
     valueCount: valueCount.present ? valueCount.value : this.valueCount,
     showOnDashboard: showOnDashboard ?? this.showOnDashboard,
@@ -1802,26 +1449,14 @@ class MetricTypeData extends DataClass implements Insertable<MetricTypeData> {
       serverId: data.serverId.present ? data.serverId.value : this.serverId,
       created: data.created.present ? data.created.value : this.created,
       name: data.name.present ? data.name.value : this.name,
-      description: data.description.present
-          ? data.description.value
-          : this.description,
+      description: data.description.present ? data.description.value : this.description,
       groupId: data.groupId.present ? data.groupId.value : this.groupId,
-      timeDifference: data.timeDifference.present
-          ? data.timeDifference.value
-          : this.timeDifference,
+      timeDifference: data.timeDifference.present ? data.timeDifference.value : this.timeDifference,
       visible: data.visible.present ? data.visible.value : this.visible,
-      valueCount: data.valueCount.present
-          ? data.valueCount.value
-          : this.valueCount,
-      showOnDashboard: data.showOnDashboard.present
-          ? data.showOnDashboard.value
-          : this.showOnDashboard,
-      userEditable: data.userEditable.present
-          ? data.userEditable.value
-          : this.userEditable,
-      summaryType: data.summaryType.present
-          ? data.summaryType.value
-          : this.summaryType,
+      valueCount: data.valueCount.present ? data.valueCount.value : this.valueCount,
+      showOnDashboard: data.showOnDashboard.present ? data.showOnDashboard.value : this.showOnDashboard,
+      userEditable: data.userEditable.present ? data.userEditable.value : this.userEditable,
+      summaryType: data.summaryType.present ? data.summaryType.value : this.summaryType,
       type: data.type.present ? data.type.value : this.type,
       unit: data.unit.present ? data.unit.value : this.unit,
     );
@@ -2120,9 +1755,7 @@ class $PersonTable extends Person with TableInfo<$PersonTable, PersonData> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -2132,14 +1765,10 @@ class $PersonTable extends Person with TableInfo<$PersonTable, PersonData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -2148,9 +1777,7 @@ class $PersonTable extends Person with TableInfo<$PersonTable, PersonData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -2159,9 +1786,7 @@ class $PersonTable extends Person with TableInfo<$PersonTable, PersonData> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -2170,9 +1795,7 @@ class $PersonTable extends Person with TableInfo<$PersonTable, PersonData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _identifierMeta = const VerificationMeta(
-    'identifier',
-  );
+  static const VerificationMeta _identifierMeta = const VerificationMeta('identifier');
   @override
   late final GeneratedColumn<String> identifier = GeneratedColumn<String>(
     'identifier',
@@ -2200,9 +1823,7 @@ class $PersonTable extends Person with TableInfo<$PersonTable, PersonData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _surnameMeta = const VerificationMeta(
-    'surname',
-  );
+  static const VerificationMeta _surnameMeta = const VerificationMeta('surname');
   @override
   late final GeneratedColumn<String> surname = GeneratedColumn<String>(
     'surname',
@@ -2220,9 +1841,7 @@ class $PersonTable extends Person with TableInfo<$PersonTable, PersonData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _profilePictureMeta = const VerificationMeta(
-    'profilePicture',
-  );
+  static const VerificationMeta _profilePictureMeta = const VerificationMeta('profilePicture');
   @override
   late final GeneratedColumn<String> profilePicture = GeneratedColumn<String>(
     'profile_picture',
@@ -2271,93 +1890,54 @@ class $PersonTable extends Person with TableInfo<$PersonTable, PersonData> {
   String get actualTableName => $name;
   static const String $name = 'person';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<PersonData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<PersonData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
     if (data.containsKey('identifier')) {
-      context.handle(
-        _identifierMeta,
-        identifier.isAcceptableOrUnknown(data['identifier']!, _identifierMeta),
-      );
+      context.handle(_identifierMeta, identifier.isAcceptableOrUnknown(data['identifier']!, _identifierMeta));
     } else if (isInserting) {
       context.missing(_identifierMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     }
     if (data.containsKey('types')) {
-      context.handle(
-        _typesMeta,
-        types.isAcceptableOrUnknown(data['types']!, _typesMeta),
-      );
+      context.handle(_typesMeta, types.isAcceptableOrUnknown(data['types']!, _typesMeta));
     }
     if (data.containsKey('surname')) {
-      context.handle(
-        _surnameMeta,
-        surname.isAcceptableOrUnknown(data['surname']!, _surnameMeta),
-      );
+      context.handle(_surnameMeta, surname.isAcceptableOrUnknown(data['surname']!, _surnameMeta));
     }
     if (data.containsKey('birth')) {
-      context.handle(
-        _birthMeta,
-        birth.isAcceptableOrUnknown(data['birth']!, _birthMeta),
-      );
+      context.handle(_birthMeta, birth.isAcceptableOrUnknown(data['birth']!, _birthMeta));
     }
     if (data.containsKey('profile_picture')) {
       context.handle(
         _profilePictureMeta,
-        profilePicture.isAcceptableOrUnknown(
-          data['profile_picture']!,
-          _profilePictureMeta,
-        ),
+        profilePicture.isAcceptableOrUnknown(data['profile_picture']!, _profilePictureMeta),
       );
     }
     if (data.containsKey('email')) {
-      context.handle(
-        _emailMeta,
-        email.isAcceptableOrUnknown(data['email']!, _emailMeta),
-      );
+      context.handle(_emailMeta, email.isAcceptableOrUnknown(data['email']!, _emailMeta));
     }
     if (data.containsKey('phone')) {
-      context.handle(
-        _phoneMeta,
-        phone.isAcceptableOrUnknown(data['phone']!, _phoneMeta),
-      );
+      context.handle(_phoneMeta, phone.isAcceptableOrUnknown(data['phone']!, _phoneMeta));
     }
     return context;
   }
@@ -2368,58 +1948,19 @@ class $PersonTable extends Person with TableInfo<$PersonTable, PersonData> {
   PersonData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PersonData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
-      identifier: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}identifier'],
-      )!,
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      ),
-      types: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}types'],
-      ),
-      surname: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}surname'],
-      ),
-      birth: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}birth'],
-      ),
-      profilePicture: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}profile_picture'],
-      ),
-      email: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}email'],
-      ),
-      phone: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}phone'],
-      ),
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
+      identifier: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}identifier'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name']),
+      types: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}types']),
+      surname: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}surname']),
+      birth: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}birth']),
+      profilePicture: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}profile_picture']),
+      email: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}email']),
+      phone: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}phone']),
     );
   }
 
@@ -2499,40 +2040,21 @@ class PersonData extends DataClass implements Insertable<PersonData> {
     return PersonCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
       identifier: Value(identifier),
       name: name == null && nullToAbsent ? const Value.absent() : Value(name),
-      types: types == null && nullToAbsent
-          ? const Value.absent()
-          : Value(types),
-      surname: surname == null && nullToAbsent
-          ? const Value.absent()
-          : Value(surname),
-      birth: birth == null && nullToAbsent
-          ? const Value.absent()
-          : Value(birth),
-      profilePicture: profilePicture == null && nullToAbsent
-          ? const Value.absent()
-          : Value(profilePicture),
-      email: email == null && nullToAbsent
-          ? const Value.absent()
-          : Value(email),
-      phone: phone == null && nullToAbsent
-          ? const Value.absent()
-          : Value(phone),
+      types: types == null && nullToAbsent ? const Value.absent() : Value(types),
+      surname: surname == null && nullToAbsent ? const Value.absent() : Value(surname),
+      birth: birth == null && nullToAbsent ? const Value.absent() : Value(birth),
+      profilePicture: profilePicture == null && nullToAbsent ? const Value.absent() : Value(profilePicture),
+      email: email == null && nullToAbsent ? const Value.absent() : Value(email),
+      phone: phone == null && nullToAbsent ? const Value.absent() : Value(phone),
     );
   }
 
-  factory PersonData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory PersonData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PersonData(
       id: serializer.fromJson<int>(json['id']),
@@ -2595,9 +2117,7 @@ class PersonData extends DataClass implements Insertable<PersonData> {
     types: types.present ? types.value : this.types,
     surname: surname.present ? surname.value : this.surname,
     birth: birth.present ? birth.value : this.birth,
-    profilePicture: profilePicture.present
-        ? profilePicture.value
-        : this.profilePicture,
+    profilePicture: profilePicture.present ? profilePicture.value : this.profilePicture,
     email: email.present ? email.value : this.email,
     phone: phone.present ? phone.value : this.phone,
   );
@@ -2608,16 +2128,12 @@ class PersonData extends DataClass implements Insertable<PersonData> {
       syncTime: data.syncTime.present ? data.syncTime.value : this.syncTime,
       serverId: data.serverId.present ? data.serverId.value : this.serverId,
       created: data.created.present ? data.created.value : this.created,
-      identifier: data.identifier.present
-          ? data.identifier.value
-          : this.identifier,
+      identifier: data.identifier.present ? data.identifier.value : this.identifier,
       name: data.name.present ? data.name.value : this.name,
       types: data.types.present ? data.types.value : this.types,
       surname: data.surname.present ? data.surname.value : this.surname,
       birth: data.birth.present ? data.birth.value : this.birth,
-      profilePicture: data.profilePicture.present
-          ? data.profilePicture.value
-          : this.profilePicture,
+      profilePicture: data.profilePicture.present ? data.profilePicture.value : this.profilePicture,
       email: data.email.present ? data.email.value : this.email,
       phone: data.phone.present ? data.phone.value : this.phone,
     );
@@ -2867,9 +2383,7 @@ class $MetricTable extends Metric with TableInfo<$MetricTable, MetricData> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -2879,14 +2393,10 @@ class $MetricTable extends Metric with TableInfo<$MetricTable, MetricData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -2895,9 +2405,7 @@ class $MetricTable extends Metric with TableInfo<$MetricTable, MetricData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -2906,9 +2414,7 @@ class $MetricTable extends Metric with TableInfo<$MetricTable, MetricData> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -2935,9 +2441,7 @@ class $MetricTable extends Metric with TableInfo<$MetricTable, MetricData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
-    'sourceId',
-  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta('sourceId');
   @override
   late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
     'source_id',
@@ -2972,9 +2476,7 @@ class $MetricTable extends Metric with TableInfo<$MetricTable, MetricData> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES metric_type (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES metric_type (id)'),
   );
   static const VerificationMeta _unitMeta = const VerificationMeta('unit');
   @override
@@ -2984,9 +2486,7 @@ class $MetricTable extends Metric with TableInfo<$MetricTable, MetricData> {
     true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES unit (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES unit (id)'),
   );
   static const VerificationMeta _personMeta = const VerificationMeta('person');
   @override
@@ -2996,9 +2496,7 @@ class $MetricTable extends Metric with TableInfo<$MetricTable, MetricData> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES person (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES person (id)'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -3022,98 +2520,59 @@ class $MetricTable extends Metric with TableInfo<$MetricTable, MetricData> {
   String get actualTableName => $name;
   static const String $name = 'metric';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<MetricData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<MetricData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
     if (data.containsKey('value')) {
-      context.handle(
-        _valueMeta,
-        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
-      );
+      context.handle(_valueMeta, value.isAcceptableOrUnknown(data['value']!, _valueMeta));
     } else if (isInserting) {
       context.missing(_valueMeta);
     }
     if (data.containsKey('date')) {
-      context.handle(
-        _dateMeta,
-        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
-      );
+      context.handle(_dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
     } else if (isInserting) {
       context.missing(_dateMeta);
     }
     if (data.containsKey('source_id')) {
-      context.handle(
-        _sourceIdMeta,
-        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
-      );
+      context.handle(_sourceIdMeta, sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta));
     } else if (isInserting) {
       context.missing(_sourceIdMeta);
     }
     if (data.containsKey('source')) {
-      context.handle(
-        _sourceMeta,
-        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
-      );
+      context.handle(_sourceMeta, source.isAcceptableOrUnknown(data['source']!, _sourceMeta));
     } else if (isInserting) {
       context.missing(_sourceMeta);
     }
     if (data.containsKey('tag')) {
-      context.handle(
-        _tagMeta,
-        tag.isAcceptableOrUnknown(data['tag']!, _tagMeta),
-      );
+      context.handle(_tagMeta, tag.isAcceptableOrUnknown(data['tag']!, _tagMeta));
     }
     if (data.containsKey('type')) {
-      context.handle(
-        _typeMeta,
-        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
-      );
+      context.handle(_typeMeta, type.isAcceptableOrUnknown(data['type']!, _typeMeta));
     } else if (isInserting) {
       context.missing(_typeMeta);
     }
     if (data.containsKey('unit')) {
-      context.handle(
-        _unitMeta,
-        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
-      );
+      context.handle(_unitMeta, unit.isAcceptableOrUnknown(data['unit']!, _unitMeta));
     }
     if (data.containsKey('person')) {
-      context.handle(
-        _personMeta,
-        person.isAcceptableOrUnknown(data['person']!, _personMeta),
-      );
+      context.handle(_personMeta, person.isAcceptableOrUnknown(data['person']!, _personMeta));
     } else if (isInserting) {
       context.missing(_personMeta);
     }
@@ -3126,58 +2585,19 @@ class $MetricTable extends Metric with TableInfo<$MetricTable, MetricData> {
   MetricData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return MetricData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
-      value: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}value'],
-      )!,
-      date: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}date'],
-      )!,
-      sourceId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}source_id'],
-      )!,
-      source: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}source'],
-      )!,
-      tag: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}tag'],
-      ),
-      type: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}type'],
-      )!,
-      unit: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}unit'],
-      ),
-      person: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}person'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
+      value: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}value'])!,
+      date: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}date'])!,
+      sourceId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}source_id'])!,
+      source: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}source'])!,
+      tag: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}tag']),
+      type: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}type'])!,
+      unit: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}unit']),
+      person: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}person'])!,
     );
   }
 
@@ -3247,12 +2667,8 @@ class MetricData extends DataClass implements Insertable<MetricData> {
     return MetricCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
       value: Value(value),
       date: Value(date),
@@ -3265,10 +2681,7 @@ class MetricData extends DataClass implements Insertable<MetricData> {
     );
   }
 
-  factory MetricData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory MetricData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return MetricData(
       id: serializer.fromJson<int>(json['id']),
@@ -3374,21 +2787,8 @@ class MetricData extends DataClass implements Insertable<MetricData> {
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    synced,
-    syncTime,
-    serverId,
-    created,
-    value,
-    date,
-    sourceId,
-    source,
-    tag,
-    type,
-    unit,
-    person,
-  );
+  int get hashCode =>
+      Object.hash(id, synced, syncTime, serverId, created, value, date, sourceId, source, tag, type, unit, person);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3588,8 +2988,7 @@ class MetricCompanion extends UpdateCompanion<MetricData> {
   }
 }
 
-class $EventTypeTable extends EventType
-    with TableInfo<$EventTypeTable, EventTypeData> {
+class $EventTypeTable extends EventType with TableInfo<$EventTypeTable, EventTypeData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -3603,9 +3002,7 @@ class $EventTypeTable extends EventType
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -3615,14 +3012,10 @@ class $EventTypeTable extends EventType
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -3631,9 +3024,7 @@ class $EventTypeTable extends EventType
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -3642,9 +3033,7 @@ class $EventTypeTable extends EventType
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -3662,9 +3051,7 @@ class $EventTypeTable extends EventType
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _descriptionMeta = const VerificationMeta(
-    'description',
-  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta('description');
   @override
   late final GeneratedColumn<String> description = GeneratedColumn<String>(
     'description',
@@ -3673,9 +3060,7 @@ class $EventTypeTable extends EventType
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _standAloneMeta = const VerificationMeta(
-    'standAlone',
-  );
+  static const VerificationMeta _standAloneMeta = const VerificationMeta('standAlone');
   @override
   late final GeneratedColumn<bool> standAlone = GeneratedColumn<bool>(
     'stand_alone',
@@ -3683,13 +3068,9 @@ class $EventTypeTable extends EventType
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("stand_alone" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("stand_alone" IN (0, 1))'),
   );
-  static const VerificationMeta _visibleMeta = const VerificationMeta(
-    'visible',
-  );
+  static const VerificationMeta _visibleMeta = const VerificationMeta('visible');
   @override
   late final GeneratedColumn<bool> visible = GeneratedColumn<bool>(
     'visible',
@@ -3697,13 +3078,9 @@ class $EventTypeTable extends EventType
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("visible" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("visible" IN (0, 1))'),
   );
-  static const VerificationMeta _timeDifferenceMeta = const VerificationMeta(
-    'timeDifference',
-  );
+  static const VerificationMeta _timeDifferenceMeta = const VerificationMeta('timeDifference');
   @override
   late final GeneratedColumn<String> timeDifference = GeneratedColumn<String>(
     'time_difference',
@@ -3712,9 +3089,7 @@ class $EventTypeTable extends EventType
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _userEditableMeta = const VerificationMeta(
-    'userEditable',
-  );
+  static const VerificationMeta _userEditableMeta = const VerificationMeta('userEditable');
   @override
   late final GeneratedColumn<bool> userEditable = GeneratedColumn<bool>(
     'user_editable',
@@ -3722,13 +3097,9 @@ class $EventTypeTable extends EventType
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("user_editable" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("user_editable" IN (0, 1))'),
   );
-  static const VerificationMeta _groupIdMeta = const VerificationMeta(
-    'groupId',
-  );
+  static const VerificationMeta _groupIdMeta = const VerificationMeta('groupId');
   @override
   late final GeneratedColumn<int> groupId = GeneratedColumn<int>(
     'group_id',
@@ -3736,9 +3107,7 @@ class $EventTypeTable extends EventType
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES "group" (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES "group" (id)'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -3761,99 +3130,57 @@ class $EventTypeTable extends EventType
   String get actualTableName => $name;
   static const String $name = 'event_type';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<EventTypeData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<EventTypeData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('description')) {
-      context.handle(
-        _descriptionMeta,
-        description.isAcceptableOrUnknown(
-          data['description']!,
-          _descriptionMeta,
-        ),
-      );
+      context.handle(_descriptionMeta, description.isAcceptableOrUnknown(data['description']!, _descriptionMeta));
     }
     if (data.containsKey('stand_alone')) {
-      context.handle(
-        _standAloneMeta,
-        standAlone.isAcceptableOrUnknown(data['stand_alone']!, _standAloneMeta),
-      );
+      context.handle(_standAloneMeta, standAlone.isAcceptableOrUnknown(data['stand_alone']!, _standAloneMeta));
     } else if (isInserting) {
       context.missing(_standAloneMeta);
     }
     if (data.containsKey('visible')) {
-      context.handle(
-        _visibleMeta,
-        visible.isAcceptableOrUnknown(data['visible']!, _visibleMeta),
-      );
+      context.handle(_visibleMeta, visible.isAcceptableOrUnknown(data['visible']!, _visibleMeta));
     } else if (isInserting) {
       context.missing(_visibleMeta);
     }
     if (data.containsKey('time_difference')) {
       context.handle(
         _timeDifferenceMeta,
-        timeDifference.isAcceptableOrUnknown(
-          data['time_difference']!,
-          _timeDifferenceMeta,
-        ),
+        timeDifference.isAcceptableOrUnknown(data['time_difference']!, _timeDifferenceMeta),
       );
     }
     if (data.containsKey('user_editable')) {
-      context.handle(
-        _userEditableMeta,
-        userEditable.isAcceptableOrUnknown(
-          data['user_editable']!,
-          _userEditableMeta,
-        ),
-      );
+      context.handle(_userEditableMeta, userEditable.isAcceptableOrUnknown(data['user_editable']!, _userEditableMeta));
     } else if (isInserting) {
       context.missing(_userEditableMeta);
     }
     if (data.containsKey('group_id')) {
-      context.handle(
-        _groupIdMeta,
-        groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta),
-      );
+      context.handle(_groupIdMeta, groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta));
     } else if (isInserting) {
       context.missing(_groupIdMeta);
     }
@@ -3866,54 +3193,18 @@ class $EventTypeTable extends EventType
   EventTypeData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return EventTypeData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
-      description: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}description'],
-      ),
-      standAlone: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}stand_alone'],
-      )!,
-      visible: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}visible'],
-      )!,
-      timeDifference: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}time_difference'],
-      ),
-      userEditable: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}user_editable'],
-      )!,
-      groupId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}group_id'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      description: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}description']),
+      standAlone: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}stand_alone'])!,
+      visible: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}visible'])!,
+      timeDifference: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}time_difference']),
+      userEditable: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}user_editable'])!,
+      groupId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}group_id'])!,
     );
   }
 
@@ -3980,31 +3271,20 @@ class EventTypeData extends DataClass implements Insertable<EventTypeData> {
     return EventTypeCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
       name: Value(name),
-      description: description == null && nullToAbsent
-          ? const Value.absent()
-          : Value(description),
+      description: description == null && nullToAbsent ? const Value.absent() : Value(description),
       standAlone: Value(standAlone),
       visible: Value(visible),
-      timeDifference: timeDifference == null && nullToAbsent
-          ? const Value.absent()
-          : Value(timeDifference),
+      timeDifference: timeDifference == null && nullToAbsent ? const Value.absent() : Value(timeDifference),
       userEditable: Value(userEditable),
       groupId: Value(groupId),
     );
   }
 
-  factory EventTypeData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory EventTypeData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return EventTypeData(
       id: serializer.fromJson<int>(json['id']),
@@ -4063,9 +3343,7 @@ class EventTypeData extends DataClass implements Insertable<EventTypeData> {
     description: description.present ? description.value : this.description,
     standAlone: standAlone ?? this.standAlone,
     visible: visible ?? this.visible,
-    timeDifference: timeDifference.present
-        ? timeDifference.value
-        : this.timeDifference,
+    timeDifference: timeDifference.present ? timeDifference.value : this.timeDifference,
     userEditable: userEditable ?? this.userEditable,
     groupId: groupId ?? this.groupId,
   );
@@ -4077,19 +3355,11 @@ class EventTypeData extends DataClass implements Insertable<EventTypeData> {
       serverId: data.serverId.present ? data.serverId.value : this.serverId,
       created: data.created.present ? data.created.value : this.created,
       name: data.name.present ? data.name.value : this.name,
-      description: data.description.present
-          ? data.description.value
-          : this.description,
-      standAlone: data.standAlone.present
-          ? data.standAlone.value
-          : this.standAlone,
+      description: data.description.present ? data.description.value : this.description,
+      standAlone: data.standAlone.present ? data.standAlone.value : this.standAlone,
       visible: data.visible.present ? data.visible.value : this.visible,
-      timeDifference: data.timeDifference.present
-          ? data.timeDifference.value
-          : this.timeDifference,
-      userEditable: data.userEditable.present
-          ? data.userEditable.value
-          : this.userEditable,
+      timeDifference: data.timeDifference.present ? data.timeDifference.value : this.timeDifference,
+      userEditable: data.userEditable.present ? data.userEditable.value : this.userEditable,
       groupId: data.groupId.present ? data.groupId.value : this.groupId,
     );
   }
@@ -4328,9 +3598,7 @@ class $EventTable extends Event with TableInfo<$EventTable, EventData> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -4340,14 +3608,10 @@ class $EventTable extends Event with TableInfo<$EventTable, EventData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -4356,9 +3620,7 @@ class $EventTable extends Event with TableInfo<$EventTable, EventData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -4367,9 +3629,7 @@ class $EventTable extends Event with TableInfo<$EventTable, EventData> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -4378,9 +3638,7 @@ class $EventTable extends Event with TableInfo<$EventTable, EventData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _descriptionMeta = const VerificationMeta(
-    'description',
-  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta('description');
   @override
   late final GeneratedColumn<String> description = GeneratedColumn<String>(
     'description',
@@ -4415,13 +3673,9 @@ class $EventTable extends Event with TableInfo<$EventTable, EventData> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES person (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES person (id)'),
   );
-  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
-    'sourceId',
-  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta('sourceId');
   @override
   late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
     'source_id',
@@ -4448,18 +3702,15 @@ class $EventTable extends Event with TableInfo<$EventTable, EventData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _notificationTimeMeta = const VerificationMeta(
-    'notificationTime',
-  );
+  static const VerificationMeta _notificationTimeMeta = const VerificationMeta('notificationTime');
   @override
-  late final GeneratedColumn<DateTime> notificationTime =
-      GeneratedColumn<DateTime>(
-        'notification_time',
-        aliasedName,
-        true,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: false,
-      );
+  late final GeneratedColumn<DateTime> notificationTime = GeneratedColumn<DateTime>(
+    'notification_time',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _typeMeta = const VerificationMeta('type');
   @override
   late final GeneratedColumn<int> type = GeneratedColumn<int>(
@@ -4468,9 +3719,7 @@ class $EventTable extends Event with TableInfo<$EventTable, EventData> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES event_type (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES event_type (id)'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -4495,110 +3744,65 @@ class $EventTable extends Event with TableInfo<$EventTable, EventData> {
   String get actualTableName => $name;
   static const String $name = 'event';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<EventData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<EventData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
     if (data.containsKey('description')) {
-      context.handle(
-        _descriptionMeta,
-        description.isAcceptableOrUnknown(
-          data['description']!,
-          _descriptionMeta,
-        ),
-      );
+      context.handle(_descriptionMeta, description.isAcceptableOrUnknown(data['description']!, _descriptionMeta));
     }
     if (data.containsKey('start')) {
-      context.handle(
-        _startMeta,
-        start.isAcceptableOrUnknown(data['start']!, _startMeta),
-      );
+      context.handle(_startMeta, start.isAcceptableOrUnknown(data['start']!, _startMeta));
     } else if (isInserting) {
       context.missing(_startMeta);
     }
     if (data.containsKey('end')) {
-      context.handle(
-        _endMeta,
-        end.isAcceptableOrUnknown(data['end']!, _endMeta),
-      );
+      context.handle(_endMeta, end.isAcceptableOrUnknown(data['end']!, _endMeta));
     } else if (isInserting) {
       context.missing(_endMeta);
     }
     if (data.containsKey('person')) {
-      context.handle(
-        _personMeta,
-        person.isAcceptableOrUnknown(data['person']!, _personMeta),
-      );
+      context.handle(_personMeta, person.isAcceptableOrUnknown(data['person']!, _personMeta));
     } else if (isInserting) {
       context.missing(_personMeta);
     }
     if (data.containsKey('source_id')) {
-      context.handle(
-        _sourceIdMeta,
-        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
-      );
+      context.handle(_sourceIdMeta, sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta));
     } else if (isInserting) {
       context.missing(_sourceIdMeta);
     }
     if (data.containsKey('source')) {
-      context.handle(
-        _sourceMeta,
-        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
-      );
+      context.handle(_sourceMeta, source.isAcceptableOrUnknown(data['source']!, _sourceMeta));
     } else if (isInserting) {
       context.missing(_sourceMeta);
     }
     if (data.containsKey('tag')) {
-      context.handle(
-        _tagMeta,
-        tag.isAcceptableOrUnknown(data['tag']!, _tagMeta),
-      );
+      context.handle(_tagMeta, tag.isAcceptableOrUnknown(data['tag']!, _tagMeta));
     }
     if (data.containsKey('notification_time')) {
       context.handle(
         _notificationTimeMeta,
-        notificationTime.isAcceptableOrUnknown(
-          data['notification_time']!,
-          _notificationTimeMeta,
-        ),
+        notificationTime.isAcceptableOrUnknown(data['notification_time']!, _notificationTimeMeta),
       );
     }
     if (data.containsKey('type')) {
-      context.handle(
-        _typeMeta,
-        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
-      );
+      context.handle(_typeMeta, type.isAcceptableOrUnknown(data['type']!, _typeMeta));
     } else if (isInserting) {
       context.missing(_typeMeta);
     }
@@ -4611,62 +3815,23 @@ class $EventTable extends Event with TableInfo<$EventTable, EventData> {
   EventData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return EventData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
-      description: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}description'],
-      ),
-      start: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}start'],
-      )!,
-      end: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}end'],
-      )!,
-      person: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}person'],
-      )!,
-      sourceId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}source_id'],
-      )!,
-      source: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}source'],
-      )!,
-      tag: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}tag'],
-      ),
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
+      description: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}description']),
+      start: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}start'])!,
+      end: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}end'])!,
+      person: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}person'])!,
+      sourceId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}source_id'])!,
+      source: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}source'])!,
+      tag: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}tag']),
       notificationTime: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}notification_time'],
       ),
-      type: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}type'],
-      )!,
+      type: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}type'])!,
     );
   }
 
@@ -4741,33 +3906,22 @@ class EventData extends DataClass implements Insertable<EventData> {
     return EventCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
-      description: description == null && nullToAbsent
-          ? const Value.absent()
-          : Value(description),
+      description: description == null && nullToAbsent ? const Value.absent() : Value(description),
       start: Value(start),
       end: Value(end),
       person: Value(person),
       sourceId: Value(sourceId),
       source: Value(source),
       tag: tag == null && nullToAbsent ? const Value.absent() : Value(tag),
-      notificationTime: notificationTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(notificationTime),
+      notificationTime: notificationTime == null && nullToAbsent ? const Value.absent() : Value(notificationTime),
       type: Value(type),
     );
   }
 
-  factory EventData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory EventData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return EventData(
       id: serializer.fromJson<int>(json['id']),
@@ -4782,9 +3936,7 @@ class EventData extends DataClass implements Insertable<EventData> {
       sourceId: serializer.fromJson<String>(json['sourceId']),
       source: serializer.fromJson<String>(json['source']),
       tag: serializer.fromJson<String?>(json['tag']),
-      notificationTime: serializer.fromJson<DateTime?>(
-        json['notificationTime'],
-      ),
+      notificationTime: serializer.fromJson<DateTime?>(json['notificationTime']),
       type: serializer.fromJson<int>(json['type']),
     );
   }
@@ -4837,9 +3989,7 @@ class EventData extends DataClass implements Insertable<EventData> {
     sourceId: sourceId ?? this.sourceId,
     source: source ?? this.source,
     tag: tag.present ? tag.value : this.tag,
-    notificationTime: notificationTime.present
-        ? notificationTime.value
-        : this.notificationTime,
+    notificationTime: notificationTime.present ? notificationTime.value : this.notificationTime,
     type: type ?? this.type,
   );
   EventData copyWithCompanion(EventCompanion data) {
@@ -4849,18 +3999,14 @@ class EventData extends DataClass implements Insertable<EventData> {
       syncTime: data.syncTime.present ? data.syncTime.value : this.syncTime,
       serverId: data.serverId.present ? data.serverId.value : this.serverId,
       created: data.created.present ? data.created.value : this.created,
-      description: data.description.present
-          ? data.description.value
-          : this.description,
+      description: data.description.present ? data.description.value : this.description,
       start: data.start.present ? data.start.value : this.start,
       end: data.end.present ? data.end.value : this.end,
       person: data.person.present ? data.person.value : this.person,
       sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
       source: data.source.present ? data.source.value : this.source,
       tag: data.tag.present ? data.tag.value : this.tag,
-      notificationTime: data.notificationTime.present
-          ? data.notificationTime.value
-          : this.notificationTime,
+      notificationTime: data.notificationTime.present ? data.notificationTime.value : this.notificationTime,
       type: data.type.present ? data.type.value : this.type,
     );
   }
@@ -5128,9 +4274,7 @@ class $JobTable extends Job with TableInfo<$JobTable, JobData> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -5140,14 +4284,10 @@ class $JobTable extends Job with TableInfo<$JobTable, JobData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -5156,9 +4296,7 @@ class $JobTable extends Job with TableInfo<$JobTable, JobData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -5167,9 +4305,7 @@ class $JobTable extends Job with TableInfo<$JobTable, JobData> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -5179,51 +4315,30 @@ class $JobTable extends Job with TableInfo<$JobTable, JobData> {
     requiredDuringInsert: true,
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    synced,
-    syncTime,
-    serverId,
-    created,
-  ];
+  List<GeneratedColumn> get $columns => [id, synced, syncTime, serverId, created];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'job';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<JobData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<JobData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
@@ -5236,26 +4351,11 @@ class $JobTable extends Job with TableInfo<$JobTable, JobData> {
   JobData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return JobData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
     );
   }
 
@@ -5271,13 +4371,7 @@ class JobData extends DataClass implements Insertable<JobData> {
   final DateTime? syncTime;
   final int? serverId;
   final DateTime created;
-  const JobData({
-    required this.id,
-    required this.synced,
-    this.syncTime,
-    this.serverId,
-    required this.created,
-  });
+  const JobData({required this.id, required this.synced, this.syncTime, this.serverId, required this.created});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -5297,20 +4391,13 @@ class JobData extends DataClass implements Insertable<JobData> {
     return JobCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
     );
   }
 
-  factory JobData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory JobData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return JobData(
       id: serializer.fromJson<int>(json['id']),
@@ -5480,9 +4567,7 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -5492,14 +4577,10 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -5508,9 +4589,7 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -5519,9 +4598,7 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -5530,9 +4607,7 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _contentMeta = const VerificationMeta(
-    'content',
-  );
+  static const VerificationMeta _contentMeta = const VerificationMeta('content');
   @override
   late final GeneratedColumn<Uint8List> content = GeneratedColumn<Uint8List>(
     'content',
@@ -5550,9 +4625,7 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _dataTypeMeta = const VerificationMeta(
-    'dataType',
-  );
+  static const VerificationMeta _dataTypeMeta = const VerificationMeta('dataType');
   @override
   late final GeneratedColumn<String> dataType = GeneratedColumn<String>(
     'data_type',
@@ -5570,9 +4643,7 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _descriptionMeta = const VerificationMeta(
-    'description',
-  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta('description');
   @override
   late final GeneratedColumn<String> description = GeneratedColumn<String>(
     'description',
@@ -5607,9 +4678,7 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("valid" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("valid" IN (0, 1))'),
   );
   static const VerificationMeta _personMeta = const VerificationMeta('person');
   @override
@@ -5619,9 +4688,7 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES person (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES person (id)'),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -5646,109 +4713,64 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
   String get actualTableName => $name;
   static const String $name = 'file';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<FileData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<FileData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
     if (data.containsKey('content')) {
-      context.handle(
-        _contentMeta,
-        content.isAcceptableOrUnknown(data['content']!, _contentMeta),
-      );
+      context.handle(_contentMeta, content.isAcceptableOrUnknown(data['content']!, _contentMeta));
     }
     if (data.containsKey('type')) {
-      context.handle(
-        _typeMeta,
-        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
-      );
+      context.handle(_typeMeta, type.isAcceptableOrUnknown(data['type']!, _typeMeta));
     } else if (isInserting) {
       context.missing(_typeMeta);
     }
     if (data.containsKey('data_type')) {
-      context.handle(
-        _dataTypeMeta,
-        dataType.isAcceptableOrUnknown(data['data_type']!, _dataTypeMeta),
-      );
+      context.handle(_dataTypeMeta, dataType.isAcceptableOrUnknown(data['data_type']!, _dataTypeMeta));
     } else if (isInserting) {
       context.missing(_dataTypeMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('description')) {
-      context.handle(
-        _descriptionMeta,
-        description.isAcceptableOrUnknown(
-          data['description']!,
-          _descriptionMeta,
-        ),
-      );
+      context.handle(_descriptionMeta, description.isAcceptableOrUnknown(data['description']!, _descriptionMeta));
     } else if (isInserting) {
       context.missing(_descriptionMeta);
     }
     if (data.containsKey('start')) {
-      context.handle(
-        _startMeta,
-        start.isAcceptableOrUnknown(data['start']!, _startMeta),
-      );
+      context.handle(_startMeta, start.isAcceptableOrUnknown(data['start']!, _startMeta));
     } else if (isInserting) {
       context.missing(_startMeta);
     }
     if (data.containsKey('end')) {
-      context.handle(
-        _endMeta,
-        end.isAcceptableOrUnknown(data['end']!, _endMeta),
-      );
+      context.handle(_endMeta, end.isAcceptableOrUnknown(data['end']!, _endMeta));
     }
     if (data.containsKey('valid')) {
-      context.handle(
-        _validMeta,
-        valid.isAcceptableOrUnknown(data['valid']!, _validMeta),
-      );
+      context.handle(_validMeta, valid.isAcceptableOrUnknown(data['valid']!, _validMeta));
     } else if (isInserting) {
       context.missing(_validMeta);
     }
     if (data.containsKey('person')) {
-      context.handle(
-        _personMeta,
-        person.isAcceptableOrUnknown(data['person']!, _personMeta),
-      );
+      context.handle(_personMeta, person.isAcceptableOrUnknown(data['person']!, _personMeta));
     } else if (isInserting) {
       context.missing(_personMeta);
     }
@@ -5761,62 +4783,20 @@ class $FileTable extends File with TableInfo<$FileTable, FileData> {
   FileData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return FileData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
-      content: attachedDatabase.typeMapping.read(
-        DriftSqlType.blob,
-        data['${effectivePrefix}content'],
-      ),
-      type: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}type'],
-      )!,
-      dataType: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}data_type'],
-      )!,
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
-      description: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}description'],
-      )!,
-      start: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}start'],
-      )!,
-      end: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}end'],
-      ),
-      valid: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}valid'],
-      )!,
-      person: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}person'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
+      content: attachedDatabase.typeMapping.read(DriftSqlType.blob, data['${effectivePrefix}content']),
+      type: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}type'])!,
+      dataType: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}data_type'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      description: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}description'])!,
+      start: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}start'])!,
+      end: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}end']),
+      valid: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}valid'])!,
+      person: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}person'])!,
     );
   }
 
@@ -5889,16 +4869,10 @@ class FileData extends DataClass implements Insertable<FileData> {
     return FileCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
-      content: content == null && nullToAbsent
-          ? const Value.absent()
-          : Value(content),
+      content: content == null && nullToAbsent ? const Value.absent() : Value(content),
       type: Value(type),
       dataType: Value(dataType),
       name: Value(name),
@@ -5910,10 +4884,7 @@ class FileData extends DataClass implements Insertable<FileData> {
     );
   }
 
-  factory FileData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory FileData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return FileData(
       id: serializer.fromJson<int>(json['id']),
@@ -5995,9 +4966,7 @@ class FileData extends DataClass implements Insertable<FileData> {
       type: data.type.present ? data.type.value : this.type,
       dataType: data.dataType.present ? data.dataType.value : this.dataType,
       name: data.name.present ? data.name.value : this.name,
-      description: data.description.present
-          ? data.description.value
-          : this.description,
+      description: data.description.present ? data.description.value : this.description,
       start: data.start.present ? data.start.value : this.start,
       end: data.end.present ? data.end.value : this.end,
       valid: data.valid.present ? data.valid.value : this.valid,
@@ -6255,8 +5224,7 @@ class FileCompanion extends UpdateCompanion<FileData> {
   }
 }
 
-class $MetricFilesTable extends MetricFiles
-    with TableInfo<$MetricFilesTable, MetricFile> {
+class $MetricFilesTable extends MetricFiles with TableInfo<$MetricFilesTable, MetricFile> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -6270,9 +5238,7 @@ class $MetricFilesTable extends MetricFiles
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -6282,14 +5248,10 @@ class $MetricFilesTable extends MetricFiles
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -6298,9 +5260,7 @@ class $MetricFilesTable extends MetricFiles
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -6309,9 +5269,7 @@ class $MetricFilesTable extends MetricFiles
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -6328,9 +5286,7 @@ class $MetricFilesTable extends MetricFiles
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES file (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES file (id)'),
   );
   static const VerificationMeta _metricMeta = const VerificationMeta('metric');
   @override
@@ -6340,74 +5296,43 @@ class $MetricFilesTable extends MetricFiles
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES metric (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES metric (id)'),
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    synced,
-    syncTime,
-    serverId,
-    created,
-    file,
-    metric,
-  ];
+  List<GeneratedColumn> get $columns => [id, synced, syncTime, serverId, created, file, metric];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'metric_files';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<MetricFile> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<MetricFile> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
     if (data.containsKey('file')) {
-      context.handle(
-        _fileMeta,
-        file.isAcceptableOrUnknown(data['file']!, _fileMeta),
-      );
+      context.handle(_fileMeta, file.isAcceptableOrUnknown(data['file']!, _fileMeta));
     } else if (isInserting) {
       context.missing(_fileMeta);
     }
     if (data.containsKey('metric')) {
-      context.handle(
-        _metricMeta,
-        metric.isAcceptableOrUnknown(data['metric']!, _metricMeta),
-      );
+      context.handle(_metricMeta, metric.isAcceptableOrUnknown(data['metric']!, _metricMeta));
     } else if (isInserting) {
       context.missing(_metricMeta);
     }
@@ -6420,34 +5345,13 @@ class $MetricFilesTable extends MetricFiles
   MetricFile map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return MetricFile(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
-      file: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}file'],
-      )!,
-      metric: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}metric'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
+      file: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}file'])!,
+      metric: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}metric'])!,
     );
   }
 
@@ -6495,22 +5399,15 @@ class MetricFile extends DataClass implements Insertable<MetricFile> {
     return MetricFilesCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
       file: Value(file),
       metric: Value(metric),
     );
   }
 
-  factory MetricFile.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory MetricFile.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return MetricFile(
       id: serializer.fromJson<int>(json['id']),
@@ -6580,8 +5477,7 @@ class MetricFile extends DataClass implements Insertable<MetricFile> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, synced, syncTime, serverId, created, file, metric);
+  int get hashCode => Object.hash(id, synced, syncTime, serverId, created, file, metric);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -6705,8 +5601,7 @@ class MetricFilesCompanion extends UpdateCompanion<MetricFile> {
   }
 }
 
-class $EventFilesTable extends EventFiles
-    with TableInfo<$EventFilesTable, EventFile> {
+class $EventFilesTable extends EventFiles with TableInfo<$EventFilesTable, EventFile> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -6720,9 +5615,7 @@ class $EventFilesTable extends EventFiles
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _syncedMeta = const VerificationMeta('synced');
   @override
@@ -6732,14 +5625,10 @@ class $EventFilesTable extends EventFiles
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("synced" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("synced" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _syncTimeMeta = const VerificationMeta(
-    'syncTime',
-  );
+  static const VerificationMeta _syncTimeMeta = const VerificationMeta('syncTime');
   @override
   late final GeneratedColumn<DateTime> syncTime = GeneratedColumn<DateTime>(
     'sync_time',
@@ -6748,9 +5637,7 @@ class $EventFilesTable extends EventFiles
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -6759,9 +5646,7 @@ class $EventFilesTable extends EventFiles
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -6778,9 +5663,7 @@ class $EventFilesTable extends EventFiles
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES file (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES file (id)'),
   );
   static const VerificationMeta _eventMeta = const VerificationMeta('event');
   @override
@@ -6790,74 +5673,43 @@ class $EventFilesTable extends EventFiles
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES event (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES event (id)'),
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    synced,
-    syncTime,
-    serverId,
-    created,
-    file,
-    event,
-  ];
+  List<GeneratedColumn> get $columns => [id, synced, syncTime, serverId, created, file, event];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'event_files';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<EventFile> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<EventFile> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('synced')) {
-      context.handle(
-        _syncedMeta,
-        synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta),
-      );
+      context.handle(_syncedMeta, synced.isAcceptableOrUnknown(data['synced']!, _syncedMeta));
     }
     if (data.containsKey('sync_time')) {
-      context.handle(
-        _syncTimeMeta,
-        syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta),
-      );
+      context.handle(_syncTimeMeta, syncTime.isAcceptableOrUnknown(data['sync_time']!, _syncTimeMeta));
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
     if (data.containsKey('file')) {
-      context.handle(
-        _fileMeta,
-        file.isAcceptableOrUnknown(data['file']!, _fileMeta),
-      );
+      context.handle(_fileMeta, file.isAcceptableOrUnknown(data['file']!, _fileMeta));
     } else if (isInserting) {
       context.missing(_fileMeta);
     }
     if (data.containsKey('event')) {
-      context.handle(
-        _eventMeta,
-        event.isAcceptableOrUnknown(data['event']!, _eventMeta),
-      );
+      context.handle(_eventMeta, event.isAcceptableOrUnknown(data['event']!, _eventMeta));
     } else if (isInserting) {
       context.missing(_eventMeta);
     }
@@ -6870,34 +5722,13 @@ class $EventFilesTable extends EventFiles
   EventFile map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return EventFile(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      synced: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}synced'],
-      )!,
-      syncTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}sync_time'],
-      ),
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
-      file: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}file'],
-      )!,
-      event: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}event'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      synced: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}synced'])!,
+      syncTime: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sync_time']),
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
+      file: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}file'])!,
+      event: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}event'])!,
     );
   }
 
@@ -6945,22 +5776,15 @@ class EventFile extends DataClass implements Insertable<EventFile> {
     return EventFilesCompanion(
       id: Value(id),
       synced: Value(synced),
-      syncTime: syncTime == null && nullToAbsent
-          ? const Value.absent()
-          : Value(syncTime),
-      serverId: serverId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(serverId),
+      syncTime: syncTime == null && nullToAbsent ? const Value.absent() : Value(syncTime),
+      serverId: serverId == null && nullToAbsent ? const Value.absent() : Value(serverId),
       created: Value(created),
       file: Value(file),
       event: Value(event),
     );
   }
 
-  factory EventFile.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory EventFile.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return EventFile(
       id: serializer.fromJson<int>(json['id']),
@@ -7030,8 +5854,7 @@ class EventFile extends DataClass implements Insertable<EventFile> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, synced, syncTime, serverId, created, file, event);
+  int get hashCode => Object.hash(id, synced, syncTime, serverId, created, file, event);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -7155,8 +5978,7 @@ class EventFilesCompanion extends UpdateCompanion<EventFile> {
   }
 }
 
-class $PendingDeletionTable extends PendingDeletion
-    with TableInfo<$PendingDeletionTable, PendingDeletionData> {
+class $PendingDeletionTable extends PendingDeletion with TableInfo<$PendingDeletionTable, PendingDeletionData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -7170,9 +5992,7 @@ class $PendingDeletionTable extends PendingDeletion
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _entityMeta = const VerificationMeta('entity');
   @override
@@ -7183,9 +6003,7 @@ class $PendingDeletionTable extends PendingDeletion
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _serverIdMeta = const VerificationMeta(
-    'serverId',
-  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta('serverId');
   @override
   late final GeneratedColumn<int> serverId = GeneratedColumn<int>(
     'server_id',
@@ -7194,9 +6012,7 @@ class $PendingDeletionTable extends PendingDeletion
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _relatedIdMeta = const VerificationMeta(
-    'relatedId',
-  );
+  static const VerificationMeta _relatedIdMeta = const VerificationMeta('relatedId');
   @override
   late final GeneratedColumn<int> relatedId = GeneratedColumn<int>(
     'related_id',
@@ -7205,9 +6021,7 @@ class $PendingDeletionTable extends PendingDeletion
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdMeta = const VerificationMeta(
-    'created',
-  );
+  static const VerificationMeta _createdMeta = const VerificationMeta('created');
   @override
   late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
     'created',
@@ -7217,55 +6031,34 @@ class $PendingDeletionTable extends PendingDeletion
     requiredDuringInsert: true,
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    entity,
-    serverId,
-    relatedId,
-    created,
-  ];
+  List<GeneratedColumn> get $columns => [id, entity, serverId, relatedId, created];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'pending_deletion';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<PendingDeletionData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<PendingDeletionData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('entity')) {
-      context.handle(
-        _entityMeta,
-        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
-      );
+      context.handle(_entityMeta, entity.isAcceptableOrUnknown(data['entity']!, _entityMeta));
     } else if (isInserting) {
       context.missing(_entityMeta);
     }
     if (data.containsKey('server_id')) {
-      context.handle(
-        _serverIdMeta,
-        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
-      );
+      context.handle(_serverIdMeta, serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
     } else if (isInserting) {
       context.missing(_serverIdMeta);
     }
     if (data.containsKey('related_id')) {
-      context.handle(
-        _relatedIdMeta,
-        relatedId.isAcceptableOrUnknown(data['related_id']!, _relatedIdMeta),
-      );
+      context.handle(_relatedIdMeta, relatedId.isAcceptableOrUnknown(data['related_id']!, _relatedIdMeta));
     }
     if (data.containsKey('created')) {
-      context.handle(
-        _createdMeta,
-        created.isAcceptableOrUnknown(data['created']!, _createdMeta),
-      );
+      context.handle(_createdMeta, created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     } else if (isInserting) {
       context.missing(_createdMeta);
     }
@@ -7278,26 +6071,11 @@ class $PendingDeletionTable extends PendingDeletion
   PendingDeletionData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PendingDeletionData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      entity: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}entity'],
-      )!,
-      serverId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}server_id'],
-      )!,
-      relatedId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}related_id'],
-      ),
-      created: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      entity: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}entity'])!,
+      serverId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}server_id'])!,
+      relatedId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}related_id']),
+      created: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
     );
   }
 
@@ -7307,8 +6085,7 @@ class $PendingDeletionTable extends PendingDeletion
   }
 }
 
-class PendingDeletionData extends DataClass
-    implements Insertable<PendingDeletionData> {
+class PendingDeletionData extends DataClass implements Insertable<PendingDeletionData> {
   final int id;
   final String entity;
   final int serverId;
@@ -7339,17 +6116,12 @@ class PendingDeletionData extends DataClass
       id: Value(id),
       entity: Value(entity),
       serverId: Value(serverId),
-      relatedId: relatedId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(relatedId),
+      relatedId: relatedId == null && nullToAbsent ? const Value.absent() : Value(relatedId),
       created: Value(created),
     );
   }
 
-  factory PendingDeletionData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory PendingDeletionData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PendingDeletionData(
       id: serializer.fromJson<int>(json['id']),
@@ -7507,8 +6279,7 @@ class PendingDeletionCompanion extends UpdateCompanion<PendingDeletionData> {
   }
 }
 
-class $SyncStateTable extends SyncState
-    with TableInfo<$SyncStateTable, SyncStateData> {
+class $SyncStateTable extends SyncState with TableInfo<$SyncStateTable, SyncStateData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -7522,9 +6293,7 @@ class $SyncStateTable extends SyncState
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _hasChangesMeta = const VerificationMeta(
-    'hasChanges',
-  );
+  static const VerificationMeta _hasChangesMeta = const VerificationMeta('hasChanges');
   @override
   late final GeneratedColumn<bool> hasChanges = GeneratedColumn<bool>(
     'has_changes',
@@ -7532,9 +6301,7 @@ class $SyncStateTable extends SyncState
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("has_changes" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("has_changes" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
   @override
@@ -7545,20 +6312,14 @@ class $SyncStateTable extends SyncState
   String get actualTableName => $name;
   static const String $name = 'sync_state';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<SyncStateData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<SyncStateData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('has_changes')) {
-      context.handle(
-        _hasChangesMeta,
-        hasChanges.isAcceptableOrUnknown(data['has_changes']!, _hasChangesMeta),
-      );
+      context.handle(_hasChangesMeta, hasChanges.isAcceptableOrUnknown(data['has_changes']!, _hasChangesMeta));
     }
     return context;
   }
@@ -7569,14 +6330,8 @@ class $SyncStateTable extends SyncState
   SyncStateData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return SyncStateData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      hasChanges: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}has_changes'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      hasChanges: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}has_changes'])!,
     );
   }
 
@@ -7602,10 +6357,7 @@ class SyncStateData extends DataClass implements Insertable<SyncStateData> {
     return SyncStateCompanion(id: Value(id), hasChanges: Value(hasChanges));
   }
 
-  factory SyncStateData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory SyncStateData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return SyncStateData(
       id: serializer.fromJson<int>(json['id']),
@@ -7615,22 +6367,15 @@ class SyncStateData extends DataClass implements Insertable<SyncStateData> {
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
-      'hasChanges': serializer.toJson<bool>(hasChanges),
-    };
+    return <String, dynamic>{'id': serializer.toJson<int>(id), 'hasChanges': serializer.toJson<bool>(hasChanges)};
   }
 
-  SyncStateData copyWith({int? id, bool? hasChanges}) => SyncStateData(
-    id: id ?? this.id,
-    hasChanges: hasChanges ?? this.hasChanges,
-  );
+  SyncStateData copyWith({int? id, bool? hasChanges}) =>
+      SyncStateData(id: id ?? this.id, hasChanges: hasChanges ?? this.hasChanges);
   SyncStateData copyWithCompanion(SyncStateCompanion data) {
     return SyncStateData(
       id: data.id.present ? data.id.value : this.id,
-      hasChanges: data.hasChanges.present
-          ? data.hasChanges.value
-          : this.hasChanges,
+      hasChanges: data.hasChanges.present ? data.hasChanges.value : this.hasChanges,
     );
   }
 
@@ -7647,38 +6392,20 @@ class SyncStateData extends DataClass implements Insertable<SyncStateData> {
   int get hashCode => Object.hash(id, hasChanges);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is SyncStateData &&
-          other.id == this.id &&
-          other.hasChanges == this.hasChanges);
+      identical(this, other) || (other is SyncStateData && other.id == this.id && other.hasChanges == this.hasChanges);
 }
 
 class SyncStateCompanion extends UpdateCompanion<SyncStateData> {
   final Value<int> id;
   final Value<bool> hasChanges;
-  const SyncStateCompanion({
-    this.id = const Value.absent(),
-    this.hasChanges = const Value.absent(),
-  });
-  SyncStateCompanion.insert({
-    this.id = const Value.absent(),
-    this.hasChanges = const Value.absent(),
-  });
-  static Insertable<SyncStateData> custom({
-    Expression<int>? id,
-    Expression<bool>? hasChanges,
-  }) {
-    return RawValuesInsertable({
-      if (id != null) 'id': id,
-      if (hasChanges != null) 'has_changes': hasChanges,
-    });
+  const SyncStateCompanion({this.id = const Value.absent(), this.hasChanges = const Value.absent()});
+  SyncStateCompanion.insert({this.id = const Value.absent(), this.hasChanges = const Value.absent()});
+  static Insertable<SyncStateData> custom({Expression<int>? id, Expression<bool>? hasChanges}) {
+    return RawValuesInsertable({if (id != null) 'id': id, if (hasChanges != null) 'has_changes': hasChanges});
   }
 
   SyncStateCompanion copyWith({Value<int>? id, Value<bool>? hasChanges}) {
-    return SyncStateCompanion(
-      id: id ?? this.id,
-      hasChanges: hasChanges ?? this.hasChanges,
-    );
+    return SyncStateCompanion(id: id ?? this.id, hasChanges: hasChanges ?? this.hasChanges);
   }
 
   @override
@@ -7717,9 +6444,7 @@ abstract class _$Database extends GeneratedDatabase {
   late final $FileTable file = $FileTable(this);
   late final $MetricFilesTable metricFiles = $MetricFilesTable(this);
   late final $EventFilesTable eventFiles = $EventFilesTable(this);
-  late final $PendingDeletionTable pendingDeletion = $PendingDeletionTable(
-    this,
-  );
+  late final $PendingDeletionTable pendingDeletion = $PendingDeletionTable(this);
   late final $SyncStateTable syncState = $SyncStateTable(this);
   late final Index importMetric = Index(
     'import_metric',
@@ -7730,8 +6455,7 @@ abstract class _$Database extends GeneratedDatabase {
     'CREATE INDEX import_event ON event (id, person, source_id, source, type)',
   );
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables =>
-      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     group,
@@ -7752,40 +6476,34 @@ abstract class _$Database extends GeneratedDatabase {
   ];
 }
 
-typedef $$GroupTableCreateCompanionBuilder =
-    GroupCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-      required String name,
-      required String description,
-      required bool showOnDashboard,
-      required bool showTitle,
-    });
-typedef $$GroupTableUpdateCompanionBuilder =
-    GroupCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-      Value<String> name,
-      Value<String> description,
-      Value<bool> showOnDashboard,
-      Value<bool> showTitle,
-    });
+typedef $$GroupTableCreateCompanionBuilder = GroupCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+  required String name,
+  required String description,
+  required bool showOnDashboard,
+  required bool showTitle,
+});
+typedef $$GroupTableUpdateCompanionBuilder = GroupCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+  Value<String> name,
+  Value<String> description,
+  Value<bool> showOnDashboard,
+  Value<bool> showTitle,
+});
 
-final class $$GroupTableReferences
-    extends BaseReferences<_$Database, $GroupTable, GroupData> {
+final class $$GroupTableReferences extends BaseReferences<_$Database, $GroupTable, GroupData> {
   $$GroupTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$MetricTypeTable, List<MetricTypeData>>
-  _metricTypeRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
-    db.metricType,
-    aliasName: 'group__id__metric_type__group_id',
-  );
+  static MultiTypedResultKey<$MetricTypeTable, List<MetricTypeData>> _metricTypeRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.metricType, aliasName: 'group__id__metric_type__group_id');
 
   $$MetricTypeTableProcessedTableManager get metricTypeRefs {
     final manager = $$MetricTypeTableTableManager(
@@ -7794,16 +6512,11 @@ final class $$GroupTableReferences
     ).filter((f) => f.groupId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_metricTypeRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$EventTypeTable, List<EventTypeData>>
-  _eventTypeRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
-    db.eventType,
-    aliasName: 'group__id__event_type__group_id',
-  );
+  static MultiTypedResultKey<$EventTypeTable, List<EventTypeData>> _eventTypeRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.eventType, aliasName: 'group__id__event_type__group_id');
 
   $$EventTypeTableProcessedTableManager get eventTypeRefs {
     final manager = $$EventTypeTableTableManager(
@@ -7812,9 +6525,7 @@ final class $$GroupTableReferences
     ).filter((f) => f.groupId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_eventTypeRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
@@ -7826,96 +6537,62 @@ class $$GroupTableFilterComposer extends Composer<_$Database, $GroupTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get showOnDashboard => $composableBuilder(
-    column: $table.showOnDashboard,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get showOnDashboard =>
+      $composableBuilder(column: $table.showOnDashboard, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get showTitle => $composableBuilder(
-    column: $table.showTitle,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get showTitle =>
+      $composableBuilder(column: $table.showTitle, builder: (column) => ColumnFilters(column));
 
-  Expression<bool> metricTypeRefs(
-    Expression<bool> Function($$MetricTypeTableFilterComposer f) f,
-  ) {
+  Expression<bool> metricTypeRefs(Expression<bool> Function($$MetricTypeTableFilterComposer f) f) {
     final $$MetricTypeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metricType,
       getReferencedColumn: (t) => t.groupId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTypeTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTypeTableFilterComposer(
             $db: $db,
             $table: $db.metricType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<bool> eventTypeRefs(
-    Expression<bool> Function($$EventTypeTableFilterComposer f) f,
-  ) {
+  Expression<bool> eventTypeRefs(Expression<bool> Function($$EventTypeTableFilterComposer f) f) {
     final $$EventTypeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.eventType,
       getReferencedColumn: (t) => t.groupId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTypeTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTypeTableFilterComposer(
             $db: $db,
             $table: $db.eventType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -7930,50 +6607,31 @@ class $$GroupTableOrderingComposer extends Composer<_$Database, $GroupTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get showOnDashboard => $composableBuilder(
-    column: $table.showOnDashboard,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get showOnDashboard =>
+      $composableBuilder(column: $table.showOnDashboard, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get showTitle => $composableBuilder(
-    column: $table.showTitle,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get showTitle =>
+      $composableBuilder(column: $table.showTitle, builder: (column) => ColumnOrderings(column));
 }
 
 class $$GroupTableAnnotationComposer extends Composer<_$Database, $GroupTable> {
@@ -7984,82 +6642,57 @@ class $$GroupTableAnnotationComposer extends Composer<_$Database, $GroupTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => column);
 
-  GeneratedColumn<bool> get showOnDashboard => $composableBuilder(
-    column: $table.showOnDashboard,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get showOnDashboard =>
+      $composableBuilder(column: $table.showOnDashboard, builder: (column) => column);
 
-  GeneratedColumn<bool> get showTitle =>
-      $composableBuilder(column: $table.showTitle, builder: (column) => column);
+  GeneratedColumn<bool> get showTitle => $composableBuilder(column: $table.showTitle, builder: (column) => column);
 
-  Expression<T> metricTypeRefs<T extends Object>(
-    Expression<T> Function($$MetricTypeTableAnnotationComposer a) f,
-  ) {
+  Expression<T> metricTypeRefs<T extends Object>(Expression<T> Function($$MetricTypeTableAnnotationComposer a) f) {
     final $$MetricTypeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metricType,
       getReferencedColumn: (t) => t.groupId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTypeTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTypeTableAnnotationComposer(
             $db: $db,
             $table: $db.metricType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<T> eventTypeRefs<T extends Object>(
-    Expression<T> Function($$EventTypeTableAnnotationComposer a) f,
-  ) {
+  Expression<T> eventTypeRefs<T extends Object>(Expression<T> Function($$EventTypeTableAnnotationComposer a) f) {
     final $$EventTypeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.eventType,
       getReferencedColumn: (t) => t.groupId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTypeTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTypeTableAnnotationComposer(
             $db: $db,
             $table: $db.eventType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -8086,12 +6719,9 @@ class $$GroupTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$GroupTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$GroupTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$GroupTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$GroupTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$GroupTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$GroupTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -8137,68 +6767,37 @@ class $$GroupTableTableManager
                 showTitle: showTitle,
               ),
           withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$GroupTable, GroupData>(table),
-                  $$GroupTableReferences(db, table, e),
-                ),
-              )
+              .map((e) => (e.readTable<$GroupTable, GroupData>(table), $$GroupTableReferences(db, table, e)))
               .toList(),
-          prefetchHooksCallback:
-              ({metricTypeRefs = false, eventTypeRefs = false}) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [
-                    if (metricTypeRefs) db.metricType,
-                    if (eventTypeRefs) db.eventType,
-                  ],
-                  addJoins: null,
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (metricTypeRefs)
-                        await $_getPrefetchedDataByColumns<
-                          GroupData,
-                          $GroupTable,
-                          MetricTypeData,
-                          $MetricTypeTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$GroupTableReferences
-                              ._metricTypeRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$GroupTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).metricTypeRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'group_id',
-                          typedResults: items,
-                        ),
-                      if (eventTypeRefs)
-                        await $_getPrefetchedDataByColumns<
-                          GroupData,
-                          $GroupTable,
-                          EventTypeData,
-                          $EventTypeTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$GroupTableReferences
-                              ._eventTypeRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$GroupTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).eventTypeRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'group_id',
-                          typedResults: items,
-                        ),
-                    ];
-                  },
-                );
+          prefetchHooksCallback: ({metricTypeRefs = false, eventTypeRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (metricTypeRefs) db.metricType, if (eventTypeRefs) db.eventType],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (metricTypeRefs)
+                    await $_getPrefetchedDataByColumns<GroupData, $GroupTable, MetricTypeData, $MetricTypeTable>(
+                      currentTable: table,
+                      referencedTable: $$GroupTableReferences._metricTypeRefsTable(db),
+                      managerFromTypedResult: (p0) => $$GroupTableReferences(db, table, p0).metricTypeRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'group_id',
+                      typedResults: items,
+                    ),
+                  if (eventTypeRefs)
+                    await $_getPrefetchedDataByColumns<GroupData, $GroupTable, EventTypeData, $EventTypeTable>(
+                      currentTable: table,
+                      referencedTable: $$GroupTableReferences._eventTypeRefsTable(db),
+                      managerFromTypedResult: (p0) => $$GroupTableReferences(db, table, p0).eventTypeRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'group_id',
+                      typedResults: items,
+                    ),
+                ];
               },
+            );
+          },
         ),
       );
 }
@@ -8217,59 +6816,47 @@ typedef $$GroupTableProcessedTableManager =
       GroupData,
       PrefetchHooks Function({bool metricTypeRefs, bool eventTypeRefs})
     >;
-typedef $$UnitTableCreateCompanionBuilder =
-    UnitCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-      required String code,
-      required String description,
-      required String type,
-      Value<double?> conversionFactor,
-      Value<int?> baseUnit,
-    });
-typedef $$UnitTableUpdateCompanionBuilder =
-    UnitCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-      Value<String> code,
-      Value<String> description,
-      Value<String> type,
-      Value<double?> conversionFactor,
-      Value<int?> baseUnit,
-    });
+typedef $$UnitTableCreateCompanionBuilder = UnitCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+  required String code,
+  required String description,
+  required String type,
+  Value<double?> conversionFactor,
+  Value<int?> baseUnit,
+});
+typedef $$UnitTableUpdateCompanionBuilder = UnitCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+  Value<String> code,
+  Value<String> description,
+  Value<String> type,
+  Value<double?> conversionFactor,
+  Value<int?> baseUnit,
+});
 
-final class $$UnitTableReferences
-    extends BaseReferences<_$Database, $UnitTable, UnitData> {
+final class $$UnitTableReferences extends BaseReferences<_$Database, $UnitTable, UnitData> {
   $$UnitTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $UnitTable _baseUnitTable(_$Database db) =>
-      db.unit.createAlias('unit__base_unit__unit__id');
+  static $UnitTable _baseUnitTable(_$Database db) => db.unit.createAlias('unit__base_unit__unit__id');
 
   $$UnitTableProcessedTableManager? get baseUnit {
     final $_column = $_itemColumn<int>('base_unit');
     if ($_column == null) return null;
-    final manager = $$UnitTableTableManager(
-      $_db,
-      $_db.unit,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$UnitTableTableManager($_db, $_db.unit).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_baseUnitTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$MetricTypeTable, List<MetricTypeData>>
-  _metricTypeRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
-    db.metricType,
-    aliasName: 'unit__id__metric_type__unit',
-  );
+  static MultiTypedResultKey<$MetricTypeTable, List<MetricTypeData>> _metricTypeRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.metricType, aliasName: 'unit__id__metric_type__unit');
 
   $$MetricTypeTableProcessedTableManager get metricTypeRefs {
     final manager = $$MetricTypeTableTableManager(
@@ -8278,17 +6865,11 @@ final class $$UnitTableReferences
     ).filter((f) => f.unit.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_metricTypeRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$MetricTable, List<MetricData>> _metricRefsTable(
-    _$Database db,
-  ) => MultiTypedResultKey.fromTable(
-    db.metric,
-    aliasName: 'unit__id__metric__unit',
-  );
+  static MultiTypedResultKey<$MetricTable, List<MetricData>> _metricRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.metric, aliasName: 'unit__id__metric__unit');
 
   $$MetricTableProcessedTableManager get metricRefs {
     final manager = $$MetricTableTableManager(
@@ -8297,9 +6878,7 @@ final class $$UnitTableReferences
     ).filter((f) => f.unit.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_metricRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
@@ -8311,50 +6890,29 @@ class $$UnitTableFilterComposer extends Composer<_$Database, $UnitTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get code => $composableBuilder(
-    column: $table.code,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get code => $composableBuilder(column: $table.code, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get type => $composableBuilder(
-    column: $table.type,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get type => $composableBuilder(column: $table.type, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<double> get conversionFactor => $composableBuilder(
-    column: $table.conversionFactor,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<double> get conversionFactor =>
+      $composableBuilder(column: $table.conversionFactor, builder: (column) => ColumnFilters(column));
 
   $$UnitTableFilterComposer get baseUnit {
     final $$UnitTableFilterComposer composer = $composerBuilder(
@@ -8362,68 +6920,49 @@ class $$UnitTableFilterComposer extends Composer<_$Database, $UnitTable> {
       getCurrentColumn: (t) => t.baseUnit,
       referencedTable: $db.unit,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$UnitTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$UnitTableFilterComposer(
             $db: $db,
             $table: $db.unit,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<bool> metricTypeRefs(
-    Expression<bool> Function($$MetricTypeTableFilterComposer f) f,
-  ) {
+  Expression<bool> metricTypeRefs(Expression<bool> Function($$MetricTypeTableFilterComposer f) f) {
     final $$MetricTypeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metricType,
       getReferencedColumn: (t) => t.unit,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTypeTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTypeTableFilterComposer(
             $db: $db,
             $table: $db.metricType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<bool> metricRefs(
-    Expression<bool> Function($$MetricTableFilterComposer f) f,
-  ) {
+  Expression<bool> metricRefs(Expression<bool> Function($$MetricTableFilterComposer f) f) {
     final $$MetricTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metric,
       getReferencedColumn: (t) => t.unit,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTableFilterComposer(
             $db: $db,
             $table: $db.metric,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -8438,50 +6977,31 @@ class $$UnitTableOrderingComposer extends Composer<_$Database, $UnitTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get code => $composableBuilder(
-    column: $table.code,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get type => $composableBuilder(
-    column: $table.type,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<double> get conversionFactor => $composableBuilder(
-    column: $table.conversionFactor,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<double> get conversionFactor =>
+      $composableBuilder(column: $table.conversionFactor, builder: (column) => ColumnOrderings(column));
 
   $$UnitTableOrderingComposer get baseUnit {
     final $$UnitTableOrderingComposer composer = $composerBuilder(
@@ -8489,18 +7009,13 @@ class $$UnitTableOrderingComposer extends Composer<_$Database, $UnitTable> {
       getCurrentColumn: (t) => t.baseUnit,
       referencedTable: $db.unit,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$UnitTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$UnitTableOrderingComposer(
             $db: $db,
             $table: $db.unit,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -8515,36 +7030,25 @@ class $$UnitTableAnnotationComposer extends Composer<_$Database, $UnitTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 
-  GeneratedColumn<String> get code =>
-      $composableBuilder(column: $table.code, builder: (column) => column);
+  GeneratedColumn<String> get code => $composableBuilder(column: $table.code, builder: (column) => column);
 
-  GeneratedColumn<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => column);
 
-  GeneratedColumn<String> get type =>
-      $composableBuilder(column: $table.type, builder: (column) => column);
+  GeneratedColumn<String> get type => $composableBuilder(column: $table.type, builder: (column) => column);
 
-  GeneratedColumn<double> get conversionFactor => $composableBuilder(
-    column: $table.conversionFactor,
-    builder: (column) => column,
-  );
+  GeneratedColumn<double> get conversionFactor =>
+      $composableBuilder(column: $table.conversionFactor, builder: (column) => column);
 
   $$UnitTableAnnotationComposer get baseUnit {
     final $$UnitTableAnnotationComposer composer = $composerBuilder(
@@ -8552,68 +7056,49 @@ class $$UnitTableAnnotationComposer extends Composer<_$Database, $UnitTable> {
       getCurrentColumn: (t) => t.baseUnit,
       referencedTable: $db.unit,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$UnitTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$UnitTableAnnotationComposer(
             $db: $db,
             $table: $db.unit,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<T> metricTypeRefs<T extends Object>(
-    Expression<T> Function($$MetricTypeTableAnnotationComposer a) f,
-  ) {
+  Expression<T> metricTypeRefs<T extends Object>(Expression<T> Function($$MetricTypeTableAnnotationComposer a) f) {
     final $$MetricTypeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metricType,
       getReferencedColumn: (t) => t.unit,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTypeTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTypeTableAnnotationComposer(
             $db: $db,
             $table: $db.metricType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<T> metricRefs<T extends Object>(
-    Expression<T> Function($$MetricTableAnnotationComposer a) f,
-  ) {
+  Expression<T> metricRefs<T extends Object>(Expression<T> Function($$MetricTableAnnotationComposer a) f) {
     final $$MetricTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metric,
       getReferencedColumn: (t) => t.unit,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTableAnnotationComposer(
             $db: $db,
             $table: $db.metric,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -8633,23 +7118,16 @@ class $$UnitTableTableManager
           $$UnitTableUpdateCompanionBuilder,
           (UnitData, $$UnitTableReferences),
           UnitData,
-          PrefetchHooks Function({
-            bool baseUnit,
-            bool metricTypeRefs,
-            bool metricRefs,
-          })
+          PrefetchHooks Function({bool baseUnit, bool metricTypeRefs, bool metricRefs})
         > {
   $$UnitTableTableManager(_$Database db, $UnitTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$UnitTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$UnitTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$UnitTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$UnitTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$UnitTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$UnitTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -8698,95 +7176,63 @@ class $$UnitTableTableManager
                 conversionFactor: conversionFactor,
                 baseUnit: baseUnit,
               ),
-          withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$UnitTable, UnitData>(table),
-                  $$UnitTableReferences(db, table, e),
-                ),
-              )
-              .toList(),
-          prefetchHooksCallback:
-              ({baseUnit = false, metricTypeRefs = false, metricRefs = false}) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [
-                    if (metricTypeRefs) db.metricType,
-                    if (metricRefs) db.metric,
-                  ],
-                  addJoins:
-                      <
-                        T extends TableManagerState<
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic
-                        >
-                      >(state) {
-                        if (baseUnit) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.baseUnit,
-                                    referencedTable: $$UnitTableReferences
-                                        ._baseUnitTable(db),
-                                    referencedColumn: $$UnitTableReferences
-                                        ._baseUnitTable(db)
-                                        .id,
-                                  )
-                                  as T;
-                        }
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable<$UnitTable, UnitData>(table), $$UnitTableReferences(db, table, e))).toList(),
+          prefetchHooksCallback: ({baseUnit = false, metricTypeRefs = false, metricRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (metricTypeRefs) db.metricType, if (metricRefs) db.metric],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (baseUnit) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.baseUnit,
+                        referencedTable: $$UnitTableReferences._baseUnitTable(db),
+                        referencedColumn: $$UnitTableReferences._baseUnitTable(db).id,
+                      ) as T;
+                    }
 
-                        return state;
-                      },
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (metricTypeRefs)
-                        await $_getPrefetchedDataByColumns<
-                          UnitData,
-                          $UnitTable,
-                          MetricTypeData,
-                          $MetricTypeTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$UnitTableReferences
-                              ._metricTypeRefsTable(db),
-                          managerFromTypedResult: (p0) => $$UnitTableReferences(
-                            db,
-                            table,
-                            p0,
-                          ).metricTypeRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'unit',
-                          typedResults: items,
-                        ),
-                      if (metricRefs)
-                        await $_getPrefetchedDataByColumns<
-                          UnitData,
-                          $UnitTable,
-                          MetricData,
-                          $MetricTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$UnitTableReferences
-                              ._metricRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$UnitTableReferences(db, table, p0).metricRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'unit',
-                          typedResults: items,
-                        ),
-                    ];
+                    return state;
                   },
-                );
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (metricTypeRefs)
+                    await $_getPrefetchedDataByColumns<UnitData, $UnitTable, MetricTypeData, $MetricTypeTable>(
+                      currentTable: table,
+                      referencedTable: $$UnitTableReferences._metricTypeRefsTable(db),
+                      managerFromTypedResult: (p0) => $$UnitTableReferences(db, table, p0).metricTypeRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'unit',
+                      typedResults: items,
+                    ),
+                  if (metricRefs)
+                    await $_getPrefetchedDataByColumns<UnitData, $UnitTable, MetricData, $MetricTable>(
+                      currentTable: table,
+                      referencedTable: $$UnitTableReferences._metricRefsTable(db),
+                      managerFromTypedResult: (p0) => $$UnitTableReferences(db, table, p0).metricRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'unit',
+                      typedResults: items,
+                    ),
+                ];
               },
+            );
+          },
         ),
       );
 }
@@ -8803,95 +7249,72 @@ typedef $$UnitTableProcessedTableManager =
       $$UnitTableUpdateCompanionBuilder,
       (UnitData, $$UnitTableReferences),
       UnitData,
-      PrefetchHooks Function({
-        bool baseUnit,
-        bool metricTypeRefs,
-        bool metricRefs,
-      })
+      PrefetchHooks Function({bool baseUnit, bool metricTypeRefs, bool metricRefs})
     >;
-typedef $$MetricTypeTableCreateCompanionBuilder =
-    MetricTypeCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-      required String name,
-      Value<String?> description,
-      required int groupId,
-      Value<String?> timeDifference,
-      required bool visible,
-      Value<int?> valueCount,
-      required bool showOnDashboard,
-      required bool userEditable,
-      required String summaryType,
-      required String type,
-      required int unit,
-    });
-typedef $$MetricTypeTableUpdateCompanionBuilder =
-    MetricTypeCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-      Value<String> name,
-      Value<String?> description,
-      Value<int> groupId,
-      Value<String?> timeDifference,
-      Value<bool> visible,
-      Value<int?> valueCount,
-      Value<bool> showOnDashboard,
-      Value<bool> userEditable,
-      Value<String> summaryType,
-      Value<String> type,
-      Value<int> unit,
-    });
+typedef $$MetricTypeTableCreateCompanionBuilder = MetricTypeCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+  required String name,
+  Value<String?> description,
+  required int groupId,
+  Value<String?> timeDifference,
+  required bool visible,
+  Value<int?> valueCount,
+  required bool showOnDashboard,
+  required bool userEditable,
+  required String summaryType,
+  required String type,
+  required int unit,
+});
+typedef $$MetricTypeTableUpdateCompanionBuilder = MetricTypeCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+  Value<String> name,
+  Value<String?> description,
+  Value<int> groupId,
+  Value<String?> timeDifference,
+  Value<bool> visible,
+  Value<int?> valueCount,
+  Value<bool> showOnDashboard,
+  Value<bool> userEditable,
+  Value<String> summaryType,
+  Value<String> type,
+  Value<int> unit,
+});
 
-final class $$MetricTypeTableReferences
-    extends BaseReferences<_$Database, $MetricTypeTable, MetricTypeData> {
+final class $$MetricTypeTableReferences extends BaseReferences<_$Database, $MetricTypeTable, MetricTypeData> {
   $$MetricTypeTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $GroupTable _groupIdTable(_$Database db) =>
-      db.group.createAlias('metric_type__group_id__group__id');
+  static $GroupTable _groupIdTable(_$Database db) => db.group.createAlias('metric_type__group_id__group__id');
 
   $$GroupTableProcessedTableManager get groupId {
     final $_column = $_itemColumn<int>('group_id')!;
 
-    final manager = $$GroupTableTableManager(
-      $_db,
-      $_db.group,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$GroupTableTableManager($_db, $_db.group).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_groupIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static $UnitTable _unitTable(_$Database db) =>
-      db.unit.createAlias('metric_type__unit__unit__id');
+  static $UnitTable _unitTable(_$Database db) => db.unit.createAlias('metric_type__unit__unit__id');
 
   $$UnitTableProcessedTableManager get unit {
     final $_column = $_itemColumn<int>('unit')!;
 
-    final manager = $$UnitTableTableManager(
-      $_db,
-      $_db.unit,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$UnitTableTableManager($_db, $_db.unit).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_unitTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$MetricTable, List<MetricData>> _metricRefsTable(
-    _$Database db,
-  ) => MultiTypedResultKey.fromTable(
-    db.metric,
-    aliasName: 'metric_type__id__metric__type',
-  );
+  static MultiTypedResultKey<$MetricTable, List<MetricData>> _metricRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.metric, aliasName: 'metric_type__id__metric__type');
 
   $$MetricTableProcessedTableManager get metricRefs {
     final manager = $$MetricTableTableManager(
@@ -8900,14 +7323,11 @@ final class $$MetricTypeTableReferences
     ).filter((f) => f.type.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_metricRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
-class $$MetricTypeTableFilterComposer
-    extends Composer<_$Database, $MetricTypeTable> {
+class $$MetricTypeTableFilterComposer extends Composer<_$Database, $MetricTypeTable> {
   $$MetricTypeTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -8915,75 +7335,44 @@ class $$MetricTypeTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get timeDifference => $composableBuilder(
-    column: $table.timeDifference,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get timeDifference =>
+      $composableBuilder(column: $table.timeDifference, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get visible => $composableBuilder(
-    column: $table.visible,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get visible =>
+      $composableBuilder(column: $table.visible, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get valueCount => $composableBuilder(
-    column: $table.valueCount,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get valueCount =>
+      $composableBuilder(column: $table.valueCount, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get showOnDashboard => $composableBuilder(
-    column: $table.showOnDashboard,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get showOnDashboard =>
+      $composableBuilder(column: $table.showOnDashboard, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get userEditable => $composableBuilder(
-    column: $table.userEditable,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get userEditable =>
+      $composableBuilder(column: $table.userEditable, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get summaryType => $composableBuilder(
-    column: $table.summaryType,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get summaryType =>
+      $composableBuilder(column: $table.summaryType, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get type => $composableBuilder(
-    column: $table.type,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get type => $composableBuilder(column: $table.type, builder: (column) => ColumnFilters(column));
 
   $$GroupTableFilterComposer get groupId {
     final $$GroupTableFilterComposer composer = $composerBuilder(
@@ -8991,18 +7380,13 @@ class $$MetricTypeTableFilterComposer
       getCurrentColumn: (t) => t.groupId,
       referencedTable: $db.group,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$GroupTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$GroupTableFilterComposer(
             $db: $db,
             $table: $db.group,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -9014,51 +7398,38 @@ class $$MetricTypeTableFilterComposer
       getCurrentColumn: (t) => t.unit,
       referencedTable: $db.unit,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$UnitTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$UnitTableFilterComposer(
             $db: $db,
             $table: $db.unit,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<bool> metricRefs(
-    Expression<bool> Function($$MetricTableFilterComposer f) f,
-  ) {
+  Expression<bool> metricRefs(Expression<bool> Function($$MetricTableFilterComposer f) f) {
     final $$MetricTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metric,
       getReferencedColumn: (t) => t.type,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTableFilterComposer(
             $db: $db,
             $table: $db.metric,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$MetricTypeTableOrderingComposer
-    extends Composer<_$Database, $MetricTypeTable> {
+class $$MetricTypeTableOrderingComposer extends Composer<_$Database, $MetricTypeTable> {
   $$MetricTypeTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -9066,75 +7437,46 @@ class $$MetricTypeTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get timeDifference => $composableBuilder(
-    column: $table.timeDifference,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get timeDifference =>
+      $composableBuilder(column: $table.timeDifference, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get visible => $composableBuilder(
-    column: $table.visible,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get visible =>
+      $composableBuilder(column: $table.visible, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get valueCount => $composableBuilder(
-    column: $table.valueCount,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get valueCount =>
+      $composableBuilder(column: $table.valueCount, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get showOnDashboard => $composableBuilder(
-    column: $table.showOnDashboard,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get showOnDashboard =>
+      $composableBuilder(column: $table.showOnDashboard, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get userEditable => $composableBuilder(
-    column: $table.userEditable,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get userEditable =>
+      $composableBuilder(column: $table.userEditable, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get summaryType => $composableBuilder(
-    column: $table.summaryType,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get summaryType =>
+      $composableBuilder(column: $table.summaryType, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get type => $composableBuilder(
-    column: $table.type,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => ColumnOrderings(column));
 
   $$GroupTableOrderingComposer get groupId {
     final $$GroupTableOrderingComposer composer = $composerBuilder(
@@ -9142,18 +7484,13 @@ class $$MetricTypeTableOrderingComposer
       getCurrentColumn: (t) => t.groupId,
       referencedTable: $db.group,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$GroupTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$GroupTableOrderingComposer(
             $db: $db,
             $table: $db.group,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -9165,26 +7502,20 @@ class $$MetricTypeTableOrderingComposer
       getCurrentColumn: (t) => t.unit,
       referencedTable: $db.unit,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$UnitTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$UnitTableOrderingComposer(
             $db: $db,
             $table: $db.unit,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$MetricTypeTableAnnotationComposer
-    extends Composer<_$Database, $MetricTypeTable> {
+class $$MetricTypeTableAnnotationComposer extends Composer<_$Database, $MetricTypeTable> {
   $$MetricTypeTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -9192,59 +7523,38 @@ class $$MetricTypeTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => column);
 
-  GeneratedColumn<String> get timeDifference => $composableBuilder(
-    column: $table.timeDifference,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get timeDifference =>
+      $composableBuilder(column: $table.timeDifference, builder: (column) => column);
 
-  GeneratedColumn<bool> get visible =>
-      $composableBuilder(column: $table.visible, builder: (column) => column);
+  GeneratedColumn<bool> get visible => $composableBuilder(column: $table.visible, builder: (column) => column);
 
-  GeneratedColumn<int> get valueCount => $composableBuilder(
-    column: $table.valueCount,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get valueCount => $composableBuilder(column: $table.valueCount, builder: (column) => column);
 
-  GeneratedColumn<bool> get showOnDashboard => $composableBuilder(
-    column: $table.showOnDashboard,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get showOnDashboard =>
+      $composableBuilder(column: $table.showOnDashboard, builder: (column) => column);
 
-  GeneratedColumn<bool> get userEditable => $composableBuilder(
-    column: $table.userEditable,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get userEditable =>
+      $composableBuilder(column: $table.userEditable, builder: (column) => column);
 
-  GeneratedColumn<String> get summaryType => $composableBuilder(
-    column: $table.summaryType,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get summaryType =>
+      $composableBuilder(column: $table.summaryType, builder: (column) => column);
 
-  GeneratedColumn<String> get type =>
-      $composableBuilder(column: $table.type, builder: (column) => column);
+  GeneratedColumn<String> get type => $composableBuilder(column: $table.type, builder: (column) => column);
 
   $$GroupTableAnnotationComposer get groupId {
     final $$GroupTableAnnotationComposer composer = $composerBuilder(
@@ -9252,18 +7562,13 @@ class $$MetricTypeTableAnnotationComposer
       getCurrentColumn: (t) => t.groupId,
       referencedTable: $db.group,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$GroupTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$GroupTableAnnotationComposer(
             $db: $db,
             $table: $db.group,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -9275,43 +7580,31 @@ class $$MetricTypeTableAnnotationComposer
       getCurrentColumn: (t) => t.unit,
       referencedTable: $db.unit,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$UnitTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$UnitTableAnnotationComposer(
             $db: $db,
             $table: $db.unit,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<T> metricRefs<T extends Object>(
-    Expression<T> Function($$MetricTableAnnotationComposer a) f,
-  ) {
+  Expression<T> metricRefs<T extends Object>(Expression<T> Function($$MetricTableAnnotationComposer a) f) {
     final $$MetricTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metric,
       getReferencedColumn: (t) => t.type,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTableAnnotationComposer(
             $db: $db,
             $table: $db.metric,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -9338,12 +7631,9 @@ class $$MetricTypeTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$MetricTypeTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$MetricTypeTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$MetricTypeTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$MetricTypeTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$MetricTypeTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$MetricTypeTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -9418,90 +7708,64 @@ class $$MetricTypeTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) => (
-                  e.readTable<$MetricTypeTable, MetricTypeData>(table),
-                  $$MetricTypeTableReferences(db, table, e),
-                ),
+                (e) =>
+                    (e.readTable<$MetricTypeTable, MetricTypeData>(table), $$MetricTypeTableReferences(db, table, e)),
               )
               .toList(),
-          prefetchHooksCallback:
-              ({groupId = false, unit = false, metricRefs = false}) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [if (metricRefs) db.metric],
-                  addJoins:
-                      <
-                        T extends TableManagerState<
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic
-                        >
-                      >(state) {
-                        if (groupId) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.groupId,
-                                    referencedTable: $$MetricTypeTableReferences
-                                        ._groupIdTable(db),
-                                    referencedColumn:
-                                        $$MetricTypeTableReferences
-                                            ._groupIdTable(db)
-                                            .id,
-                                  )
-                                  as T;
-                        }
-                        if (unit) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.unit,
-                                    referencedTable: $$MetricTypeTableReferences
-                                        ._unitTable(db),
-                                    referencedColumn:
-                                        $$MetricTypeTableReferences
-                                            ._unitTable(db)
-                                            .id,
-                                  )
-                                  as T;
-                        }
+          prefetchHooksCallback: ({groupId = false, unit = false, metricRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (metricRefs) db.metric],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (groupId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.groupId,
+                        referencedTable: $$MetricTypeTableReferences._groupIdTable(db),
+                        referencedColumn: $$MetricTypeTableReferences._groupIdTable(db).id,
+                      ) as T;
+                    }
+                    if (unit) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.unit,
+                        referencedTable: $$MetricTypeTableReferences._unitTable(db),
+                        referencedColumn: $$MetricTypeTableReferences._unitTable(db).id,
+                      ) as T;
+                    }
 
-                        return state;
-                      },
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (metricRefs)
-                        await $_getPrefetchedDataByColumns<
-                          MetricTypeData,
-                          $MetricTypeTable,
-                          MetricData,
-                          $MetricTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$MetricTypeTableReferences
-                              ._metricRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$MetricTypeTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).metricRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'type',
-                          typedResults: items,
-                        ),
-                    ];
+                    return state;
                   },
-                );
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (metricRefs)
+                    await $_getPrefetchedDataByColumns<MetricTypeData, $MetricTypeTable, MetricData, $MetricTable>(
+                      currentTable: table,
+                      referencedTable: $$MetricTypeTableReferences._metricRefsTable(db),
+                      managerFromTypedResult: (p0) => $$MetricTypeTableReferences(db, table, p0).metricRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'type',
+                      typedResults: items,
+                    ),
+                ];
               },
+            );
+          },
         ),
       );
 }
@@ -9520,49 +7784,42 @@ typedef $$MetricTypeTableProcessedTableManager =
       MetricTypeData,
       PrefetchHooks Function({bool groupId, bool unit, bool metricRefs})
     >;
-typedef $$PersonTableCreateCompanionBuilder =
-    PersonCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-      required String identifier,
-      Value<String?> name,
-      Value<String?> types,
-      Value<String?> surname,
-      Value<DateTime?> birth,
-      Value<String?> profilePicture,
-      Value<String?> email,
-      Value<String?> phone,
-    });
-typedef $$PersonTableUpdateCompanionBuilder =
-    PersonCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-      Value<String> identifier,
-      Value<String?> name,
-      Value<String?> types,
-      Value<String?> surname,
-      Value<DateTime?> birth,
-      Value<String?> profilePicture,
-      Value<String?> email,
-      Value<String?> phone,
-    });
+typedef $$PersonTableCreateCompanionBuilder = PersonCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+  required String identifier,
+  Value<String?> name,
+  Value<String?> types,
+  Value<String?> surname,
+  Value<DateTime?> birth,
+  Value<String?> profilePicture,
+  Value<String?> email,
+  Value<String?> phone,
+});
+typedef $$PersonTableUpdateCompanionBuilder = PersonCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+  Value<String> identifier,
+  Value<String?> name,
+  Value<String?> types,
+  Value<String?> surname,
+  Value<DateTime?> birth,
+  Value<String?> profilePicture,
+  Value<String?> email,
+  Value<String?> phone,
+});
 
-final class $$PersonTableReferences
-    extends BaseReferences<_$Database, $PersonTable, PersonData> {
+final class $$PersonTableReferences extends BaseReferences<_$Database, $PersonTable, PersonData> {
   $$PersonTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$MetricTable, List<MetricData>> _metricRefsTable(
-    _$Database db,
-  ) => MultiTypedResultKey.fromTable(
-    db.metric,
-    aliasName: 'person__id__metric__person',
-  );
+  static MultiTypedResultKey<$MetricTable, List<MetricData>> _metricRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.metric, aliasName: 'person__id__metric__person');
 
   $$MetricTableProcessedTableManager get metricRefs {
     final manager = $$MetricTableTableManager(
@@ -9571,17 +7828,11 @@ final class $$PersonTableReferences
     ).filter((f) => f.person.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_metricRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$EventTable, List<EventData>> _eventRefsTable(
-    _$Database db,
-  ) => MultiTypedResultKey.fromTable(
-    db.event,
-    aliasName: 'person__id__event__person',
-  );
+  static MultiTypedResultKey<$EventTable, List<EventData>> _eventRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.event, aliasName: 'person__id__event__person');
 
   $$EventTableProcessedTableManager get eventRefs {
     final manager = $$EventTableTableManager(
@@ -9590,17 +7841,11 @@ final class $$PersonTableReferences
     ).filter((f) => f.person.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_eventRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$FileTable, List<FileData>> _fileRefsTable(
-    _$Database db,
-  ) => MultiTypedResultKey.fromTable(
-    db.file,
-    aliasName: 'person__id__file__person',
-  );
+  static MultiTypedResultKey<$FileTable, List<FileData>> _fileRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.file, aliasName: 'person__id__file__person');
 
   $$FileTableProcessedTableManager get fileRefs {
     final manager = $$FileTableTableManager(
@@ -9609,9 +7854,7 @@ final class $$PersonTableReferences
     ).filter((f) => f.person.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_fileRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
@@ -9623,141 +7866,92 @@ class $$PersonTableFilterComposer extends Composer<_$Database, $PersonTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get identifier => $composableBuilder(
-    column: $table.identifier,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get identifier =>
+      $composableBuilder(column: $table.identifier, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get types => $composableBuilder(
-    column: $table.types,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get types =>
+      $composableBuilder(column: $table.types, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get surname => $composableBuilder(
-    column: $table.surname,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get surname =>
+      $composableBuilder(column: $table.surname, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get birth => $composableBuilder(
-    column: $table.birth,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get birth =>
+      $composableBuilder(column: $table.birth, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get profilePicture => $composableBuilder(
-    column: $table.profilePicture,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get profilePicture =>
+      $composableBuilder(column: $table.profilePicture, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get email => $composableBuilder(
-    column: $table.email,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get phone => $composableBuilder(
-    column: $table.phone,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get phone =>
+      $composableBuilder(column: $table.phone, builder: (column) => ColumnFilters(column));
 
-  Expression<bool> metricRefs(
-    Expression<bool> Function($$MetricTableFilterComposer f) f,
-  ) {
+  Expression<bool> metricRefs(Expression<bool> Function($$MetricTableFilterComposer f) f) {
     final $$MetricTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metric,
       getReferencedColumn: (t) => t.person,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTableFilterComposer(
             $db: $db,
             $table: $db.metric,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<bool> eventRefs(
-    Expression<bool> Function($$EventTableFilterComposer f) f,
-  ) {
+  Expression<bool> eventRefs(Expression<bool> Function($$EventTableFilterComposer f) f) {
     final $$EventTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.event,
       getReferencedColumn: (t) => t.person,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTableFilterComposer(
             $db: $db,
             $table: $db.event,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<bool> fileRefs(
-    Expression<bool> Function($$FileTableFilterComposer f) f,
-  ) {
+  Expression<bool> fileRefs(Expression<bool> Function($$FileTableFilterComposer f) f) {
     final $$FileTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.file,
       getReferencedColumn: (t) => t.person,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$FileTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FileTableFilterComposer(
             $db: $db,
             $table: $db.file,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -9772,74 +7966,46 @@ class $$PersonTableOrderingComposer extends Composer<_$Database, $PersonTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get identifier => $composableBuilder(
-    column: $table.identifier,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get identifier =>
+      $composableBuilder(column: $table.identifier, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get types => $composableBuilder(
-    column: $table.types,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get types =>
+      $composableBuilder(column: $table.types, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get surname => $composableBuilder(
-    column: $table.surname,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get surname =>
+      $composableBuilder(column: $table.surname, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get birth => $composableBuilder(
-    column: $table.birth,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get birth =>
+      $composableBuilder(column: $table.birth, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get profilePicture => $composableBuilder(
-    column: $table.profilePicture,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get profilePicture =>
+      $composableBuilder(column: $table.profilePicture, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get email => $composableBuilder(
-    column: $table.email,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get phone => $composableBuilder(
-    column: $table.phone,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get phone =>
+      $composableBuilder(column: $table.phone, builder: (column) => ColumnOrderings(column));
 }
 
-class $$PersonTableAnnotationComposer
-    extends Composer<_$Database, $PersonTable> {
+class $$PersonTableAnnotationComposer extends Composer<_$Database, $PersonTable> {
   $$PersonTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -9847,119 +8013,82 @@ class $$PersonTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 
-  GeneratedColumn<String> get identifier => $composableBuilder(
-    column: $table.identifier,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get identifier => $composableBuilder(column: $table.identifier, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get types =>
-      $composableBuilder(column: $table.types, builder: (column) => column);
+  GeneratedColumn<String> get types => $composableBuilder(column: $table.types, builder: (column) => column);
 
-  GeneratedColumn<String> get surname =>
-      $composableBuilder(column: $table.surname, builder: (column) => column);
+  GeneratedColumn<String> get surname => $composableBuilder(column: $table.surname, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get birth =>
-      $composableBuilder(column: $table.birth, builder: (column) => column);
+  GeneratedColumn<DateTime> get birth => $composableBuilder(column: $table.birth, builder: (column) => column);
 
-  GeneratedColumn<String> get profilePicture => $composableBuilder(
-    column: $table.profilePicture,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get profilePicture =>
+      $composableBuilder(column: $table.profilePicture, builder: (column) => column);
 
-  GeneratedColumn<String> get email =>
-      $composableBuilder(column: $table.email, builder: (column) => column);
+  GeneratedColumn<String> get email => $composableBuilder(column: $table.email, builder: (column) => column);
 
-  GeneratedColumn<String> get phone =>
-      $composableBuilder(column: $table.phone, builder: (column) => column);
+  GeneratedColumn<String> get phone => $composableBuilder(column: $table.phone, builder: (column) => column);
 
-  Expression<T> metricRefs<T extends Object>(
-    Expression<T> Function($$MetricTableAnnotationComposer a) f,
-  ) {
+  Expression<T> metricRefs<T extends Object>(Expression<T> Function($$MetricTableAnnotationComposer a) f) {
     final $$MetricTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metric,
       getReferencedColumn: (t) => t.person,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTableAnnotationComposer(
             $db: $db,
             $table: $db.metric,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<T> eventRefs<T extends Object>(
-    Expression<T> Function($$EventTableAnnotationComposer a) f,
-  ) {
+  Expression<T> eventRefs<T extends Object>(Expression<T> Function($$EventTableAnnotationComposer a) f) {
     final $$EventTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.event,
       getReferencedColumn: (t) => t.person,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTableAnnotationComposer(
             $db: $db,
             $table: $db.event,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<T> fileRefs<T extends Object>(
-    Expression<T> Function($$FileTableAnnotationComposer a) f,
-  ) {
+  Expression<T> fileRefs<T extends Object>(Expression<T> Function($$FileTableAnnotationComposer a) f) {
     final $$FileTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.file,
       getReferencedColumn: (t) => t.person,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$FileTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FileTableAnnotationComposer(
             $db: $db,
             $table: $db.file,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -9979,23 +8108,16 @@ class $$PersonTableTableManager
           $$PersonTableUpdateCompanionBuilder,
           (PersonData, $$PersonTableReferences),
           PersonData,
-          PrefetchHooks Function({
-            bool metricRefs,
-            bool eventRefs,
-            bool fileRefs,
-          })
+          PrefetchHooks Function({bool metricRefs, bool eventRefs, bool fileRefs})
         > {
   $$PersonTableTableManager(_$Database db, $PersonTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$PersonTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$PersonTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$PersonTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$PersonTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PersonTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$PersonTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -10057,77 +8179,46 @@ class $$PersonTableTableManager
                 phone: phone,
               ),
           withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$PersonTable, PersonData>(table),
-                  $$PersonTableReferences(db, table, e),
-                ),
-              )
+              .map((e) => (e.readTable<$PersonTable, PersonData>(table), $$PersonTableReferences(db, table, e)))
               .toList(),
-          prefetchHooksCallback:
-              ({metricRefs = false, eventRefs = false, fileRefs = false}) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [
-                    if (metricRefs) db.metric,
-                    if (eventRefs) db.event,
-                    if (fileRefs) db.file,
-                  ],
-                  addJoins: null,
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (metricRefs)
-                        await $_getPrefetchedDataByColumns<
-                          PersonData,
-                          $PersonTable,
-                          MetricData,
-                          $MetricTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$PersonTableReferences
-                              ._metricRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$PersonTableReferences(db, table, p0).metricRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'person',
-                          typedResults: items,
-                        ),
-                      if (eventRefs)
-                        await $_getPrefetchedDataByColumns<
-                          PersonData,
-                          $PersonTable,
-                          EventData,
-                          $EventTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$PersonTableReferences
-                              ._eventRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$PersonTableReferences(db, table, p0).eventRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'person',
-                          typedResults: items,
-                        ),
-                      if (fileRefs)
-                        await $_getPrefetchedDataByColumns<
-                          PersonData,
-                          $PersonTable,
-                          FileData,
-                          $FileTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$PersonTableReferences
-                              ._fileRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$PersonTableReferences(db, table, p0).fileRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'person',
-                          typedResults: items,
-                        ),
-                    ];
-                  },
-                );
+          prefetchHooksCallback: ({metricRefs = false, eventRefs = false, fileRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (metricRefs) db.metric, if (eventRefs) db.event, if (fileRefs) db.file],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (metricRefs)
+                    await $_getPrefetchedDataByColumns<PersonData, $PersonTable, MetricData, $MetricTable>(
+                      currentTable: table,
+                      referencedTable: $$PersonTableReferences._metricRefsTable(db),
+                      managerFromTypedResult: (p0) => $$PersonTableReferences(db, table, p0).metricRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'person',
+                      typedResults: items,
+                    ),
+                  if (eventRefs)
+                    await $_getPrefetchedDataByColumns<PersonData, $PersonTable, EventData, $EventTable>(
+                      currentTable: table,
+                      referencedTable: $$PersonTableReferences._eventRefsTable(db),
+                      managerFromTypedResult: (p0) => $$PersonTableReferences(db, table, p0).eventRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'person',
+                      typedResults: items,
+                    ),
+                  if (fileRefs)
+                    await $_getPrefetchedDataByColumns<PersonData, $PersonTable, FileData, $FileTable>(
+                      currentTable: table,
+                      referencedTable: $$PersonTableReferences._fileRefsTable(db),
+                      managerFromTypedResult: (p0) => $$PersonTableReferences(db, table, p0).fileRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'person',
+                      typedResults: items,
+                    ),
+                ];
               },
+            );
+          },
         ),
       );
 }
@@ -10146,99 +8237,75 @@ typedef $$PersonTableProcessedTableManager =
       PersonData,
       PrefetchHooks Function({bool metricRefs, bool eventRefs, bool fileRefs})
     >;
-typedef $$MetricTableCreateCompanionBuilder =
-    MetricCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-      required String value,
-      required DateTime date,
-      required String sourceId,
-      required String source,
-      Value<String?> tag,
-      required int type,
-      Value<int?> unit,
-      required int person,
-    });
-typedef $$MetricTableUpdateCompanionBuilder =
-    MetricCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-      Value<String> value,
-      Value<DateTime> date,
-      Value<String> sourceId,
-      Value<String> source,
-      Value<String?> tag,
-      Value<int> type,
-      Value<int?> unit,
-      Value<int> person,
-    });
+typedef $$MetricTableCreateCompanionBuilder = MetricCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+  required String value,
+  required DateTime date,
+  required String sourceId,
+  required String source,
+  Value<String?> tag,
+  required int type,
+  Value<int?> unit,
+  required int person,
+});
+typedef $$MetricTableUpdateCompanionBuilder = MetricCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+  Value<String> value,
+  Value<DateTime> date,
+  Value<String> sourceId,
+  Value<String> source,
+  Value<String?> tag,
+  Value<int> type,
+  Value<int?> unit,
+  Value<int> person,
+});
 
-final class $$MetricTableReferences
-    extends BaseReferences<_$Database, $MetricTable, MetricData> {
+final class $$MetricTableReferences extends BaseReferences<_$Database, $MetricTable, MetricData> {
   $$MetricTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $MetricTypeTable _typeTable(_$Database db) =>
-      db.metricType.createAlias('metric__type__metric_type__id');
+  static $MetricTypeTable _typeTable(_$Database db) => db.metricType.createAlias('metric__type__metric_type__id');
 
   $$MetricTypeTableProcessedTableManager get type {
     final $_column = $_itemColumn<int>('type')!;
 
-    final manager = $$MetricTypeTableTableManager(
-      $_db,
-      $_db.metricType,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$MetricTypeTableTableManager($_db, $_db.metricType).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_typeTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static $UnitTable _unitTable(_$Database db) =>
-      db.unit.createAlias('metric__unit__unit__id');
+  static $UnitTable _unitTable(_$Database db) => db.unit.createAlias('metric__unit__unit__id');
 
   $$UnitTableProcessedTableManager? get unit {
     final $_column = $_itemColumn<int>('unit');
     if ($_column == null) return null;
-    final manager = $$UnitTableTableManager(
-      $_db,
-      $_db.unit,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$UnitTableTableManager($_db, $_db.unit).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_unitTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static $PersonTable _personTable(_$Database db) =>
-      db.person.createAlias('metric__person__person__id');
+  static $PersonTable _personTable(_$Database db) => db.person.createAlias('metric__person__person__id');
 
   $$PersonTableProcessedTableManager get person {
     final $_column = $_itemColumn<int>('person')!;
 
-    final manager = $$PersonTableTableManager(
-      $_db,
-      $_db.person,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$PersonTableTableManager($_db, $_db.person).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_personTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$MetricFilesTable, List<MetricFile>>
-  _metricFilesRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
-    db.metricFiles,
-    aliasName: 'metric__id__metric_files__metric',
-  );
+  static MultiTypedResultKey<$MetricFilesTable, List<MetricFile>> _metricFilesRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.metricFiles, aliasName: 'metric__id__metric_files__metric');
 
   $$MetricFilesTableProcessedTableManager get metricFilesRefs {
     final manager = $$MetricFilesTableTableManager(
@@ -10247,9 +8314,7 @@ final class $$MetricTableReferences
     ).filter((f) => f.metric.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_metricFilesRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
@@ -10261,55 +8326,33 @@ class $$MetricTableFilterComposer extends Composer<_$Database, $MetricTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get date => $composableBuilder(
-    column: $table.date,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get sourceId => $composableBuilder(
-    column: $table.sourceId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get source => $composableBuilder(
-    column: $table.source,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get tag => $composableBuilder(
-    column: $table.tag,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get tag => $composableBuilder(column: $table.tag, builder: (column) => ColumnFilters(column));
 
   $$MetricTypeTableFilterComposer get type {
     final $$MetricTypeTableFilterComposer composer = $composerBuilder(
@@ -10317,18 +8360,13 @@ class $$MetricTableFilterComposer extends Composer<_$Database, $MetricTable> {
       getCurrentColumn: (t) => t.type,
       referencedTable: $db.metricType,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTypeTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTypeTableFilterComposer(
             $db: $db,
             $table: $db.metricType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -10340,18 +8378,13 @@ class $$MetricTableFilterComposer extends Composer<_$Database, $MetricTable> {
       getCurrentColumn: (t) => t.unit,
       referencedTable: $db.unit,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$UnitTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$UnitTableFilterComposer(
             $db: $db,
             $table: $db.unit,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -10363,43 +8396,31 @@ class $$MetricTableFilterComposer extends Composer<_$Database, $MetricTable> {
       getCurrentColumn: (t) => t.person,
       referencedTable: $db.person,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PersonTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PersonTableFilterComposer(
             $db: $db,
             $table: $db.person,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<bool> metricFilesRefs(
-    Expression<bool> Function($$MetricFilesTableFilterComposer f) f,
-  ) {
+  Expression<bool> metricFilesRefs(Expression<bool> Function($$MetricFilesTableFilterComposer f) f) {
     final $$MetricFilesTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metricFiles,
       getReferencedColumn: (t) => t.metric,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricFilesTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricFilesTableFilterComposer(
             $db: $db,
             $table: $db.metricFiles,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -10414,55 +8435,34 @@ class $$MetricTableOrderingComposer extends Composer<_$Database, $MetricTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get date => $composableBuilder(
-    column: $table.date,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get sourceId => $composableBuilder(
-    column: $table.sourceId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get source => $composableBuilder(
-    column: $table.source,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get tag => $composableBuilder(
-    column: $table.tag,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get tag =>
+      $composableBuilder(column: $table.tag, builder: (column) => ColumnOrderings(column));
 
   $$MetricTypeTableOrderingComposer get type {
     final $$MetricTypeTableOrderingComposer composer = $composerBuilder(
@@ -10470,18 +8470,13 @@ class $$MetricTableOrderingComposer extends Composer<_$Database, $MetricTable> {
       getCurrentColumn: (t) => t.type,
       referencedTable: $db.metricType,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTypeTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTypeTableOrderingComposer(
             $db: $db,
             $table: $db.metricType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -10493,18 +8488,13 @@ class $$MetricTableOrderingComposer extends Composer<_$Database, $MetricTable> {
       getCurrentColumn: (t) => t.unit,
       referencedTable: $db.unit,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$UnitTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$UnitTableOrderingComposer(
             $db: $db,
             $table: $db.unit,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -10516,26 +8506,20 @@ class $$MetricTableOrderingComposer extends Composer<_$Database, $MetricTable> {
       getCurrentColumn: (t) => t.person,
       referencedTable: $db.person,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PersonTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PersonTableOrderingComposer(
             $db: $db,
             $table: $db.person,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$MetricTableAnnotationComposer
-    extends Composer<_$Database, $MetricTable> {
+class $$MetricTableAnnotationComposer extends Composer<_$Database, $MetricTable> {
   $$MetricTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -10543,35 +8527,25 @@ class $$MetricTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 
-  GeneratedColumn<String> get value =>
-      $composableBuilder(column: $table.value, builder: (column) => column);
+  GeneratedColumn<String> get value => $composableBuilder(column: $table.value, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get date =>
-      $composableBuilder(column: $table.date, builder: (column) => column);
+  GeneratedColumn<DateTime> get date => $composableBuilder(column: $table.date, builder: (column) => column);
 
-  GeneratedColumn<String> get sourceId =>
-      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+  GeneratedColumn<String> get sourceId => $composableBuilder(column: $table.sourceId, builder: (column) => column);
 
-  GeneratedColumn<String> get source =>
-      $composableBuilder(column: $table.source, builder: (column) => column);
+  GeneratedColumn<String> get source => $composableBuilder(column: $table.source, builder: (column) => column);
 
-  GeneratedColumn<String> get tag =>
-      $composableBuilder(column: $table.tag, builder: (column) => column);
+  GeneratedColumn<String> get tag => $composableBuilder(column: $table.tag, builder: (column) => column);
 
   $$MetricTypeTableAnnotationComposer get type {
     final $$MetricTypeTableAnnotationComposer composer = $composerBuilder(
@@ -10579,18 +8553,13 @@ class $$MetricTableAnnotationComposer
       getCurrentColumn: (t) => t.type,
       referencedTable: $db.metricType,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTypeTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTypeTableAnnotationComposer(
             $db: $db,
             $table: $db.metricType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -10602,18 +8571,13 @@ class $$MetricTableAnnotationComposer
       getCurrentColumn: (t) => t.unit,
       referencedTable: $db.unit,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$UnitTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$UnitTableAnnotationComposer(
             $db: $db,
             $table: $db.unit,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -10625,43 +8589,31 @@ class $$MetricTableAnnotationComposer
       getCurrentColumn: (t) => t.person,
       referencedTable: $db.person,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PersonTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PersonTableAnnotationComposer(
             $db: $db,
             $table: $db.person,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<T> metricFilesRefs<T extends Object>(
-    Expression<T> Function($$MetricFilesTableAnnotationComposer a) f,
-  ) {
+  Expression<T> metricFilesRefs<T extends Object>(Expression<T> Function($$MetricFilesTableAnnotationComposer a) f) {
     final $$MetricFilesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metricFiles,
       getReferencedColumn: (t) => t.metric,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricFilesTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricFilesTableAnnotationComposer(
             $db: $db,
             $table: $db.metricFiles,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -10681,24 +8633,16 @@ class $$MetricTableTableManager
           $$MetricTableUpdateCompanionBuilder,
           (MetricData, $$MetricTableReferences),
           MetricData,
-          PrefetchHooks Function({
-            bool type,
-            bool unit,
-            bool person,
-            bool metricFilesRefs,
-          })
+          PrefetchHooks Function({bool type, bool unit, bool person, bool metricFilesRefs})
         > {
   $$MetricTableTableManager(_$Database db, $MetricTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$MetricTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$MetricTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$MetricTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$MetricTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$MetricTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$MetricTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -10760,109 +8704,70 @@ class $$MetricTableTableManager
                 person: person,
               ),
           withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$MetricTable, MetricData>(table),
-                  $$MetricTableReferences(db, table, e),
-                ),
-              )
+              .map((e) => (e.readTable<$MetricTable, MetricData>(table), $$MetricTableReferences(db, table, e)))
               .toList(),
-          prefetchHooksCallback:
-              ({
-                type = false,
-                unit = false,
-                person = false,
-                metricFilesRefs = false,
-              }) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [
-                    if (metricFilesRefs) db.metricFiles,
-                  ],
-                  addJoins:
-                      <
-                        T extends TableManagerState<
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic
-                        >
-                      >(state) {
-                        if (type) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.type,
-                                    referencedTable: $$MetricTableReferences
-                                        ._typeTable(db),
-                                    referencedColumn: $$MetricTableReferences
-                                        ._typeTable(db)
-                                        .id,
-                                  )
-                                  as T;
-                        }
-                        if (unit) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.unit,
-                                    referencedTable: $$MetricTableReferences
-                                        ._unitTable(db),
-                                    referencedColumn: $$MetricTableReferences
-                                        ._unitTable(db)
-                                        .id,
-                                  )
-                                  as T;
-                        }
-                        if (person) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.person,
-                                    referencedTable: $$MetricTableReferences
-                                        ._personTable(db),
-                                    referencedColumn: $$MetricTableReferences
-                                        ._personTable(db)
-                                        .id,
-                                  )
-                                  as T;
-                        }
+          prefetchHooksCallback: ({type = false, unit = false, person = false, metricFilesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (metricFilesRefs) db.metricFiles],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (type) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.type,
+                        referencedTable: $$MetricTableReferences._typeTable(db),
+                        referencedColumn: $$MetricTableReferences._typeTable(db).id,
+                      ) as T;
+                    }
+                    if (unit) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.unit,
+                        referencedTable: $$MetricTableReferences._unitTable(db),
+                        referencedColumn: $$MetricTableReferences._unitTable(db).id,
+                      ) as T;
+                    }
+                    if (person) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.person,
+                        referencedTable: $$MetricTableReferences._personTable(db),
+                        referencedColumn: $$MetricTableReferences._personTable(db).id,
+                      ) as T;
+                    }
 
-                        return state;
-                      },
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (metricFilesRefs)
-                        await $_getPrefetchedDataByColumns<
-                          MetricData,
-                          $MetricTable,
-                          MetricFile,
-                          $MetricFilesTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$MetricTableReferences
-                              ._metricFilesRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$MetricTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).metricFilesRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'metric',
-                          typedResults: items,
-                        ),
-                    ];
+                    return state;
                   },
-                );
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (metricFilesRefs)
+                    await $_getPrefetchedDataByColumns<MetricData, $MetricTable, MetricFile, $MetricFilesTable>(
+                      currentTable: table,
+                      referencedTable: $$MetricTableReferences._metricFilesRefsTable(db),
+                      managerFromTypedResult: (p0) => $$MetricTableReferences(db, table, p0).metricFilesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'metric',
+                      typedResults: items,
+                    ),
+                ];
               },
+            );
+          },
         ),
       );
 }
@@ -10879,71 +8784,53 @@ typedef $$MetricTableProcessedTableManager =
       $$MetricTableUpdateCompanionBuilder,
       (MetricData, $$MetricTableReferences),
       MetricData,
-      PrefetchHooks Function({
-        bool type,
-        bool unit,
-        bool person,
-        bool metricFilesRefs,
-      })
+      PrefetchHooks Function({bool type, bool unit, bool person, bool metricFilesRefs})
     >;
-typedef $$EventTypeTableCreateCompanionBuilder =
-    EventTypeCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-      required String name,
-      Value<String?> description,
-      required bool standAlone,
-      required bool visible,
-      Value<String?> timeDifference,
-      required bool userEditable,
-      required int groupId,
-    });
-typedef $$EventTypeTableUpdateCompanionBuilder =
-    EventTypeCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-      Value<String> name,
-      Value<String?> description,
-      Value<bool> standAlone,
-      Value<bool> visible,
-      Value<String?> timeDifference,
-      Value<bool> userEditable,
-      Value<int> groupId,
-    });
+typedef $$EventTypeTableCreateCompanionBuilder = EventTypeCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+  required String name,
+  Value<String?> description,
+  required bool standAlone,
+  required bool visible,
+  Value<String?> timeDifference,
+  required bool userEditable,
+  required int groupId,
+});
+typedef $$EventTypeTableUpdateCompanionBuilder = EventTypeCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+  Value<String> name,
+  Value<String?> description,
+  Value<bool> standAlone,
+  Value<bool> visible,
+  Value<String?> timeDifference,
+  Value<bool> userEditable,
+  Value<int> groupId,
+});
 
-final class $$EventTypeTableReferences
-    extends BaseReferences<_$Database, $EventTypeTable, EventTypeData> {
+final class $$EventTypeTableReferences extends BaseReferences<_$Database, $EventTypeTable, EventTypeData> {
   $$EventTypeTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $GroupTable _groupIdTable(_$Database db) =>
-      db.group.createAlias('event_type__group_id__group__id');
+  static $GroupTable _groupIdTable(_$Database db) => db.group.createAlias('event_type__group_id__group__id');
 
   $$GroupTableProcessedTableManager get groupId {
     final $_column = $_itemColumn<int>('group_id')!;
 
-    final manager = $$GroupTableTableManager(
-      $_db,
-      $_db.group,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$GroupTableTableManager($_db, $_db.group).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_groupIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$EventTable, List<EventData>> _eventRefsTable(
-    _$Database db,
-  ) => MultiTypedResultKey.fromTable(
-    db.event,
-    aliasName: 'event_type__id__event__type',
-  );
+  static MultiTypedResultKey<$EventTable, List<EventData>> _eventRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.event, aliasName: 'event_type__id__event__type');
 
   $$EventTableProcessedTableManager get eventRefs {
     final manager = $$EventTableTableManager(
@@ -10952,14 +8839,11 @@ final class $$EventTypeTableReferences
     ).filter((f) => f.type.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_eventRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
-class $$EventTypeTableFilterComposer
-    extends Composer<_$Database, $EventTypeTable> {
+class $$EventTypeTableFilterComposer extends Composer<_$Database, $EventTypeTable> {
   $$EventTypeTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -10967,60 +8851,36 @@ class $$EventTypeTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get standAlone => $composableBuilder(
-    column: $table.standAlone,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get standAlone =>
+      $composableBuilder(column: $table.standAlone, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get visible => $composableBuilder(
-    column: $table.visible,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get visible =>
+      $composableBuilder(column: $table.visible, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get timeDifference => $composableBuilder(
-    column: $table.timeDifference,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get timeDifference =>
+      $composableBuilder(column: $table.timeDifference, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get userEditable => $composableBuilder(
-    column: $table.userEditable,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get userEditable =>
+      $composableBuilder(column: $table.userEditable, builder: (column) => ColumnFilters(column));
 
   $$GroupTableFilterComposer get groupId {
     final $$GroupTableFilterComposer composer = $composerBuilder(
@@ -11028,51 +8888,38 @@ class $$EventTypeTableFilterComposer
       getCurrentColumn: (t) => t.groupId,
       referencedTable: $db.group,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$GroupTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$GroupTableFilterComposer(
             $db: $db,
             $table: $db.group,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<bool> eventRefs(
-    Expression<bool> Function($$EventTableFilterComposer f) f,
-  ) {
+  Expression<bool> eventRefs(Expression<bool> Function($$EventTableFilterComposer f) f) {
     final $$EventTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.event,
       getReferencedColumn: (t) => t.type,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTableFilterComposer(
             $db: $db,
             $table: $db.event,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$EventTypeTableOrderingComposer
-    extends Composer<_$Database, $EventTypeTable> {
+class $$EventTypeTableOrderingComposer extends Composer<_$Database, $EventTypeTable> {
   $$EventTypeTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -11080,60 +8927,37 @@ class $$EventTypeTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get standAlone => $composableBuilder(
-    column: $table.standAlone,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get standAlone =>
+      $composableBuilder(column: $table.standAlone, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get visible => $composableBuilder(
-    column: $table.visible,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get visible =>
+      $composableBuilder(column: $table.visible, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get timeDifference => $composableBuilder(
-    column: $table.timeDifference,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get timeDifference =>
+      $composableBuilder(column: $table.timeDifference, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get userEditable => $composableBuilder(
-    column: $table.userEditable,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get userEditable =>
+      $composableBuilder(column: $table.userEditable, builder: (column) => ColumnOrderings(column));
 
   $$GroupTableOrderingComposer get groupId {
     final $$GroupTableOrderingComposer composer = $composerBuilder(
@@ -11141,26 +8965,20 @@ class $$EventTypeTableOrderingComposer
       getCurrentColumn: (t) => t.groupId,
       referencedTable: $db.group,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$GroupTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$GroupTableOrderingComposer(
             $db: $db,
             $table: $db.group,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$EventTypeTableAnnotationComposer
-    extends Composer<_$Database, $EventTypeTable> {
+class $$EventTypeTableAnnotationComposer extends Composer<_$Database, $EventTypeTable> {
   $$EventTypeTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -11168,46 +8986,30 @@ class $$EventTypeTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => column);
 
-  GeneratedColumn<bool> get standAlone => $composableBuilder(
-    column: $table.standAlone,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get standAlone => $composableBuilder(column: $table.standAlone, builder: (column) => column);
 
-  GeneratedColumn<bool> get visible =>
-      $composableBuilder(column: $table.visible, builder: (column) => column);
+  GeneratedColumn<bool> get visible => $composableBuilder(column: $table.visible, builder: (column) => column);
 
-  GeneratedColumn<String> get timeDifference => $composableBuilder(
-    column: $table.timeDifference,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get timeDifference =>
+      $composableBuilder(column: $table.timeDifference, builder: (column) => column);
 
-  GeneratedColumn<bool> get userEditable => $composableBuilder(
-    column: $table.userEditable,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get userEditable =>
+      $composableBuilder(column: $table.userEditable, builder: (column) => column);
 
   $$GroupTableAnnotationComposer get groupId {
     final $$GroupTableAnnotationComposer composer = $composerBuilder(
@@ -11215,43 +9017,31 @@ class $$EventTypeTableAnnotationComposer
       getCurrentColumn: (t) => t.groupId,
       referencedTable: $db.group,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$GroupTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$GroupTableAnnotationComposer(
             $db: $db,
             $table: $db.group,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<T> eventRefs<T extends Object>(
-    Expression<T> Function($$EventTableAnnotationComposer a) f,
-  ) {
+  Expression<T> eventRefs<T extends Object>(Expression<T> Function($$EventTableAnnotationComposer a) f) {
     final $$EventTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.event,
       getReferencedColumn: (t) => t.type,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTableAnnotationComposer(
             $db: $db,
             $table: $db.event,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -11278,12 +9068,9 @@ class $$EventTypeTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$EventTypeTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$EventTypeTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$EventTypeTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$EventTypeTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$EventTypeTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$EventTypeTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -11342,10 +9129,7 @@ class $$EventTypeTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) => (
-                  e.readTable<$EventTypeTable, EventTypeData>(table),
-                  $$EventTypeTableReferences(db, table, e),
-                ),
+                (e) => (e.readTable<$EventTypeTable, EventTypeData>(table), $$EventTypeTableReferences(db, table, e)),
               )
               .toList(),
           prefetchHooksCallback: ({groupId = false, eventRefs = false}) {
@@ -11369,17 +9153,12 @@ class $$EventTypeTableTableManager
                     >
                   >(state) {
                     if (groupId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.groupId,
-                                referencedTable: $$EventTypeTableReferences
-                                    ._groupIdTable(db),
-                                referencedColumn: $$EventTypeTableReferences
-                                    ._groupIdTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.groupId,
+                        referencedTable: $$EventTypeTableReferences._groupIdTable(db),
+                        referencedColumn: $$EventTypeTableReferences._groupIdTable(db).id,
+                      ) as T;
                     }
 
                     return state;
@@ -11387,17 +9166,10 @@ class $$EventTypeTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (eventRefs)
-                    await $_getPrefetchedDataByColumns<
-                      EventTypeData,
-                      $EventTypeTable,
-                      EventData,
-                      $EventTable
-                    >(
+                    await $_getPrefetchedDataByColumns<EventTypeData, $EventTypeTable, EventData, $EventTable>(
                       currentTable: table,
-                      referencedTable: $$EventTypeTableReferences
-                          ._eventRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$EventTypeTableReferences(db, table, p0).eventRefs,
+                      referencedTable: $$EventTypeTableReferences._eventRefsTable(db),
+                      managerFromTypedResult: (p0) => $$EventTypeTableReferences(db, table, p0).eventRefs,
                       currentColumn: 'id',
                       referencedColumn: 'type',
                       typedResults: items,
@@ -11424,84 +9196,66 @@ typedef $$EventTypeTableProcessedTableManager =
       EventTypeData,
       PrefetchHooks Function({bool groupId, bool eventRefs})
     >;
-typedef $$EventTableCreateCompanionBuilder =
-    EventCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-      Value<String?> description,
-      required DateTime start,
-      required DateTime end,
-      required int person,
-      required String sourceId,
-      required String source,
-      Value<String?> tag,
-      Value<DateTime?> notificationTime,
-      required int type,
-    });
-typedef $$EventTableUpdateCompanionBuilder =
-    EventCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-      Value<String?> description,
-      Value<DateTime> start,
-      Value<DateTime> end,
-      Value<int> person,
-      Value<String> sourceId,
-      Value<String> source,
-      Value<String?> tag,
-      Value<DateTime?> notificationTime,
-      Value<int> type,
-    });
+typedef $$EventTableCreateCompanionBuilder = EventCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+  Value<String?> description,
+  required DateTime start,
+  required DateTime end,
+  required int person,
+  required String sourceId,
+  required String source,
+  Value<String?> tag,
+  Value<DateTime?> notificationTime,
+  required int type,
+});
+typedef $$EventTableUpdateCompanionBuilder = EventCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+  Value<String?> description,
+  Value<DateTime> start,
+  Value<DateTime> end,
+  Value<int> person,
+  Value<String> sourceId,
+  Value<String> source,
+  Value<String?> tag,
+  Value<DateTime?> notificationTime,
+  Value<int> type,
+});
 
-final class $$EventTableReferences
-    extends BaseReferences<_$Database, $EventTable, EventData> {
+final class $$EventTableReferences extends BaseReferences<_$Database, $EventTable, EventData> {
   $$EventTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $PersonTable _personTable(_$Database db) =>
-      db.person.createAlias('event__person__person__id');
+  static $PersonTable _personTable(_$Database db) => db.person.createAlias('event__person__person__id');
 
   $$PersonTableProcessedTableManager get person {
     final $_column = $_itemColumn<int>('person')!;
 
-    final manager = $$PersonTableTableManager(
-      $_db,
-      $_db.person,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$PersonTableTableManager($_db, $_db.person).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_personTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static $EventTypeTable _typeTable(_$Database db) =>
-      db.eventType.createAlias('event__type__event_type__id');
+  static $EventTypeTable _typeTable(_$Database db) => db.eventType.createAlias('event__type__event_type__id');
 
   $$EventTypeTableProcessedTableManager get type {
     final $_column = $_itemColumn<int>('type')!;
 
-    final manager = $$EventTypeTableTableManager(
-      $_db,
-      $_db.eventType,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$EventTypeTableTableManager($_db, $_db.eventType).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_typeTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$EventFilesTable, List<EventFile>>
-  _eventFilesRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
-    db.eventFiles,
-    aliasName: 'event__id__event_files__event',
-  );
+  static MultiTypedResultKey<$EventFilesTable, List<EventFile>> _eventFilesRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.eventFiles, aliasName: 'event__id__event_files__event');
 
   $$EventFilesTableProcessedTableManager get eventFilesRefs {
     final manager = $$EventFilesTableTableManager(
@@ -11510,9 +9264,7 @@ final class $$EventTableReferences
     ).filter((f) => f.event.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_eventFilesRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
@@ -11524,65 +9276,38 @@ class $$EventTableFilterComposer extends Composer<_$Database, $EventTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get start => $composableBuilder(
-    column: $table.start,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get start =>
+      $composableBuilder(column: $table.start, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get end => $composableBuilder(
-    column: $table.end,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get end => $composableBuilder(column: $table.end, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get sourceId => $composableBuilder(
-    column: $table.sourceId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get source => $composableBuilder(
-    column: $table.source,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get tag => $composableBuilder(
-    column: $table.tag,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get tag => $composableBuilder(column: $table.tag, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get notificationTime => $composableBuilder(
-    column: $table.notificationTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get notificationTime =>
+      $composableBuilder(column: $table.notificationTime, builder: (column) => ColumnFilters(column));
 
   $$PersonTableFilterComposer get person {
     final $$PersonTableFilterComposer composer = $composerBuilder(
@@ -11590,18 +9315,13 @@ class $$EventTableFilterComposer extends Composer<_$Database, $EventTable> {
       getCurrentColumn: (t) => t.person,
       referencedTable: $db.person,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PersonTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PersonTableFilterComposer(
             $db: $db,
             $table: $db.person,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -11613,43 +9333,31 @@ class $$EventTableFilterComposer extends Composer<_$Database, $EventTable> {
       getCurrentColumn: (t) => t.type,
       referencedTable: $db.eventType,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTypeTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTypeTableFilterComposer(
             $db: $db,
             $table: $db.eventType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<bool> eventFilesRefs(
-    Expression<bool> Function($$EventFilesTableFilterComposer f) f,
-  ) {
+  Expression<bool> eventFilesRefs(Expression<bool> Function($$EventFilesTableFilterComposer f) f) {
     final $$EventFilesTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.eventFiles,
       getReferencedColumn: (t) => t.event,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventFilesTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventFilesTableFilterComposer(
             $db: $db,
             $table: $db.eventFiles,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -11664,65 +9372,40 @@ class $$EventTableOrderingComposer extends Composer<_$Database, $EventTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get start => $composableBuilder(
-    column: $table.start,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get start =>
+      $composableBuilder(column: $table.start, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get end => $composableBuilder(
-    column: $table.end,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get end =>
+      $composableBuilder(column: $table.end, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get sourceId => $composableBuilder(
-    column: $table.sourceId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get source => $composableBuilder(
-    column: $table.source,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get tag => $composableBuilder(
-    column: $table.tag,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get tag =>
+      $composableBuilder(column: $table.tag, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get notificationTime => $composableBuilder(
-    column: $table.notificationTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get notificationTime =>
+      $composableBuilder(column: $table.notificationTime, builder: (column) => ColumnOrderings(column));
 
   $$PersonTableOrderingComposer get person {
     final $$PersonTableOrderingComposer composer = $composerBuilder(
@@ -11730,18 +9413,13 @@ class $$EventTableOrderingComposer extends Composer<_$Database, $EventTable> {
       getCurrentColumn: (t) => t.person,
       referencedTable: $db.person,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PersonTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PersonTableOrderingComposer(
             $db: $db,
             $table: $db.person,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -11753,18 +9431,13 @@ class $$EventTableOrderingComposer extends Composer<_$Database, $EventTable> {
       getCurrentColumn: (t) => t.type,
       referencedTable: $db.eventType,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTypeTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTypeTableOrderingComposer(
             $db: $db,
             $table: $db.eventType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -11779,45 +9452,31 @@ class $$EventTableAnnotationComposer extends Composer<_$Database, $EventTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 
-  GeneratedColumn<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get start =>
-      $composableBuilder(column: $table.start, builder: (column) => column);
+  GeneratedColumn<DateTime> get start => $composableBuilder(column: $table.start, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get end =>
-      $composableBuilder(column: $table.end, builder: (column) => column);
+  GeneratedColumn<DateTime> get end => $composableBuilder(column: $table.end, builder: (column) => column);
 
-  GeneratedColumn<String> get sourceId =>
-      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+  GeneratedColumn<String> get sourceId => $composableBuilder(column: $table.sourceId, builder: (column) => column);
 
-  GeneratedColumn<String> get source =>
-      $composableBuilder(column: $table.source, builder: (column) => column);
+  GeneratedColumn<String> get source => $composableBuilder(column: $table.source, builder: (column) => column);
 
-  GeneratedColumn<String> get tag =>
-      $composableBuilder(column: $table.tag, builder: (column) => column);
+  GeneratedColumn<String> get tag => $composableBuilder(column: $table.tag, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get notificationTime => $composableBuilder(
-    column: $table.notificationTime,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get notificationTime =>
+      $composableBuilder(column: $table.notificationTime, builder: (column) => column);
 
   $$PersonTableAnnotationComposer get person {
     final $$PersonTableAnnotationComposer composer = $composerBuilder(
@@ -11825,18 +9484,13 @@ class $$EventTableAnnotationComposer extends Composer<_$Database, $EventTable> {
       getCurrentColumn: (t) => t.person,
       referencedTable: $db.person,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PersonTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PersonTableAnnotationComposer(
             $db: $db,
             $table: $db.person,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -11848,43 +9502,31 @@ class $$EventTableAnnotationComposer extends Composer<_$Database, $EventTable> {
       getCurrentColumn: (t) => t.type,
       referencedTable: $db.eventType,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTypeTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTypeTableAnnotationComposer(
             $db: $db,
             $table: $db.eventType,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<T> eventFilesRefs<T extends Object>(
-    Expression<T> Function($$EventFilesTableAnnotationComposer a) f,
-  ) {
+  Expression<T> eventFilesRefs<T extends Object>(Expression<T> Function($$EventFilesTableAnnotationComposer a) f) {
     final $$EventFilesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.eventFiles,
       getReferencedColumn: (t) => t.event,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventFilesTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventFilesTableAnnotationComposer(
             $db: $db,
             $table: $db.eventFiles,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -11911,12 +9553,9 @@ class $$EventTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$EventTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$EventTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$EventTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$EventTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$EventTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$EventTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -11982,89 +9621,62 @@ class $$EventTableTableManager
                 type: type,
               ),
           withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$EventTable, EventData>(table),
-                  $$EventTableReferences(db, table, e),
-                ),
-              )
+              .map((e) => (e.readTable<$EventTable, EventData>(table), $$EventTableReferences(db, table, e)))
               .toList(),
-          prefetchHooksCallback:
-              ({person = false, type = false, eventFilesRefs = false}) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [if (eventFilesRefs) db.eventFiles],
-                  addJoins:
-                      <
-                        T extends TableManagerState<
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic
-                        >
-                      >(state) {
-                        if (person) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.person,
-                                    referencedTable: $$EventTableReferences
-                                        ._personTable(db),
-                                    referencedColumn: $$EventTableReferences
-                                        ._personTable(db)
-                                        .id,
-                                  )
-                                  as T;
-                        }
-                        if (type) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.type,
-                                    referencedTable: $$EventTableReferences
-                                        ._typeTable(db),
-                                    referencedColumn: $$EventTableReferences
-                                        ._typeTable(db)
-                                        .id,
-                                  )
-                                  as T;
-                        }
+          prefetchHooksCallback: ({person = false, type = false, eventFilesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (eventFilesRefs) db.eventFiles],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (person) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.person,
+                        referencedTable: $$EventTableReferences._personTable(db),
+                        referencedColumn: $$EventTableReferences._personTable(db).id,
+                      ) as T;
+                    }
+                    if (type) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.type,
+                        referencedTable: $$EventTableReferences._typeTable(db),
+                        referencedColumn: $$EventTableReferences._typeTable(db).id,
+                      ) as T;
+                    }
 
-                        return state;
-                      },
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (eventFilesRefs)
-                        await $_getPrefetchedDataByColumns<
-                          EventData,
-                          $EventTable,
-                          EventFile,
-                          $EventFilesTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$EventTableReferences
-                              ._eventFilesRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$EventTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).eventFilesRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'event',
-                          typedResults: items,
-                        ),
-                    ];
+                    return state;
                   },
-                );
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (eventFilesRefs)
+                    await $_getPrefetchedDataByColumns<EventData, $EventTable, EventFile, $EventFilesTable>(
+                      currentTable: table,
+                      referencedTable: $$EventTableReferences._eventFilesRefsTable(db),
+                      managerFromTypedResult: (p0) => $$EventTableReferences(db, table, p0).eventFilesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'event',
+                      typedResults: items,
+                    ),
+                ];
               },
+            );
+          },
         ),
       );
 }
@@ -12083,22 +9695,20 @@ typedef $$EventTableProcessedTableManager =
       EventData,
       PrefetchHooks Function({bool person, bool type, bool eventFilesRefs})
     >;
-typedef $$JobTableCreateCompanionBuilder =
-    JobCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-    });
-typedef $$JobTableUpdateCompanionBuilder =
-    JobCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-    });
+typedef $$JobTableCreateCompanionBuilder = JobCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+});
+typedef $$JobTableUpdateCompanionBuilder = JobCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+});
 
 class $$JobTableFilterComposer extends Composer<_$Database, $JobTable> {
   $$JobTableFilterComposer({
@@ -12108,30 +9718,19 @@ class $$JobTableFilterComposer extends Composer<_$Database, $JobTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 }
 
 class $$JobTableOrderingComposer extends Composer<_$Database, $JobTable> {
@@ -12142,30 +9741,19 @@ class $$JobTableOrderingComposer extends Composer<_$Database, $JobTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 }
 
 class $$JobTableAnnotationComposer extends Composer<_$Database, $JobTable> {
@@ -12176,20 +9764,15 @@ class $$JobTableAnnotationComposer extends Composer<_$Database, $JobTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 }
 
 class $$JobTableTableManager
@@ -12212,40 +9795,23 @@ class $$JobTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$JobTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$JobTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$JobTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<bool> synced = const Value.absent(),
-                Value<DateTime?> syncTime = const Value.absent(),
-                Value<int?> serverId = const Value.absent(),
-                Value<DateTime> created = const Value.absent(),
-              }) => JobCompanion(
-                id: id,
-                synced: synced,
-                syncTime: syncTime,
-                serverId: serverId,
-                created: created,
-              ),
-          createCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<bool> synced = const Value.absent(),
-                Value<DateTime?> syncTime = const Value.absent(),
-                Value<int?> serverId = const Value.absent(),
-                required DateTime created,
-              }) => JobCompanion.insert(
-                id: id,
-                synced: synced,
-                syncTime: syncTime,
-                serverId: serverId,
-                created: created,
-              ),
+          createFilteringComposer: () => $$JobTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$JobTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$JobTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<bool> synced = const Value.absent(),
+            Value<DateTime?> syncTime = const Value.absent(),
+            Value<int?> serverId = const Value.absent(),
+            Value<DateTime> created = const Value.absent(),
+          }) => JobCompanion(id: id, synced: synced, syncTime: syncTime, serverId: serverId, created: created),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<bool> synced = const Value.absent(),
+            Value<DateTime?> syncTime = const Value.absent(),
+            Value<int?> serverId = const Value.absent(),
+            required DateTime created,
+          }) => JobCompanion.insert(id: id, synced: synced, syncTime: syncTime, serverId: serverId, created: created),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
@@ -12273,67 +9839,55 @@ typedef $$JobTableProcessedTableManager =
       JobData,
       PrefetchHooks Function()
     >;
-typedef $$FileTableCreateCompanionBuilder =
-    FileCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-      Value<Uint8List?> content,
-      required String type,
-      required String dataType,
-      required String name,
-      required String description,
-      required DateTime start,
-      Value<DateTime?> end,
-      required bool valid,
-      required int person,
-    });
-typedef $$FileTableUpdateCompanionBuilder =
-    FileCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-      Value<Uint8List?> content,
-      Value<String> type,
-      Value<String> dataType,
-      Value<String> name,
-      Value<String> description,
-      Value<DateTime> start,
-      Value<DateTime?> end,
-      Value<bool> valid,
-      Value<int> person,
-    });
+typedef $$FileTableCreateCompanionBuilder = FileCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+  Value<Uint8List?> content,
+  required String type,
+  required String dataType,
+  required String name,
+  required String description,
+  required DateTime start,
+  Value<DateTime?> end,
+  required bool valid,
+  required int person,
+});
+typedef $$FileTableUpdateCompanionBuilder = FileCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+  Value<Uint8List?> content,
+  Value<String> type,
+  Value<String> dataType,
+  Value<String> name,
+  Value<String> description,
+  Value<DateTime> start,
+  Value<DateTime?> end,
+  Value<bool> valid,
+  Value<int> person,
+});
 
-final class $$FileTableReferences
-    extends BaseReferences<_$Database, $FileTable, FileData> {
+final class $$FileTableReferences extends BaseReferences<_$Database, $FileTable, FileData> {
   $$FileTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $PersonTable _personTable(_$Database db) =>
-      db.person.createAlias('file__person__person__id');
+  static $PersonTable _personTable(_$Database db) => db.person.createAlias('file__person__person__id');
 
   $$PersonTableProcessedTableManager get person {
     final $_column = $_itemColumn<int>('person')!;
 
-    final manager = $$PersonTableTableManager(
-      $_db,
-      $_db.person,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$PersonTableTableManager($_db, $_db.person).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_personTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$MetricFilesTable, List<MetricFile>>
-  _metricFilesRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
-    db.metricFiles,
-    aliasName: 'file__id__metric_files__file',
-  );
+  static MultiTypedResultKey<$MetricFilesTable, List<MetricFile>> _metricFilesRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.metricFiles, aliasName: 'file__id__metric_files__file');
 
   $$MetricFilesTableProcessedTableManager get metricFilesRefs {
     final manager = $$MetricFilesTableTableManager(
@@ -12342,16 +9896,11 @@ final class $$FileTableReferences
     ).filter((f) => f.file.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_metricFilesRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$EventFilesTable, List<EventFile>>
-  _eventFilesRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
-    db.eventFiles,
-    aliasName: 'file__id__event_files__file',
-  );
+  static MultiTypedResultKey<$EventFilesTable, List<EventFile>> _eventFilesRefsTable(_$Database db) =>
+      MultiTypedResultKey.fromTable(db.eventFiles, aliasName: 'file__id__event_files__file');
 
   $$EventFilesTableProcessedTableManager get eventFilesRefs {
     final manager = $$EventFilesTableTableManager(
@@ -12360,9 +9909,7 @@ final class $$FileTableReferences
     ).filter((f) => f.file.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_eventFilesRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
@@ -12374,70 +9921,39 @@ class $$FileTableFilterComposer extends Composer<_$Database, $FileTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<Uint8List> get content => $composableBuilder(
-    column: $table.content,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<Uint8List> get content =>
+      $composableBuilder(column: $table.content, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get type => $composableBuilder(
-    column: $table.type,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get type => $composableBuilder(column: $table.type, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get dataType => $composableBuilder(
-    column: $table.dataType,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get dataType =>
+      $composableBuilder(column: $table.dataType, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get start => $composableBuilder(
-    column: $table.start,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get start =>
+      $composableBuilder(column: $table.start, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get end => $composableBuilder(
-    column: $table.end,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get end => $composableBuilder(column: $table.end, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get valid => $composableBuilder(
-    column: $table.valid,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get valid => $composableBuilder(column: $table.valid, builder: (column) => ColumnFilters(column));
 
   $$PersonTableFilterComposer get person {
     final $$PersonTableFilterComposer composer = $composerBuilder(
@@ -12445,68 +9961,49 @@ class $$FileTableFilterComposer extends Composer<_$Database, $FileTable> {
       getCurrentColumn: (t) => t.person,
       referencedTable: $db.person,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PersonTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PersonTableFilterComposer(
             $db: $db,
             $table: $db.person,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<bool> metricFilesRefs(
-    Expression<bool> Function($$MetricFilesTableFilterComposer f) f,
-  ) {
+  Expression<bool> metricFilesRefs(Expression<bool> Function($$MetricFilesTableFilterComposer f) f) {
     final $$MetricFilesTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metricFiles,
       getReferencedColumn: (t) => t.file,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricFilesTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricFilesTableFilterComposer(
             $db: $db,
             $table: $db.metricFiles,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<bool> eventFilesRefs(
-    Expression<bool> Function($$EventFilesTableFilterComposer f) f,
-  ) {
+  Expression<bool> eventFilesRefs(Expression<bool> Function($$EventFilesTableFilterComposer f) f) {
     final $$EventFilesTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.eventFiles,
       getReferencedColumn: (t) => t.file,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventFilesTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventFilesTableFilterComposer(
             $db: $db,
             $table: $db.eventFiles,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -12521,70 +10018,43 @@ class $$FileTableOrderingComposer extends Composer<_$Database, $FileTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<Uint8List> get content => $composableBuilder(
-    column: $table.content,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<Uint8List> get content =>
+      $composableBuilder(column: $table.content, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get type => $composableBuilder(
-    column: $table.type,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get dataType => $composableBuilder(
-    column: $table.dataType,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get dataType =>
+      $composableBuilder(column: $table.dataType, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get start => $composableBuilder(
-    column: $table.start,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get start =>
+      $composableBuilder(column: $table.start, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get end => $composableBuilder(
-    column: $table.end,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get end =>
+      $composableBuilder(column: $table.end, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get valid => $composableBuilder(
-    column: $table.valid,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get valid =>
+      $composableBuilder(column: $table.valid, builder: (column) => ColumnOrderings(column));
 
   $$PersonTableOrderingComposer get person {
     final $$PersonTableOrderingComposer composer = $composerBuilder(
@@ -12592,18 +10062,13 @@ class $$FileTableOrderingComposer extends Composer<_$Database, $FileTable> {
       getCurrentColumn: (t) => t.person,
       referencedTable: $db.person,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PersonTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PersonTableOrderingComposer(
             $db: $db,
             $table: $db.person,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -12618,46 +10083,32 @@ class $$FileTableAnnotationComposer extends Composer<_$Database, $FileTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 
-  GeneratedColumn<Uint8List> get content =>
-      $composableBuilder(column: $table.content, builder: (column) => column);
+  GeneratedColumn<Uint8List> get content => $composableBuilder(column: $table.content, builder: (column) => column);
 
-  GeneratedColumn<String> get type =>
-      $composableBuilder(column: $table.type, builder: (column) => column);
+  GeneratedColumn<String> get type => $composableBuilder(column: $table.type, builder: (column) => column);
 
-  GeneratedColumn<String> get dataType =>
-      $composableBuilder(column: $table.dataType, builder: (column) => column);
+  GeneratedColumn<String> get dataType => $composableBuilder(column: $table.dataType, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get description => $composableBuilder(
-    column: $table.description,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get start =>
-      $composableBuilder(column: $table.start, builder: (column) => column);
+  GeneratedColumn<DateTime> get start => $composableBuilder(column: $table.start, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get end =>
-      $composableBuilder(column: $table.end, builder: (column) => column);
+  GeneratedColumn<DateTime> get end => $composableBuilder(column: $table.end, builder: (column) => column);
 
-  GeneratedColumn<bool> get valid =>
-      $composableBuilder(column: $table.valid, builder: (column) => column);
+  GeneratedColumn<bool> get valid => $composableBuilder(column: $table.valid, builder: (column) => column);
 
   $$PersonTableAnnotationComposer get person {
     final $$PersonTableAnnotationComposer composer = $composerBuilder(
@@ -12665,68 +10116,49 @@ class $$FileTableAnnotationComposer extends Composer<_$Database, $FileTable> {
       getCurrentColumn: (t) => t.person,
       referencedTable: $db.person,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$PersonTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PersonTableAnnotationComposer(
             $db: $db,
             $table: $db.person,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 
-  Expression<T> metricFilesRefs<T extends Object>(
-    Expression<T> Function($$MetricFilesTableAnnotationComposer a) f,
-  ) {
+  Expression<T> metricFilesRefs<T extends Object>(Expression<T> Function($$MetricFilesTableAnnotationComposer a) f) {
     final $$MetricFilesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.metricFiles,
       getReferencedColumn: (t) => t.file,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricFilesTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricFilesTableAnnotationComposer(
             $db: $db,
             $table: $db.metricFiles,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<T> eventFilesRefs<T extends Object>(
-    Expression<T> Function($$EventFilesTableAnnotationComposer a) f,
-  ) {
+  Expression<T> eventFilesRefs<T extends Object>(Expression<T> Function($$EventFilesTableAnnotationComposer a) f) {
     final $$EventFilesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.eventFiles,
       getReferencedColumn: (t) => t.file,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventFilesTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventFilesTableAnnotationComposer(
             $db: $db,
             $table: $db.eventFiles,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -12746,23 +10178,16 @@ class $$FileTableTableManager
           $$FileTableUpdateCompanionBuilder,
           (FileData, $$FileTableReferences),
           FileData,
-          PrefetchHooks Function({
-            bool person,
-            bool metricFilesRefs,
-            bool eventFilesRefs,
-          })
+          PrefetchHooks Function({bool person, bool metricFilesRefs, bool eventFilesRefs})
         > {
   $$FileTableTableManager(_$Database db, $FileTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$FileTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$FileTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$FileTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$FileTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$FileTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$FileTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -12827,102 +10252,63 @@ class $$FileTableTableManager
                 valid: valid,
                 person: person,
               ),
-          withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$FileTable, FileData>(table),
-                  $$FileTableReferences(db, table, e),
-                ),
-              )
-              .toList(),
-          prefetchHooksCallback:
-              ({
-                person = false,
-                metricFilesRefs = false,
-                eventFilesRefs = false,
-              }) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [
-                    if (metricFilesRefs) db.metricFiles,
-                    if (eventFilesRefs) db.eventFiles,
-                  ],
-                  addJoins:
-                      <
-                        T extends TableManagerState<
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic
-                        >
-                      >(state) {
-                        if (person) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.person,
-                                    referencedTable: $$FileTableReferences
-                                        ._personTable(db),
-                                    referencedColumn: $$FileTableReferences
-                                        ._personTable(db)
-                                        .id,
-                                  )
-                                  as T;
-                        }
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable<$FileTable, FileData>(table), $$FileTableReferences(db, table, e))).toList(),
+          prefetchHooksCallback: ({person = false, metricFilesRefs = false, eventFilesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (metricFilesRefs) db.metricFiles, if (eventFilesRefs) db.eventFiles],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (person) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.person,
+                        referencedTable: $$FileTableReferences._personTable(db),
+                        referencedColumn: $$FileTableReferences._personTable(db).id,
+                      ) as T;
+                    }
 
-                        return state;
-                      },
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (metricFilesRefs)
-                        await $_getPrefetchedDataByColumns<
-                          FileData,
-                          $FileTable,
-                          MetricFile,
-                          $MetricFilesTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$FileTableReferences
-                              ._metricFilesRefsTable(db),
-                          managerFromTypedResult: (p0) => $$FileTableReferences(
-                            db,
-                            table,
-                            p0,
-                          ).metricFilesRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'file',
-                          typedResults: items,
-                        ),
-                      if (eventFilesRefs)
-                        await $_getPrefetchedDataByColumns<
-                          FileData,
-                          $FileTable,
-                          EventFile,
-                          $EventFilesTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$FileTableReferences
-                              ._eventFilesRefsTable(db),
-                          managerFromTypedResult: (p0) => $$FileTableReferences(
-                            db,
-                            table,
-                            p0,
-                          ).eventFilesRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'file',
-                          typedResults: items,
-                        ),
-                    ];
+                    return state;
                   },
-                );
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (metricFilesRefs)
+                    await $_getPrefetchedDataByColumns<FileData, $FileTable, MetricFile, $MetricFilesTable>(
+                      currentTable: table,
+                      referencedTable: $$FileTableReferences._metricFilesRefsTable(db),
+                      managerFromTypedResult: (p0) => $$FileTableReferences(db, table, p0).metricFilesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'file',
+                      typedResults: items,
+                    ),
+                  if (eventFilesRefs)
+                    await $_getPrefetchedDataByColumns<FileData, $FileTable, EventFile, $EventFilesTable>(
+                      currentTable: table,
+                      referencedTable: $$FileTableReferences._eventFilesRefsTable(db),
+                      managerFromTypedResult: (p0) => $$FileTableReferences(db, table, p0).eventFilesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'file',
+                      typedResults: items,
+                    ),
+                ];
               },
+            );
+          },
         ),
       );
 }
@@ -12939,74 +10325,54 @@ typedef $$FileTableProcessedTableManager =
       $$FileTableUpdateCompanionBuilder,
       (FileData, $$FileTableReferences),
       FileData,
-      PrefetchHooks Function({
-        bool person,
-        bool metricFilesRefs,
-        bool eventFilesRefs,
-      })
+      PrefetchHooks Function({bool person, bool metricFilesRefs, bool eventFilesRefs})
     >;
-typedef $$MetricFilesTableCreateCompanionBuilder =
-    MetricFilesCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-      required int file,
-      required int metric,
-    });
-typedef $$MetricFilesTableUpdateCompanionBuilder =
-    MetricFilesCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-      Value<int> file,
-      Value<int> metric,
-    });
+typedef $$MetricFilesTableCreateCompanionBuilder = MetricFilesCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+  required int file,
+  required int metric,
+});
+typedef $$MetricFilesTableUpdateCompanionBuilder = MetricFilesCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+  Value<int> file,
+  Value<int> metric,
+});
 
-final class $$MetricFilesTableReferences
-    extends BaseReferences<_$Database, $MetricFilesTable, MetricFile> {
+final class $$MetricFilesTableReferences extends BaseReferences<_$Database, $MetricFilesTable, MetricFile> {
   $$MetricFilesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $FileTable _fileTable(_$Database db) =>
-      db.file.createAlias('metric_files__file__file__id');
+  static $FileTable _fileTable(_$Database db) => db.file.createAlias('metric_files__file__file__id');
 
   $$FileTableProcessedTableManager get file {
     final $_column = $_itemColumn<int>('file')!;
 
-    final manager = $$FileTableTableManager(
-      $_db,
-      $_db.file,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$FileTableTableManager($_db, $_db.file).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_fileTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static $MetricTable _metricTable(_$Database db) =>
-      db.metric.createAlias('metric_files__metric__metric__id');
+  static $MetricTable _metricTable(_$Database db) => db.metric.createAlias('metric_files__metric__metric__id');
 
   $$MetricTableProcessedTableManager get metric {
     final $_column = $_itemColumn<int>('metric')!;
 
-    final manager = $$MetricTableTableManager(
-      $_db,
-      $_db.metric,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$MetricTableTableManager($_db, $_db.metric).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_metricTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 }
 
-class $$MetricFilesTableFilterComposer
-    extends Composer<_$Database, $MetricFilesTable> {
+class $$MetricFilesTableFilterComposer extends Composer<_$Database, $MetricFilesTable> {
   $$MetricFilesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -13014,30 +10380,19 @@ class $$MetricFilesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 
   $$FileTableFilterComposer get file {
     final $$FileTableFilterComposer composer = $composerBuilder(
@@ -13045,18 +10400,13 @@ class $$MetricFilesTableFilterComposer
       getCurrentColumn: (t) => t.file,
       referencedTable: $db.file,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$FileTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FileTableFilterComposer(
             $db: $db,
             $table: $db.file,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -13068,26 +10418,20 @@ class $$MetricFilesTableFilterComposer
       getCurrentColumn: (t) => t.metric,
       referencedTable: $db.metric,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTableFilterComposer(
             $db: $db,
             $table: $db.metric,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$MetricFilesTableOrderingComposer
-    extends Composer<_$Database, $MetricFilesTable> {
+class $$MetricFilesTableOrderingComposer extends Composer<_$Database, $MetricFilesTable> {
   $$MetricFilesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -13095,30 +10439,19 @@ class $$MetricFilesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 
   $$FileTableOrderingComposer get file {
     final $$FileTableOrderingComposer composer = $composerBuilder(
@@ -13126,18 +10459,13 @@ class $$MetricFilesTableOrderingComposer
       getCurrentColumn: (t) => t.file,
       referencedTable: $db.file,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$FileTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FileTableOrderingComposer(
             $db: $db,
             $table: $db.file,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -13149,26 +10477,20 @@ class $$MetricFilesTableOrderingComposer
       getCurrentColumn: (t) => t.metric,
       referencedTable: $db.metric,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTableOrderingComposer(
             $db: $db,
             $table: $db.metric,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$MetricFilesTableAnnotationComposer
-    extends Composer<_$Database, $MetricFilesTable> {
+class $$MetricFilesTableAnnotationComposer extends Composer<_$Database, $MetricFilesTable> {
   $$MetricFilesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -13176,20 +10498,15 @@ class $$MetricFilesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 
   $$FileTableAnnotationComposer get file {
     final $$FileTableAnnotationComposer composer = $composerBuilder(
@@ -13197,18 +10514,13 @@ class $$MetricFilesTableAnnotationComposer
       getCurrentColumn: (t) => t.file,
       referencedTable: $db.file,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$FileTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FileTableAnnotationComposer(
             $db: $db,
             $table: $db.file,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -13220,18 +10532,13 @@ class $$MetricFilesTableAnnotationComposer
       getCurrentColumn: (t) => t.metric,
       referencedTable: $db.metric,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MetricTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetricTableAnnotationComposer(
             $db: $db,
             $table: $db.metric,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -13258,12 +10565,9 @@ class $$MetricFilesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$MetricFilesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$MetricFilesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$MetricFilesTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$MetricFilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$MetricFilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$MetricFilesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -13302,10 +10606,7 @@ class $$MetricFilesTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) => (
-                  e.readTable<$MetricFilesTable, MetricFile>(table),
-                  $$MetricFilesTableReferences(db, table, e),
-                ),
+                (e) => (e.readTable<$MetricFilesTable, MetricFile>(table), $$MetricFilesTableReferences(db, table, e)),
               )
               .toList(),
           prefetchHooksCallback: ({file = false, metric = false}) {
@@ -13329,30 +10630,20 @@ class $$MetricFilesTableTableManager
                     >
                   >(state) {
                     if (file) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.file,
-                                referencedTable: $$MetricFilesTableReferences
-                                    ._fileTable(db),
-                                referencedColumn: $$MetricFilesTableReferences
-                                    ._fileTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.file,
+                        referencedTable: $$MetricFilesTableReferences._fileTable(db),
+                        referencedColumn: $$MetricFilesTableReferences._fileTable(db).id,
+                      ) as T;
                     }
                     if (metric) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.metric,
-                                referencedTable: $$MetricFilesTableReferences
-                                    ._metricTable(db),
-                                referencedColumn: $$MetricFilesTableReferences
-                                    ._metricTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.metric,
+                        referencedTable: $$MetricFilesTableReferences._metricTable(db),
+                        referencedColumn: $$MetricFilesTableReferences._metricTable(db).id,
+                      ) as T;
                     }
 
                     return state;
@@ -13380,68 +10671,52 @@ typedef $$MetricFilesTableProcessedTableManager =
       MetricFile,
       PrefetchHooks Function({bool file, bool metric})
     >;
-typedef $$EventFilesTableCreateCompanionBuilder =
-    EventFilesCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      required DateTime created,
-      required int file,
-      required int event,
-    });
-typedef $$EventFilesTableUpdateCompanionBuilder =
-    EventFilesCompanion Function({
-      Value<int> id,
-      Value<bool> synced,
-      Value<DateTime?> syncTime,
-      Value<int?> serverId,
-      Value<DateTime> created,
-      Value<int> file,
-      Value<int> event,
-    });
+typedef $$EventFilesTableCreateCompanionBuilder = EventFilesCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  required DateTime created,
+  required int file,
+  required int event,
+});
+typedef $$EventFilesTableUpdateCompanionBuilder = EventFilesCompanion Function({
+  Value<int> id,
+  Value<bool> synced,
+  Value<DateTime?> syncTime,
+  Value<int?> serverId,
+  Value<DateTime> created,
+  Value<int> file,
+  Value<int> event,
+});
 
-final class $$EventFilesTableReferences
-    extends BaseReferences<_$Database, $EventFilesTable, EventFile> {
+final class $$EventFilesTableReferences extends BaseReferences<_$Database, $EventFilesTable, EventFile> {
   $$EventFilesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $FileTable _fileTable(_$Database db) =>
-      db.file.createAlias('event_files__file__file__id');
+  static $FileTable _fileTable(_$Database db) => db.file.createAlias('event_files__file__file__id');
 
   $$FileTableProcessedTableManager get file {
     final $_column = $_itemColumn<int>('file')!;
 
-    final manager = $$FileTableTableManager(
-      $_db,
-      $_db.file,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$FileTableTableManager($_db, $_db.file).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_fileTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static $EventTable _eventTable(_$Database db) =>
-      db.event.createAlias('event_files__event__event__id');
+  static $EventTable _eventTable(_$Database db) => db.event.createAlias('event_files__event__event__id');
 
   $$EventTableProcessedTableManager get event {
     final $_column = $_itemColumn<int>('event')!;
 
-    final manager = $$EventTableTableManager(
-      $_db,
-      $_db.event,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$EventTableTableManager($_db, $_db.event).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_eventTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 }
 
-class $$EventFilesTableFilterComposer
-    extends Composer<_$Database, $EventFilesTable> {
+class $$EventFilesTableFilterComposer extends Composer<_$Database, $EventFilesTable> {
   $$EventFilesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -13449,30 +10724,19 @@ class $$EventFilesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 
   $$FileTableFilterComposer get file {
     final $$FileTableFilterComposer composer = $composerBuilder(
@@ -13480,18 +10744,13 @@ class $$EventFilesTableFilterComposer
       getCurrentColumn: (t) => t.file,
       referencedTable: $db.file,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$FileTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FileTableFilterComposer(
             $db: $db,
             $table: $db.file,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -13503,26 +10762,20 @@ class $$EventFilesTableFilterComposer
       getCurrentColumn: (t) => t.event,
       referencedTable: $db.event,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTableFilterComposer(
             $db: $db,
             $table: $db.event,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$EventFilesTableOrderingComposer
-    extends Composer<_$Database, $EventFilesTable> {
+class $$EventFilesTableOrderingComposer extends Composer<_$Database, $EventFilesTable> {
   $$EventFilesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -13530,30 +10783,19 @@ class $$EventFilesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get synced => $composableBuilder(
-    column: $table.synced,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get synced =>
+      $composableBuilder(column: $table.synced, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get syncTime => $composableBuilder(
-    column: $table.syncTime,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get syncTime =>
+      $composableBuilder(column: $table.syncTime, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 
   $$FileTableOrderingComposer get file {
     final $$FileTableOrderingComposer composer = $composerBuilder(
@@ -13561,18 +10803,13 @@ class $$EventFilesTableOrderingComposer
       getCurrentColumn: (t) => t.file,
       referencedTable: $db.file,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$FileTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FileTableOrderingComposer(
             $db: $db,
             $table: $db.file,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -13584,26 +10821,20 @@ class $$EventFilesTableOrderingComposer
       getCurrentColumn: (t) => t.event,
       referencedTable: $db.event,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTableOrderingComposer(
             $db: $db,
             $table: $db.event,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$EventFilesTableAnnotationComposer
-    extends Composer<_$Database, $EventFilesTable> {
+class $$EventFilesTableAnnotationComposer extends Composer<_$Database, $EventFilesTable> {
   $$EventFilesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -13611,20 +10842,15 @@ class $$EventFilesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get synced =>
-      $composableBuilder(column: $table.synced, builder: (column) => column);
+  GeneratedColumn<bool> get synced => $composableBuilder(column: $table.synced, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get syncTime =>
-      $composableBuilder(column: $table.syncTime, builder: (column) => column);
+  GeneratedColumn<DateTime> get syncTime => $composableBuilder(column: $table.syncTime, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 
   $$FileTableAnnotationComposer get file {
     final $$FileTableAnnotationComposer composer = $composerBuilder(
@@ -13632,18 +10858,13 @@ class $$EventFilesTableAnnotationComposer
       getCurrentColumn: (t) => t.file,
       referencedTable: $db.file,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$FileTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FileTableAnnotationComposer(
             $db: $db,
             $table: $db.file,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -13655,18 +10876,13 @@ class $$EventFilesTableAnnotationComposer
       getCurrentColumn: (t) => t.event,
       referencedTable: $db.event,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$EventTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EventTableAnnotationComposer(
             $db: $db,
             $table: $db.event,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -13693,12 +10909,9 @@ class $$EventFilesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$EventFilesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$EventFilesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$EventFilesTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$EventFilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$EventFilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$EventFilesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -13736,12 +10949,7 @@ class $$EventFilesTableTableManager
                 event: event,
               ),
           withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$EventFilesTable, EventFile>(table),
-                  $$EventFilesTableReferences(db, table, e),
-                ),
-              )
+              .map((e) => (e.readTable<$EventFilesTable, EventFile>(table), $$EventFilesTableReferences(db, table, e)))
               .toList(),
           prefetchHooksCallback: ({file = false, event = false}) {
             return PrefetchHooks(
@@ -13764,30 +10972,20 @@ class $$EventFilesTableTableManager
                     >
                   >(state) {
                     if (file) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.file,
-                                referencedTable: $$EventFilesTableReferences
-                                    ._fileTable(db),
-                                referencedColumn: $$EventFilesTableReferences
-                                    ._fileTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.file,
+                        referencedTable: $$EventFilesTableReferences._fileTable(db),
+                        referencedColumn: $$EventFilesTableReferences._fileTable(db).id,
+                      ) as T;
                     }
                     if (event) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.event,
-                                referencedTable: $$EventFilesTableReferences
-                                    ._eventTable(db),
-                                referencedColumn: $$EventFilesTableReferences
-                                    ._eventTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.event,
+                        referencedTable: $$EventFilesTableReferences._eventTable(db),
+                        referencedColumn: $$EventFilesTableReferences._eventTable(db).id,
+                      ) as T;
                     }
 
                     return state;
@@ -13815,25 +11013,22 @@ typedef $$EventFilesTableProcessedTableManager =
       EventFile,
       PrefetchHooks Function({bool file, bool event})
     >;
-typedef $$PendingDeletionTableCreateCompanionBuilder =
-    PendingDeletionCompanion Function({
-      Value<int> id,
-      required String entity,
-      required int serverId,
-      Value<int?> relatedId,
-      required DateTime created,
-    });
-typedef $$PendingDeletionTableUpdateCompanionBuilder =
-    PendingDeletionCompanion Function({
-      Value<int> id,
-      Value<String> entity,
-      Value<int> serverId,
-      Value<int?> relatedId,
-      Value<DateTime> created,
-    });
+typedef $$PendingDeletionTableCreateCompanionBuilder = PendingDeletionCompanion Function({
+  Value<int> id,
+  required String entity,
+  required int serverId,
+  Value<int?> relatedId,
+  required DateTime created,
+});
+typedef $$PendingDeletionTableUpdateCompanionBuilder = PendingDeletionCompanion Function({
+  Value<int> id,
+  Value<String> entity,
+  Value<int> serverId,
+  Value<int?> relatedId,
+  Value<DateTime> created,
+});
 
-class $$PendingDeletionTableFilterComposer
-    extends Composer<_$Database, $PendingDeletionTable> {
+class $$PendingDeletionTableFilterComposer extends Composer<_$Database, $PendingDeletionTable> {
   $$PendingDeletionTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -13841,34 +11036,22 @@ class $$PendingDeletionTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get entity => $composableBuilder(
-    column: $table.entity,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get relatedId => $composableBuilder(
-    column: $table.relatedId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get relatedId =>
+      $composableBuilder(column: $table.relatedId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnFilters(column));
 }
 
-class $$PendingDeletionTableOrderingComposer
-    extends Composer<_$Database, $PendingDeletionTable> {
+class $$PendingDeletionTableOrderingComposer extends Composer<_$Database, $PendingDeletionTable> {
   $$PendingDeletionTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -13876,34 +11059,22 @@ class $$PendingDeletionTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get entity => $composableBuilder(
-    column: $table.entity,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get serverId => $composableBuilder(
-    column: $table.serverId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get relatedId => $composableBuilder(
-    column: $table.relatedId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get relatedId =>
+      $composableBuilder(column: $table.relatedId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get created => $composableBuilder(
-    column: $table.created,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => ColumnOrderings(column));
 }
 
-class $$PendingDeletionTableAnnotationComposer
-    extends Composer<_$Database, $PendingDeletionTable> {
+class $$PendingDeletionTableAnnotationComposer extends Composer<_$Database, $PendingDeletionTable> {
   $$PendingDeletionTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -13911,20 +11082,15 @@ class $$PendingDeletionTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get entity =>
-      $composableBuilder(column: $table.entity, builder: (column) => column);
+  GeneratedColumn<String> get entity => $composableBuilder(column: $table.entity, builder: (column) => column);
 
-  GeneratedColumn<int> get serverId =>
-      $composableBuilder(column: $table.serverId, builder: (column) => column);
+  GeneratedColumn<int> get serverId => $composableBuilder(column: $table.serverId, builder: (column) => column);
 
-  GeneratedColumn<int> get relatedId =>
-      $composableBuilder(column: $table.relatedId, builder: (column) => column);
+  GeneratedColumn<int> get relatedId => $composableBuilder(column: $table.relatedId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get created =>
-      $composableBuilder(column: $table.created, builder: (column) => column);
+  GeneratedColumn<DateTime> get created => $composableBuilder(column: $table.created, builder: (column) => column);
 }
 
 class $$PendingDeletionTableTableManager
@@ -13938,14 +11104,7 @@ class $$PendingDeletionTableTableManager
           $$PendingDeletionTableAnnotationComposer,
           $$PendingDeletionTableCreateCompanionBuilder,
           $$PendingDeletionTableUpdateCompanionBuilder,
-          (
-            PendingDeletionData,
-            BaseReferences<
-              _$Database,
-              $PendingDeletionTable,
-              PendingDeletionData
-            >,
-          ),
+          (PendingDeletionData, BaseReferences<_$Database, $PendingDeletionTable, PendingDeletionData>),
           PendingDeletionData,
           PrefetchHooks Function()
         > {
@@ -13954,12 +11113,9 @@ class $$PendingDeletionTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$PendingDeletionTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$PendingDeletionTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$PendingDeletionTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$PendingDeletionTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PendingDeletionTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$PendingDeletionTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -13991,14 +11147,8 @@ class $$PendingDeletionTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$PendingDeletionTable, PendingDeletionData>(
-                    table,
-                  ),
-                  BaseReferences<
-                    _$Database,
-                    $PendingDeletionTable,
-                    PendingDeletionData
-                  >(db, table, e),
+                  e.readTable<$PendingDeletionTable, PendingDeletionData>(table),
+                  BaseReferences<_$Database, $PendingDeletionTable, PendingDeletionData>(db, table, e),
                 ),
               )
               .toList(),
@@ -14017,20 +11167,14 @@ typedef $$PendingDeletionTableProcessedTableManager =
       $$PendingDeletionTableAnnotationComposer,
       $$PendingDeletionTableCreateCompanionBuilder,
       $$PendingDeletionTableUpdateCompanionBuilder,
-      (
-        PendingDeletionData,
-        BaseReferences<_$Database, $PendingDeletionTable, PendingDeletionData>,
-      ),
+      (PendingDeletionData, BaseReferences<_$Database, $PendingDeletionTable, PendingDeletionData>),
       PendingDeletionData,
       PrefetchHooks Function()
     >;
-typedef $$SyncStateTableCreateCompanionBuilder =
-    SyncStateCompanion Function({Value<int> id, Value<bool> hasChanges});
-typedef $$SyncStateTableUpdateCompanionBuilder =
-    SyncStateCompanion Function({Value<int> id, Value<bool> hasChanges});
+typedef $$SyncStateTableCreateCompanionBuilder = SyncStateCompanion Function({Value<int> id, Value<bool> hasChanges});
+typedef $$SyncStateTableUpdateCompanionBuilder = SyncStateCompanion Function({Value<int> id, Value<bool> hasChanges});
 
-class $$SyncStateTableFilterComposer
-    extends Composer<_$Database, $SyncStateTable> {
+class $$SyncStateTableFilterComposer extends Composer<_$Database, $SyncStateTable> {
   $$SyncStateTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -14038,19 +11182,13 @@ class $$SyncStateTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get hasChanges => $composableBuilder(
-    column: $table.hasChanges,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get hasChanges =>
+      $composableBuilder(column: $table.hasChanges, builder: (column) => ColumnFilters(column));
 }
 
-class $$SyncStateTableOrderingComposer
-    extends Composer<_$Database, $SyncStateTable> {
+class $$SyncStateTableOrderingComposer extends Composer<_$Database, $SyncStateTable> {
   $$SyncStateTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -14058,19 +11196,13 @@ class $$SyncStateTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get hasChanges => $composableBuilder(
-    column: $table.hasChanges,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get hasChanges =>
+      $composableBuilder(column: $table.hasChanges, builder: (column) => ColumnOrderings(column));
 }
 
-class $$SyncStateTableAnnotationComposer
-    extends Composer<_$Database, $SyncStateTable> {
+class $$SyncStateTableAnnotationComposer extends Composer<_$Database, $SyncStateTable> {
   $$SyncStateTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -14078,13 +11210,9 @@ class $$SyncStateTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get hasChanges => $composableBuilder(
-    column: $table.hasChanges,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get hasChanges => $composableBuilder(column: $table.hasChanges, builder: (column) => column);
 }
 
 class $$SyncStateTableTableManager
@@ -14098,10 +11226,7 @@ class $$SyncStateTableTableManager
           $$SyncStateTableAnnotationComposer,
           $$SyncStateTableCreateCompanionBuilder,
           $$SyncStateTableUpdateCompanionBuilder,
-          (
-            SyncStateData,
-            BaseReferences<_$Database, $SyncStateTable, SyncStateData>,
-          ),
+          (SyncStateData, BaseReferences<_$Database, $SyncStateTable, SyncStateData>),
           SyncStateData,
           PrefetchHooks Function()
         > {
@@ -14110,31 +11235,22 @@ class $$SyncStateTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$SyncStateTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$SyncStateTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$SyncStateTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<bool> hasChanges = const Value.absent(),
-              }) => SyncStateCompanion(id: id, hasChanges: hasChanges),
-          createCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<bool> hasChanges = const Value.absent(),
-              }) => SyncStateCompanion.insert(id: id, hasChanges: hasChanges),
+          createFilteringComposer: () => $$SyncStateTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$SyncStateTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$SyncStateTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<bool> hasChanges = const Value.absent(),
+          }) => SyncStateCompanion(id: id, hasChanges: hasChanges),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<bool> hasChanges = const Value.absent(),
+          }) => SyncStateCompanion.insert(id: id, hasChanges: hasChanges),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$SyncStateTable, SyncStateData>(table),
-                  BaseReferences<_$Database, $SyncStateTable, SyncStateData>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$Database, $SyncStateTable, SyncStateData>(db, table, e),
                 ),
               )
               .toList(),
@@ -14153,10 +11269,7 @@ typedef $$SyncStateTableProcessedTableManager =
       $$SyncStateTableAnnotationComposer,
       $$SyncStateTableCreateCompanionBuilder,
       $$SyncStateTableUpdateCompanionBuilder,
-      (
-        SyncStateData,
-        BaseReferences<_$Database, $SyncStateTable, SyncStateData>,
-      ),
+      (SyncStateData, BaseReferences<_$Database, $SyncStateTable, SyncStateData>),
       SyncStateData,
       PrefetchHooks Function()
     >;
@@ -14164,27 +11277,18 @@ typedef $$SyncStateTableProcessedTableManager =
 class $DatabaseManager {
   final _$Database _db;
   $DatabaseManager(this._db);
-  $$GroupTableTableManager get group =>
-      $$GroupTableTableManager(_db, _db.group);
+  $$GroupTableTableManager get group => $$GroupTableTableManager(_db, _db.group);
   $$UnitTableTableManager get unit => $$UnitTableTableManager(_db, _db.unit);
-  $$MetricTypeTableTableManager get metricType =>
-      $$MetricTypeTableTableManager(_db, _db.metricType);
-  $$PersonTableTableManager get person =>
-      $$PersonTableTableManager(_db, _db.person);
-  $$MetricTableTableManager get metric =>
-      $$MetricTableTableManager(_db, _db.metric);
-  $$EventTypeTableTableManager get eventType =>
-      $$EventTypeTableTableManager(_db, _db.eventType);
-  $$EventTableTableManager get event =>
-      $$EventTableTableManager(_db, _db.event);
+  $$MetricTypeTableTableManager get metricType => $$MetricTypeTableTableManager(_db, _db.metricType);
+  $$PersonTableTableManager get person => $$PersonTableTableManager(_db, _db.person);
+  $$MetricTableTableManager get metric => $$MetricTableTableManager(_db, _db.metric);
+  $$EventTypeTableTableManager get eventType => $$EventTypeTableTableManager(_db, _db.eventType);
+  $$EventTableTableManager get event => $$EventTableTableManager(_db, _db.event);
   $$JobTableTableManager get job => $$JobTableTableManager(_db, _db.job);
   $$FileTableTableManager get file => $$FileTableTableManager(_db, _db.file);
-  $$MetricFilesTableTableManager get metricFiles =>
-      $$MetricFilesTableTableManager(_db, _db.metricFiles);
-  $$EventFilesTableTableManager get eventFiles =>
-      $$EventFilesTableTableManager(_db, _db.eventFiles);
+  $$MetricFilesTableTableManager get metricFiles => $$MetricFilesTableTableManager(_db, _db.metricFiles);
+  $$EventFilesTableTableManager get eventFiles => $$EventFilesTableTableManager(_db, _db.eventFiles);
   $$PendingDeletionTableTableManager get pendingDeletion =>
       $$PendingDeletionTableTableManager(_db, _db.pendingDeletion);
-  $$SyncStateTableTableManager get syncState =>
-      $$SyncStateTableTableManager(_db, _db.syncState);
+  $$SyncStateTableTableManager get syncState => $$SyncStateTableTableManager(_db, _db.syncState);
 }

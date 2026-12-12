@@ -1,21 +1,20 @@
 using System.IO.Compression;
 using System.Text.Json;
 using Helse.Api.Data;
-using Helse.Api.Jobs;
 using Helse.Models.Events;
 using Helse.Models.Imports;
 using Helse.Models.Metrics;
 
 namespace Helse.Api.Logic.Import.BabyTracker;
 
-internal class BabyTrackerImporter(Stream file, IEventContext eventDb,IMetricContext metricDb, long user, long patient) : FileImporter(file, eventDb, metricDb, user, patient)
+internal class BabyTrackerImporter(Stream file, IEventContext eventDb, IMetricContext metricDb, long user, long patient) : FileImporter(file, eventDb, metricDb, user, patient)
 {
     private readonly JsonSerializerOptions _options = new()
     {
         PropertyNameCaseInsensitive = true,
     };
 
-    public override async Task<ImportsResult> Import(IImportQueue queue, Guid id)
+    public override async Task<ImportsResult> Import(Action<double> progress, CancellationToken token)
     {
         await using var zip = new ZipArchive(File);
 
@@ -25,18 +24,27 @@ internal class BabyTrackerImporter(Stream file, IEventContext eventDb,IMetricCon
         long eventSkips = 0;
         foreach (var file in zip.Entries)
         {
-            queue.Progress(id, 0);
-            await using var stream = await file.OpenAsync();
+            if (token.IsCancellationRequested)
+            {
+                break;
+            }
 
-            var json = await JsonSerializer.DeserializeAsync<Baby>(stream, _options);
+            progress(0);
+            await using var stream = await file.OpenAsync(token);
+
+            var json = await JsonSerializer.DeserializeAsync<Baby>(stream, _options, token);
             if (json == null)
             {
                 continue;
             }
 
-            int count = 0;
+            var count = 0;
             foreach (var item in json.Records)
             {
+                if (token.IsCancellationRequested)
+                {
+                    break;
+                }
                 CreateEvent? createEvent = null;
                 CreateMetric? createMetric = null;
                 switch (item.Type.ToUpperInvariant())
@@ -90,7 +98,7 @@ internal class BabyTrackerImporter(Stream file, IEventContext eventDb,IMetricCon
                     }
                 }
                 count++;
-                queue.Progress(id, count / (double)json.Records.Count);
+                progress(count / (double)json.Records.Count);
             }
         }
 
@@ -167,7 +175,7 @@ internal class BabyTrackerImporter(Stream file, IEventContext eventDb,IMetricCon
 
     private static CreateEvent ImportPump(Record item)
     {
-        string description = item.Subtype.ToUpperInvariant() switch
+        var description = item.Subtype.ToUpperInvariant() switch
         {
             "PUMP_LEFT" => "Pump Left",
             "PUMP_RIGHT" => "Pump Right",

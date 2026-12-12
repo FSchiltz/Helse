@@ -22,32 +22,57 @@ class TaskStatusDialog extends StatelessWidget {
           : SizedBox(
               height: 800,
               width: 400,
-              child: ListView.builder(
-                shrinkWrap: true,
-                itemCount: tasks.length,
-                itemBuilder: (x, key) => _taskCard(tasks[key], x),
-              ),
+              child: ListView(shrinkWrap: true, children: [for (final job in tasks) _jobCard(job, context)]),
             ),
     );
   }
 
-  Container _taskCard(Execution task, BuildContext context) {
+  Widget _jobCard(Execution job, BuildContext context) {
+    if (job.tasks.length <= 1) {
+      final task = job.tasks.isEmpty
+          ? TaskExecution(status: job.status, progress: job.progress, state: job.state)
+          : job.tasks.single;
+      return _taskCard(task, context, nested: false);
+    }
+
+    return Container(
+      margin: const EdgeInsets.all(UIConstants.tablePad),
+      child: Material(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        child: ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: UIConstants.formPad),
+          childrenPadding: const EdgeInsets.fromLTRB(UIConstants.formPad, 0, UIConstants.formPad, UIConstants.formPad),
+          title: Text(job.title ?? job.state.name, style: Theme.of(context).textTheme.titleMedium),
+          subtitle: Text('at ${DateHelper.format(job.date, context: context)}'),
+          children: [for (final task in job.tasks) _taskCard(task, context)],
+        ),
+      ),
+    );
+  }
+
+  Widget _taskCard(TaskExecution task, BuildContext context, {bool nested = true}) {
     var theme = Theme.of(context).textTheme;
     var colorScheme = Theme.of(context).colorScheme;
-    Color color = Theme.of(context).colorScheme.surfaceContainerHighest;
+    Color color = colorScheme.surfaceContainerHighest;
+    Color iconColor = colorScheme.onSurfaceVariant;
     IconData icon;
-    switch (task.state) {
+    final state = task.state ?? SubmissionStatus.initial;
+    switch (state) {
       case SubmissionStatus.failure:
         color = colorScheme.errorContainer;
+        iconColor = colorScheme.error;
         icon = Icons.dangerous_sharp;
       case SubmissionStatus.success:
         color = colorScheme.primaryContainer;
+        iconColor = colorScheme.primary;
         icon = Icons.check_circle_sharp;
       case SubmissionStatus.inProgress:
         color = colorScheme.secondaryContainer;
+        iconColor = colorScheme.secondary;
         icon = Icons.hourglass_bottom_sharp;
       case SubmissionStatus.initial:
         color = colorScheme.surfaceContainerLowest;
+        iconColor = colorScheme.onSurfaceVariant;
         icon = Icons.hourglass_top_sharp;
       case SubmissionStatus.waiting:
       case SubmissionStatus.skipped:
@@ -55,7 +80,50 @@ class TaskStatusDialog extends StatelessWidget {
         icon = Icons.hourglass_disabled_sharp;
     }
 
-    final hasProgress = task.progress != null && (task.progress ?? 0) < 100;
+    final progress = task.progress ?? 0;
+    final showProgress = !nested ? progress < 100 : task.progress != null;
+
+    if (nested) {
+      return Container(
+        margin: const EdgeInsets.only(top: UIConstants.tablePad),
+        padding: const EdgeInsets.symmetric(horizontal: UIConstants.formPad, vertical: UIConstants.tablePad),
+        color: color,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 18, color: iconColor),
+                const SizedBox(width: UIConstants.tablePad),
+                Expanded(
+                  child: Text(task.status?.isNotEmpty == true ? task.status! : state.name, style: theme.bodyMedium),
+                ),
+                const SizedBox(width: UIConstants.tablePad),
+                if (task.status?.isNotEmpty == true) Text(state.name, style: theme.bodySmall),
+                if (task.status?.contains('Skipped invalid local records') == true)
+                  TextButton.icon(
+                    onPressed: () =>
+                        showDialog<void>(context: context, builder: (context) => const LocalChangeRepairDialog()),
+                    icon: const Icon(Icons.edit),
+                    label: Text(Translation.of(context).repairLocalChanges),
+                  ),
+              ],
+            ),
+            if (showProgress)
+              Padding(
+                padding: const EdgeInsets.only(top: UIConstants.tablePad),
+                child: Row(
+                  children: [
+                    Expanded(child: LinearProgressIndicator(value: progress / 100, minHeight: 6)),
+                    const SizedBox(width: UIConstants.tablePad),
+                    Text('${progress.toStringAsFixed(2)}%', style: theme.bodySmall),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      );
+    }
 
     return Container(
       margin: const EdgeInsets.all(UIConstants.tablePad),
@@ -66,29 +134,20 @@ class TaskStatusDialog extends StatelessWidget {
         spacing: UIConstants.tablePad,
         children: [
           Icon(icon),
-          Text(task.title ?? task.state.name, style: theme.bodyMedium),
-          Text(
-            'at ${DateHelper.format(task.date, context: context)}',
-            style: theme.bodyMedium,
-          ),
-          Text(task.status ?? '', style: theme.bodySmall),
+          if (task.title?.isNotEmpty == true) Text(task.title!, style: theme.bodyMedium),
+          Text(task.status?.isNotEmpty == true ? task.status! : state.name, style: theme.bodyMedium),
           if (task.status?.contains('Skipped invalid local records') == true)
             TextButton.icon(
-              onPressed: () => showDialog<void>(
-                context: context,
-                builder: (context) => const LocalChangeRepairDialog(),
-              ),
+              onPressed: () =>
+                  showDialog<void>(context: context, builder: (context) => const LocalChangeRepairDialog()),
               icon: const Icon(Icons.edit),
               label: Text(Translation.of(context).repairLocalChanges),
             ),
-          if (hasProgress)
+          if (showProgress)
             Stack(
               children: [
-                LinearProgressIndicator(
-                  value: (task.progress ?? 0) / 100,
-                  minHeight: 20,
-                ),
-                Center(child: Text('${task.progress?.toStringAsFixed(2)}%')),
+                LinearProgressIndicator(value: progress / 100, minHeight: 20),
+                Center(child: Text('${progress.toStringAsFixed(2)}%')),
               ],
             ),
         ],

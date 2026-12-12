@@ -15,13 +15,11 @@ class ApiImportService extends ApiService implements ImportService {
   }
 
   @override
-  Future<JobId?> import(XFile file, int type, int? patient) async {
+  Future<TaskId?> import(XFile file, int type, int? patient) async {
     final api = await getService();
 
     final part = await Dependencies.logics.files.extract(file);
-    return await call(
-      () => api.apiImportTypePost(file: part, type: type, patient: patient),
-    );
+    return await call(() => api.apiImportTypePost(file: part, type: type, patient: patient));
   }
 
   @override
@@ -32,9 +30,9 @@ class ApiImportService extends ApiService implements ImportService {
   }
 
   @override
-  Future<JobId?> importData(ImportData file) async {
+  Future<TaskId?> importData(ImportData file, String? jobId, {int? patient, String? taskName}) async {
     final api = await getService();
-    return await call(() => api.apiImportListPost(body: file));
+    return await call(() => api.apiImportListPost(body: file, jobId: jobId, patient: patient, taskName: taskName));
   }
 
   @override
@@ -45,7 +43,7 @@ class ApiImportService extends ApiService implements ImportService {
 
   @override
   Future<String?> export() {
-    // TODO: add an export endpoint on the server side to get all the user data 
+    // TODO: add an export endpoint on the server side to get all the user data
     throw UnimplementedError();
   }
 }

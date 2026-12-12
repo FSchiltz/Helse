@@ -28,7 +28,7 @@ var issuer = config["Issuer"] ?? throw new InvalidOperationException("Jwt issuer
 var audience = config["Audience"] ?? throw new InvalidOperationException("Jwt audience missing");
 var keyConfig = config["Key"] ?? throw new InvalidOperationException("Jwt key missing");
 
-SymmetricSecurityKey key = AuthLogic.GenerateKey(keyConfig);
+var key = AuthLogic.GenerateKey(keyConfig);
 
 builder.Services.AddSingleton((_) => new TokenConfig(issuer, audience, key)
 {
@@ -81,7 +81,7 @@ builder.Services.Configure<DatabaseConfig>(builder.Configuration.GetSection(Data
 builder.Services.AddHostedService<MigrationHelper>();
 builder.Services.AddHostedService<EventNotificationService>();
 builder.Services.AddHostedService<ImporterService>()
-    .AddSingleton<IImportQueue, ImportQueue>();
+    .AddSingleton<IJobQueue, JobQueue>();
 
 builder.Services.AddHttpClient();
 builder.Services.AddHttpLogging(o => o.LoggingFields = HttpLoggingFields.Request);
