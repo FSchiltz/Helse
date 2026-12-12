@@ -42,6 +42,23 @@ public class JobQueueTests
         Assert.Equal(JobStatus.Done, queue.GetResult(jobId).Status);
     }
 
+    [Fact]
+    public void EnqueueAfterCompletionReopensJobStatus()
+    {
+        var queue = new JobQueue();
+        var jobId = Guid.NewGuid();
+        var firstTaskId = Guid.NewGuid();
+        var secondTaskId = Guid.NewGuid();
+        queue.Enqueue(jobId, "Import", CreateTask(firstTaskId));
+        queue.Start(firstTaskId);
+        queue.Stop(firstTaskId);
+
+        queue.Enqueue(jobId, "Import", CreateTask(secondTaskId));
+
+        Assert.Equal(JobStatus.NotStarted, queue.GetResult(jobId).Status);
+        Assert.Equal(JobStatus.NotStarted, queue.GetResult(jobId).Tasks[secondTaskId].Status);
+    }
+
     private static BackgroundTask CreateTask(Guid id) =>
         new(id, 1, "Import", (_, _, _, _) => Task.FromResult("done"));
 }

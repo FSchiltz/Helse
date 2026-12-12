@@ -30,9 +30,9 @@ class TaskStatusDialog extends StatelessWidget {
   Widget _jobCard(Execution job, BuildContext context) {
     if (job.tasks.length <= 1) {
       final task = job.tasks.isEmpty
-          ? TaskExecution(title: job.title, status: job.status, progress: job.progress, state: job.state)
+          ? TaskExecution(status: job.status, progress: job.progress, state: job.state)
           : job.tasks.single;
-      return _taskCard(job, task, context, nested: false);
+      return _taskCard(task, context, nested: false);
     }
 
     return Container(
@@ -48,24 +48,29 @@ class TaskStatusDialog extends StatelessWidget {
     );
   }
 
-  Container _taskCard(TaskExecution task, BuildContext context, {bool nested = true}) {
+  Widget _taskCard(TaskExecution task, BuildContext context, {bool nested = true}) {
     var theme = Theme.of(context).textTheme;
     var colorScheme = Theme.of(context).colorScheme;
     Color color = colorScheme.surfaceContainerHighest;
+    Color iconColor = colorScheme.onSurfaceVariant;
     IconData icon;
     final state = task.state ?? SubmissionStatus.initial;
     switch (state) {
       case SubmissionStatus.failure:
         color = colorScheme.errorContainer;
+        iconColor = colorScheme.error;
         icon = Icons.dangerous_sharp;
       case SubmissionStatus.success:
         color = colorScheme.primaryContainer;
+        iconColor = colorScheme.primary;
         icon = Icons.check_circle_sharp;
       case SubmissionStatus.inProgress:
         color = colorScheme.secondaryContainer;
+        iconColor = colorScheme.secondary;
         icon = Icons.hourglass_bottom_sharp;
       case SubmissionStatus.initial:
         color = colorScheme.surfaceContainerLowest;
+        iconColor = colorScheme.onSurfaceVariant;
         icon = Icons.hourglass_top_sharp;
       case SubmissionStatus.waiting:
       case SubmissionStatus.skipped:
@@ -86,32 +91,22 @@ class TaskStatusDialog extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, size: 18),
+                Icon(icon, size: 18, color: iconColor),
                 const SizedBox(width: UIConstants.tablePad),
                 Expanded(
-                  child: Text(
-                    task.title ?? state.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.bodyMedium,
-                  ),
+                  child: Text(task.status?.isNotEmpty == true ? task.status! : state.name, style: theme.bodyMedium),
                 ),
                 const SizedBox(width: UIConstants.tablePad),
-                Text(state.name, style: theme.bodySmall),
+                if (task.status?.isNotEmpty == true) Text(state.name, style: theme.bodySmall),
+                if (task.status?.contains('Skipped invalid local records') == true)
+                  TextButton.icon(
+                    onPressed: () =>
+                        showDialog<void>(context: context, builder: (context) => const LocalChangeRepairDialog()),
+                    icon: const Icon(Icons.edit),
+                    label: Text(Translation.of(context).repairLocalChanges),
+                  ),
               ],
             ),
-            if (task.status?.isNotEmpty == true)
-              Padding(
-                padding: const EdgeInsets.only(top: UIConstants.tablePad),
-                child: Text(task.status!, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.bodySmall),
-              ),
-            if (task.status?.contains('Skipped invalid local records') == true)
-              TextButton.icon(
-                onPressed: () =>
-                    showDialog<void>(context: context, builder: (context) => const LocalChangeRepairDialog()),
-                icon: const Icon(Icons.edit),
-                label: Text(Translation.of(context).repairLocalChanges),
-              ),
             if (showProgress)
               Padding(
                 padding: const EdgeInsets.only(top: UIConstants.tablePad),
@@ -137,8 +132,7 @@ class TaskStatusDialog extends StatelessWidget {
         spacing: UIConstants.tablePad,
         children: [
           Icon(icon),
-          Text(task.title ?? state.name, style: theme.bodyMedium),
-          Text(task.status ?? '', style: theme.bodySmall),
+          Text(task.status?.isNotEmpty == true ? task.status! : state.name, style: theme.bodyMedium),
           if (task.status?.contains('Skipped invalid local records') == true)
             TextButton.icon(
               onPressed: () =>

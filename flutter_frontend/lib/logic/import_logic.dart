@@ -24,19 +24,16 @@ class ImportLogic {
     int count = 0;
 
     for (var serverJob in entries) {
-      if (serverJob.value.status == JobStatus.inprogress ||
-          serverJob.value.status == JobStatus.notstarted) {
+      if (serverJob.value.status == JobStatus.inprogress || serverJob.value.status == JobStatus.notstarted) {
         var status = await Dependencies.services.import.status(serverJob.key);
         if (status != null) {
+          if (status.status == JobStatus.done) {
+            Notify.showSystem('${status.description} done', description: status.description, channel: "Imports");
+          }
+
           for (final value in status.tasks.values) {
             final task = parseTaskResult(value);
-            if (task.status == JobStatus.done) {
-              Notify.showSystem(
-                '${task.description} done',
-                description: task.result,
-                channel: "Imports",
-              );
-            } else if (status.status == JobStatus.inerror) {
+            if (status.status == JobStatus.inerror) {
               Notify.showSystem(
                 '${task.description} failed',
                 description: '${task.error}',
@@ -54,9 +51,7 @@ class ImportLogic {
       }
     }
 
-    return Execution(DateTime.now(), result, [
-      TaskExecution(progress: (count > 0) ? progress / count : 100),
-    ]);
+    return Execution(DateTime.now(), result, [TaskExecution(progress: (count > 0) ? progress / count : 100)]);
   }
 
   void add(String id, String taskId, String description) {
@@ -71,15 +66,16 @@ class ImportLogic {
       ),
     );
 
+    final isNewTask = !job.tasks.containsKey(taskId);
     job.tasks.putIfAbsent(
       taskId,
-      () => TaskResult(
-        status: JobStatus.notstarted,
-        progress: null,
-        description: "",
-        start: DateTime.now(),
-      ),
+      () => TaskResult(status: JobStatus.notstarted, progress: null, description: "", start: DateTime.now()),
     );
+
+    if (isNewTask &&
+        (job.status == JobStatus.done || job.status == JobStatus.inerror || job.status == JobStatus.cancel)) {
+      jobs[id] = job.copyWith(status: JobStatus.notstarted);
+    }
   }
 
   Future<void> import(XFile content, int type, int? patient) async {
@@ -145,11 +141,7 @@ class ImportLogic {
       return;
     }
 
-    final XFile textFile = XFile(
-      path,
-      mimeType: "application/vnd.sqlite3",
-      name: "Helse.sqlite",
-    );
+    final XFile textFile = XFile(path, mimeType: "application/vnd.sqlite3", name: "Helse.sqlite");
     await textFile.saveTo(dir);
     Notify.showSystem(
       'Database exported',

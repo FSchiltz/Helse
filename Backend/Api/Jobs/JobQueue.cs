@@ -18,7 +18,6 @@ internal sealed class JobQueue : IJobQueue
 
     public void Enqueue(Guid jobId, string description, BackgroundTask value)
     {
-        _queue.Writer.TryWrite(value);
         if (!_jobs.TryGetValue(jobId, out var job))
         {
             job = new()
@@ -31,6 +30,10 @@ internal sealed class JobQueue : IJobQueue
             };
             _jobs.Add(jobId, job);
         }
+        else if (job.Status is JobStatus.Done or JobStatus.InError or JobStatus.Cancel)
+        {
+            job.Status = JobStatus.NotStarted;
+        }
 
         var result = new TaskResult()
         {
@@ -41,6 +44,11 @@ internal sealed class JobQueue : IJobQueue
         };
         job.Tasks.Add(value.Id, result);
         _results.Add(value.Id, result);
+
+        if (!_queue.Writer.TryWrite(value))
+        {
+            throw new InvalidOperationException("The import queue is not accepting tasks.");
+        }
     }
 
     public void Progress(Guid id, double progress)
