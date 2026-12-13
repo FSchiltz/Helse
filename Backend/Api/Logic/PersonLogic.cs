@@ -56,8 +56,9 @@ internal static class PersonLogic
         return api;
     }
 
-    public static async Task<IResult> GetUserSettings(IUserContext users, ISettingsContext settings, IMetricContext metrics, IEventContext events, HttpContext context)
+    public static async Task<IResult> GetUserSettings(IUserContext users, ISettingsContext settings, IMetricContext metrics, IEventContext events, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.settings.get";
         var (error, user) = await users.GetUser(context.User);
         var data = await settings.GetSettings<UserSettings>(UserSettings.Name, user.Id);
         await SettingsLogic.Upgrade(data, events, metrics);
@@ -73,7 +74,7 @@ internal static class PersonLogic
     /// <returns></returns>
     public static async Task<IResult> PostUserSettingsAsync(UserSettings settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        logger.Scope = nameof(SettingsLogic);
+        logger.Scope = "person.settings.save";
 
         var (error, user) = await users.GetUser(context.User);
         return error ?? await db.Save(settings, user.Id, logger);
@@ -86,8 +87,9 @@ internal static class PersonLogic
     /// <param name="db"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> GetAsync(IUserContext db, HttpContext context)
+    public static async Task<IResult> GetAsync(IUserContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.list";
         var admin = await db.IsAdmin(context.User);
         if (admin is not null)
         {
@@ -143,8 +145,9 @@ internal static class PersonLogic
     /// <param name="db"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> GetCaregiverAsync(IUserContext db, HttpContext context)
+    public static async Task<IResult> GetCaregiverAsync(IUserContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.caregivers.list";
         var (error, user) = await db.GetUser(context.User);
         if (error is not null)
         {
@@ -181,8 +184,10 @@ internal static class PersonLogic
     /// <param name="users"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> SetRight(long personId, List<Right> rights, IUserContext users, HttpContext context)
+    public static async Task<IResult> SetRight(long personId, List<Right> rights, IUserContext users, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.rights.set";
+        logger.Set("PersonId", personId).Set("RightCount", rights.Count);
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
         {
@@ -243,7 +248,8 @@ internal static class PersonLogic
     /// <returns></returns>
     public static async Task<IResult> CreateAsync(PersonCreation newUser, IUserContext db, HttpContext context, WideRequest logger)
     {
-        logger.Scope = nameof(PersonLogic);
+        logger.Scope = "person.create";
+        logger.Set("Types", newUser.Types);
 
         ValidateUser(newUser);
 
@@ -280,8 +286,10 @@ internal static class PersonLogic
         return TypedResults.Created(default(string), result);
     }
 
-    public static async Task<IResult> DeleteAsync(long userId, IUserContext db, HttpContext context)
+    public static async Task<IResult> DeleteAsync(long userId, IUserContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.delete";
+        logger.Set("UserId", userId);
         var admin = await db.IsAdmin(context.User);
         if (admin is not null)
         {
@@ -309,8 +317,10 @@ internal static class PersonLogic
     /// <param name="update"></param>
     /// <param name="db"></param>
     /// <returns></returns>
-    public static async Task<IResult> UpdatePersonAsync(UpdatePerson update, IUserContext db, HttpContext context)
+    public static async Task<IResult> UpdatePersonAsync(UpdatePerson update, IUserContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.update";
+        logger.Set("UserId", update.Id);
         var admin = await db.IsAdmin(context.User);
         if (admin is not null)
         {

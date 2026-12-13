@@ -19,8 +19,6 @@ public static class LoggingMiddleware
             catch (Exception exception)
             {
                 wideRequest.Set(LogLevel.Error);
-                wideRequest.Set("Method", context.Request.Method);
-                wideRequest.Set("Path", context.Request.Path);
                 wideRequest.Set(exception);
                 wideRequest.LogError("Unhandled exception processing");
                 wideRequest.Scope ??= "UnhandledException";
@@ -30,8 +28,11 @@ public static class LoggingMiddleware
             {
                 if (wideRequest.Scope is not null)
                 {
+                    wideRequest.Set("Method", context.Request.Method);
+                    wideRequest.Set("Path", context.Request.Path);
+                    wideRequest.Set("StatusCode", context.Response.StatusCode);
                     var logger = logFactory.CreateLogger(wideRequest.Scope);
-                    wideRequest.WriteTo(logger);                   
+                    wideRequest.WriteTo(logger);
                 }
             }
         };

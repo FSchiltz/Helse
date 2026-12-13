@@ -47,8 +47,9 @@ internal static class PatientsLogic
     }
 
 
-    public static async Task<IResult> GetPatientsSettings(IUserContext users, ISettingsContext settings, IMetricContext metrics, IEventContext events, HttpContext context)
+    public static async Task<IResult> GetPatientsSettings(IUserContext users, ISettingsContext settings, IMetricContext metrics, IEventContext events, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "patients.settings.get";
         var (error, user) = await users.GetUser(context.User);
         var data = await settings.GetSettings<PatientsSettings>(PatientsSettings.Name, user.Id);
         await SettingsLogic.Upgrade(data, metrics, events);
@@ -64,7 +65,7 @@ internal static class PatientsLogic
     /// <returns></returns>
     public static async Task<IResult> PostPatientsSettingsAsync(PatientsSettings settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        logger.Scope = nameof(SettingsLogic);
+        logger.Scope = "patients.settings.save";
 
         var (error, user) = await users.GetUser(context.User);
         return error ?? await db.Save(settings, user.Id, logger);
@@ -76,8 +77,9 @@ internal static class PatientsLogic
     /// <param name="users"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> GetPatientsAsync(IUserContext users, IHealthContext db, HttpContext context)
+    public static async Task<IResult> GetPatientsAsync(IUserContext users, IHealthContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "patients.list";
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
         {
@@ -100,6 +102,7 @@ internal static class PatientsLogic
             };
         });
 
+        logger.Set("Count", persons.Length);
         return TypedResults.Ok(models);
     }
 
@@ -110,8 +113,11 @@ internal static class PatientsLogic
         long patient,
         IUserContext users,
         IHealthContext db,
-        HttpContext context)
+        HttpContext context,
+        WideRequest logger)
     {
+        logger.Scope = "patients.profile-picture";
+        logger.Set("PatientId", patient);
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
         {
@@ -130,8 +136,10 @@ internal static class PatientsLogic
     /// <summary>
     /// Share a patient between caregiver
     /// </summary>
-    public static async Task<IResult> SharePatient(int patient, int caregiver, bool edit, IUserContext users, IHealthContext db, HttpContext context)
+    public static async Task<IResult> SharePatient(int patient, int caregiver, bool edit, IUserContext users, IHealthContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "patients.share";
+        logger.Set("PatientId", patient).Set("CaregiverId", caregiver).Set("CanEdit", edit);
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
         {
@@ -153,8 +161,10 @@ internal static class PatientsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> GetAgendaAsync(DateTime start, DateTime end, IUserContext users, IEventContext db, HttpContext context)
+    public static async Task<IResult> GetAgendaAsync(DateTime start, DateTime end, IUserContext users, IEventContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "patients.agenda";
+        logger.Set("Start", start).Set("End", end);
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
         {
@@ -178,8 +188,10 @@ internal static class PatientsLogic
         }));
     }
 
-    public static async Task<IResult> UpdatePatient(UpdatePatient update, IUserContext users, HttpContext context)
+    public static async Task<IResult> UpdatePatient(UpdatePatient update, IUserContext users, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "patients.update";
+        logger.Set("PatientId", update.Id);
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
         {

@@ -1,5 +1,6 @@
 using Helse.Api.Logic;
 using NSubstitute;
+using WideLogs;
 
 namespace Tests.Unit.Logic;
 
@@ -21,7 +22,7 @@ public class PersonLogicTests : LogicTests
         users.GetRights(Arg.Any<DateTime>()).Returns([]);
 
         // Act
-        var result = await PersonLogic.GetAsync(users, context);
+        var result = await PersonLogic.GetAsync(users, context, new WideRequest());
 
         // Assert
         var okResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.Ok<IEnumerable<Helse.Models.Persons.Person>>>(result);
@@ -36,7 +37,7 @@ public class PersonLogicTests : LogicTests
         var context = SetupContext();
 
         // Act
-        var result = await PersonLogic.GetAsync(users, context);
+        var result = await PersonLogic.GetAsync(users, context, new WideRequest());
 
         // Assert
         Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.ForbidHttpResult>(result);
