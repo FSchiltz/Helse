@@ -16,8 +16,18 @@ public class WideRequest
 
     public WideRequest Set(string key, object? value)
     {
-        _fields.Add(key, value);
+        _fields.Add(key, SanitizeForLog(value));
         return this;
+    }
+
+    private static object? SanitizeForLog(object? value)
+    {
+        if (value is string text)
+        {
+            return text.Replace("\r", string.Empty).Replace("\n", string.Empty);
+        }
+
+        return value;
     }
 
     public WideRequest LogCritical(string message, params object?[] values) => Log(LogLevel.Critical, message, values);
