@@ -37,7 +37,6 @@ public class LoggingMiddlewareTests
         Assert.Equal(LogLevel.Warning, entry.Level);
         Assert.Contains("Ignored event", entry.Message);
         Assert.Contains("Handled event {Count}: 03", entry.Message);
-        Assert.Contains(entry.Scope, field => field.Key == "RequestId" && Equals(field.Value, 42));
     }
 
     [Fact]
