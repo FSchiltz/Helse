@@ -2,6 +2,8 @@ using System.Text.Json.Serialization;
 using Helse.Api;
 using Helse.Api.Configuration;
 using Helse.Api.Data;
+using Helse.Api.Data.Helpers;
+using Helse.Api.Data.Services;
 using Helse.Api.Helpers.Auth;
 using Helse.Api.Jobs;
 using Helse.Api.Logic;

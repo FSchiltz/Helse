@@ -86,5 +86,18 @@ public class WideRequest
         return this;
     }
 
+    public void WriteTo(ILogger logger)
+    {
+        const string message = "{Fields} - {Message}";
+        if (Exception is null)
+        {
+            logger.Log(Level, message, Fields(), Events());
+        }
+        else
+        {
+            logger.Log(Level, Exception, message, Fields(), Events());
+        }
+    }
+
     public record Event(DateTime Time, LogLevel Level, string Message, object?[] Values);
 }

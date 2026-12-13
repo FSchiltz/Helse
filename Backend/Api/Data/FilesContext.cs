@@ -1,3 +1,4 @@
+using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.File;
 using Helse.Models.Common;
 using Helse.Models.Files;

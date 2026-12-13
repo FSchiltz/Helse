@@ -18,6 +18,13 @@ public class WideILogger(WideRequest request) : ILogger
             request.Set(exception);
         }
 
-        request.Log(logLevel, "{State}", state);
+        if (state is object asObject)
+        {
+            request.Log(logLevel, "{State}", [asObject]);
+        }
+        else
+        {
+            request.Log(logLevel, "{State}", [formatter(state, exception)]);
+        }
     }
 }

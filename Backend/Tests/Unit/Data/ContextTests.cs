@@ -1,16 +1,16 @@
-using Helse.Api.Data;
+using Helse.Api.Data.Helpers;
 using LinqToDB;
 using LinqToDB.Data;
 using LinqToDB.Mapping;
 using Microsoft.Extensions.Logging;
 using NSubstitute;
+using WideLogs;
 
 namespace Tests.Unit.Data;
 
 public abstract class ContextTests(DatabaseFixture fixture)
 {
-    private protected readonly SlowQueryLogInterceptor _interceptor = new(
-        Substitute.For<ILogger<SlowQueryLogInterceptor>>());
+    private protected readonly SlowQueryLogInterceptor _interceptor = new(new WideRequest());
 
     protected async Task<DataConnection> GetDb()
     {

@@ -8,46 +8,63 @@ using WideLogs;
 
 namespace Helse.Api.Data.Services;
 
-internal class MigrationService(IOptions<DatabaseConfig> settings, WideRequest logger) : IHostedService
+internal class MigrationService(IOptions<DatabaseConfig> settings, ILogger<MigrationService> logger) : IHostedService
 {
     public Task StartAsync(CancellationToken cancellationToken)
     {
-        string scriptPrefix;
-        UpgradeEngineBuilder upgrade;
-        string database;
-
-        switch (settings.Value.DatabaseType)
+        var wideRequest = new WideRequest()
         {
-            case DatabaseProvider.Postgres:
-                database = settings.Value.Postgres;
-                upgrade = GetPostgresUpgrader(database);
-                scriptPrefix = ".Data.Scripts.";
-                break;
-            case DatabaseProvider.Sqlite:
-                database = settings.Value.Sqlite.GetSqliteConnectionString();
-                upgrade = DeployChanges.To.SqliteDatabase(database);
-                scriptPrefix = ".Data.SqliteScripts.";
-                break;
-            default: throw new InvalidOperationException("Unsupported database provider.");
+            Scope = "Database Migration",
+        };
+        try
+        {
+            string scriptPrefix;
+            UpgradeEngineBuilder upgrade;
+            string database;
+
+            switch (settings.Value.DatabaseType)
+            {
+                case DatabaseProvider.Postgres:
+                    database = settings.Value.Postgres;
+                    upgrade = GetPostgresUpgrader(database);
+                    scriptPrefix = ".Data.Scripts.";
+                    break;
+                case DatabaseProvider.Sqlite:
+                    database = settings.Value.Sqlite.GetSqliteConnectionString();
+                    upgrade = DeployChanges.To.SqliteDatabase(database);
+                    scriptPrefix = ".Data.SqliteScripts.";
+                    break;
+                default: throw new InvalidOperationException("Unsupported database provider.");
+            }
+
+
+            var result = upgrade
+                .WithScriptNameComparer(new AssemblyInvariantComparer())
+                .WithScriptsEmbeddedInAssembly(
+                    Assembly.GetExecutingAssembly(),
+                    resourceName => resourceName.Contains(scriptPrefix, StringComparison.Ordinal))
+                .LogTo(wideRequest.ToLogger())
+                .WithTransactionPerScript()
+                .Build()
+                .PerformUpgrade();
+
+            if (result.Successful)
+            {
+                wideRequest.LogInfo("Database migrations completed successfully using {DatabaseProvider}", settings.Value.DatabaseType);
+            }
+            else
+            {
+                throw new InvalidOperationException("Migration error" + result.Error);
+            }
         }
-
-        var result = upgrade
-            .WithScriptNameComparer(new AssemblyInvariantComparer())
-            .WithScriptsEmbeddedInAssembly(
-                Assembly.GetExecutingAssembly(),
-                resourceName => resourceName.Contains(scriptPrefix, StringComparison.Ordinal))
-            .LogTo(logger.ToLogger())
-            .WithTransactionPerScript()
-            .Build()
-            .PerformUpgrade();
-
-        if (result.Successful)
+        catch (Exception ex)
         {
-            logger.LogInfo("Database migrations completed successfully using {DatabaseProvider}", settings.Value.DatabaseType);
+            wideRequest.Set(ex).Set(LogLevel.Critical);
+            throw;
         }
-        else
+        finally
         {
-            throw new InvalidOperationException("Migration error" + result.Error);
+            wideRequest.WriteTo(logger);
         }
 
         return Task.CompletedTask;

@@ -1,3 +1,4 @@
+using Helse.Api.Data.Helpers;
 using LinqToDB.Data;
 
 namespace Helse.Api.Data;
