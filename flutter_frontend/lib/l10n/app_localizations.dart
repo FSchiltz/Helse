@@ -221,6 +221,12 @@ abstract class AppLocalizations {
   /// **'Error: {error}'**
   String error(String error);
 
+  /// No description provided for @errorOccurred.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred.'**
+  String get errorOccurred;
+
   /// No description provided for @password.
   ///
   /// In en, this message translates to:

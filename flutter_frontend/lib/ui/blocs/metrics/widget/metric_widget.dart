@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:helse/di/app_logger.dart';
 import 'package:helse/di/dependencies.dart';
 import 'package:helse/helpers/metrics/metric_helper.dart';
 import 'package:helse/ui/blocs/metrics/metric_add_button.dart';
@@ -17,14 +18,7 @@ class MetricWidget extends StatefulWidget {
   final OrderedItem settings;
   final int tile;
 
-  const MetricWidget(
-    this.type,
-    this.settings,
-    this.date, {
-    super.key,
-    this.person,
-    required this.tile,
-  });
+  const MetricWidget(this.type, this.settings, this.date, {super.key, this.person, required this.tile});
 
   @override
   State<MetricWidget> createState() => _MetricWidgetState();
@@ -39,13 +33,18 @@ class _MetricWidgetState extends State<MetricWidget> {
   }
 
   Future<MetricSummaries> _getData(bool refresh) async {
-    return await Dependencies.services.metric.metricSummaries(
-      widget.type.id,
-      widget.date.start,
-      widget.date.end,
-      person: widget.person,
-      tile: widget.tile,
-    );
+    try {
+      return await Dependencies.services.metric.metricSummaries(
+        widget.type.id,
+        widget.date.start,
+        widget.date.end,
+        person: widget.person,
+        tile: widget.tile,
+      );
+    } catch (error, stackTrace) {
+      appLogger.e('Failed to load dashboard metric data', error: error, stackTrace: stackTrace);
+      rethrow;
+    }
   }
 
   @override
@@ -85,42 +84,22 @@ class _MetricWidgetState extends State<MetricWidget> {
 
                         Row(
                           children: [
-                            MetricSearchButton(
-                              widget.type,
-                              person: widget.person,
-                            ),
-                            MetricAddButton(
-                              widget.type,
-                              reset,
-                              person: widget.person,
-                            ),
+                            MetricSearchButton(widget.type, person: widget.person),
+                            MetricAddButton(widget.type, reset, person: widget.person),
                           ],
                         ),
                       ],
                     ),
                   ),
-                  if (data.metrics.isNotEmpty &&
-                      widget.settings.graph != GraphKind.text)
+                  if (data.metrics.isNotEmpty && widget.settings.graph != GraphKind.text)
                     Expanded(
                       child: Align(
                         alignment: AlignmentGeometry.topCenter,
-                        child: MetricHelper.getTextInfo(
-                          data.metrics,
-                          widget.type,
-                          context,
-                        ),
+                        child: MetricHelper.getTextInfo(data.metrics, widget.type, context),
                       ),
                     ),
 
-                  Flexible(
-                    child: MetricCondensed(
-                      data,
-                      widget.type,
-                      widget.settings,
-                      widget.date,
-                      tile: widget.tile,
-                    ),
-                  ),
+                  Flexible(child: MetricCondensed(data, widget.type, widget.settings, widget.date, tile: widget.tile)),
                 ],
               ),
             ),

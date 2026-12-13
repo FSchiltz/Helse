@@ -78,6 +78,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get errorOccurred => 'An error occurred.';
+
+  @override
   String get password => 'Password';
 
   @override

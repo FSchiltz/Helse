@@ -54,6 +54,7 @@
   "enable": "Activer",
   "end": "fin",
   "error": "Erreur: {error}",
+  "errorOccurred": "Une erreur s’est produite.",
   "eventInformationSummary": "Total de {total} en {length} sessions avec une moyenne de {mean}",
   "eventSettings": "Options d'événements",
   "events": "Evénements",

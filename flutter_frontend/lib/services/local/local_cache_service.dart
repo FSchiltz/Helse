@@ -631,7 +631,7 @@ class LocalCacheService extends LocalService {
     final localId = existing?.id ?? (byId == null ? id : null);
     final baseUnit = value.baseUnit;
 
-    return await database
+    await database
         .into(database.unit)
         .insertOnConflictUpdate(
           UnitCompanion.insert(
@@ -648,6 +648,10 @@ class LocalCacheService extends LocalService {
             syncTime: Value(DateTime.now().toUtc()),
           ),
         );
+
+    return (await (database.select(
+      database.unit,
+    )..where((row) => row.serverId.equals(id))).getSingle()).id;
   }
 
   Future<int> _ensureUnit(int id) async {
