@@ -4,10 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:helse/services/account.dart';
 import 'package:helse/services/local/database/database.dart';
 import 'package:helse/services/local/local_cache_service.dart';
-import 'package:helse/services/swagger/generated_code/helseapi.enums.swagger.dart'
-    as enums;
-import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart'
-    as api;
+import 'package:helse/services/swagger/generated_code/helseapi.enums.swagger.dart' as enums;
+import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart' as api;
 
 class _TestCacheService extends LocalCacheService {
   _TestCacheService(super.account, this.testDatabase);
@@ -27,11 +25,20 @@ void main() {
     await cache.saveMetricTypes([
       api.MetricType(
         id: 20,
-        unit: const api.Unit(
-          id: 36074,
-          type: enums.UnitType.frequency,
-          code: 'bpm',
-        ),
+        unit: const api.Unit(id: 36074, type: enums.UnitType.frequency, code: 'bpm'),
+        userEditable: false,
+        name: 'Heart',
+        summaryType: enums.MetricSummary.mean,
+        type: enums.MetricDataType.number,
+        visible: true,
+        showOnDashboard: true,
+        groupId: 200,
+      ),
+    ]);
+    await cache.saveMetricTypes([
+      api.MetricType(
+        id: 20,
+        unit: const api.Unit(id: 36074, type: enums.UnitType.frequency, code: 'bpm'),
         userEditable: false,
         name: 'Heart',
         summaryType: enums.MetricSummary.mean,
@@ -54,6 +61,7 @@ void main() {
 
     expect(group, isNotNull);
     expect(unit, isNotNull);
+    expect(metricType.unit, unit!.id);
   });
 
   test('links saved files to a metric using its local ID', () async {
@@ -80,22 +88,12 @@ void main() {
         );
 
     await cache.saveFiles(
-      [
-        api.File(
-          id: 2,
-          name: 'result',
-          description: '',
-          start: DateTime.utc(2026),
-          created: DateTime.utc(2026),
-        ),
-      ],
+      [api.File(id: 2, name: 'result', description: '', start: DateTime.utc(2026), created: DateTime.utc(2026))],
       0,
       metricId: 1286205,
     );
 
-    final link = await (database.select(
-      database.metricFiles,
-    )..where((row) => row.metric.equals(metricId))).getSingle();
+    final link = await (database.select(database.metricFiles)..where((row) => row.metric.equals(metricId))).getSingle();
     expect(link.file, 2);
   });
 
@@ -123,15 +121,7 @@ void main() {
         );
 
     await cache.saveFiles(
-      [
-        api.File(
-          id: 0,
-          name: 'invalid',
-          description: '',
-          start: DateTime.utc(2026),
-          created: DateTime.utc(2026),
-        ),
-      ],
+      [api.File(id: 0, name: 'invalid', description: '', start: DateTime.utc(2026), created: DateTime.utc(2026))],
       0,
       metricId: 1286202,
     );
@@ -182,15 +172,7 @@ void main() {
         );
 
     await cache.saveFiles(
-      [
-        api.File(
-          id: 7,
-          name: 'cached',
-          description: '',
-          start: DateTime.utc(2026),
-          created: DateTime.utc(2026),
-        ),
-      ],
+      [api.File(id: 7, name: 'cached', description: '', start: DateTime.utc(2026), created: DateTime.utc(2026))],
       0,
       metricId: 1286202,
     );
