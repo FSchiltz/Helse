@@ -204,7 +204,6 @@ internal static class AuthLogic
             return TypedResults.Unauthorized();
         }
 
-        log.LogInformation("Authentication succeeded");
         var roles = GetRoles(fromDb.Type);
 
         var (access, refresh) = await GetToken(token, users, context, fromDb, user.KeepConnected, null);

@@ -2,6 +2,7 @@ using Helse.Api.Data;
 using Helse.Api.Data.Models.Persons;
 using Helse.Api.Helpers.Auth;
 using Helse.Models;
+using Microsoft.Extensions.Logging;
 using NSubstitute;
 
 namespace Tests.Unit.Helpers.Auth;
@@ -12,6 +13,7 @@ public class PasswordHelperTests
     public async Task ConnectPassword_ReturnsTrue_WhenPasswordIsCorrect()
     {
         // Arrange
+        var log = Substitute.For<ILogger>();
         var db = Substitute.For<IUserContext>();
         const string password = "TestPassword123!";
         var hash = TokenService.Hash(password);
@@ -28,7 +30,7 @@ public class PasswordHelperTests
         var user = new Connection("testuser", password,  null, null);
 
         // Act
-        var (success, token) = await PasswordHelper.ConnectPassword(user, db);
+        var (success, token) = await PasswordHelper.ConnectPassword(user, db, log);
 
         // Assert
         Assert.True(success);
@@ -39,9 +41,10 @@ public class PasswordHelperTests
     public async Task ConnectPassword_ReturnsFalse_WhenPasswordIsIncorrect()
     {
         // Arrange
+        var log = Substitute.For<ILogger>();
         var db = Substitute.For<IUserContext>();
-        var correctPassword = "TestPassword123!";
-        var wrongPassword = "WrongPassword456!";
+        const string correctPassword = "TestPassword123!";
+        const string wrongPassword = "WrongPassword456!";
         var hash = TokenService.Hash(correctPassword);
 
         db.Get("testuser").Returns(new User()
@@ -56,7 +59,7 @@ public class PasswordHelperTests
         var user = new Connection("testuser", wrongPassword, null, null);
 
         // Act
-        var (success, token) = await PasswordHelper.ConnectPassword(user, db);
+        var (success, token) = await PasswordHelper.ConnectPassword(user, db, log);
 
         // Assert
         Assert.False(success);
@@ -67,13 +70,14 @@ public class PasswordHelperTests
     public async Task ConnectPassword_ReturnsFalse_WhenUserNotFound()
     {
         // Arrange
+        var log = Substitute.For<ILogger>();
         var db = Substitute.For<IUserContext>();
 
         db.Get("unknownuser").Returns(default(User?));
         var user = new Connection("unknownuser", "password",  null, null);
 
         // Act
-        var (success, token) = await PasswordHelper.ConnectPassword(user, db);
+        var (success, token) = await PasswordHelper.ConnectPassword(user, db,log);
 
         // Assert
         Assert.False(success);
@@ -85,7 +89,7 @@ public class PasswordHelperTests
     {
         // Arrange
         var db = Substitute.For<IUserContext>();
-        var password = "NewPassword456!";
+        const string password = "NewPassword456!";
 
         // Act
         await PasswordHelper.UpdatePasswordAsync(1, password, db);
