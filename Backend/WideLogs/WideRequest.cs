@@ -89,15 +89,48 @@ public class WideRequest
     public void WriteTo(ILogger logger)
     {
         const string message = "{Fields} - {Message}";
+        var events = Events()
+            .Select(l => new FormattedEvent(l.Time, l.Level, FormatMessage(l)))
+            .ToArray();
+
         if (Exception is null)
         {
-            logger.Log(Level, message, Fields(), Events());
+            logger.Log(Level, message, Fields(), events);
         }
         else
         {
-            logger.Log(Level, Exception, message, Fields(), Events());
+            logger.Log(Level, Exception, message, Fields(), events);
+        }
+    }
+
+    private static string FormatMessage(Event logEvent)
+    {
+        var formatterLogger = new MessageFormatterLogger();
+        formatterLogger.Log(logEvent.Level, logEvent.Message, logEvent.Values);
+        return formatterLogger.Message
+            ?? throw new InvalidOperationException("The event message could not be formatted.");
+    }
+
+    private sealed class MessageFormatterLogger : ILogger
+    {
+        public string? Message { get; private set; }
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(
+            LogLevel logLevel,
+            EventId eventId,
+            TState state,
+            Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            Message = formatter(state, exception);
         }
     }
 
     public record Event(DateTime Time, LogLevel Level, string Message, object?[] Values);
+
+    private record FormattedEvent(DateTime Time, LogLevel Level, string Message);
 }

@@ -6,6 +6,7 @@ using Helse.Api.Mappers;
 using Helse.Models.Persons;
 using Helse.Models.Settings;
 using LinqToDB;
+using WideLogs;
 
 namespace Helse.Api.Logic;
 
@@ -70,12 +71,12 @@ internal static class PersonLogic
     /// <param name="users"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostUserSettingsAsync(UserSettings settings, IUserContext users, ISettingsContext db, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> PostUserSettingsAsync(UserSettings settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        var log = logger.CreateLogger(nameof(SettingsLogic));
+        logger.Scope = nameof(SettingsLogic);
 
         var (error, user) = await users.GetUser(context.User);
-        return error ?? await db.Save(settings, user.Id, log);
+        return error ?? await db.Save(settings, user.Id, logger);
     }
 
     /// <summary>
@@ -89,7 +90,9 @@ internal static class PersonLogic
     {
         var admin = await db.IsAdmin(context.User);
         if (admin is not null)
+        {
             return admin;
+        }
 
         var users = await db.GetUsers();
 
@@ -144,10 +147,14 @@ internal static class PersonLogic
     {
         var (error, user) = await db.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         if (!((UserType)user.Type).HasFlag(UserType.Caregiver))
+        {
             return TypedResults.Forbid();
+        }
 
         var users = await db.GetUsers();
 
@@ -178,7 +185,9 @@ internal static class PersonLogic
     {
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
+        {
             return admin;
+        }
 
         var now = DateTime.UtcNow;
 
@@ -211,14 +220,20 @@ internal static class PersonLogic
     {
         // validate Patient
         if (user.Name == null)
+        {
             throw new ArgumentException("Missing name", nameof(user));
+        }
 
         // validate other user
         if (!user.Types.Contains(UserType.User))
+        {
             return;
+        }
 
         if (user.Password == null)
+        {
             throw new ArgumentException("Missing password", nameof(user));
+        }
     }
 
     /// <summary>
@@ -226,9 +241,9 @@ internal static class PersonLogic
     /// Only admin role unless no user exists (App setup) or caregiver if the new person is only a patient(no connection)
     /// </summary>
     /// <returns></returns>
-    public static async Task<IResult> CreateAsync(PersonCreation newUser, IUserContext db, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> CreateAsync(PersonCreation newUser, IUserContext db, HttpContext context, WideRequest logger)
     {
-        var log = logger.CreateLogger(nameof(PersonLogic));
+        logger.Scope = nameof(PersonLogic);
 
         ValidateUser(newUser);
 
@@ -255,10 +270,12 @@ internal static class PersonLogic
         }
 
         if (!userHasRole)
+        {
             return TypedResults.Unauthorized();
+        }
 
         var result = await db.CreateUserAsync(newUser, userId);
-        log.LogInformation("Person record created successfully");
+        logger.LogInfo("Person record created successfully");
 
         return TypedResults.Created(default(string), result);
     }
@@ -267,11 +284,15 @@ internal static class PersonLogic
     {
         var admin = await db.IsAdmin(context.User);
         if (admin is not null)
+        {
             return admin;
+        }
 
         var user = await db.Get(userId);
         if (user is null)
+        {
             return TypedResults.NotFound();
+        }
 
         await using var transaction = await db.BeginTransactionAsync();
         await db.DeleteUserAsync(userId);
@@ -292,11 +313,15 @@ internal static class PersonLogic
     {
         var admin = await db.IsAdmin(context.User);
         if (admin is not null)
+        {
             return admin;
+        }
 
         var (error, user) = await db.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         if (user.Id == update.Id && update.Types?.Contains(UserType.Admin) == false)
         {

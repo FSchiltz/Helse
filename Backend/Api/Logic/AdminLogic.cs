@@ -4,6 +4,7 @@ using Helse.Api.Helpers;
 using Helse.Models.Admin;
 using Helse.Models.Common;
 using Helse.Models.Settings.Admin;
+using WideLogs;
 
 namespace Helse.Api.Logic;
 
@@ -93,11 +94,11 @@ internal static class AdminLogic
     /// <param name="users"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostOauthAsync(Oauth settings, IUserContext users, ISettingsContext db, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> PostOauthAsync(Oauth settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        var log = logger.CreateLogger(nameof(SettingsLogic));
+        logger.Scope = nameof(SettingsLogic);
         var admin = await users.IsAdmin(context.User);
-        return admin ?? await db.Save(settings, log);
+        return admin ?? await db.Save(settings, logger);
     }
 
     /// <summary>
@@ -107,11 +108,11 @@ internal static class AdminLogic
     /// <param name="users"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostProxyAsync(Proxy settings, IUserContext users, ISettingsContext db, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> PostProxyAsync(Proxy settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        var log = logger.CreateLogger(nameof(SettingsLogic));
+        logger.Scope = nameof(SettingsLogic);
         var admin = await users.IsAdmin(context.User);
-        return admin ?? await db.Save(settings, log);
+        return admin ?? await db.Save(settings, logger);
     }
 
     /// <summary>
@@ -133,11 +134,11 @@ internal static class AdminLogic
     /// <param name="users"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostSmtpAsync(Smtp settings, IUserContext users, ISettingsContext db, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> PostSmtpAsync(Smtp settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        var log = logger.CreateLogger(nameof(SettingsLogic));
+        logger.Scope = nameof(SettingsLogic);
         var admin = await users.IsAdmin(context.User);
-        return admin ?? await db.Save(settings, log);
+        return admin ?? await db.Save(settings, logger);
     }
 
     /// <summary>
@@ -159,18 +160,21 @@ internal static class AdminLogic
     /// <param name="users"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostGotifyAsync(Gotify settings, IUserContext users, ISettingsContext db, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> PostGotifyAsync(Gotify settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        var log = logger.CreateLogger(nameof(SettingsLogic));
+        logger.Scope = nameof(SettingsLogic);
+        logger.Set("User", context.User.Claims);
         var admin = await users.IsAdmin(context.User);
-        return admin ?? await db.Save(settings, log);
+        return admin ?? await db.Save(settings, logger);
     }
 
-    public async static Task<IResult> GetUserStatsAsync(IUserContext users, IStatsContext stats, HttpContext context)
+    public static async Task<IResult> GetUserStatsAsync(IUserContext users, IStatsContext stats, HttpContext context)
     {
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
+        {
             return admin;
+        }
 
         var allUsers = await stats.GetUserSumary();
 
@@ -178,11 +182,13 @@ internal static class AdminLogic
     }
 
 
-    public async static Task<IResult> GetMetricStatsAsync(DateTime start, DateTime end, IUserContext users, IMetricContext health, IStatsContext stats, HttpContext context)
+    public static async Task<IResult> GetMetricStatsAsync(DateTime start, DateTime end, IUserContext users, IMetricContext health, IStatsContext stats, HttpContext context)
     {
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
+        {
             return admin;
+        }
 
         // Get all events in the date range
         var events = await stats.GetMetricStats(start, end);
@@ -196,11 +202,13 @@ internal static class AdminLogic
         return TypedResults.Ok(new MetricCreationStats(events, countWithDescription));
     }
 
-    public async static Task<IResult> GetEventStatsAsync(DateTime start, DateTime end, IUserContext users, IEventContext health, IStatsContext stats, HttpContext context)
+    public static async Task<IResult> GetEventStatsAsync(DateTime start, DateTime end, IUserContext users, IEventContext health, IStatsContext stats, HttpContext context)
     {
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
+        {
             return admin;
+        }
 
         // Get all events in the date range
         var events = await stats.GetEventStats(start, end);

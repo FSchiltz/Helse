@@ -3,6 +3,7 @@ using Helse.Api.Data;
 using Helse.Api.Data.Models.Health;
 using Helse.Models.Settings;
 using Microsoft.AspNetCore.Http.HttpResults;
+using WideLogs;
 
 namespace Helse.Api.Logic;
 
@@ -11,22 +12,22 @@ namespace Helse.Api.Logic;
 /// </summary>
 internal static class SettingsLogic
 {
-    public static async Task<Created> Save<T>(this ISettingsContext db, T settings, ILogger log)
+    public static async Task<Created> Save<T>(this ISettingsContext db, T settings, WideRequest log)
     where T : IJsonSettings
     {
         var data = JsonSerializer.Serialize(settings);
         await db.Upsert(T.Name, data);
 
-        log.LogInformation("Saved settings {SettingsName}", T.Name);
+        log.LogInfo("Saved settings {SettingsName}", T.Name);
         return TypedResults.Created();
     }
-    
-    public static async Task<Created> Save<T>(this ISettingsContext db, T settings, long user, ILogger log) where T : IJsonSettings
+
+    public static async Task<Created> Save<T>(this ISettingsContext db, T settings, long user, WideRequest log) where T : IJsonSettings
     {
         var data = JsonSerializer.Serialize(settings);
         await db.Upsert(T.Name, user, data);
 
-        log.LogInformation("Saved settings {SettingsName} for user {UserId}", T.Name, user);
+        log.LogInfo("Saved settings {SettingsName} for user {UserId}", T.Name, user);
         return TypedResults.Created();
     }
 
