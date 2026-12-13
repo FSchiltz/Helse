@@ -22,6 +22,8 @@ public static class LoggingMiddleware
                 wideRequest.Set("Method", context.Request.Method);
                 wideRequest.Set("Path", context.Request.Path);
                 wideRequest.Set(exception);
+                wideRequest.LogError("Unhandled exception processing");
+                wideRequest.Scope ??= "UnhandledException";
                 throw;
             }
             finally
