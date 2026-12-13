@@ -6,13 +6,16 @@ namespace Helse.Api.Helpers.Auth;
 
 internal static class PasswordHelper
 {
-    public static async Task<(bool, Data.Models.Persons.User?)> ConnectPassword(Connection user, IUserContext db, ILogger log)
+    public static async Task<(bool, Data.Models.Persons.User?)> ConnectPassword(Connection user, IUserContext db, AuthEvent authEvent)
     {
+        authEvent.Set("PasswordAuthenticationAttempted", true);
+
         // auth
         var fromDb = await db.Get(user.User);
 
         if (fromDb is null)
         {
+            authEvent.Set("PasswordAuthentication", "user_not_found");
             return (false, null);
         }
 
@@ -21,14 +24,17 @@ internal static class PasswordHelper
         {
             case PasswordVerificationResult.Success:
                 // Success, nothing to do
+                authEvent.Set("PasswordAuthentication", "success");
                 break;
             case PasswordVerificationResult.SuccessRehashNeeded:
                 // Success but the password needs an update
                 await UpdatePasswordAsync(fromDb.Id, user.Password, db);
+                authEvent.Set("PasswordAuthentication", "success");
+                authEvent.Set("PasswordRehashed", true);
                 break;
             case PasswordVerificationResult.Failed:
             default:
-                log.LogWarning("Unauthorized access to getToken with user {User}", user.User);
+                authEvent.Set("PasswordAuthentication", "invalid_password");
                 return (false, null);
         }
 

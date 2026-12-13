@@ -7,4 +7,5 @@
   <Project Path="Api/Api.csproj" />
   <Project Path="Models/Models.csproj" />
   <Project Path="Tests/Tests.csproj" />
+  <Project Path="WideLogs/WideLogs.csproj" />
 </Solution>

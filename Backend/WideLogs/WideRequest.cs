@@ -1,0 +1,52 @@
+﻿using Microsoft.Extensions.Logging;
+
+namespace WideLogs;
+
+public class WideRequest
+{
+    internal LogLevel Level { get; private set; } = LogLevel.Trace;
+
+    private readonly Dictionary<string, object?> _fields = [];
+
+    private readonly List<Event> _events = [];
+
+    public string? Scope { get; set; }
+
+    public WideRequest Set(string key, object? value)
+    {
+        _fields.Add(key, value);
+        return this;
+    }
+
+    public WideRequest LogCritical(string message, params object?[] values) => Log(LogLevel.Critical, message, values);
+
+    public WideRequest LogError(string message, params object?[] values) => Log(LogLevel.Error, message, values);
+
+    public WideRequest LogInfo(string message, params object?[] values) => Log(LogLevel.Information, message, values);
+
+    public WideRequest LogWarning(string message, params object?[] values) => Log(LogLevel.Warning, message, values);
+
+    public WideRequest LogDebug(string message, params object?[] values) => Log(LogLevel.Debug, message, values);
+
+    public WideRequest LogTrace(string message, params object?[] values) => Log(LogLevel.Trace, message, values);
+
+    private WideRequest Log(LogLevel level, string message, object?[] values)
+    {
+        if (Level < level)
+        {
+            Level = level;
+        }
+
+        _events.Add(new(DateTime.Now, level, message, Values: values));
+        return this;
+    }
+
+    public IEnumerable<Event> Events(LogLevel minimum = LogLevel.Trace, LogLevel maximum = LogLevel.Critical)
+    {
+        return _events.Where(x => x.Level >= minimum && x.Level <= maximum);
+    }
+
+    public IReadOnlyDictionary<string, object?> Fields() => _fields;
+
+    public record Event(DateTime Time, LogLevel Level, string Message, object?[] Values);
+}

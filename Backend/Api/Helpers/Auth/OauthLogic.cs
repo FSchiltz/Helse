@@ -41,8 +41,9 @@ internal static class OauthHelper
         public string? Token_type { get; set; }
     }
 
-    public static async Task<(bool logged, User? fromDb)> ConnectOauth(IUserContext db, Oauth oauth, Connection user, ILogger log)
+    public static async Task<(bool logged, User? fromDb)> ConnectOauth(IUserContext db, Oauth oauth, Connection user, AuthEvent authEvent)
     {
+        authEvent.Set("OauthAuthenticationAttempted", true);
         var provider = oauth.Providers.First(p => p.ClientId == user.Issuer);
         var token = await provider.GetOauthTokenAsync(user);
 
@@ -74,7 +75,7 @@ internal static class OauthHelper
                         Name = claims.Name,
                     }, 0);
                     id = newUser.User;
-                    log.LogInformation("User created for {Header}", user.Issuer);
+                    authEvent.Set("OauthUserAutoRegistered", true);
                 }
 
                 await db.LinkOauth(new OauthUser
@@ -88,11 +89,17 @@ internal static class OauthHelper
 
                 logged = true;
                 fromDb = await db.Get(token.User, provider.ClientId);
+                authEvent.Set("OauthAuthentication", "success");
+            }
+            else
+            {
+                authEvent.Set("OauthAuthentication", "user_not_found");
             }
         }
         else
         {
             logged = true;
+            authEvent.Set("OauthAuthentication", "success");
         }
 
         return (logged, fromDb);

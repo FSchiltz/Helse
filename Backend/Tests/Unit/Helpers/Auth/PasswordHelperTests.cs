@@ -13,7 +13,7 @@ public class PasswordHelperTests
     public async Task ConnectPassword_ReturnsTrue_WhenPasswordIsCorrect()
     {
         // Arrange
-        var log = Substitute.For<ILogger>();
+        var authEvent = new AuthEvent("auth.login");
         var db = Substitute.For<IUserContext>();
         const string password = "TestPassword123!";
         var hash = TokenService.Hash(password);
@@ -30,7 +30,7 @@ public class PasswordHelperTests
         var user = new Connection("testuser", password,  null, null);
 
         // Act
-        var (success, token) = await PasswordHelper.ConnectPassword(user, db, log);
+        var (success, token) = await PasswordHelper.ConnectPassword(user, db, authEvent);
 
         // Assert
         Assert.True(success);
@@ -41,7 +41,8 @@ public class PasswordHelperTests
     public async Task ConnectPassword_ReturnsFalse_WhenPasswordIsIncorrect()
     {
         // Arrange
-        var log = Substitute.For<ILogger>();
+        var authEvent = new AuthEvent("auth.login");
+        var logger = new CapturingLogger();
         var db = Substitute.For<IUserContext>();
         const string correctPassword = "TestPassword123!";
         const string wrongPassword = "WrongPassword456!";
@@ -59,25 +60,29 @@ public class PasswordHelperTests
         var user = new Connection("testuser", wrongPassword, null, null);
 
         // Act
-        var (success, token) = await PasswordHelper.ConnectPassword(user, db, log);
+        var (success, token) = await PasswordHelper.ConnectPassword(user, db, authEvent);
 
         // Assert
         Assert.False(success);
         Assert.Null(token);
+        authEvent.Log(logger, "unauthorized", "trace");
+        var entry = Assert.Single(logger.Entries);
+        Assert.Contains(entry.State, property =>
+            property.Key == "PasswordAuthentication" && Equals(property.Value, "invalid_password"));
     }
 
     [Fact]
     public async Task ConnectPassword_ReturnsFalse_WhenUserNotFound()
     {
         // Arrange
-        var log = Substitute.For<ILogger>();
+        var authEvent = new AuthEvent("auth.login");
         var db = Substitute.For<IUserContext>();
 
         db.Get("unknownuser").Returns(default(User?));
         var user = new Connection("unknownuser", "password",  null, null);
 
         // Act
-        var (success, token) = await PasswordHelper.ConnectPassword(user, db,log);
+        var (success, token) = await PasswordHelper.ConnectPassword(user, db, authEvent);
 
         // Assert
         Assert.False(success);
@@ -96,5 +101,26 @@ public class PasswordHelperTests
 
         // Assert
         await db.Received(1).UpdatePassword(1, Arg.Any<string>());
+    }
+
+    private sealed class CapturingLogger : ILogger
+    {
+        public List<(LogLevel Level, KeyValuePair<string, object?>[] State)> Entries { get; } = [];
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(
+            LogLevel logLevel,
+            EventId eventId,
+            TState state,
+            Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            var properties = state is IEnumerable<KeyValuePair<string, object?>> values
+                ? values.ToArray()
+                : Array.Empty<KeyValuePair<string, object?>>();
+            Entries.Add((logLevel, properties));
+        }
     }
 }

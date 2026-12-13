@@ -7,10 +7,11 @@ namespace Helse.Api.Helpers.Auth;
 
 internal static class ProxyAuthHelper
 {
-    public static async Task<(bool, Data.Models.Persons.User?)> ConnectHeader(IUserContext db, HttpContext context, Proxy settings, ILogger log)
+    public static async Task<(bool, Data.Models.Persons.User?)> ConnectHeader(IUserContext db, HttpContext context, Proxy settings, AuthEvent authEvent)
     {
         if (settings.Header is null)
         {
+            authEvent.Set("ProxyAuthentication", "header_not_configured");
             return (false, null);
         }
 
@@ -19,6 +20,7 @@ internal static class ProxyAuthHelper
 
         if (header is null)
         {
+            authEvent.Set("ProxyAuthentication", "header_missing");
             return (false, null);
         }
 
@@ -36,14 +38,20 @@ internal static class ProxyAuthHelper
                     Password = RandomNumberGenerator.GetInt32(100000000, int.MaxValue).ToString(),
                     Types = [UserType.User],
                 }, 0);
-                log.LogInformation("Automatically registered proxy-authenticated user {UserId}", created.User);
+                authEvent.Set("ProxyUserAutoRegistered", true);
                 logged = true;
                 fromDb = await db.Get(header);
+                authEvent.Set("ProxyAuthentication", "auto_registered");
+            }
+            else
+            {
+                authEvent.Set("ProxyAuthentication", "user_not_found");
             }
         }
         else
         {
             logged = true;
+            authEvent.Set("ProxyAuthentication", "success");
         }
 
         return (logged, fromDb);

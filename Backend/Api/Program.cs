@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Text.Json.Serialization;
 using Helse.Api;
 using Helse.Api.Configuration;
@@ -9,6 +8,7 @@ using Helse.Api.Logic;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
+using WideLogs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +39,8 @@ builder.Services.AddSingleton((_) => new TokenConfig(issuer, audience, key)
 
 builder.Services.AddTransient<SlowQueryLogInterceptor>();
 builder.Services.AddHybridCache();
+
+builder.Services.AddScoped<WideRequest>();
 
 builder.Services.AddSingleton<TokenService>()
     .AddTransient<IUserContext, UserContext>()
@@ -96,6 +98,8 @@ app.UseAuthorization();
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
+
+app.Use(LoggingMiddleware.Log);
 
 app.MapGroup("/api")
     .MapAuth()
