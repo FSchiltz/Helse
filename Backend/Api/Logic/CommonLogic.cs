@@ -2,6 +2,7 @@ using System.Net;
 using Helse.Api.Data;
 using Helse.Api.Mappers;
 using Helse.Models.Common;
+using WideLogs;
 
 namespace Helse.Api.Logic;
 
@@ -20,9 +21,11 @@ internal static class CommonLogic
         return api;
     }
 
-    public async static Task<IResult> GetUnitsAsync(ICommonContext db, HttpContext context)
+    public static async Task<IResult> GetUnitsAsync(ICommonContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "common.units";
         var units = await db.GetUnitsAsync();
+        logger.Set("UnitCount", units.Length);
         return TypedResults.Ok(units.Select(x => x.ToUnit()).ToArray());
     }
 }

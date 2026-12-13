@@ -69,8 +69,9 @@ internal static class AdminLogic
     /// <param name="users">The user context</param>
     /// <param name="context">The settings context</param>
     /// <returns>The settings</returns>
-    public static async Task<IResult> GetOauthAsync(IUserContext users, ISettingsContext settings, HttpContext context)
+    public static async Task<IResult> GetOauthAsync(IUserContext users, ISettingsContext settings, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "admin.settings.oauth.get";
         var admin = await users.IsAdmin(context.User);
         return admin ?? TypedResults.Ok(await settings.GetSettings<Oauth>(Oauth.Name));
     }
@@ -81,8 +82,9 @@ internal static class AdminLogic
     /// <param name="users">The user context</param>
     /// <param name="context">The settings context</param>
     /// <returns>The settings</returns>
-    public static async Task<IResult> GetProxyAsync(IUserContext users, ISettingsContext settings, HttpContext context)
+    public static async Task<IResult> GetProxyAsync(IUserContext users, ISettingsContext settings, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "admin.settings.proxy.get";
         var admin = await users.IsAdmin(context.User);
         return admin ?? TypedResults.Ok(await settings.GetSettings<Proxy>(Proxy.Name));
     }
@@ -96,7 +98,7 @@ internal static class AdminLogic
     /// <returns></returns>
     public static async Task<IResult> PostOauthAsync(Oauth settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        logger.Scope = nameof(SettingsLogic);
+        logger.Scope = "admin.settings.oauth.save";
         var admin = await users.IsAdmin(context.User);
         return admin ?? await db.Save(settings, logger);
     }
@@ -110,7 +112,7 @@ internal static class AdminLogic
     /// <returns></returns>
     public static async Task<IResult> PostProxyAsync(Proxy settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        logger.Scope = nameof(SettingsLogic);
+        logger.Scope = "admin.settings.proxy.save";
         var admin = await users.IsAdmin(context.User);
         return admin ?? await db.Save(settings, logger);
     }
@@ -121,8 +123,9 @@ internal static class AdminLogic
     /// <param name="users">The user context</param>
     /// <param name="context">The settings context</param>
     /// <returns>The settings</returns>
-    public static async Task<IResult> GetSmtpAsync(IUserContext users, ISettingsContext settings, HttpContext context)
+    public static async Task<IResult> GetSmtpAsync(IUserContext users, ISettingsContext settings, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "admin.settings.smtp.get";
         var admin = await users.IsAdmin(context.User);
         return admin ?? TypedResults.Ok(await settings.GetSettings<Smtp>(Smtp.Name));
     }
@@ -136,7 +139,7 @@ internal static class AdminLogic
     /// <returns></returns>
     public static async Task<IResult> PostSmtpAsync(Smtp settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        logger.Scope = nameof(SettingsLogic);
+        logger.Scope = "admin.settings.smtp.save";
         var admin = await users.IsAdmin(context.User);
         return admin ?? await db.Save(settings, logger);
     }
@@ -147,8 +150,9 @@ internal static class AdminLogic
     /// <param name="users">The user context</param>
     /// <param name="context">The settings context</param>
     /// <returns>The settings</returns>
-    public static async Task<IResult> GetGotifyAsync(IUserContext users, ISettingsContext settings, HttpContext context)
+    public static async Task<IResult> GetGotifyAsync(IUserContext users, ISettingsContext settings, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "admin.settings.gotify.get";
         var admin = await users.IsAdmin(context.User);
         return admin ?? TypedResults.Ok(await settings.GetSettings<Gotify>(Gotify.Name));
     }
@@ -162,14 +166,15 @@ internal static class AdminLogic
     /// <returns></returns>
     public static async Task<IResult> PostGotifyAsync(Gotify settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        logger.Scope = nameof(SettingsLogic);
+        logger.Scope = "admin.settings.gotify.save";
         logger.Set("User", context.User.Claims);
         var admin = await users.IsAdmin(context.User);
         return admin ?? await db.Save(settings, logger);
     }
 
-    public static async Task<IResult> GetUserStatsAsync(IUserContext users, IStatsContext stats, HttpContext context)
+    public static async Task<IResult> GetUserStatsAsync(IUserContext users, IStatsContext stats, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "admin.stats.users";
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
         {
@@ -177,13 +182,16 @@ internal static class AdminLogic
         }
 
         var allUsers = await stats.GetUserSumary();
+        logger.Set("UserTypeCount", allUsers.Length);
 
         return TypedResults.Ok(new UserCreationStats(allUsers));
     }
 
 
-    public static async Task<IResult> GetMetricStatsAsync(DateTime start, DateTime end, IUserContext users, IMetricContext health, IStatsContext stats, HttpContext context)
+    public static async Task<IResult> GetMetricStatsAsync(DateTime start, DateTime end, IUserContext users, IMetricContext health, IStatsContext stats, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "admin.stats.metrics";
+        logger.Set("Start", start).Set("End", end);
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
         {
@@ -194,6 +202,7 @@ internal static class AdminLogic
         var events = await stats.GetMetricStats(start, end);
 
         var counts = await stats.CountMetricsByType(start, end);
+        logger.Set("DailyCount", events.Length).Set("MetricTypeCount", counts.Count);
         var types = await health.GetMetricTypes(true, null);
         var countWithDescription = counts
             .Select(x => new CountRecord(types.First(t => t.Id == x.Key).Name, x.Value))
@@ -202,8 +211,10 @@ internal static class AdminLogic
         return TypedResults.Ok(new MetricCreationStats(events, countWithDescription));
     }
 
-    public static async Task<IResult> GetEventStatsAsync(DateTime start, DateTime end, IUserContext users, IEventContext health, IStatsContext stats, HttpContext context)
+    public static async Task<IResult> GetEventStatsAsync(DateTime start, DateTime end, IUserContext users, IEventContext health, IStatsContext stats, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "admin.stats.events";
+        logger.Set("Start", start).Set("End", end);
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
         {
@@ -214,6 +225,7 @@ internal static class AdminLogic
         var events = await stats.GetEventStats(start, end);
 
         var counts = await stats.CountEventsByType(start, end);
+        logger.Set("DailyCount", events.Length).Set("EventTypeCount", counts.Count);
         var eventTypes = await health.GetEventTypes(true);
         var countWithDescription = counts
             .Select(x => new CountRecord(eventTypes.First(t => t.Id == x.Key).Name, x.Value))

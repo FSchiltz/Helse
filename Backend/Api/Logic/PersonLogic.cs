@@ -56,9 +56,11 @@ internal static class PersonLogic
         return api;
     }
 
-    public static async Task<IResult> GetUserSettings(IUserContext users, ISettingsContext settings, IMetricContext metrics, IEventContext events, HttpContext context)
+    public static async Task<IResult> GetUserSettings(IUserContext users, ISettingsContext settings, IMetricContext metrics, IEventContext events, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.settings.get";
         var (error, user) = await users.GetUser(context.User);
+        logger.Set("UserId", user.Id);
         var data = await settings.GetSettings<UserSettings>(UserSettings.Name, user.Id);
         await SettingsLogic.Upgrade(data, events, metrics);
         return error ?? TypedResults.Ok(data);
@@ -73,7 +75,7 @@ internal static class PersonLogic
     /// <returns></returns>
     public static async Task<IResult> PostUserSettingsAsync(UserSettings settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        logger.Scope = nameof(SettingsLogic);
+        logger.Scope = "person.settings.save";
 
         var (error, user) = await users.GetUser(context.User);
         return error ?? await db.Save(settings, user.Id, logger);
@@ -86,8 +88,9 @@ internal static class PersonLogic
     /// <param name="db"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> GetAsync(IUserContext db, HttpContext context)
+    public static async Task<IResult> GetAsync(IUserContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.list";
         var admin = await db.IsAdmin(context.User);
         if (admin is not null)
         {
@@ -133,6 +136,7 @@ internal static class PersonLogic
             };
         });
 
+        logger.Set("ResultCount", users.Count);
         return TypedResults.Ok(models);
     }
 
@@ -143,8 +147,9 @@ internal static class PersonLogic
     /// <param name="db"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> GetCaregiverAsync(IUserContext db, HttpContext context)
+    public static async Task<IResult> GetCaregiverAsync(IUserContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.caregivers.list";
         var (error, user) = await db.GetUser(context.User);
         if (error is not null)
         {
@@ -169,6 +174,7 @@ internal static class PersonLogic
             };
         });
 
+        logger.Set("ResultCount", users.Count(x => x.User is not null && ((UserType)x.User.Type).HasFlag(UserType.Caregiver)));
         return TypedResults.Ok(models);
     }
 
@@ -181,8 +187,10 @@ internal static class PersonLogic
     /// <param name="users"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> SetRight(long personId, List<Right> rights, IUserContext users, HttpContext context)
+    public static async Task<IResult> SetRight(long personId, List<Right> rights, IUserContext users, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.rights.set";
+        logger.Set("PersonId", personId).Set("RightCount", rights.Count);
         var admin = await users.IsAdmin(context.User);
         if (admin is not null)
         {
@@ -212,6 +220,7 @@ internal static class PersonLogic
         await users.InsertRights(dbRights);
 
         await transaction.CommitAsync();
+        logger.LogInfo("Replaced rights for person {PersonId} with {RightCount} entries", personId, rights.Count);
 
         return TypedResults.NoContent();
     }
@@ -243,7 +252,8 @@ internal static class PersonLogic
     /// <returns></returns>
     public static async Task<IResult> CreateAsync(PersonCreation newUser, IUserContext db, HttpContext context, WideRequest logger)
     {
-        logger.Scope = nameof(PersonLogic);
+        logger.Scope = "person.create";
+        logger.Set("Types", newUser.Types);
 
         ValidateUser(newUser);
 
@@ -275,13 +285,16 @@ internal static class PersonLogic
         }
 
         var result = await db.CreateUserAsync(newUser, userId);
-        logger.LogInfo("Person record created successfully");
+        logger.Set("CreatedUserId", result);
+        logger.LogInfo("Created person record {PersonId}", result);
 
         return TypedResults.Created(default(string), result);
     }
 
-    public static async Task<IResult> DeleteAsync(long userId, IUserContext db, HttpContext context)
+    public static async Task<IResult> DeleteAsync(long userId, IUserContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.delete";
+        logger.Set("UserId", userId);
         var admin = await db.IsAdmin(context.User);
         if (admin is not null)
         {
@@ -291,13 +304,16 @@ internal static class PersonLogic
         var user = await db.Get(userId);
         if (user is null)
         {
+            logger.Set("Outcome", "NotFound");
             return TypedResults.NotFound();
         }
+        logger.Set("PersonId", user.Person.Id);
 
         await using var transaction = await db.BeginTransactionAsync();
         await db.DeleteUserAsync(userId);
         await db.DeletePersonAsync(user.Person.Id);
         await transaction.CommitAsync();
+        logger.LogInfo("Deleted user {UserId} and person {PersonId}", userId, user.Person.Id);
 
         return TypedResults.NoContent();
     }
@@ -309,8 +325,10 @@ internal static class PersonLogic
     /// <param name="update"></param>
     /// <param name="db"></param>
     /// <returns></returns>
-    public static async Task<IResult> UpdatePersonAsync(UpdatePerson update, IUserContext db, HttpContext context)
+    public static async Task<IResult> UpdatePersonAsync(UpdatePerson update, IUserContext db, HttpContext context, WideRequest logger)
     {
+        logger.Scope = "person.update";
+        logger.Set("UserId", update.Id);
         var admin = await db.IsAdmin(context.User);
         if (admin is not null)
         {
@@ -343,6 +361,7 @@ internal static class PersonLogic
             ProfilePicture = update.ProfilePicture,
         });
         await transaction.CommitAsync();
+        logger.LogInfo("Updated person for user {UserId}", update.Id);
         return TypedResults.NoContent();
     }
 }

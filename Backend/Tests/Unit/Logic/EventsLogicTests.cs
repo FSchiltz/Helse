@@ -3,6 +3,7 @@ using Helse.Api.Data;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NSubstitute;
 using Helse.Api.Logic;
+using WideLogs;
 
 namespace Tests.Unit.Logic;
 
@@ -23,7 +24,7 @@ public class EventsLogicTests : LogicTests
         var users = SetupUser(UserType.User);
         var context = SetupContext();
 
-        var result = await EventsLogic.CreateTypeAsync(type, users, _db, context);
+        var result = await EventsLogic.CreateTypeAsync(type, users, _db, context, new WideRequest());
         Assert.IsType<ForbidHttpResult>(result);
     }
 
@@ -41,7 +42,7 @@ public class EventsLogicTests : LogicTests
         var context = SetupContext();
         _db.Insert(type).Returns(42L);
 
-        var result = await EventsLogic.CreateTypeAsync(type, users, _db, context);
+        var result = await EventsLogic.CreateTypeAsync(type, users, _db, context, new WideRequest());
         Assert.Equal(42L, Assert.IsType<Created<long>>(result).Value);
     }
 }
