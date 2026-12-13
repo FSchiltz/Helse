@@ -131,8 +131,6 @@ class AuthenticationLogic {
         keepConnected: keepOpen,
       ),
     );
-
-    await clean();
   }
 
   /// Call the logout service
