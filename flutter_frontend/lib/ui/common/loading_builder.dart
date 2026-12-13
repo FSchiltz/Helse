@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:helse/l10n/app_localizations.dart';
 import 'package:helse/ui/common/loader.dart';
 
 class LoadingBuilder<T> extends StatefulWidget {
@@ -32,7 +33,15 @@ class _LoadingBuilderState<T> extends State<LoadingBuilder<T>> {
             if (widget.errorBuilder != null) {
               return widget.errorBuilder!(context, snapshot.error!, snapshot.stackTrace);
             }
-            return Center(child: Icon(Icons.error_outline, color: Theme.of(context).colorScheme.error));
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.error_outline, color: Theme.of(context).colorScheme.error),
+                  Text(AppLocalizations.of(context).errorOccurred),
+                ],
+              ),
+            );
             // if we got our data
           } else if (snapshot.hasData) {
             return widget.builder(context, snapshot.requireData, reset);

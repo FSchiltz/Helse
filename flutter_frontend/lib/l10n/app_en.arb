@@ -50,6 +50,8 @@
             }
         }
     },
+    "errorOccurred": "An error occurred.",
+    "@errorOccurred": {},
     "password": "Password",
     "@password": {},
     "username": "Username",
