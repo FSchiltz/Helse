@@ -24,6 +24,7 @@ public static class LoggingMiddleware
                 wideRequest.Set("Method", context.Request.Method);
                 wideRequest.Set("Path", context.Request.Path);
                 wideRequest.Set(exception);
+                throw;
             }
             finally
             {
