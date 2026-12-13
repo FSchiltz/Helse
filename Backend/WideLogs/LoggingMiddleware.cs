@@ -1,0 +1,39 @@
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+
+namespace WideLogs;
+
+public static class LoggingMiddleware
+{
+    public static Microsoft.AspNetCore.Http.RequestDelegate Log(Microsoft.AspNetCore.Http.RequestDelegate @delegate)
+    {
+        return async context =>
+        {
+            var wideRequest = context.RequestServices.GetRequiredService<WideRequest>();
+            var logFactory = context.RequestServices.GetRequiredService<ILoggerFactory>();
+
+            try
+            {
+                await @delegate(context);
+            }
+            catch (Exception exception)
+            {
+                wideRequest.Set(LogLevel.Error);
+                wideRequest.Set("Method", context.Request.Method);
+                wideRequest.Set("Path", context.Request.Path);
+                wideRequest.Set(exception);
+                wideRequest.LogError("Unhandled exception processing");
+                wideRequest.Scope ??= "UnhandledException";
+                throw;
+            }
+            finally
+            {
+                if (wideRequest.Scope is not null)
+                {
+                    var logger = logFactory.CreateLogger(wideRequest.Scope);
+                    wideRequest.WriteTo(logger);                   
+                }
+            }
+        };
+    }
+}

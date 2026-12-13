@@ -3,10 +3,11 @@ using System.Data.Common;
 using System.Diagnostics;
 using LinqToDB.Common;
 using LinqToDB.Interceptors;
+using WideLogs;
 
-namespace Helse.Api.Data;
+namespace Helse.Api.Data.Helpers;
 
-internal class SlowQueryLogInterceptor(ILogger<SlowQueryLogInterceptor> logger) : ICommandInterceptor
+internal class SlowQueryLogInterceptor(WideRequest logger) : ICommandInterceptor
 {
     private Stopwatch? stopwatch;
 
@@ -16,7 +17,7 @@ internal class SlowQueryLogInterceptor(ILogger<SlowQueryLogInterceptor> logger) 
         var time = stopwatch?.ElapsedMilliseconds ?? 0;
         if (time > 300)
         {
-            logger.LogWarning("Slow query ran in {Time}ms: {Query}", time, command.CommandText);
+            logger.LogWarning("Slow database command ran in {ElapsedMs}ms ({CommandType})", time, command.CommandType);
         }
     }
 

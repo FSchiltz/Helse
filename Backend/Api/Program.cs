@@ -2,13 +2,15 @@ using System.Text.Json.Serialization;
 using Helse.Api;
 using Helse.Api.Configuration;
 using Helse.Api.Data;
+using Helse.Api.Data.Helpers;
+using Helse.Api.Data.Services;
 using Helse.Api.Helpers.Auth;
 using Helse.Api.Jobs;
 using Helse.Api.Logic;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.IdentityModel.Tokens;
+using WideLogs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +41,8 @@ builder.Services.AddSingleton((_) => new TokenConfig(issuer, audience, key)
 
 builder.Services.AddTransient<SlowQueryLogInterceptor>();
 builder.Services.AddHybridCache();
+
+builder.Services.AddScoped<WideRequest>();
 
 builder.Services.AddSingleton<TokenService>()
     .AddTransient<IUserContext, UserContext>()
@@ -78,15 +82,16 @@ builder.Services.AddAuthorizationBuilder()
             .Build());
 
 builder.Services.Configure<DatabaseConfig>(builder.Configuration.GetSection(DatabaseConfig.Name));
-builder.Services.AddHostedService<MigrationHelper>();
+builder.Services.AddHostedService<MigrationService>();
 builder.Services.AddHostedService<EventNotificationService>();
 builder.Services.AddHostedService<ImporterService>()
     .AddSingleton<IJobQueue, JobQueue>();
 
 builder.Services.AddHttpClient();
-builder.Services.AddHttpLogging(o => o.LoggingFields = HttpLoggingFields.Request);
 
 var app = builder.Build();
+
+app.Use(LoggingMiddleware.Log);
 
 app.MapOpenApi("/openapi/{documentName}.json");
 app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/helseapi.json", "api"));
@@ -97,8 +102,6 @@ app.UseAuthorization();
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
-
-app.UseHttpLogging();
 
 app.MapGroup("/api")
     .MapAuth()

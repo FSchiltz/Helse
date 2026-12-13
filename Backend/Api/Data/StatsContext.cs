@@ -1,4 +1,5 @@
 using System.Data;
+using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.Persons;
 using Helse.Models.Common;

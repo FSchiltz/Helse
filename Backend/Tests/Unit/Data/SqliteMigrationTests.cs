@@ -1,15 +1,16 @@
-using Helse.Api;
 using Helse.Api.Configuration;
 using Helse.Api.Data;
 using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.Persons;
+using Helse.Api.Data.Services;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
 using LinqToDB.Mapping;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
+using WideLogs;
 
 namespace Tests.Unit.Data;
 
@@ -58,7 +59,7 @@ public class SqliteMigrationTests
             var settings = config;
             Assert.Equal(DatabaseProvider.Sqlite, settings.DatabaseType);
 
-            var migration = new MigrationHelper(Options.Create(config), NullLogger<MigrationHelper>.Instance);
+            var migration = new MigrationService(Options.Create(config), NullLogger<MigrationService>.Instance);
             await migration.StartAsync(TestContext.Current.CancellationToken);
 
             var mapper = new MappingSchema();
@@ -104,7 +105,7 @@ public class SqliteMigrationTests
                 Created = DateTime.UtcNow,
             }, token: TestContext.Current.CancellationToken);
 
-            var context = new MetricContext(db, new SlowQueryLogInterceptor(NullLogger<SlowQueryLogInterceptor>.Instance));
+            var context = new MetricContext(db, new SlowQueryLogInterceptor(new WideRequest()));
             var result = await context.GetSummaryMetrics(
                 1,
                 personId,

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Helse.Models.Imports;
 
 namespace Helse.Api.Jobs;
@@ -11,6 +12,7 @@ internal class ImporterService(IServiceProvider serviceProvider, IJobQueue queue
         while (!stoppingToken.IsCancellationRequested)
         {
             var job = await queue.DequeueAsync(stoppingToken);
+            var stopwatch = Stopwatch.StartNew();
             try
             {
                 using var scope = serviceProvider.CreateScope();
@@ -18,17 +20,19 @@ internal class ImporterService(IServiceProvider serviceProvider, IJobQueue queue
                 var result = await job.Action(scope, job.UserId, (x) => queue.Progress(job.Id, x), stoppingToken);
                 queue.Status(job.Id, result);
                 queue.Stop(job.Id);
+                logger.LogInformation("Import job {JobId} completed in {ElapsedMs}ms", job.Id, stopwatch.ElapsedMilliseconds);
 
             }
             catch (OperationCanceledException)
             {
                 queue.Cancel(job.Id);
+                logger.LogInformation("Import job {JobId} was cancelled", job.Id);
                 break;
             }
             catch (Exception ex)
             {
                 queue.Error(job.Id, ex);
-                logger.LogError(ex, "Error while checking events for notifications.");
+                logger.LogError(ex, "Import job {JobId} failed", job.Id);
             }
         }
     }

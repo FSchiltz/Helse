@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Helse.Api.Data.Helpers;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;

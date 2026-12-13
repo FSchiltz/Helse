@@ -1,4 +1,5 @@
 using System.Data;
+using Helse.Api.Data.Helpers;
 using Helse.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;

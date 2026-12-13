@@ -1,8 +1,8 @@
+using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Persons;
 using Helse.Api.Mappers;
 using Helse.Models.Events;
 using Helse.Models.Persons;
-using Helse.Models.Treatments;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
@@ -41,19 +41,29 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
             .AsUpdatable();
 
         if (update.Birth is not null)
+        {
             personQuery = personQuery.Set(x => x.Birth, update.Birth);
+        }
 
         if (update.Identifier is not null)
+        {
             personQuery = personQuery.Set(x => x.Identifier, update.Identifier);
+        }
 
         if (update.Name is not null)
+        {
             personQuery = personQuery.Set(x => x.Name, update.Name);
+        }
 
         if (update.Surname is not null)
+        {
             personQuery = personQuery.Set(x => x.Surname, update.Surname);
+        }
 
         if (update.ProfilePicture is not null)
+        {
             personQuery = personQuery.Set(x => x.ProfilePicture, update.ProfilePicture);
+        }
 
         await personQuery.UpdateAsync();
     }
@@ -65,10 +75,14 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
             .AsUpdatable();
 
         if (update.Email is not null)
+        {
             userQuery = userQuery.Set(x => x.Email, update.Email);
+        }
 
         if (update.Phone is not null)
+        {
             userQuery = userQuery.Set(x => x.Phone, update.Phone);
+        }
 
         if (update.Types is not null)
         {
@@ -89,7 +103,9 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
     public async Task<User?> Get(string? identifier)
     {
         if (identifier is null)
+        {
             return null;
+        }
 
         return await cache.GetOrCreateAsync(
             $"UserContext:Identifier:{identifier}",
@@ -101,7 +117,9 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
     public async Task<User?> Get(string? identifier, string issuer)
     {
         if (identifier is null)
+        {
             return null;
+        }
 
         return await (from o in Db.GetTable<OauthUser>()
                       join u in Db.GetTable<User>() on o.UserId equals u.Id
@@ -217,9 +235,9 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
     public Task<PersonFromDb?> Get(long id)
     {
         return (from u in Db.GetTable<User>()
-                                               join p in Db.GetTable<Models.Persons.Person>() on u.PersonId equals p.Id
-                                               where u.Id == id
-                                               select new PersonFromDb(u, p))
+                join p in Db.GetTable<Models.Persons.Person>() on u.PersonId equals p.Id
+                where u.Id == id
+                select new PersonFromDb(u, p))
                                  .FirstOrDefaultAsync();
     }
 

@@ -38,5 +38,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Models\Models.csproj" />
+    <ProjectReference Include="..\WideLogs\WideLogs.csproj" />
   </ItemGroup>
 </Project>

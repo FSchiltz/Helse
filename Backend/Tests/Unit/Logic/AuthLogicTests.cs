@@ -5,6 +5,7 @@ using Helse.Models.Settings.Admin;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using NSubstitute;
+using WideLogs;
 
 namespace Tests.Unit.Logic;
 
@@ -18,7 +19,7 @@ public class AuthLogicTests
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(0);
         var context = new DefaultHttpContext();
-        var loggerFactory = Substitute.For<ILoggerFactory>();
+        var loggerFactory = new WideRequest();
 
         // Act
         var result = await AuthLogic.StatusAsync(settings, users, context, loggerFactory);
@@ -38,7 +39,7 @@ public class AuthLogicTests
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(1);
         var context = new DefaultHttpContext();
-        var loggerFactory = Substitute.For<ILoggerFactory>();
+        var loggerFactory = new WideRequest();
 
         var oauth = new Oauth
         {
@@ -81,7 +82,7 @@ public class AuthLogicTests
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(1);
         var context = new DefaultHttpContext();
-        var loggerFactory = Substitute.For<ILoggerFactory>();
+        var loggerFactory = new WideRequest();
 
         // Act
         var result = await AuthLogic.StatusAsync(settings, users, context, loggerFactory);
@@ -93,5 +94,43 @@ public class AuthLogicTests
         Assert.Equal("http://oauth.com", statusResult.Value.Oauths[0].Url);
         Assert.Equal("client123", statusResult.Value.Oauths[0].ClientId);
         Assert.True(statusResult.Value.Oauths[0].AutoLogin);
+    }
+
+    [Fact]
+    public async Task StatusAsync_LogsAndRethrowsExceptions()
+    {
+        var exception = new InvalidOperationException("Database unavailable");
+        var settings = Substitute.For<ISettingsContext>();
+        var users = Substitute.For<IUserContext>();
+        users.Count().Returns(_ => Task.FromException<long>(exception));
+        var context = new DefaultHttpContext();
+        var log = new WideRequest();
+
+        var thrown = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => AuthLogic.StatusAsync(settings, users, context, log));
+
+        Assert.Equal("auth.status", log.Scope);
+    }
+
+    private sealed class CapturingLogger : ILogger
+    {
+        public LogLevel? Level { get; private set; }
+        public Exception? Exception { get; private set; }
+        public string? Message { get; private set; }
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(
+            LogLevel logLevel,
+            EventId eventId,
+            TState state,
+            Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            Level = logLevel;
+            Exception = exception;
+            Message = formatter(state, exception);
+        }
     }
 }

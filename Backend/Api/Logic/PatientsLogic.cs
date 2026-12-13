@@ -5,6 +5,7 @@ using Helse.Models.Events;
 using Helse.Models.Persons;
 using Helse.Models.Settings;
 using LinqToDB;
+using WideLogs;
 
 namespace Helse.Api.Logic;
 
@@ -61,12 +62,12 @@ internal static class PatientsLogic
     /// <param name="users"></param>
     /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostPatientsSettingsAsync(PatientsSettings settings, IUserContext users, ISettingsContext db, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> PostPatientsSettingsAsync(PatientsSettings settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
-        var log = logger.CreateLogger(nameof(SettingsLogic));
+        logger.Scope = nameof(SettingsLogic);
 
         var (error, user) = await users.GetUser(context.User);
-        return error ?? await db.Save(settings, user.Id, log);
+        return error ?? await db.Save(settings, user.Id, logger);
     }
 
     /// <summary>
@@ -79,7 +80,9 @@ internal static class PatientsLogic
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         var now = DateTime.UtcNow;
         var persons = await db.GetPatients(user.Id, now, RightType.View);
@@ -111,10 +114,14 @@ internal static class PatientsLogic
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         if (!await users.ValidateCaregiverAsync(user, patient, RightType.View))
+        {
             return TypedResults.Forbid();
+        }
 
         var picture = await db.GetPatientProfilePicture(patient);
         return TypedResults.Ok(new ProfilePicture { Data = picture });
@@ -123,15 +130,19 @@ internal static class PatientsLogic
     /// <summary>
     /// Share a patient between caregiver
     /// </summary>
-    public async static Task<IResult> SharePatient(int patient, int caregiver, bool edit, IUserContext users, IHealthContext db, HttpContext context)
+    public static async Task<IResult> SharePatient(int patient, int caregiver, bool edit, IUserContext users, IHealthContext db, HttpContext context)
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         // to share a patient, the user need to have write access to it
         if (!await users.ValidateCaregiverAsync(user, patient, RightType.Edit))
+        {
             return TypedResults.Forbid();
+        }
 
         await users.AddRight(caregiver, patient, RightType.View);
         if (edit)
@@ -142,11 +153,13 @@ internal static class PatientsLogic
         return TypedResults.NoContent();
     }
 
-    public async static Task<IResult> GetAgendaAsync(DateTime start, DateTime end, IUserContext users, IEventContext db, HttpContext context)
+    public static async Task<IResult> GetAgendaAsync(DateTime start, DateTime end, IUserContext users, IEventContext db, HttpContext context)
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         var id = user.PersonId;
         var events = await db.GetEvents(user.Id, RightType.View, start, end);
@@ -165,15 +178,19 @@ internal static class PatientsLogic
         }));
     }
 
-    public async static Task<IResult> UpdatePatient(UpdatePatient update, IUserContext users, HttpContext context)
+    public static async Task<IResult> UpdatePatient(UpdatePatient update, IUserContext users, HttpContext context)
     {
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
+        {
             return error;
+        }
 
         // to update a patient, the user need to have write access to it
         if (!await users.ValidateCaregiverAsync(user, update.Id, RightType.Edit))
+        {
             return TypedResults.Forbid();
+        }
 
         await users.UpdatePatient(update);
 

@@ -28,10 +28,14 @@ internal static class RightsHelper
     {
         var (error, user) = await db.GetUser(context);
         if (error is not null)
+        {
             return error;
+        }
 
         if (!user.HasRight(Data.Models.Persons.UserType.Admin))
+        {
             return TypedResults.Forbid();
+        }
 
         return null;
     }
@@ -43,7 +47,9 @@ internal static class RightsHelper
 
         var user = await db.Get(userName);
         if (user is null)
+        {
             return (TypedResults.Unauthorized(), User.Empty);
+        }
 
         return (null, user);
     }
@@ -60,10 +66,14 @@ internal static class RightsHelper
     {
         var (error, user) = await db.GetUser(context);
         if (error is not null)
+        {
             return (error, 0);
+        }
 
         if (personId is not null && !await db.ValidateCaregiverAsync(user, personId.Value, right))
+        {
             return (TypedResults.Forbid(), 0);
+        }
 
         return (null, personId ?? user.PersonId);
     }

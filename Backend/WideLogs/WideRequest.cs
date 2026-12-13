@@ -1,0 +1,126 @@
+﻿using Microsoft.Extensions.Logging;
+
+namespace WideLogs;
+
+public class WideRequest
+{
+    public LogLevel Level { get; private set; } = LogLevel.Trace;
+
+    private readonly Dictionary<string, object?> _fields = [];
+
+    private readonly List<Event> _events = [];
+
+    public string? Scope { get; set; }
+
+    public Exception? Exception { get; private set; }
+
+    public ILogger ToLogger() => new WideILogger(this);
+
+    public WideRequest Set(string key, object? value)
+    {
+        _fields.Add(key, value);
+        return this;
+    }
+
+    public WideRequest LogCritical(string message, params object?[] values) => Log(LogLevel.Critical, message, values);
+
+    public WideRequest LogError(string message, params object?[] values) => Log(LogLevel.Error, message, values);
+
+    public WideRequest LogInfo(string message, params object?[] values) => Log(LogLevel.Information, message, values);
+
+    public WideRequest LogWarning(string message, params object?[] values) => Log(LogLevel.Warning, message, values);
+
+    public WideRequest LogDebug(string message, params object?[] values) => Log(LogLevel.Debug, message, values);
+
+    public WideRequest LogTrace(string message, params object?[] values) => Log(LogLevel.Trace, message, values);
+
+    public WideRequest Log(LogLevel level, string message, object?[] values)
+    {
+        if (Level < level)
+        {
+            Level = level;
+        }
+
+        _events.Add(new(DateTime.Now, level, message, Values: values));
+        return this;
+    }
+
+    public IEnumerable<Event> Events(LogLevel minimum = LogLevel.Trace, LogLevel maximum = LogLevel.Critical)
+    {
+        return _events.Where(x => x.Level >= minimum && x.Level <= maximum);
+    }
+
+    public IReadOnlyDictionary<string, object?> Fields => _fields;
+
+    public WideRequest Set(LogLevel level)
+    {
+        Level = level;
+        return this;
+    }
+
+    public WideRequest Set(Exception ex)
+    {
+        if (Exception is null)
+        {
+            Exception = ex;
+        }
+        else if (Exception is AggregateException aggregate)
+        {
+            Exception = new AggregateException(aggregate.InnerExceptions.Append(ex).ToArray());
+        }
+        else
+        {
+            Exception = new AggregateException(Exception, ex);
+        }
+
+        return this;
+    }
+
+    public void WriteTo(ILogger logger)
+    {
+        const string message = "{Fields} - {Message}";
+        var events = Events()
+            .Select(l => new FormattedEvent(l.Time, l.Level, FormatMessage(l)))
+            .ToArray();
+
+        if (Exception is null)
+        {
+            logger.Log(Level, message, Fields, events);
+        }
+        else
+        {
+            logger.Log(Level, Exception, message, Fields, events);
+        }
+    }
+
+    private static string FormatMessage(Event logEvent)
+    {
+        var formatterLogger = new MessageFormatterLogger();
+        formatterLogger.Log(logEvent.Level, logEvent.Message, logEvent.Values);
+        return formatterLogger.Message
+            ?? throw new InvalidOperationException("The event message could not be formatted.");
+    }
+
+    private sealed class MessageFormatterLogger : ILogger
+    {
+        public string? Message { get; private set; }
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(
+            LogLevel logLevel,
+            EventId eventId,
+            TState state,
+            Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            Message = formatter(state, exception);
+        }
+    }
+
+    public record Event(DateTime Time, LogLevel Level, string Message, object?[] Values);
+
+    public record FormattedEvent(DateTime Time, LogLevel Level, string Message);
+}

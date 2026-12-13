@@ -7,6 +7,7 @@ using Helse.Api.Data.Models.Persons;
 using Helse.Models;
 using Helse.Models.Persons;
 using Helse.Models.Settings.Admin;
+using WideLogs;
 
 namespace Helse.Api.Helpers.Auth;
 
@@ -41,8 +42,9 @@ internal static class OauthHelper
         public string? Token_type { get; set; }
     }
 
-    public static async Task<(bool logged, Data.Models.Persons.User? fromDb)> ConnectOauth(IUserContext db, Oauth oauth, Connection user, ILogger log)
+    public static async Task<(bool logged, User? fromDb)> ConnectOauth(IUserContext db, Oauth oauth, Connection user, WideRequest log)
     {
+        log.Set("OauthAuthenticationAttempted", true);
         var provider = oauth.Providers.First(p => p.ClientId == user.Issuer);
         var token = await provider.GetOauthTokenAsync(user);
 
@@ -56,7 +58,6 @@ internal static class OauthHelper
                 // get the claims from the claims endpoint.
                 var claims = await GetClaimsAsync(provider, token.AccessToken);
 
-                log.LogInformation("User created for {Header}", user.Issuer);
                 await using var transaction = await db.BeginTransactionAsync();
                 var existing = await db.Get(claims.Preferred_username);
                 long? id = null;
@@ -75,6 +76,7 @@ internal static class OauthHelper
                         Name = claims.Name,
                     }, 0);
                     id = newUser.User;
+                    log.Set("OauthUserAutoRegistered", true);
                 }
 
                 await db.LinkOauth(new OauthUser
@@ -88,11 +90,17 @@ internal static class OauthHelper
 
                 logged = true;
                 fromDb = await db.Get(token.User, provider.ClientId);
+                log.Set("OauthAuthentication", "success");
+            }
+            else
+            {
+                log.Set("OauthAuthentication", "user_not_found");
             }
         }
         else
         {
             logged = true;
+            log.Set("OauthAuthentication", "success");
         }
 
         return (logged, fromDb);

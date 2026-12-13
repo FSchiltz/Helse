@@ -2,45 +2,26 @@ using System.Security.Cryptography;
 using Helse.Api.Data;
 using Helse.Models.Persons;
 using Helse.Models.Settings.Admin;
+using WideLogs;
 
 namespace Helse.Api.Helpers.Auth;
 
 internal static class ProxyAuthHelper
 {
-    private static string SanitizeForLog(string? value)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            return string.Empty;
-        }
-
-        var sanitized = value.Replace("\r", "\\r").Replace("\n", "\\n");
-        return new string(sanitized.Where(c => !char.IsControl(c) || c == '\\').ToArray());
-    }
-
-    private static string SanitizeHeadersForLog(IHeaderDictionary headers)
-    {
-        return string.Join(", ", headers.Select(h => $"{SanitizeForLog(h.Key)}={SanitizeForLog(h.Value.ToString())}"));
-    }
-
-    public static async Task<(bool, Data.Models.Persons.User?)> ConnectHeader(IUserContext db, HttpContext context, Proxy settings, ILogger log)
+    public static async Task<(bool, Data.Models.Persons.User?)> ConnectHeader(IUserContext db, HttpContext context, Proxy settings, WideRequest log)
     {
         if (settings.Header is null)
         {
+            log.Set("ProxyAuthentication", "header_not_configured");
             return (false, null);
         }
 
-        log.LogInformation("Connexion by proxy tentative using {Header} in {Headers}", settings.Header, SanitizeHeadersForLog(context.Request.Headers));
         context.Request.Headers.TryGetValue(settings.Header, out var headers);
         var header = headers.FirstOrDefault();
 
-        if (header is not null)
+        if (header is null)
         {
-            log.LogInformation("Connexion by proxy auth header {Header} and user {User}", settings.Header, SanitizeForLog(header));
-        }
-        else
-        {
-            log.LogWarning("Connexion by proxy auth header {Header} rejected", settings.Header);
+            log.Set("ProxyAuthentication", "header_missing");
             return (false, null);
         }
 
@@ -51,7 +32,6 @@ internal static class ProxyAuthHelper
         {
             if (settings.AutoRegister)
             {
-                log.LogInformation("User created for proxy header {Header} and user {User}", settings.Header, SanitizeForLog(header));
                 // If auto register and not found, we create it
                 await db.CreateUserAsync(new PersonCreation
                 {
@@ -59,13 +39,21 @@ internal static class ProxyAuthHelper
                     Password = RandomNumberGenerator.GetInt32(100000000, int.MaxValue).ToString(),
                     Types = [UserType.User],
                 }, 0);
+                log.Set("CreatedUser", header);
+                log.Set("ProxyUserAutoRegistered", true);
                 logged = true;
                 fromDb = await db.Get(header);
+                log.Set("ProxyAuthentication", "auto_registered");
+            }
+            else
+            {
+                log.Set("ProxyAuthentication", "user_not_found");
             }
         }
         else
         {
             logged = true;
+            log.Set("ProxyAuthentication", "success");
         }
 
         return (logged, fromDb);

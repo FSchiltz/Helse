@@ -8,6 +8,7 @@ using Helse.Models.Admin;
 using Helse.Models.Persons;
 using Helse.Models.Settings.Admin;
 using Microsoft.IdentityModel.Tokens;
+using WideLogs;
 
 namespace Helse.Api.Logic;
 
@@ -16,6 +17,8 @@ namespace Helse.Api.Logic;
 /// </summary>
 internal static class AuthLogic
 {
+    private const string StatusKey = "status";
+
     public static RouteGroupBuilder MapAuth(this RouteGroupBuilder api)
     {
         /* User endpoints */
@@ -48,10 +51,12 @@ internal static class AuthLogic
         return api;
     }
 
-    public static async Task<IResult> LogoutAsync(IUserContext users, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> LogoutAsync(IUserContext users, HttpContext context, WideRequest log)
     {
-        var log = logger.CreateLogger(nameof(AuthLogic));
+        log.Scope = "auth.logout";
         var isRefresh = context.User.IsRefresh();
+        log.Set("IsRefreshToken", isRefresh);
+        log.Set("Trace", context.TraceIdentifier);
         if (isRefresh)
         {
             var user = context.User.GetUser(TokenHelper.Refresh);
@@ -62,6 +67,7 @@ internal static class AuthLogic
                 if (fromDb is not null)
                 {
                     await users.DeleteSession(fromDb.Id, userSession);
+                    log.Set(StatusKey, "success");
                     return TypedResults.NoContent();
                 }
             }
@@ -73,16 +79,18 @@ internal static class AuthLogic
             if (fromDb is not null)
             {
                 await users.DeleteSession(fromDb.Id);
+                log.Set(StatusKey, "success");
                 return TypedResults.NoContent();
             }
         }
 
+        log.Set(StatusKey, "unauthorized").Set(LogLevel.Warning);
         return TypedResults.Unauthorized();
     }
 
-    public static async Task<IResult> GetSessions(IUserContext users, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> GetSessions(IUserContext users, HttpContext context, WideRequest log)
     {
-        var log = logger.CreateLogger(nameof(AuthLogic));
+        log.Scope = "auth.sessions";
         var user = context.User.GetUser();
         if (user != null)
         {
@@ -90,7 +98,7 @@ internal static class AuthLogic
             if (fromDb is not null)
             {
                 var sessions = await users.GetSessions(fromDb.Id);
-                return TypedResults.Ok(sessions.Select(x => new Models.Persons.Session
+                var result = sessions.Select(x => new Models.Persons.Session
                 {
                     Ip = x.Ip,
                     Location = x.Location,
@@ -98,27 +106,32 @@ internal static class AuthLogic
                     Start = x.Start,
                     Stop = x.Stop,
                     UserAgent = x.UserAgent,
-                }).ToArray());
+                }).ToArray();
+                log.Set("SessionCount", result.Length);
+                log.Set(StatusKey, "success");
+                return TypedResults.Ok(result);
             }
         }
 
+        log.Set(StatusKey, "unauthorized");
         return TypedResults.Unauthorized();
     }
+
     /// <summary>
     /// Return true if the server is correctly installed
     /// If false, some steps are missing:
     ///     - Missing first user
     /// </summary>
-    public static async Task<IResult> StatusAsync(ISettingsContext settings, IUserContext users, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> StatusAsync(ISettingsContext settings, IUserContext users, HttpContext context, WideRequest log)
     {
-        var log = logger.CreateLogger(nameof(AuthLogic));
-
+        log.Scope = "auth.status";
         // check if the server is already init
         var count = await users.Count();
 
         if (count == 0)
         {
-            log.LogInformation("First connexion");
+            log.Set("Initialized", false);
+            log.Set(StatusKey, "success");
             return TypedResults.Ok(new Status(false, false, null, []));
         }
 
@@ -126,6 +139,8 @@ internal static class AuthLogic
 
         OauthConnection[] oauths = [];
         var oauth = await settings.GetSettings<Oauth>(Oauth.Name);
+        log.Set("Initialized", true);
+        log.Set("OauthEnabled", oauth.Enabled);
         if (oauth.Enabled)
         {
             oauths = [.. oauth.Providers.Select(p => new OauthConnection(p.Name, p.Url, p.ClientId, p.AutoLogin))];
@@ -140,13 +155,17 @@ internal static class AuthLogic
             }
         }
 
-        log.LogInformation("Status asked");
+        log.Set("Authenticated", isAuth);
+        log.Set(StatusKey, "success");
         return TypedResults.Ok(new Status(true, isAuth, null, oauths));
+
     }
 
-    public static async Task<IResult> RefreshAsync(bool keepConnected, IUserContext users, TokenService token, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> RefreshAsync(bool keepConnected, IUserContext users, TokenService token, HttpContext context, WideRequest log)
     {
-        var log = logger.CreateLogger(nameof(AuthLogic));
+        log.Scope = "auth.refresh";
+        log.Set("KeepConnected", keepConnected);
+
         var user = context.User.GetUser(TokenHelper.Refresh);
         var userSession = context.User.GetSession();
         if (user != null && userSession != null)
@@ -162,15 +181,13 @@ internal static class AuthLogic
                     var roles = GetRoles(fromDb.Type);
                     var (access, refresh) = await GetToken(token, users, context, fromDb, keepConnected, userSession);
 
-                    log.LogInformation("Refreshed access for user {User}", user);
-
+                    log.Set(StatusKey, "success");
                     return TypedResults.Ok(new ConnectionResponse(fromDb.Identifier, access, refresh, roles));
                 }
             }
         }
 
-        log.LogWarning("Failed attempt to use a refresh token");
-
+        log.Set(StatusKey, "unauthorized").Set(LogLevel.Warning);
         return TypedResults.Unauthorized();
     }
 
@@ -178,46 +195,54 @@ internal static class AuthLogic
     /// Connect and get a token
     /// </summary>
     /// <returns></returns>
-    public static async Task<IResult> AuthAsync(Connection user, ISettingsContext settings, IUserContext users, TokenService token, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> AuthAsync(Connection user, ISettingsContext settings, IUserContext users, TokenService token, HttpContext context, WideRequest log)
     {
-        var log = logger.CreateLogger(nameof(AuthLogic));
+        log.Scope = "auth.login";
+        log.Set("KeepConnected", user.KeepConnected);
 
         var proxy = await settings.GetSettings<Proxy>(Proxy.Name);
         var oauth = await settings.GetSettings<Oauth>(Oauth.Name);
         var logged = false;
         User? fromDb = null;
+        var authMethod = "password";
 
         // Unauth call
         if (proxy?.ProxyAuth == true && proxy.Header is not null)
         {
-            log.LogInformation("Connexion by header");
             (logged, fromDb) = await ProxyAuthHelper.ConnectHeader(users, context, proxy, log);
+            if (logged)
+            {
+                authMethod = "proxy";
+            }
         }
 
         if (!logged && oauth.Enabled && user.Issuer is not null)
         {
-            log.LogInformation("Logging from oauth using {Client}", user.Issuer);
             (logged, fromDb) = await OauthHelper.ConnectOauth(users, oauth, user, log);
+            if (logged)
+            {
+                authMethod = "oauth";
+            }
         }
 
         // Custom auth didn't work, fall back on password
         if (!logged)
         {
-            // Fallback on the password if the other means failed
-            log.LogInformation("Connexion by username");
             (logged, fromDb) = await PasswordHelper.ConnectPassword(user, users, log);
         }
+        log.Set("AuthenticationMethod", authMethod);
 
         if (!logged || fromDb is null)
         {
+            log.Set(StatusKey, "unauthorized").Set(LogLevel.Warning);
             return TypedResults.Unauthorized();
         }
 
-        log.LogDebug("Connexion validated");
         var roles = GetRoles(fromDb.Type);
 
         var (access, refresh) = await GetToken(token, users, context, fromDb, user.KeepConnected, null);
 
+        log.Set(StatusKey, "success");
         return TypedResults.Ok(new ConnectionResponse(fromDb.Identifier, access, refresh, roles));
     }
 
