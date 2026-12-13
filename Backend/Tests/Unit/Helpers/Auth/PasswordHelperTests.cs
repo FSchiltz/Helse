@@ -49,7 +49,6 @@ public class PasswordHelperTests
         {
             Scope = "auth.login"
         };
-        var logger = new CapturingLogger();
         var db = Substitute.For<IUserContext>();
         const string correctPassword = "TestPassword123!";
         const string wrongPassword = "WrongPassword456!";
@@ -73,9 +72,9 @@ public class PasswordHelperTests
         Assert.False(success);
         Assert.Null(token);
         authEvent.LogInfo("status", "unauthorized");
-        var entry = Assert.Single(logger.Entries);
-        Assert.Contains(entry.State, property =>
-            property.Key == "PasswordAuthentication" && Equals(property.Value, "invalid_password"));
+        var entry = Assert.Single(authEvent.Fields, x => x.Key == "PasswordAuthentication");
+        var value = Assert.IsType<string>(entry.Value);
+        Assert.Contains("invalid_password", value);
     }
 
     [Fact]

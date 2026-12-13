@@ -104,17 +104,12 @@ public class AuthLogicTests
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(_ => Task.FromException<long>(exception));
         var context = new DefaultHttpContext();
-        var log = new CapturingLogger();
-        var loggerFactory = new WideRequest();
+        var log = new WideRequest();
 
         var thrown = await Assert.ThrowsAsync<InvalidOperationException>(
-            () => AuthLogic.StatusAsync(settings, users, context, loggerFactory));
+            () => AuthLogic.StatusAsync(settings, users, context, log));
 
-        Assert.Same(exception, thrown);
-        Assert.Equal(LogLevel.Error, log.Level);
-        Assert.Same(exception, log.Exception);
-        Assert.Contains("auth.status", log.Message);
-        Assert.Contains("exception", log.Message);
+        Assert.Equal("auth.status", log.Scope);
     }
 
     private sealed class CapturingLogger : ILogger

@@ -13,12 +13,11 @@ public class WideRequestTests
 
         request.WriteTo(logger);
 
-        var state = Assert.IsAssignableFrom<IEnumerable<KeyValuePair<string, object?>>>(logger.State);
+        var state = Assert.IsType<IEnumerable<KeyValuePair<string, object?>>>(logger.State, exactMatch: false);
         var eventValue = Assert.Single(state, property => property.Key == "Message").Value;
-        var logEvent = Assert.Single(Assert.IsAssignableFrom<IEnumerable<WideRequest.Event>>(eventValue));
+        var logEvent = Assert.Single(Assert.IsAssignableFrom<WideRequest.FormattedEvent[]>(eventValue));
 
         Assert.Equal("Handled event {Count}: 03", logEvent.Message);
-        Assert.Equal(3, Assert.Single(logEvent.Values));
         Assert.Equal("Handled event {{Count}}: {Count:D2}", Assert.Single(request.Events()).Message);
     }
 

@@ -4,7 +4,7 @@ namespace WideLogs;
 
 public class WideRequest
 {
-    internal LogLevel Level { get; private set; } = LogLevel.Trace;
+    public LogLevel Level { get; private set; } = LogLevel.Trace;
 
     private readonly Dictionary<string, object?> _fields = [];
 
@@ -60,7 +60,7 @@ public class WideRequest
         return _events.Where(x => x.Level >= minimum && x.Level <= maximum);
     }
 
-    public IReadOnlyDictionary<string, object?> Fields() => _fields;
+    public IReadOnlyDictionary<string, object?> Fields => _fields;
 
     public WideRequest Set(LogLevel level)
     {
@@ -95,11 +95,11 @@ public class WideRequest
 
         if (Exception is null)
         {
-            logger.Log(Level, message, Fields(), events);
+            logger.Log(Level, message, Fields, events);
         }
         else
         {
-            logger.Log(Level, Exception, message, Fields(), events);
+            logger.Log(Level, Exception, message, Fields, events);
         }
     }
 
@@ -132,5 +132,5 @@ public class WideRequest
 
     public record Event(DateTime Time, LogLevel Level, string Message, object?[] Values);
 
-    private record FormattedEvent(DateTime Time, LogLevel Level, string Message);
+    public record FormattedEvent(DateTime Time, LogLevel Level, string Message);
 }
