@@ -66,6 +66,31 @@ public class LoggingMiddlewareTests
         Assert.Empty(logger.Entries);
     }
 
+    [Fact]
+    public async Task Log_LogsUnhandledExceptionAtErrorLevelAndRethrowsIt()
+    {
+        var logger = new CapturingLogger();
+        var services = new ServiceCollection()
+            .AddScoped<WideRequest>()
+            .AddSingleton<ILoggerFactory>(new CapturingLoggerFactory(logger))
+            .BuildServiceProvider();
+        using var serviceScope = services.CreateScope();
+        var context = new DefaultHttpContext
+        {
+            RequestServices = serviceScope.ServiceProvider
+        };
+        var exception = new InvalidOperationException("Request failed");
+        var middleware = LoggingMiddleware.Log(_ => throw exception);
+
+        var thrown = await Assert.ThrowsAsync<InvalidOperationException>(() => middleware(context));
+
+        Assert.Same(exception, thrown);
+        var entry = Assert.Single(logger.Entries);
+        Assert.Equal(LogLevel.Error, entry.Level);
+        Assert.Same(exception, entry.Exception);
+        Assert.Contains("Unhandled exception processing", entry.Message);
+    }
+
     private sealed class CapturingLoggerFactory(CapturingLogger logger) : ILoggerFactory
     {
         public ILogger CreateLogger(string categoryName) => logger;
@@ -103,14 +128,16 @@ public class LoggingMiddlewareTests
             Entries.Add(new(
                 logLevel,
                 formatter(state, exception),
-                _scope?.ToArray() ?? []));
+                _scope?.ToArray() ?? [],
+                exception));
         }
     }
 
     private sealed record LogEntry(
         LogLevel Level,
         string Message,
-        KeyValuePair<string, object?>[] Scope);
+        KeyValuePair<string, object?>[] Scope,
+        Exception? Exception);
 
     private sealed class NoopDisposable : IDisposable
     {

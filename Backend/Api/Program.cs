@@ -89,6 +89,8 @@ builder.Services.AddHttpClient();
 
 var app = builder.Build();
 
+app.Use(LoggingMiddleware.Log);
+
 app.MapOpenApi("/openapi/{documentName}.json");
 app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/helseapi.json", "api"));
 
@@ -98,8 +100,6 @@ app.UseAuthorization();
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
-
-app.Use(LoggingMiddleware.Log);
 
 app.MapGroup("/api")
     .MapAuth()

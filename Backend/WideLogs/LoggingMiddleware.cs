@@ -18,12 +18,27 @@ public static class LoggingMiddleware
             {
                 await @delegate(context);
             }
+            catch (Exception exception)
+            {
+                wideRequest.Set(LogLevel.Error);
+                wideRequest.Set("Method", context.Request.Method);
+                wideRequest.Set("Path", context.Request.Path);
+                wideRequest.Set(exception);
+            }
             finally
             {
                 if (wideRequest.Scope is not null)
                 {
                     var logger = logFactory.CreateLogger(wideRequest.Scope);
-                    logger.Log(wideRequest.Level, "{Fields} - {Message}", wideRequest.Fields(), wideRequest.Events());
+                    const string message = "{Fields} - {Message}";
+                    if (wideRequest.Exception is null)
+                    {
+                        logger.Log(wideRequest.Level, message, wideRequest.Fields(), wideRequest.Events());
+                    }
+                    else
+                    {
+                        logger.Log(wideRequest.Level, wideRequest.Exception, message, wideRequest.Fields(), wideRequest.Events());
+                    }
                 }
             }
         };

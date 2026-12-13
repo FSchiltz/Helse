@@ -12,6 +12,8 @@ public class WideRequest
 
     public string? Scope { get; set; }
 
+    public Exception? Exception { get; private set; }
+
     public WideRequest Set(string key, object? value)
     {
         _fields.Add(key, value);
@@ -51,6 +53,24 @@ public class WideRequest
     public WideRequest Set(LogLevel level)
     {
         Level = level;
+        return this;
+    }
+
+    public WideRequest Set(Exception ex)
+    {
+        if (Exception is null)
+        {
+            Exception = ex;
+        }
+        else if (Exception is AggregateException aggregate)
+        {
+            Exception = new AggregateException(aggregate.InnerExceptions.Append(ex).ToArray());
+        }
+        else
+        {
+            Exception = new AggregateException(Exception, ex);
+        }
+
         return this;
     }
 
