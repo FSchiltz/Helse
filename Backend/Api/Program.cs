@@ -80,7 +80,7 @@ builder.Services.AddAuthorizationBuilder()
             .Build());
 
 builder.Services.Configure<DatabaseConfig>(builder.Configuration.GetSection(DatabaseConfig.Name));
-builder.Services.AddHostedService<MigrationHelper>();
+builder.Services.AddHostedService<MigrationService>();
 builder.Services.AddHostedService<EventNotificationService>();
 builder.Services.AddHostedService<ImporterService>()
     .AddSingleton<IJobQueue, JobQueue>();

@@ -3,10 +3,11 @@ using System.Data.Common;
 using System.Diagnostics;
 using LinqToDB.Common;
 using LinqToDB.Interceptors;
+using WideLogs;
 
-namespace Helse.Api.Data;
+namespace Helse.Api.Data.Helpers;
 
-internal class SlowQueryLogInterceptor(ILogger<SlowQueryLogInterceptor> logger) : ICommandInterceptor
+internal class SlowQueryLogInterceptor(WideRequest logger) : ICommandInterceptor
 {
     private Stopwatch? stopwatch;
 

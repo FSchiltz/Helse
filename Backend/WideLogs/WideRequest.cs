@@ -14,6 +14,8 @@ public class WideRequest
 
     public Exception? Exception { get; private set; }
 
+    public ILogger ToLogger() => new WideILogger(this);
+
     public WideRequest Set(string key, object? value)
     {
         _fields.Add(key, SanitizeForLog(value));
@@ -42,7 +44,7 @@ public class WideRequest
 
     public WideRequest LogTrace(string message, params object?[] values) => Log(LogLevel.Trace, message, values);
 
-    private WideRequest Log(LogLevel level, string message, object?[] values)
+    public WideRequest Log(LogLevel level, string message, object?[] values)
     {
         if (Level < level)
         {

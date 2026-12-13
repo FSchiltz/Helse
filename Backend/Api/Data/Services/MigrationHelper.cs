@@ -4,10 +4,11 @@ using DbUp.Builder;
 using Helse.Api.Configuration;
 using Helse.Api.Data.Helpers;
 using Microsoft.Extensions.Options;
+using WideLogs;
 
-namespace Helse.Api.Data;
+namespace Helse.Api.Data.Services;
 
-internal class MigrationHelper(IOptions<DatabaseConfig> settings, ILogger<MigrationHelper> logger) : IHostedService
+internal class MigrationService(IOptions<DatabaseConfig> settings, WideRequest logger) : IHostedService
 {
     public Task StartAsync(CancellationToken cancellationToken)
     {
@@ -35,14 +36,14 @@ internal class MigrationHelper(IOptions<DatabaseConfig> settings, ILogger<Migrat
             .WithScriptsEmbeddedInAssembly(
                 Assembly.GetExecutingAssembly(),
                 resourceName => resourceName.Contains(scriptPrefix, StringComparison.Ordinal))
-            .LogTo(logger)
+            .LogTo(logger.ToLogger())
             .WithTransactionPerScript()
             .Build()
             .PerformUpgrade();
 
         if (result.Successful)
         {
-            logger.LogInformation("Database migrations completed successfully using {DatabaseProvider}", settings.Value.DatabaseType);
+            logger.LogInfo("Database migrations completed successfully using {DatabaseProvider}", settings.Value.DatabaseType);
         }
         else
         {
