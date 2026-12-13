@@ -56,7 +56,6 @@ internal static class OauthHelper
                 // get the claims from the claims endpoint.
                 var claims = await GetClaimsAsync(provider, token.AccessToken);
 
-                log.LogInformation("User created for {Header}", user.Issuer);
                 await using var transaction = await db.BeginTransactionAsync();
                 var existing = await db.Get(claims.Preferred_username);
                 long? id = null;

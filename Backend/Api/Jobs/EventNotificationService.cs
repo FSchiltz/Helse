@@ -67,15 +67,17 @@ internal class EventNotificationService(IServiceProvider serviceProvider, ILogge
                 if (e.NotificationTime > start && e.NotificationTime < end)
                 {
                     var message = new EventMessage(BuildBody(e), $"Upcoming event starting at {e.Start:yyyy-MM-dd HH:mm}", 1);
+                    var sentVia = new List<string>();
                     if (smtpSettings.Enabled)
                     {
                         if (string.IsNullOrWhiteSpace(e.User?.Email))
                         {
-                            logger.LogInformation("Skipping event notification for event {EventId} because the associated user has no email.", e.Id);
+                            logger.LogDebug("Skipping email notification for event {EventId} because the associated user has no email", e.Id);
                         }
                         else
                         {
                             await SendEmailAsync(smtpSettings, message, e.User.Email);
+                            sentVia.Add("email");
                         }
                     }
 
@@ -83,15 +85,19 @@ internal class EventNotificationService(IServiceProvider serviceProvider, ILogge
                     {
                         var httpBuilder = serviceProvider.GetRequiredService<IHttpClientFactory>();
                         await SendGotifyAsync(httpBuilder, gotifySettings, message);
+                        sentVia.Add("Gotify");
                     }
 
                     await health.MarkEventNotificationSent(e.Id);
+                    if (sentVia.Count > 0)
+                    {
+                        logger.LogInformation("Sent notification for event {EventId} via {Channels}", e.Id, sentVia);
+                    }
                 }
-                logger.LogInformation("Sent event notification for event {EventId} to {Email}.", e.Id, e.User?.Email);
             }
             catch (Exception ex)
             {
-                logger.LogError(ex, "Failed to send event notification for event {EventId} to {Email}.", e.Id, e.User?.Email);
+                logger.LogError(ex, "Failed to send notification for event {EventId}", e.Id);
             }
         }
     }

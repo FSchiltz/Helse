@@ -48,9 +48,8 @@ internal static class AuthLogic
         return api;
     }
 
-    public static async Task<IResult> LogoutAsync(IUserContext users, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> LogoutAsync(IUserContext users, HttpContext context)
     {
-        var log = logger.CreateLogger(nameof(AuthLogic));
         var isRefresh = context.User.IsRefresh();
         if (isRefresh)
         {
@@ -80,9 +79,8 @@ internal static class AuthLogic
         return TypedResults.Unauthorized();
     }
 
-    public static async Task<IResult> GetSessions(IUserContext users, HttpContext context, ILoggerFactory logger)
+    public static async Task<IResult> GetSessions(IUserContext users, HttpContext context)
     {
-        var log = logger.CreateLogger(nameof(AuthLogic));
         var user = context.User.GetUser();
         if (user != null)
         {
@@ -118,7 +116,6 @@ internal static class AuthLogic
 
         if (count == 0)
         {
-            log.LogInformation("First connexion");
             return TypedResults.Ok(new Status(false, false, null, []));
         }
 
@@ -140,7 +137,6 @@ internal static class AuthLogic
             }
         }
 
-        log.LogInformation("Status asked");
         return TypedResults.Ok(new Status(true, isAuth, null, oauths));
     }
 
@@ -162,14 +158,12 @@ internal static class AuthLogic
                     var roles = GetRoles(fromDb.Type);
                     var (access, refresh) = await GetToken(token, users, context, fromDb, keepConnected, userSession);
 
-                    log.LogInformation("Refreshed access for user {User}", user);
-
                     return TypedResults.Ok(new ConnectionResponse(fromDb.Identifier, access, refresh, roles));
                 }
             }
         }
 
-        log.LogWarning("Failed attempt to use a refresh token");
+        log.LogWarning("Refresh token validation failed");
 
         return TypedResults.Unauthorized();
     }
@@ -190,30 +184,27 @@ internal static class AuthLogic
         // Unauth call
         if (proxy?.ProxyAuth == true && proxy.Header is not null)
         {
-            log.LogInformation("Connexion by header");
             (logged, fromDb) = await ProxyAuthHelper.ConnectHeader(users, context, proxy, log);
         }
 
         if (!logged && oauth.Enabled && user.Issuer is not null)
         {
-            log.LogInformation("Logging from oauth using {Client}", user.Issuer);
             (logged, fromDb) = await OauthHelper.ConnectOauth(users, oauth, user, log);
         }
 
         // Custom auth didn't work, fall back on password
         if (!logged)
         {
-            // Fallback on the password if the other means failed
-            log.LogInformation("Connexion by username");
             (logged, fromDb) = await PasswordHelper.ConnectPassword(user, users, log);
         }
 
         if (!logged || fromDb is null)
         {
+            log.LogWarning("Authentication failed");
             return TypedResults.Unauthorized();
         }
 
-        log.LogDebug("Connexion validated");
+        log.LogInformation("Authentication succeeded");
         var roles = GetRoles(fromDb.Type);
 
         var (access, refresh) = await GetToken(token, users, context, fromDb, user.KeepConnected, null);

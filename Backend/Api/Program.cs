@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json.Serialization;
 using Helse.Api;
 using Helse.Api.Configuration;
@@ -7,7 +8,6 @@ using Helse.Api.Jobs;
 using Helse.Api.Logic;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -84,7 +84,6 @@ builder.Services.AddHostedService<ImporterService>()
     .AddSingleton<IJobQueue, JobQueue>();
 
 builder.Services.AddHttpClient();
-builder.Services.AddHttpLogging(o => o.LoggingFields = HttpLoggingFields.Request);
 
 var app = builder.Build();
 
@@ -97,8 +96,6 @@ app.UseAuthorization();
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
-
-app.UseHttpLogging();
 
 app.MapGroup("/api")
     .MapAuth()

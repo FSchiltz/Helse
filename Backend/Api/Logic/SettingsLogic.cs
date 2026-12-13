@@ -17,7 +17,7 @@ internal static class SettingsLogic
         var data = JsonSerializer.Serialize(settings);
         await db.Upsert(T.Name, data);
 
-        log.LogInformation("Settings saved");
+        log.LogInformation("Saved settings {SettingsName}", T.Name);
         return TypedResults.Created();
     }
     
@@ -26,7 +26,7 @@ internal static class SettingsLogic
         var data = JsonSerializer.Serialize(settings);
         await db.Upsert(T.Name, user, data);
 
-        log.LogInformation("Settings saved");
+        log.LogInformation("Saved settings {SettingsName} for user {UserId}", T.Name, user);
         return TypedResults.Created();
     }
 

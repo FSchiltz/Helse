@@ -42,7 +42,7 @@ internal class MigrationHelper(IOptions<DatabaseConfig> settings, ILogger<Migrat
 
         if (result.Successful)
         {
-            logger.LogInformation("Migration Db successful for database {Database}", database);
+            logger.LogInformation("Database migrations completed successfully using {DatabaseProvider}", settings.Value.DatabaseType);
         }
         else
         {

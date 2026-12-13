@@ -257,9 +257,8 @@ internal static class PersonLogic
         if (!userHasRole)
             return TypedResults.Unauthorized();
 
-        log.LogInformation("User creation of {User}", newUser.UserName);
-
         var result = await db.CreateUserAsync(newUser, userId);
+        log.LogInformation("Person record created successfully");
 
         return TypedResults.Created(default(string), result);
     }

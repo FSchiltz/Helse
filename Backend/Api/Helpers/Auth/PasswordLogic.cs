@@ -12,7 +12,9 @@ internal static class PasswordHelper
         var fromDb = await db.Get(user.User);
 
         if (fromDb is null)
+        {
             return (false, null);
+        }
 
         // generate the token
         switch (TokenService.Verify(user.Password, fromDb.Password))
@@ -33,7 +35,7 @@ internal static class PasswordHelper
         return (true, fromDb);
     }
 
-    public async static Task UpdatePasswordAsync(long user, string password, IUserContext db)
+    public static async Task UpdatePasswordAsync(long user, string password, IUserContext db)
     {
         var hash = TokenService.Hash(password);
 

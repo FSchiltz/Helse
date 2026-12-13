@@ -2,7 +2,6 @@ using Helse.Api.Data;
 using Helse.Api.Data.Models.Persons;
 using Helse.Api.Helpers.Auth;
 using Helse.Models;
-using Microsoft.Extensions.Logging;
 using NSubstitute;
 
 namespace Tests.Unit.Helpers.Auth;
@@ -14,7 +13,6 @@ public class PasswordHelperTests
     {
         // Arrange
         var db = Substitute.For<IUserContext>();
-        var logger = Substitute.For<ILogger<object>>();
         const string password = "TestPassword123!";
         var hash = TokenService.Hash(password);
 
@@ -30,7 +28,7 @@ public class PasswordHelperTests
         var user = new Connection("testuser", password,  null, null);
 
         // Act
-        var (success, token) = await PasswordHelper.ConnectPassword(user, db, logger);
+        var (success, token) = await PasswordHelper.ConnectPassword(user, db);
 
         // Assert
         Assert.True(success);
@@ -42,7 +40,6 @@ public class PasswordHelperTests
     {
         // Arrange
         var db = Substitute.For<IUserContext>();
-        var logger = Substitute.For<ILogger<object>>();
         var correctPassword = "TestPassword123!";
         var wrongPassword = "WrongPassword456!";
         var hash = TokenService.Hash(correctPassword);
@@ -59,7 +56,7 @@ public class PasswordHelperTests
         var user = new Connection("testuser", wrongPassword, null, null);
 
         // Act
-        var (success, token) = await PasswordHelper.ConnectPassword(user, db, logger);
+        var (success, token) = await PasswordHelper.ConnectPassword(user, db);
 
         // Assert
         Assert.False(success);
@@ -71,13 +68,12 @@ public class PasswordHelperTests
     {
         // Arrange
         var db = Substitute.For<IUserContext>();
-        var logger = Substitute.For<ILogger<object>>();
 
         db.Get("unknownuser").Returns(default(User?));
         var user = new Connection("unknownuser", "password",  null, null);
 
         // Act
-        var (success, token) = await PasswordHelper.ConnectPassword(user, db, logger);
+        var (success, token) = await PasswordHelper.ConnectPassword(user, db);
 
         // Assert
         Assert.False(success);
