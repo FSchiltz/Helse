@@ -13,7 +13,7 @@ public class LoggingMiddlewareTests
         var logger = new CapturingLogger();
         var services = new ServiceCollection()
             .AddScoped<WideRequest>()
-            .AddSingleton<WideRequest>(new CapturingLoggerFactory(logger))
+            .AddSingleton<ILoggerFactory>(new CapturingLoggerFactory(logger))
             .BuildServiceProvider();
         using var serviceScope = services.CreateScope();
         var context = new DefaultHttpContext
@@ -46,7 +46,7 @@ public class LoggingMiddlewareTests
         var logger = new CapturingLogger();
         var services = new ServiceCollection()
             .AddScoped<WideRequest>()
-            .AddSingleton<WideRequest>(new CapturingLoggerFactory(logger))
+            .AddSingleton<ILoggerFactory>(new CapturingLoggerFactory(logger))
             .BuildServiceProvider();
         using var serviceScope = services.CreateScope();
         var context = new DefaultHttpContext
@@ -72,7 +72,7 @@ public class LoggingMiddlewareTests
         var logger = new CapturingLogger();
         var services = new ServiceCollection()
             .AddScoped<WideRequest>()
-            .AddSingleton<WideRequest>(new CapturingLoggerFactory(logger))
+            .AddSingleton<ILoggerFactory>(new CapturingLoggerFactory(logger))
             .BuildServiceProvider();
         using var serviceScope = services.CreateScope();
         var context = new DefaultHttpContext
@@ -91,7 +91,7 @@ public class LoggingMiddlewareTests
         Assert.Contains("Unhandled exception processing", entry.Message);
     }
 
-    private sealed class CapturingLoggerFactory(CapturingLogger logger) : WideRequest
+    private sealed class CapturingLoggerFactory(CapturingLogger logger) : ILoggerFactory
     {
         public ILogger CreateLogger(string categoryName) => logger;
 
