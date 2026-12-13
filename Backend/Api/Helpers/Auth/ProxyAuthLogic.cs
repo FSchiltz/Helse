@@ -2,16 +2,17 @@ using System.Security.Cryptography;
 using Helse.Api.Data;
 using Helse.Models.Persons;
 using Helse.Models.Settings.Admin;
+using WideLogs;
 
 namespace Helse.Api.Helpers.Auth;
 
 internal static class ProxyAuthHelper
 {
-    public static async Task<(bool, Data.Models.Persons.User?)> ConnectHeader(IUserContext db, HttpContext context, Proxy settings, AuthEvent authEvent)
+    public static async Task<(bool, Data.Models.Persons.User?)> ConnectHeader(IUserContext db, HttpContext context, Proxy settings, WideRequest log)
     {
         if (settings.Header is null)
         {
-            authEvent.Set("ProxyAuthentication", "header_not_configured");
+            log.Set("ProxyAuthentication", "header_not_configured");
             return (false, null);
         }
 
@@ -20,7 +21,7 @@ internal static class ProxyAuthHelper
 
         if (header is null)
         {
-            authEvent.Set("ProxyAuthentication", "header_missing");
+            log.Set("ProxyAuthentication", "header_missing");
             return (false, null);
         }
 
@@ -32,26 +33,27 @@ internal static class ProxyAuthHelper
             if (settings.AutoRegister)
             {
                 // If auto register and not found, we create it
-                var created = await db.CreateUserAsync(new PersonCreation
+                await db.CreateUserAsync(new PersonCreation
                 {
                     UserName = header,
                     Password = RandomNumberGenerator.GetInt32(100000000, int.MaxValue).ToString(),
                     Types = [UserType.User],
                 }, 0);
-                authEvent.Set("ProxyUserAutoRegistered", true);
+                log.Set("CreatedUser", header);
+                log.Set("ProxyUserAutoRegistered", true);
                 logged = true;
                 fromDb = await db.Get(header);
-                authEvent.Set("ProxyAuthentication", "auto_registered");
+                log.Set("ProxyAuthentication", "auto_registered");
             }
             else
             {
-                authEvent.Set("ProxyAuthentication", "user_not_found");
+                log.Set("ProxyAuthentication", "user_not_found");
             }
         }
         else
         {
             logged = true;
-            authEvent.Set("ProxyAuthentication", "success");
+            log.Set("ProxyAuthentication", "success");
         }
 
         return (logged, fromDb);

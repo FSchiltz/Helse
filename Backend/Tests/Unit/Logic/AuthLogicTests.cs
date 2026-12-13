@@ -5,6 +5,7 @@ using Helse.Models.Settings.Admin;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using NSubstitute;
+using WideLogs;
 
 namespace Tests.Unit.Logic;
 
@@ -18,7 +19,7 @@ public class AuthLogicTests
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(0);
         var context = new DefaultHttpContext();
-        var loggerFactory = CreateLoggerFactory();
+        var loggerFactory = new WideRequest();
 
         // Act
         var result = await AuthLogic.StatusAsync(settings, users, context, loggerFactory);
@@ -38,7 +39,7 @@ public class AuthLogicTests
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(1);
         var context = new DefaultHttpContext();
-        var loggerFactory = CreateLoggerFactory();
+        var loggerFactory = new WideRequest();
 
         var oauth = new Oauth
         {
@@ -81,7 +82,7 @@ public class AuthLogicTests
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(1);
         var context = new DefaultHttpContext();
-        var loggerFactory = CreateLoggerFactory();
+        var loggerFactory = new WideRequest();
 
         // Act
         var result = await AuthLogic.StatusAsync(settings, users, context, loggerFactory);
@@ -104,8 +105,7 @@ public class AuthLogicTests
         users.Count().Returns(_ => Task.FromException<long>(exception));
         var context = new DefaultHttpContext();
         var log = new CapturingLogger();
-        var loggerFactory = Substitute.For<ILoggerFactory>();
-        loggerFactory.CreateLogger(Arg.Any<string>()).Returns(log);
+        var loggerFactory = new WideRequest();
 
         var thrown = await Assert.ThrowsAsync<InvalidOperationException>(
             () => AuthLogic.StatusAsync(settings, users, context, loggerFactory));
@@ -115,13 +115,6 @@ public class AuthLogicTests
         Assert.Same(exception, log.Exception);
         Assert.Contains("auth.status", log.Message);
         Assert.Contains("exception", log.Message);
-    }
-
-    private static ILoggerFactory CreateLoggerFactory()
-    {
-        var loggerFactory = Substitute.For<ILoggerFactory>();
-        loggerFactory.CreateLogger(Arg.Any<string>()).Returns(Substitute.For<ILogger>());
-        return loggerFactory;
     }
 
     private sealed class CapturingLogger : ILogger

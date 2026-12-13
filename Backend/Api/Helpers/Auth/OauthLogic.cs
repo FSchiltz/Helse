@@ -7,6 +7,7 @@ using Helse.Api.Data.Models.Persons;
 using Helse.Models;
 using Helse.Models.Persons;
 using Helse.Models.Settings.Admin;
+using WideLogs;
 
 namespace Helse.Api.Helpers.Auth;
 
@@ -41,9 +42,9 @@ internal static class OauthHelper
         public string? Token_type { get; set; }
     }
 
-    public static async Task<(bool logged, User? fromDb)> ConnectOauth(IUserContext db, Oauth oauth, Connection user, AuthEvent authEvent)
+    public static async Task<(bool logged, User? fromDb)> ConnectOauth(IUserContext db, Oauth oauth, Connection user, WideRequest log)
     {
-        authEvent.Set("OauthAuthenticationAttempted", true);
+        log.Set("OauthAuthenticationAttempted", true);
         var provider = oauth.Providers.First(p => p.ClientId == user.Issuer);
         var token = await provider.GetOauthTokenAsync(user);
 
@@ -75,7 +76,7 @@ internal static class OauthHelper
                         Name = claims.Name,
                     }, 0);
                     id = newUser.User;
-                    authEvent.Set("OauthUserAutoRegistered", true);
+                    log.Set("OauthUserAutoRegistered", true);
                 }
 
                 await db.LinkOauth(new OauthUser
@@ -89,17 +90,17 @@ internal static class OauthHelper
 
                 logged = true;
                 fromDb = await db.Get(token.User, provider.ClientId);
-                authEvent.Set("OauthAuthentication", "success");
+                log.Set("OauthAuthentication", "success");
             }
             else
             {
-                authEvent.Set("OauthAuthentication", "user_not_found");
+                log.Set("OauthAuthentication", "user_not_found");
             }
         }
         else
         {
             logged = true;
-            authEvent.Set("OauthAuthentication", "success");
+            log.Set("OauthAuthentication", "success");
         }
 
         return (logged, fromDb);

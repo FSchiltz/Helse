@@ -48,5 +48,11 @@ public class WideRequest
 
     public IReadOnlyDictionary<string, object?> Fields() => _fields;
 
+    public WideRequest Set(LogLevel level)
+    {
+        Level = level;
+        return this;
+    }
+
     public record Event(DateTime Time, LogLevel Level, string Message, object?[] Values);
 }

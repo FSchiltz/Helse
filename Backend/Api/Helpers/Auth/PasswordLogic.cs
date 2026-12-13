@@ -1,21 +1,22 @@
 using Helse.Api.Data;
 using Helse.Models;
 using Microsoft.AspNetCore.Identity;
+using WideLogs;
 
 namespace Helse.Api.Helpers.Auth;
 
 internal static class PasswordHelper
 {
-    public static async Task<(bool, Data.Models.Persons.User?)> ConnectPassword(Connection user, IUserContext db, AuthEvent authEvent)
+    public static async Task<(bool, Data.Models.Persons.User?)> ConnectPassword(Connection user, IUserContext db, WideRequest log)
     {
-        authEvent.Set("PasswordAuthenticationAttempted", true);
+        log.Set("PasswordAuthenticationAttempted", true);
 
         // auth
         var fromDb = await db.Get(user.User);
 
         if (fromDb is null)
         {
-            authEvent.Set("PasswordAuthentication", "user_not_found");
+            log.Set("PasswordAuthentication", "user_not_found");
             return (false, null);
         }
 
@@ -24,17 +25,17 @@ internal static class PasswordHelper
         {
             case PasswordVerificationResult.Success:
                 // Success, nothing to do
-                authEvent.Set("PasswordAuthentication", "success");
+                log.Set("PasswordAuthentication", "success");
                 break;
             case PasswordVerificationResult.SuccessRehashNeeded:
                 // Success but the password needs an update
                 await UpdatePasswordAsync(fromDb.Id, user.Password, db);
-                authEvent.Set("PasswordAuthentication", "success");
-                authEvent.Set("PasswordRehashed", true);
+                log.Set("PasswordAuthentication", "success");
+                log.Set("PasswordRehashed", true);
                 break;
             case PasswordVerificationResult.Failed:
             default:
-                authEvent.Set("PasswordAuthentication", "invalid_password");
+                log.Set("PasswordAuthentication", "invalid_password");
                 return (false, null);
         }
 
