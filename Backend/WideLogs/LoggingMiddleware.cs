@@ -23,15 +23,7 @@ public static class LoggingMiddleware
                 if (wideRequest.Scope is not null)
                 {
                     var logger = logFactory.CreateLogger(wideRequest.Scope);
-                    var message = string.Join(
-                        " | ",
-                        wideRequest.Events().Select(entry =>
-                            $"{entry.Time:O} [{entry.Level}] {FormatMessage(entry)}"));
-
-                    using (logger.BeginScope(wideRequest.Fields()))
-                    {
-                        logger.Log(wideRequest.Level, message);
-                    }
+                    logger.Log(wideRequest.Level, "{Fields} - {Message}", wideRequest.Fields(), wideRequest.Events());
                 }
             }
         };
