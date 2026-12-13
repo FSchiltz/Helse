@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 
 namespace WideLogs;
 
@@ -19,46 +18,8 @@ public class WideRequest
 
     public WideRequest Set(string key, object? value)
     {
-        _fields.Add(key, SanitizeForLog(value));
+        _fields.Add(key, value);
         return this;
-    }
-
-    private static object? SanitizeForLog(object? value)
-    {
-        if (value is null)
-        {
-            return null;
-        }
-
-        if (value is string text)
-        {
-            return text.Replace("\r", string.Empty).Replace("\n", string.Empty);
-        }
-
-        if (value is IDictionary dictionary)
-        {
-            var sanitized = new Dictionary<object, object?>();
-            foreach (DictionaryEntry entry in dictionary)
-            {
-                sanitized[entry.Key] = SanitizeForLog(entry.Value);
-            }
-
-            return sanitized;
-        }
-
-        if (value is IEnumerable enumerable && value is not string)
-        {
-            return enumerable.Cast<object?>()
-                .Select(SanitizeForLog)
-                .ToArray();
-        }
-
-        if (value.GetType().IsPrimitive || value is decimal || value is DateTime || value is Guid)
-        {
-            return value;
-        }
-
-        return value.ToString()?.Replace("\r", string.Empty).Replace("\n", string.Empty);
     }
 
     public WideRequest LogCritical(string message, params object?[] values) => Log(LogLevel.Critical, message, values);
@@ -80,8 +41,7 @@ public class WideRequest
             Level = level;
         }
 
-        var sanitizedValues = values.Select(SanitizeForLog).ToArray();
-        _events.Add(new(DateTime.Now, level, message, Values: sanitizedValues));
+        _events.Add(new(DateTime.Now, level, message, Values: values));
         return this;
     }
 
@@ -122,30 +82,15 @@ public class WideRequest
         var events = Events()
             .Select(l => new FormattedEvent(l.Time, l.Level, FormatMessage(l)))
             .ToArray();
-        var sanitizedFields = SanitizeFieldsForLog(Fields);
 
         if (Exception is null)
         {
-            logger.Log(Level, message, sanitizedFields, events);
+            logger.Log(Level, message, Fields, events);
         }
         else
         {
-            logger.Log(Level, Exception, message, sanitizedFields, events);
+            logger.Log(Level, Exception, message, Fields, events);
         }
-    }
-
-    private static IReadOnlyDictionary<string, object?> SanitizeFieldsForLog(IReadOnlyDictionary<string, object?> fields)
-    {
-        var sanitized = new Dictionary<string, object?>(fields.Count);
-        foreach (var pair in fields)
-        {
-            var sanitizedKey = pair.Key
-                .Replace("\r", string.Empty)
-                .Replace("\n", string.Empty);
-            sanitized[sanitizedKey] = SanitizeForLog(pair.Value);
-        }
-
-        return sanitized;
     }
 
     private static string FormatMessage(Event logEvent)
