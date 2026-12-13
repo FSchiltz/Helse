@@ -60,6 +60,7 @@ internal static class PersonLogic
     {
         logger.Scope = "person.settings.get";
         var (error, user) = await users.GetUser(context.User);
+        logger.Set("UserId", user.Id);
         var data = await settings.GetSettings<UserSettings>(UserSettings.Name, user.Id);
         await SettingsLogic.Upgrade(data, events, metrics);
         return error ?? TypedResults.Ok(data);
@@ -135,6 +136,7 @@ internal static class PersonLogic
             };
         });
 
+        logger.Set("ResultCount", users.Count);
         return TypedResults.Ok(models);
     }
 
@@ -172,6 +174,7 @@ internal static class PersonLogic
             };
         });
 
+        logger.Set("ResultCount", users.Count(x => x.User is not null && ((UserType)x.User.Type).HasFlag(UserType.Caregiver)));
         return TypedResults.Ok(models);
     }
 
@@ -217,6 +220,7 @@ internal static class PersonLogic
         await users.InsertRights(dbRights);
 
         await transaction.CommitAsync();
+        logger.LogInfo("Replaced rights for person {PersonId} with {RightCount} entries", personId, rights.Count);
 
         return TypedResults.NoContent();
     }
@@ -281,7 +285,8 @@ internal static class PersonLogic
         }
 
         var result = await db.CreateUserAsync(newUser, userId);
-        logger.LogInfo("Person record created successfully");
+        logger.Set("CreatedUserId", result);
+        logger.LogInfo("Created person record {PersonId}", result);
 
         return TypedResults.Created(default(string), result);
     }
@@ -299,13 +304,16 @@ internal static class PersonLogic
         var user = await db.Get(userId);
         if (user is null)
         {
+            logger.Set("Outcome", "NotFound");
             return TypedResults.NotFound();
         }
+        logger.Set("PersonId", user.Person.Id);
 
         await using var transaction = await db.BeginTransactionAsync();
         await db.DeleteUserAsync(userId);
         await db.DeletePersonAsync(user.Person.Id);
         await transaction.CommitAsync();
+        logger.LogInfo("Deleted user {UserId} and person {PersonId}", userId, user.Person.Id);
 
         return TypedResults.NoContent();
     }
@@ -353,6 +361,7 @@ internal static class PersonLogic
             ProfilePicture = update.ProfilePicture,
         });
         await transaction.CommitAsync();
+        logger.LogInfo("Updated person for user {UserId}", update.Id);
         return TypedResults.NoContent();
     }
 }

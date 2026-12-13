@@ -112,6 +112,7 @@ internal static class MetricsLogic
 
         var id = personId ?? user.PersonId;
         var metrics = await db.GetMetrics(id, type, start, end);
+        logger.Set("ResultCount", metrics.Length);
 
         return TypedResults.Ok(metrics.Select(MetricMapper.Map));
     }
@@ -152,6 +153,7 @@ internal static class MetricsLogic
             // TODO take into account metric that have a different unit than the parent
             metrics = await db.GetSummaryMetrics(tile, id, type, (MetricSummary)metricType.SummaryType, start, end);
         }
+        logger.Set("MetricCount", metrics.Length);
 
         return TypedResults.Ok(new MetricSummaries
         {
@@ -197,7 +199,10 @@ internal static class MetricsLogic
 
         Validate(metric, unit, type);
 
-        var id = await db.Insert(metric, personId ?? user.PersonId, user.Id);
+        var targetPersonId = personId ?? user.PersonId;
+        var id = await db.Insert(metric, targetPersonId, user.Id);
+        logger.Set("MetricId", id).Set("TargetPersonId", targetPersonId);
+        logger.LogInfo("Created metric {MetricId} for person {PersonId}", id, targetPersonId);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -266,6 +271,8 @@ internal static class MetricsLogic
         Validate(metric, unit, type);
 
         await db.Update(metric);
+        logger.Set("TargetPersonId", existing.PersonId);
+        logger.LogInfo("Updated metric {MetricId}", metric.Id);
 
         return TypedResults.NoContent();
     }
@@ -285,8 +292,10 @@ internal static class MetricsLogic
             return TypedResults.Forbid();
         }
 
-        await db.DeleteMetric(id, personId ?? user.PersonId);
-
+        var targetPersonId = personId ?? user.PersonId;
+        await db.DeleteMetric(id, targetPersonId);
+        logger.Set("TargetPersonId", targetPersonId);
+        logger.LogInfo("Deleted metric {MetricId} for person {PersonId}", id, targetPersonId);
 
         return TypedResults.NoContent();
     }
@@ -326,6 +335,8 @@ internal static class MetricsLogic
         Validate(metric);
 
         var id = await db.Insert(metric);
+        logger.Set("MetricTypeId", id);
+        logger.LogInfo("Created metric type {MetricTypeId}", id);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -356,6 +367,7 @@ internal static class MetricsLogic
         Validate(metric);
 
         await db.Update(metric);
+        logger.LogInfo("Updated metric type {MetricTypeId}", metric.Id);
 
         return TypedResults.NoContent();
     }
@@ -371,9 +383,11 @@ internal static class MetricsLogic
         }
 
         var count = await db.DeleteMetricType(id);
+        logger.Set("AffectedCount", count);
 
         if (count == 1)
         {
+            logger.LogInfo("Deleted metric type {MetricTypeId}", id);
             return TypedResults.NoContent();
         }
         else
@@ -408,13 +422,14 @@ internal static class MetricsLogic
         }
 
         person ??= user.PersonId;
+        logger.Set("TargetPersonId", person);
         if (user.PersonId != person && !await users.ValidateCaregiverAsync(user, person.Value, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
 
         await events.DeleteMetrics(ids, person.Value);
-
+        logger.LogInfo("Deleted {Count} metrics for person {PersonId}", ids.Length, person.Value);
 
         return TypedResults.NoContent();
     }
@@ -430,6 +445,7 @@ internal static class MetricsLogic
         }
 
         personId ??= user.PersonId;
+        logger.Set("TargetPersonId", personId);
 
         if (personId != user.PersonId && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
         {
@@ -439,6 +455,7 @@ internal static class MetricsLogic
         var type = await metrics.GetMetricType((int)metric.Type);
         Validate(metric, null, type);
         await metrics.UpdateBulk(metric, personId.Value);
+        logger.LogInfo("Updated metrics of type {MetricTypeId} for person {PersonId}", metric.Type, personId.Value);
 
         return TypedResults.NoContent();
     }
@@ -453,6 +470,8 @@ internal static class MetricsLogic
         }
 
         var id = await db.Insert(metric);
+        logger.Set("GroupId", id);
+        logger.LogInfo("Created metric group {GroupId}", id);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -483,9 +502,11 @@ internal static class MetricsLogic
         }
 
         var count = await db.DeleteMetricGroup(id);
+        logger.Set("AffectedCount", count);
 
         if (count == 1)
         {
+            logger.LogInfo("Deleted metric group {GroupId}", id);
             return TypedResults.NoContent();
         }
         else
@@ -524,6 +545,7 @@ internal static class MetricsLogic
         var id = personId ?? user.PersonId;
 
         var results = await db.SearchMetricsAsync(id, search, pagination);
+        logger.Set("ResultCount", results.Length);
         return TypedResults.Ok(results.Select(MetricMapper.Map));
     }
 
@@ -557,6 +579,7 @@ internal static class MetricsLogic
         var id = personId ?? user.PersonId;
 
         var results = await db.CountMetricsAsync(id, search);
+        logger.Set("ResultCount", results);
         return TypedResults.Ok(results);
     }
 

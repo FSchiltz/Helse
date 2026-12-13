@@ -94,7 +94,9 @@ internal static class EventsLogic
 
         var id = personId ?? user.PersonId;
 
-        var result = (await events.GetEvents(id, type, start, end)).Select(EventMapper.Map);
+        var data = await events.GetEvents(id, type, start, end);
+        logger.Set("ResultCount", data.Length);
+        var result = data.Select(EventMapper.Map);
 
         return TypedResults.Ok(result);
     }
@@ -117,6 +119,7 @@ internal static class EventsLogic
         var id = personId ?? user.PersonId;
 
         var data = await events.GetEvents(id, type, start, end);
+        logger.Set("ResultCount", data.Length);
 
         return TypedResults.Ok(data.Summarize(start, end));
     }
@@ -138,7 +141,10 @@ internal static class EventsLogic
 
         Validate(e);
 
-        var id = await events.Insert(e, personId ?? user.PersonId, user.Id);
+        var targetPersonId = personId ?? user.PersonId;
+        var id = await events.Insert(e, targetPersonId, user.Id);
+        logger.Set("EventId", id).Set("TargetPersonId", targetPersonId);
+        logger.LogInfo("Created event {EventId} for person {PersonId}", id, targetPersonId);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -170,6 +176,7 @@ internal static class EventsLogic
 
         Validate(e);
         await events.Update(e);
+        logger.LogInfo("Updated event {EventId}", e.Id);
 
         return TypedResults.NoContent();
     }
@@ -185,6 +192,7 @@ internal static class EventsLogic
         }
 
         personId ??= user.PersonId;
+        logger.Set("TargetPersonId", personId);
 
         if (personId != user.PersonId && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
         {
@@ -193,6 +201,7 @@ internal static class EventsLogic
 
         Validate(e);
         await events.UpdateBulk(e, personId.Value);
+        logger.LogInfo("Updated events for person {PersonId}", personId.Value);
 
         return TypedResults.NoContent();
     }
@@ -213,6 +222,7 @@ internal static class EventsLogic
 
         if (existing is null)
         {
+            logger.Set("Outcome", "NotFound");
             return TypedResults.NoContent();
         }
 
@@ -224,6 +234,7 @@ internal static class EventsLogic
         await events.DeleteEvent(id);
 
         await transaction.CommitAsync();
+        logger.LogInfo("Deleted event {EventId}", id);
 
         return TypedResults.NoContent();
     }
@@ -245,7 +256,8 @@ internal static class EventsLogic
         }
 
         await events.DeleteEvents(ids, person.Value);
-
+        logger.Set("TargetPersonId", person.Value);
+        logger.LogInfo("Deleted {Count} events for person {PersonId}", ids.Length, person.Value);
 
         return TypedResults.NoContent();
     }
@@ -269,6 +281,8 @@ internal static class EventsLogic
         }
 
         var id = await events.Insert(type);
+        logger.Set("EventTypeId", id);
+        logger.LogInfo("Created event type {EventTypeId}", id);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -284,6 +298,7 @@ internal static class EventsLogic
         }
 
         await events.Update(type);
+        logger.LogInfo("Updated event type {EventTypeId}", type.Id);
 
         return TypedResults.NoContent();
     }
@@ -299,9 +314,11 @@ internal static class EventsLogic
         }
 
         var count = await events.DeleteEventType(id);
+        logger.Set("AffectedCount", count);
 
         if (count == 1)
         {
+            logger.LogInfo("Deleted event type {EventTypeId}", id);
             return TypedResults.NoContent();
         }
         else
@@ -328,6 +345,7 @@ internal static class EventsLogic
         var id = personId ?? user.PersonId;
 
         var results = await db.SearchEventsAsync(id, search, pagination);
+        logger.Set("ResultCount", results.Length);
         return TypedResults.Ok(results.Select(EventMapper.Map));
     }
 
@@ -349,6 +367,7 @@ internal static class EventsLogic
         var id = personId ?? user.PersonId;
 
         var results = await db.CountEventsAsync(id, search);
+        logger.Set("ResultCount", results);
         return TypedResults.Ok(results);
     }
 }

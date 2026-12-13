@@ -89,6 +89,7 @@ internal static class FilesLogics
         ms.Position = 0;
 
         await files.SaveDataAsync(id, user, ms.ToArray());
+        logger.LogInfo("Added {FileLength} bytes of data to file {FileId}", file.Length, id);
         return TypedResults.NoContent();
     }
 
@@ -103,6 +104,7 @@ internal static class FilesLogics
         }
 
         await files.UnlinkEventAsync(eventId, fileId, user);
+        logger.LogInfo("Unlinked file {FileId} from event {EventId}", fileId, eventId);
 
         return TypedResults.NoContent();
     }
@@ -118,6 +120,7 @@ internal static class FilesLogics
         }
 
         await files.LinkEventAsync(eventId, fileId, user);
+        logger.LogInfo("Linked file {FileId} to event {EventId}", fileId, eventId);
 
         return TypedResults.NoContent();
     }
@@ -133,6 +136,7 @@ internal static class FilesLogics
         }
 
         Models.Files.File[] result = await files.GetFilesByEventAsync(eventId, user);
+        logger.Set("ResultCount", result.Length);
 
         return TypedResults.Ok(result);
     }
@@ -148,6 +152,7 @@ internal static class FilesLogics
         }
 
         await files.UnlinkMetricAsync(metricId, fileId, user);
+        logger.LogInfo("Unlinked file {FileId} from metric {MetricId}", fileId, metricId);
 
         return TypedResults.NoContent();
     }
@@ -163,6 +168,7 @@ internal static class FilesLogics
         }
 
         await files.LinkMetricAsync(metricId, fileId, user);
+        logger.LogInfo("Linked file {FileId} to metric {MetricId}", fileId, metricId);
 
         return TypedResults.NoContent();
     }
@@ -178,6 +184,7 @@ internal static class FilesLogics
         }
 
         Models.Files.File[] result = await files.GetFilesByMetricAsync(metricId, user);
+        logger.Set("ResultCount", result.Length);
 
         return TypedResults.Ok(result);
     }
@@ -193,6 +200,7 @@ internal static class FilesLogics
         }
 
         await files.DeleteAsync(id, user);
+        logger.LogInfo("Deleted file {FileId}", id);
 
         return TypedResults.NoContent();
     }
@@ -208,6 +216,8 @@ internal static class FilesLogics
         }
 
         var id = await files.CreateAsync(file, user);
+        logger.Set("FileId", id);
+        logger.LogInfo("Created file {FileId}", id);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -223,6 +233,7 @@ internal static class FilesLogics
         }
 
         await files.UpdateAsync(file, user);
+        logger.LogInfo("Updated file {FileId}", file.Id);
 
         return TypedResults.NoContent();
     }
@@ -238,6 +249,7 @@ internal static class FilesLogics
         }
 
         var result = await files.GetAsync(user, pagination);
+        logger.Set("ResultCount", result.Items.Length).Set("TotalCount", result.Count);
 
         return TypedResults.Ok(result);
     }
@@ -268,6 +280,7 @@ internal static class FilesLogics
         }
 
         var result = await files.GetDataAsync(id, user);
+        logger.Set("DataLength", result.Data.Length);
 
         return TypedResults.Ok(result);
     }

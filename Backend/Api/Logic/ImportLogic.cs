@@ -74,9 +74,11 @@ internal static class ImportLogic
         var result = queue.GetResult(id);
         if (result.UserId != user.Id)
         {
+            logger.Set("OwnedByUser", false);
             return TypedResults.NotFound();
         }
 
+        logger.Set("OwnedByUser", true);
         return TypedResults.Ok(result);
     }
 
@@ -89,7 +91,8 @@ internal static class ImportLogic
             return error;
         }
 
-        var results = queue.GetJobs().Where(x => x.Result.UserId == user.Id);
+        var results = queue.GetJobs().Where(x => x.Result.UserId == user.Id).ToArray();
+        logger.Set("JobCount", results.Length);
 
         return TypedResults.Ok(results);
     }
@@ -104,6 +107,7 @@ internal static class ImportLogic
         }
 
         var results = queue.GetJobs();
+        logger.Set("JobCount", results.Length);
 
         return TypedResults.Ok(results);
     }
@@ -148,6 +152,8 @@ internal static class ImportLogic
         var task = new BackgroundTask(id, user.Id, description,
                 (scope, userId, progress, token) => Process(scope, userId, progress, new(fileType, ms, null, person, ""), token));
         queue.Enqueue(jobId.Value, description, task);
+        logger.Set("TaskId", id).Set("QueuedJobId", jobId.Value).Set("TargetPersonId", person);
+        logger.LogInfo("Queued {ImportType} file import {TaskId} as job {JobId}", fileType, id, jobId.Value);
 
         // return the jobid
         return TypedResults.Created(default(string), new TaskId(id, jobId.Value));
@@ -185,7 +191,7 @@ internal static class ImportLogic
     public static async Task<IResult> PostListAsync([FromBody] ImportData file, [FromQuery] long? patient, [FromQuery] Guid? jobId, [FromQuery] string taskName, IUserContext users, IJobQueue queue, HttpContext context, WideRequest logger)
     {
         logger.Scope = "imports.list";
-        logger.Set("PatientId", patient).Set("JobId", jobId).Set("RecordCount", file.Metrics.Count + file.Events.Count);
+        logger.Set("PatientId", patient).Set("JobId", jobId).Set("ImportType", file.Source).Set("RecordCount", file.Metrics.Count + file.Events.Count);
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
         {
@@ -213,6 +219,8 @@ internal static class ImportLogic
         var task = new BackgroundTask(id, user.Id, taskName,
             (scope, userId, progress, token) => Process(scope, userId, progress, new(ImportTypes.Raw, null, file, person, taskName), token));
         queue.Enqueue(jobId.Value, description, task);
+        logger.Set("TaskId", id).Set("QueuedJobId", jobId.Value).Set("TargetPersonId", person);
+        logger.LogInfo("Queued raw import {TaskId} as job {JobId}", id, jobId.Value);
 
         // return the jobid
         return TypedResults.Created(default(string), new TaskId(id, jobId.Value));

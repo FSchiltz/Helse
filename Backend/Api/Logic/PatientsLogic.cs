@@ -51,6 +51,7 @@ internal static class PatientsLogic
     {
         logger.Scope = "patients.settings.get";
         var (error, user) = await users.GetUser(context.User);
+        logger.Set("UserId", user.Id);
         var data = await settings.GetSettings<PatientsSettings>(PatientsSettings.Name, user.Id);
         await SettingsLogic.Upgrade(data, metrics, events);
         return error ?? TypedResults.Ok(data);
@@ -157,6 +158,7 @@ internal static class PatientsLogic
         {
             await users.AddRight(caregiver, patient, RightType.Edit);
         }
+        logger.LogInfo("Shared patient {PatientId} with caregiver {CaregiverId} (edit access: {CanEdit})", patient, caregiver, edit);
 
         return TypedResults.NoContent();
     }
@@ -173,6 +175,7 @@ internal static class PatientsLogic
 
         var id = user.PersonId;
         var events = await db.GetEvents(user.Id, RightType.View, start, end);
+        logger.Set("PersonId", id).Set("ResultCount", events.Length);
 
         return TypedResults.Ok(events.Select(x => new Event
         {
@@ -205,6 +208,7 @@ internal static class PatientsLogic
         }
 
         await users.UpdatePatient(update);
+        logger.LogInfo("Updated patient {PatientId}", update.Id);
 
         return TypedResults.NoContent();
     }

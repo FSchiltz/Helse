@@ -182,6 +182,7 @@ internal static class AdminLogic
         }
 
         var allUsers = await stats.GetUserSumary();
+        logger.Set("UserTypeCount", allUsers.Length);
 
         return TypedResults.Ok(new UserCreationStats(allUsers));
     }
@@ -201,6 +202,7 @@ internal static class AdminLogic
         var events = await stats.GetMetricStats(start, end);
 
         var counts = await stats.CountMetricsByType(start, end);
+        logger.Set("DailyCount", events.Length).Set("MetricTypeCount", counts.Count);
         var types = await health.GetMetricTypes(true, null);
         var countWithDescription = counts
             .Select(x => new CountRecord(types.First(t => t.Id == x.Key).Name, x.Value))
@@ -223,6 +225,7 @@ internal static class AdminLogic
         var events = await stats.GetEventStats(start, end);
 
         var counts = await stats.CountEventsByType(start, end);
+        logger.Set("DailyCount", events.Length).Set("EventTypeCount", counts.Count);
         var eventTypes = await health.GetEventTypes(true);
         var countWithDescription = counts
             .Select(x => new CountRecord(eventTypes.First(t => t.Id == x.Key).Name, x.Value))
