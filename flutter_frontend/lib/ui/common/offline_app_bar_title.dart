@@ -15,26 +15,38 @@ class OfflineAppBarTitle extends StatelessWidget {
 
     return BlocBuilder<ServerState, ServerStatus>(
       bloc: server,
-      builder: (context, status) => status.offline
-          ? Container(
+      builder: (context, status) {
+        if (status.offline) {
+          if (status.userInitiatedOffline) {
+            return Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
                 color: theme.colorScheme.secondaryContainer,
                 borderRadius: BorderRadius.circular(0),
               ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.cloud_off, size: 18, color: theme.colorScheme.onSecondaryContainer),
-                  const SizedBox(width: 6),
-                  Text(
-                    Translation.of(context).offlineBanner,
-                    style: TextStyle(color: theme.colorScheme.onSecondaryContainer),
-                  ),
-                ],
-              ),
-            )
-          : const SizedBox.shrink(),
+              child: Icon(Icons.cloud_off, size: 24, color: theme.colorScheme.onSecondaryContainer),
+            );
+          }
+
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(color: theme.colorScheme.errorContainer, borderRadius: BorderRadius.circular(0)),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.cloud_off, size: 24, color: theme.colorScheme.onErrorContainer),
+                const SizedBox(width: 6),
+                Text(
+                  Translation.of(context).offlineBanner,
+                  style: TextStyle(color: theme.colorScheme.onErrorContainer, fontSize: 18),
+                ),
+              ],
+            ),
+          );
+        }
+
+        return const SizedBox.shrink();
+      },
     );
   }
 }

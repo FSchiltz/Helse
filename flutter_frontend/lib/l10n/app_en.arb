@@ -343,7 +343,7 @@
     "@fromExisting": {},
     "offline": "Use the app offline",
     "@offline": {},
-    "offlineBanner": "Offline mode",
+    "offlineBanner": "Currently offline",
     "@offlineBanner": {},
     "savedToServer": "Saved to server",
     "@savedToServer": {},

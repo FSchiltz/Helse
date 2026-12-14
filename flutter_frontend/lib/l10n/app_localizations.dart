@@ -824,7 +824,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineBanner.
   ///
   /// In en, this message translates to:
-  /// **'Offline mode'**
+  /// **'Currently offline'**
   String get offlineBanner;
 
   /// No description provided for @savedToServer.

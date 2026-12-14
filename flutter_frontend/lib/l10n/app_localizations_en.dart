@@ -407,7 +407,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offline => 'Use the app offline';
 
   @override
-  String get offlineBanner => 'Offline mode';
+  String get offlineBanner => 'Currently offline';
 
   @override
   String get savedToServer => 'Saved to server';

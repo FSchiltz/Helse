@@ -408,7 +408,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get offline => 'Utiliser l’application hors ligne';
 
   @override
-  String get offlineBanner => 'Mode hors ligne';
+  String get offlineBanner => 'Déconnecté';
 
   @override
   String get savedToServer => 'Sauvegardé sur le serveur';

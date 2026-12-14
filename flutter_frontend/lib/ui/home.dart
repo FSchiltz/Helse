@@ -76,7 +76,7 @@ class _HomeState extends State<Home> {
           appBar: AppBar(
             scrolledUnderElevation: 10,
             elevation: 1,
-            centerTitle: true,
+            centerTitle: false,
             title: OfflineAppBarTitle(server: Dependencies.blocs.server),
             actions: [
               IconButton(
