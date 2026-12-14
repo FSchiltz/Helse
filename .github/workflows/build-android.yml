@@ -39,7 +39,7 @@ jobs:
       with:
         channel: stable
         cache: true
-        flutter-version: '3.50.1'
+        flutter-version: '3.50.3'
         
     - name: Create certificat
       if: ${{ inputs.sign }}
