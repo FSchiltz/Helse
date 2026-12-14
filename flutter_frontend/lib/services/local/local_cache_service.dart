@@ -377,90 +377,127 @@ class LocalCacheService extends LocalService {
   }
 
   Future<void> saveMetrics(List<api.Metric> values) async {
-    for (final value in values) {
-      final byServerId = await (database.select(
-        database.metric,
-      )..where((row) => row.serverId.equals(value.id))).getSingleOrNull();
-      if (byServerId != null && !byServerId.synced) continue;
-      final byId = await (database.select(
-        database.metric,
-      )..where((row) => row.id.equals(value.id))).getSingleOrNull();
-      final local =
-          byServerId ??
-          (byId != null &&
-                  byId.synced &&
-                  (byId.serverId == null || byId.serverId == value.id)
-              ? byId
-              : null);
-      final localId = local?.id ?? (byId == null ? value.id : null);
-      final localPerson = await _ensurePerson(value.person);
-      final localType = await _ensureMetricType(value.type);
-      final unit = value.unit;
-      final unitId = unit is int ? await _ensureUnit(unit) : null;
+    if (values.isEmpty) return;
 
-      await database
-          .into(database.metric)
-          .insertOnConflictUpdate(
-            MetricCompanion.insert(
-              id: localId == null ? const Value.absent() : Value(localId),
-              person: localPerson,
-              type: localType,
-              unit: Value(unitId),
-              date: value.date,
-              value: value.value,
-              tag: Value(value.tag),
-              source: value.source?.name ?? ImportTypes.none.name,
-              sourceId: value.sourceId,
-              created: DateTime.now().toUtc(),
-              synced: const Value(true),
-              serverId: Value(value.id),
-              syncTime: Value(DateTime.now().toUtc()),
-            ),
-          );
+    final ids = values.map((value) => value.id).toSet();
+    final byServerId = <int, MetricData>{};
+    final byId = <int, MetricData>{};
+    final chunks = ids.toList();
+    for (var offset = 0; offset < chunks.length; offset += 400) {
+      final chunk = chunks.skip(offset).take(400).toSet();
+      final existing = await (database.select(
+        database.metric,
+      )..where((row) => row.id.isIn(chunk) | row.serverId.isIn(chunk))).get();
+      for (final row in existing) {
+        if (row.serverId case final serverId?) {
+          byServerId[serverId] = row;
+        }
+        byId[row.id] = row;
+      }
+    }
+
+    final people = <int, Future<int>>{};
+    final types = <int, Future<int>>{};
+    final units = <int, Future<int>>{};
+    final writes = <MetricCompanion>[];
+    for (final value in values) {
+      final existingServerId = byServerId[value.id];
+      if (existingServerId != null && !existingServerId.synced) continue;
+      final existingId = byId[value.id];
+      final local =
+          existingServerId ??
+          (existingId != null && existingId.synced && (existingId.serverId == null || existingId.serverId == value.id)
+              ? existingId
+              : null);
+      final localId = local?.id ?? (existingId == null ? value.id : null);
+      final localPerson = await people.putIfAbsent(value.person, () => _ensurePerson(value.person));
+      final localType = await types.putIfAbsent(value.type, () => _ensureMetricType(value.type));
+      final unit = value.unit;
+      final unitId = unit is int ? await units.putIfAbsent(unit, () => _ensureUnit(unit)) : null;
+      final now = DateTime.now().toUtc();
+
+      writes.add(
+        MetricCompanion.insert(
+          id: localId == null ? const Value.absent() : Value(localId),
+          person: localPerson,
+          type: localType,
+          unit: Value(unitId),
+          date: value.date,
+          value: value.value,
+          tag: Value(value.tag),
+          source: value.source?.name ?? ImportTypes.none.name,
+          sourceId: value.sourceId,
+          created: now,
+          synced: const Value(true),
+          serverId: Value(value.id),
+          syncTime: Value(now),
+        ),
+      );
+    }
+    if (writes.isNotEmpty) {
+      await database.batch((batch) => batch.insertAllOnConflictUpdate(database.metric, writes));
     }
   }
 
   Future<void> saveEvents(List<api.Event> values) async {
+    if (values.isEmpty) return;
+
+    final ids = values.map((value) => value.id).toSet();
+    final byServerId = <int, EventData>{};
+    final byId = <int, EventData>{};
+    final chunks = ids.toList();
+    for (var offset = 0; offset < chunks.length; offset += 400) {
+      final chunk = chunks.skip(offset).take(400).toSet();
+      final existing = await (database.select(
+        database.event,
+      )..where((row) => row.id.isIn(chunk) | row.serverId.isIn(chunk))).get();
+      for (final row in existing) {
+        if (row.serverId case final serverId?) {
+          byServerId[serverId] = row;
+        }
+        byId[row.id] = row;
+      }
+    }
+
+    final people = <int, Future<int>>{};
+    final types = <int, Future<int>>{};
+    final writes = <EventCompanion>[];
     for (final value in values) {
-      final byServerId = await (database.select(
-        database.event,
-      )..where((row) => row.serverId.equals(value.id))).getSingleOrNull();
-      if (byServerId != null && !byServerId.synced) continue;
-      final byId = await (database.select(
-        database.event,
-      )..where((row) => row.id.equals(value.id))).getSingleOrNull();
+      final existingServerId = byServerId[value.id];
+      if (existingServerId != null && !existingServerId.synced) continue;
+      final existingId = byId[value.id];
       final local =
-          byServerId ??
-          (byId != null &&
-                  byId.synced &&
-                  (byId.serverId == null || byId.serverId == value.id)
-              ? byId
+          existingServerId ??
+          (existingId != null && existingId.synced && (existingId.serverId == null || existingId.serverId == value.id)
+              ? existingId
               : null);
-      final localId = local?.id ?? (byId == null ? value.id : null);
+      final localId = local?.id ?? (existingId == null ? value.id : null);
 
-      final localPerson = await _ensurePerson(value.person);
-      final localType = await _ensureEventType(value.type);
+      final localPerson = await people.putIfAbsent(value.person, () => _ensurePerson(value.person));
+      final localType = await types.putIfAbsent(value.type, () => _ensureEventType(value.type));
+      final now = DateTime.now().toUtc();
 
-      await database
-          .into(database.event)
-          .insertOnConflictUpdate(
-            EventCompanion.insert(
-              id: localId == null ? const Value.absent() : Value(localId),
-              person: localPerson,
-              type: localType,
-              description: Value(value.description),
-              start: value.start,
-              end: value.stop,
-              tag: Value(value.tag),
-              notificationTime: Value(value.notificationTime),
-              source: value.source?.name ?? ImportTypes.none.name,
-              sourceId: value.sourceId,
-              created: DateTime.now().toUtc(),
-              synced: const Value(true),
-              serverId: Value(value.id),
-              syncTime: Value(DateTime.now().toUtc()),
-            ),
-          );
+      writes.add(
+        EventCompanion.insert(
+          id: localId == null ? const Value.absent() : Value(localId),
+          person: localPerson,
+          type: localType,
+          description: Value(value.description),
+          start: value.start,
+          end: value.stop,
+          tag: Value(value.tag),
+          notificationTime: Value(value.notificationTime),
+          source: value.source?.name ?? ImportTypes.none.name,
+          sourceId: value.sourceId,
+          created: now,
+          synced: const Value(true),
+          serverId: Value(value.id),
+          syncTime: Value(now),
+        ),
+      );
+    }
+    if (writes.isNotEmpty) {
+      await database.batch((batch) => batch.insertAllOnConflictUpdate(database.event, writes));
     }
   }
 

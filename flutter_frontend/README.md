@@ -21,3 +21,8 @@ Linux release bundles are attached to GitHub releases as
 `helse-<version>-linux-x64.tar.gz`. Extract the archive and follow the included
 `README.md` to launch the app and register the `com.helse://` callback scheme
 for the current user.
+
+## Profiling metric and event reads
+
+Run the app with `--dart-define=PROFILE_READS=true` to log metric and event
+read timings.

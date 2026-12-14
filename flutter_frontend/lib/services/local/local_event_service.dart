@@ -3,6 +3,7 @@ import 'package:helse/services/event_service.dart';
 import 'package:helse/services/local/database/database.dart';
 import 'package:helse/services/local/local_service.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
+import 'package:helse/services/data_read_profiler.dart';
 
 class LocalEventService extends LocalService implements EventService {
   LocalEventService(super.account);
@@ -49,43 +50,52 @@ class LocalEventService extends LocalService implements EventService {
 
   @override
   Future<List<Event>?> agenda(DateTime? start, DateTime? end) async {
-    final query = database.event.select();
-    if (start != null) {
-      query.where((event) => event.end.isBiggerOrEqualValue(start));
-    }
-    if (end != null) {
-      query.where((event) => event.start.isSmallerOrEqualValue(end));
-    }
-    final result = await query.get();
-    return result.map(_mapEvent).toList();
+    return profileDataRead('event.local.agenda', (profile) async {
+      final query = database.event.select();
+      if (start != null) {
+        query.where((event) => event.end.isBiggerOrEqualValue(start));
+      }
+      if (end != null) {
+        query.where((event) => event.start.isSmallerOrEqualValue(end));
+      }
+      final result = await profile.measure('database', query.get);
+      profile.itemCount = result.length;
+      return profile.measureSync('mapping', () => result.map(_mapEvent).toList());
+    });
   }
 
   @override
   Future<int?> countEvents(int? person, SearchEvent search) async {
-    var countExp = database.event.id.count();
+    return profileDataRead('event.local.count', (profile) async {
+      final countExp = database.event.id.count();
 
-    final query = database.selectOnly(database.event)..addColumns([countExp]);
+      final query = database.selectOnly(database.event)..addColumns([countExp]);
 
-    query.where(database.event.type.equals(search.type));
-    query.where(database.event.person.equals(person ?? 0));
+      query.where(database.event.type.equals(search.type));
+      query.where(database.event.person.equals(person ?? 0));
 
-    if (search.from != null) {
-      query.where(database.event.start.isBiggerOrEqualValue(search.from!));
-    }
+      if (search.from != null) {
+        query.where(database.event.start.isBiggerOrEqualValue(search.from!));
+      }
 
-    if (search.to != null) {
-      query.where(database.event.end.isSmallerOrEqualValue(search.to!));
-    }
+      if (search.to != null) {
+        query.where(database.event.end.isSmallerOrEqualValue(search.to!));
+      }
 
-    if (search.value != null) {
-      query.where(database.event.description.like('${search.value}%'));
-    }
+      if (search.value != null) {
+        query.where(database.event.description.like('${search.value}%'));
+      }
 
-    if (search.filterSource != null) {
-      query.where(database.event.source.equals(search.source!.name));
-    }
+      if (search.filterSource != null) {
+        query.where(database.event.source.equals(search.source!.name));
+      }
 
-    return await query.map((row) => row.read(countExp)).getSingle();
+      return profile.measure('database', () async {
+        final count = await query.map((row) => row.read(countExp)).getSingle();
+        profile.itemCount = count;
+        return count;
+      });
+    });
   }
 
   @override
@@ -142,20 +152,18 @@ class LocalEventService extends LocalService implements EventService {
   }
 
   @override
-  Future<List<Event>?> events(
-    int type,
-    DateTime start,
-    DateTime end, {
-    int? person,
-  }) async {
-    final query = database.event.select()
-      ..where((x) => x.type.equals(type))
-      ..where((x) => x.end.isBiggerOrEqualValue(start))
-      ..where((x) => x.start.isSmallerOrEqualValue(end))
-      ..where((x) => x.person.equals(person ?? 0));
+  Future<List<Event>?> events(int type, DateTime start, DateTime end, {int? person}) async {
+    return profileDataRead('event.local.events', (profile) async {
+      final query = database.event.select()
+        ..where((x) => x.type.equals(type))
+        ..where((x) => x.end.isBiggerOrEqualValue(start))
+        ..where((x) => x.start.isSmallerOrEqualValue(end))
+        ..where((x) => x.person.equals(person ?? 0));
 
-    final result = await query.get();
-    return result.map(_mapEvent).toList();
+      final result = await profile.measure('database', query.get);
+      profile.itemCount = result.length;
+      return profile.measureSync('mapping', () => result.map(_mapEvent).toList());
+    });
   }
 
   @override
@@ -190,36 +198,34 @@ class LocalEventService extends LocalService implements EventService {
   }
 
   @override
-  Future<List<Event>?> searchEvents(
-    int? person,
-    SearchEvent search,
-    int page,
-    int pageSize,
-  ) async {
-    final query = database.select(database.event);
+  Future<List<Event>?> searchEvents(int? person, SearchEvent search, int page, int pageSize) async {
+    return profileDataRead('event.local.search', (profile) async {
+      final query = database.select(database.event);
 
-    query.where((x) => x.type.equals(search.type));
-    query.where((x) => x.person.equals(person ?? 0));
+      query.where((x) => x.type.equals(search.type));
+      query.where((x) => x.person.equals(person ?? 0));
 
-    if (search.from != null) {
-      query.where((x) => x.start.isBiggerOrEqualValue(search.from!));
-    }
+      if (search.from != null) {
+        query.where((x) => x.start.isBiggerOrEqualValue(search.from!));
+      }
 
-    if (search.to != null) {
-      query.where((x) => x.end.isSmallerOrEqualValue(search.to!));
-    }
+      if (search.to != null) {
+        query.where((x) => x.end.isSmallerOrEqualValue(search.to!));
+      }
 
-    if (search.value != null) {
-      query.where((x) => x.description.like('${search.value}%'));
-    }
+      if (search.value != null) {
+        query.where((x) => x.description.like('${search.value}%'));
+      }
 
-    if (search.filterSource != null) {
-      query.where((x) => x.source.equals(search.source!.name));
-    }
+      if (search.filterSource != null) {
+        query.where((x) => x.source.equals(search.source!.name));
+      }
 
-    query.limit(pageSize, offset: pageSize * page);
-    final result = await query.get();
-    return result.map(_mapEvent).toList();
+      query.limit(pageSize, offset: pageSize * page);
+      final result = await profile.measure('database', query.get);
+      profile.itemCount = result.length;
+      return profile.measureSync('mapping', () => result.map(_mapEvent).toList());
+    });
   }
 
   @override

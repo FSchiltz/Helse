@@ -6,6 +6,7 @@ import 'package:helse/helpers/metrics/metric_helper.dart';
 import 'package:helse/helpers/metrics/range_list.dart';
 import 'package:helse/helpers/selection_controller.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
+import 'package:helse/services/data_read_profiler.dart';
 import 'package:helse/ui/blocs/metrics/widget/widget_graph.dart';
 import 'package:helse/ui/common/inputs/date_range_picker.dart';
 import 'package:helse/ui/common/loading_builder.dart';
@@ -17,13 +18,7 @@ abstract class MetricDetails extends StatefulWidget {
   final MetricType type;
   final GraphKind settings;
 
-  const MetricDetails(
-    this.initialDate,
-    this.settings, {
-    super.key,
-    this.person,
-    required this.type,
-  });
+  const MetricDetails(this.initialDate, this.settings, {super.key, this.person, required this.type});
 }
 
 abstract class MetricDetailsState<T extends MetricDetails> extends State<T> {
@@ -55,42 +50,42 @@ abstract class MetricDetailsState<T extends MetricDetails> extends State<T> {
   List<Metric> _filter(List<Metric> metrics, DateTimeRange<DateTime> value) {
     final stopwatch = Stopwatch()..start();
     appLogger.i('Filter for $value');
-    var result = metrics
-        .where((x) => x.date.isAfter(value.start) && x.date.isBefore(value.end))
-        .toList();
-    appLogger.i(
-      '[Metrics] _filter() executed in ${stopwatch.elapsed} with ${metrics.length} items',
-    );
+    var result = metrics.where((x) => x.date.isAfter(value.start) && x.date.isBefore(value.end)).toList();
+    appLogger.i('[Metrics] _filter() executed in ${stopwatch.elapsed} with ${metrics.length} items');
     return result;
   }
 
   Future<RangeList> _getData(bool refresh) async {
-    final loadedMetrics = await Dependencies.services.metric.metrics(
-      widget.type.id,
-      selectedDate.start,
-      selectedDate.end,
-      person: widget.person,
-    );
+    return profileDataRead('metric.ui.graph', (profile) async {
+      final loadedMetrics = await profile.measure(
+        'service',
+        () => Dependencies.services.metric.metrics(
+          widget.type.id,
+          selectedDate.start,
+          selectedDate.end,
+          person: widget.person,
+        ),
+      );
+      profile.itemCount = loadedMetrics.length;
 
-    if (loadedMetrics.length <= 10) {
-      selection.selected.clear();
-      selection.selected.addAll(loadedMetrics);
-      withStats = false;
-    } else {
-      withStats = true;
-    }
+      if (loadedMetrics.length <= 10) {
+        selection.selected.clear();
+        selection.selected.addAll(loadedMetrics);
+        withStats = false;
+      } else {
+        withStats = true;
+      }
 
-    final grouped = MetricHelper.group(
-      loadedMetrics,
-      selectedDate,
-      500,
-      widget.type,
-    );
-    metrics = loadedMetrics;
-    filteredMetrics = grouped;
-    maxY = grouped.maxY;
+      final grouped = profile.measureSync(
+        'aggregation',
+        () => MetricHelper.group(loadedMetrics, selectedDate, 500, widget.type),
+      );
+      metrics = loadedMetrics;
+      filteredMetrics = grouped;
+      maxY = grouped.maxY;
 
-    return grouped;
+      return grouped;
+    });
   }
 
   void _resetMetric() {
@@ -122,28 +117,14 @@ abstract class MetricDetailsState<T extends MetricDetails> extends State<T> {
 
   List<Widget> buildHeader() {
     return [
-      DateRangePicker(
-        _setDate,
-        selectedDate,
-        offset: widget.type.timeDifference,
-        initial: widget.initialDate,
-      ),
+      DateRangePicker(_setDate, selectedDate, offset: widget.type.timeDifference, initial: widget.initialDate),
       NavigatorChart(
         selectedDate,
         subDate,
         _setSubDate,
         graph: WidgetGraph(
           metrics
-              .map(
-                (e) => Metric(
-                  id: 0,
-                  date: e.date,
-                  value: e.value.toString(),
-                  type: 0,
-                  sourceId: '',
-                  person: 0,
-                ),
-              )
+              .map((e) => Metric(id: 0, date: e.date, value: e.value.toString(), type: 0, sourceId: '', person: 0))
               .toList(),
           selectedDate,
           widget.type,

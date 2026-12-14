@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'package:material_ui/material_ui.dart' hide Interval;
 import 'package:helse/helpers/date_helper.dart';
 import 'package:helse/di/app_logger.dart';
@@ -7,6 +8,7 @@ import 'package:helse/helpers/event_helper.dart';
 import 'package:helse/helpers/selection_controller.dart';
 import 'package:helse/logic/theme_helper.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
+import 'package:helse/services/data_read_profiler.dart';
 import 'package:helse/ui/blocs/events/detail/stats_widgets/selection_widget.dart';
 import 'package:helse/ui/blocs/events/detail/stats_widgets/session_chart.dart';
 import 'package:helse/ui/blocs/events/detail/stats_widgets/session_list.dart';
@@ -249,7 +251,14 @@ class _EventsGraphState extends State<EventsGraph> {
       counts[event.description ?? ''] = seconds;
     }
 
-    appLogger.d('[Events] _group() executed in ${stopwatch.elapsed}');
+    if (DataReadProfile.enabled) {
+      appLogger.i(
+        '[ReadProfile] event.ui.aggregation=${(stopwatch.elapsedMicroseconds / 1000).toStringAsFixed(2)}ms '
+        'items=${events.length}',
+      );
+    } else {
+      appLogger.d('[Events] _group() executed in ${stopwatch.elapsed}');
+    }
     return GroupStats(groups.toList(), counts, total);
   }
 }
