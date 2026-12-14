@@ -112,10 +112,10 @@ internal static class ImportLogic
         return TypedResults.Ok(results);
     }
 
-    public static async Task<IResult> PostFileAsync([FromForm] IFormFile file, [FromRoute] int type, [FromQuery] long? patient, [FromQuery] Guid? jobId, IUserContext users, IJobQueue queue, HttpContext context, WideRequest logger)
+    public static async Task<IResult> PostFileAsync([FromForm] IFormFile file, [FromRoute] int type, [FromQuery] long? patient, [AsParameters] JobInfo job, IUserContext users, IJobQueue queue, HttpContext context, WideRequest logger)
     {
         logger.Scope = "imports.file";
-        logger.Set("ImportType", type).Set("PatientId", patient).Set("JobId", jobId).Set("FileLength", file.Length);
+        logger.Set("ImportType", type).Set("PatientId", patient).Set("JobId", job.Id).Set("FileLength", file.Length);
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
         {
@@ -138,7 +138,10 @@ internal static class ImportLogic
 
         // generate a task id
         var id = Guid.NewGuid();
-        jobId ??= Guid.NewGuid();
+        if (job.Id is null)
+        {
+            job = job with { Id = Guid.NewGuid() };
+        }
 
         // add the job in the queue  
         await using var stream = file.OpenReadStream();
@@ -151,12 +154,13 @@ internal static class ImportLogic
 
         var task = new BackgroundTask(id, user.Id, description,
                 (scope, userId, progress, token) => Process(scope, userId, progress, new(fileType, ms, null, person, ""), token));
-        queue.Enqueue(jobId.Value, description, task);
-        logger.Set("TaskId", id).Set("QueuedJobId", jobId.Value).Set("TargetPersonId", person);
-        logger.LogInfo("Queued {ImportType} file import {TaskId} as job {JobId}", fileType, id, jobId.Value);
+        queue.Enqueue(job.Id.Value, description, task);
+
+        logger.Set("TaskId", id).Set("QueuedJobId", job.Id.Value).Set("TargetPersonId", person);
+        logger.LogInfo("Queued {ImportType} file import {TaskId} as job {JobId}", fileType, id, job.Id.Value);
 
         // return the jobid
-        return TypedResults.Created(default(string), new TaskId(id, jobId.Value));
+        return TypedResults.Created(default(string), new TaskId(id, job.Id.Value));
     }
 
     private static async Task<string> Process(IServiceScope scope, long userId, Action<double> progress, ImporterService.JobInput input, CancellationToken token)
@@ -177,7 +181,7 @@ internal static class ImportLogic
         var report = "";
         if (results.Metrics.Skipped != 0 || results.Metrics.Imported != 0)
         {
-            report = $"Imported {results.Metrics.Imported} and skipped {results.Metrics.Skipped} {input.Kind} metrics.";
+            report += $"Imported {results.Metrics.Imported} and skipped {results.Metrics.Skipped} {input.Kind} metrics.";
         }
 
         if (results.Events.Skipped != 0 || results.Events.Imported != 0)
@@ -188,10 +192,14 @@ internal static class ImportLogic
         return report;
     }
 
-    public static async Task<IResult> PostListAsync([FromBody] ImportData file, [FromQuery] long? patient, [FromQuery] Guid? jobId, [FromQuery] string taskName, IUserContext users, IJobQueue queue, HttpContext context, WideRequest logger)
+    public static async Task<IResult> PostListAsync([FromBody] ImportData file, [FromQuery] long? patient, [AsParameters] JobInfo job, IUserContext users, IJobQueue queue, HttpContext context, WideRequest logger)
     {
         logger.Scope = "imports.list";
-        logger.Set("PatientId", patient).Set("JobId", jobId).Set("ImportType", file.Source).Set("RecordCount", file.Metrics.Count + file.Events.Count);
+        logger.Set("PatientId", patient)
+            .Set("JobId", job.Id)
+            .Set("ImportType", file.Source)
+            .Set("RecordCount", file.Metrics.Count + file.Events.Count);
+
         var (error, user) = await users.GetUser(context.User);
         if (error is not null)
         {
@@ -214,15 +222,19 @@ internal static class ImportLogic
 
         // generate a task id
         var id = Guid.NewGuid();
-        jobId ??= Guid.NewGuid();
-        var description = $"Import raw {(patient is not null ? $" for {patient}" : string.Empty)}";
-        var task = new BackgroundTask(id, user.Id, taskName,
-            (scope, userId, progress, token) => Process(scope, userId, progress, new(ImportTypes.Raw, null, file, person, taskName), token));
-        queue.Enqueue(jobId.Value, description, task);
-        logger.Set("TaskId", id).Set("QueuedJobId", jobId.Value).Set("TargetPersonId", person);
-        logger.LogInfo("Queued raw import {TaskId} as job {JobId}", id, jobId.Value);
+        if (job.Id is null)
+        {
+            job = job with { Id = Guid.NewGuid() };
+        }
+
+        var description = $"{job.Name ?? "Import raw"} {(patient is not null ? $" for {patient}" : string.Empty)}";
+        var task = new BackgroundTask(id, user.Id, job.TaskName,
+            (scope, userId, progress, token) => Process(scope, userId, progress, new(ImportTypes.Raw, null, file, person, job.TaskName), token));
+        queue.Enqueue(job.Id.Value, description, task);
+        logger.Set("TaskId", id).Set("QueuedJobId", job.Id.Value).Set("TargetPersonId", person);
+        logger.LogInfo("Queued raw import {TaskId} as job {JobId}", id, job.Id.Value);
 
         // return the jobid
-        return TypedResults.Created(default(string), new TaskId(id, jobId.Value));
+        return TypedResults.Created(default(string), new TaskId(id, job.Id.Value));
     }
 }
