@@ -8,13 +8,7 @@ class NavigationPage extends StatefulWidget {
   final List<MenuDestination> menu;
   final Widget? header;
 
-  const NavigationPage(
-    this.title, {
-    super.key,
-    required this.pages,
-    required this.menu,
-    this.header,
-  });
+  const NavigationPage(this.title, {super.key, required this.pages, required this.menu, this.header});
 
   @override
   State<NavigationPage> createState() => _NavigationPageState();
@@ -35,10 +29,7 @@ class _NavigationPageState extends State<NavigationPage> {
         elevation: 10,
         title: Padding(
           padding: const EdgeInsets.all(32),
-          child: Text(
-            widget.title,
-            style: Theme.of(context).textTheme.displaySmall,
-          ),
+          child: Text(widget.title, style: Theme.of(context).textTheme.displaySmall),
         ),
       ),
       drawer: (screenWidth < UIConstants.displaymedium && aspectRatio > 1)
@@ -68,8 +59,7 @@ class _NavigationPageState extends State<NavigationPage> {
             )
           : null,
 
-      bottomNavigationBar:
-          (screenWidth < UIConstants.displaymedium && aspectRatio <= 1)
+      bottomNavigationBar: (screenWidth < UIConstants.displaymedium && aspectRatio <= 1)
           ? BottomNavigationBar(
               backgroundColor: theme.surfaceContainerHigh,
               onTap: (index) {
@@ -100,11 +90,7 @@ class _NavigationPageState extends State<NavigationPage> {
 
   Widget _tabs(double screenWidth, ColorScheme theme) {
     return (screenWidth >= UIConstants.displaymedium)
-        ? _menuBar(
-            widget.menu,
-            widget.pages[_selectedIndex],
-            theme.surfaceContainerHigh,
-          )
+        ? _menuBar(widget.menu, widget.pages[_selectedIndex], theme.surfaceContainerHigh)
         : _body(widget.pages[_selectedIndex]);
   }
 

@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:collection/collection.dart';
 import 'package:helse/services/account.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
@@ -28,20 +29,11 @@ class SettingsMigration {
         if (data != null) {
           var splitted = data.split(';');
           roles = splitted
-              .map(
-                (e) =>
-                    UserType.values.firstWhereOrNull((x) => x.value == e) ??
-                    UserType.swaggerGeneratedUnknown,
-              )
+              .map((e) => UserType.values.firstWhereOrNull((x) => x.value == e) ?? UserType.swaggerGeneratedUnknown)
               .toList();
         }
       }
-      var connection = ConnectionResponse(
-        id: user ?? '',
-        accessToken: access ?? '',
-        roles: roles,
-        refreshToken: token,
-      );
+      var connection = ConnectionResponse(id: user ?? '', accessToken: access ?? '', roles: roles, refreshToken: token);
       await account.setToken(connection);
       await account.remove("access");
     }

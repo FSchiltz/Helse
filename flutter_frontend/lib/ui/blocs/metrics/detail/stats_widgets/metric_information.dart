@@ -14,10 +14,7 @@ class MetricInformation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context).textTheme;
-    var color = Dependencies.theme.stateColor(
-      type.id.toString(),
-      StateType.metric,
-    );
+    var color = Dependencies.theme.stateColor(type.id.toString(), StateType.metric);
     return Wrap(
       runSpacing: 1,
       spacing: UIConstants.textPad,
@@ -28,12 +25,7 @@ class MetricInformation extends StatelessWidget {
               children: [
                 Icon(e.icon, color: color),
                 SizedBox(width: 4),
-                Text(
-                  e.value ?? '',
-                  style: theme.bodyMedium,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                Text(e.value ?? '', style: theme.bodyMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
               ],
             ),
           )

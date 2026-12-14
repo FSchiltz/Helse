@@ -10,14 +10,6 @@ class LocalCommonService extends LocalService implements CommonService {
   Future<List<Unit>> getUnits() async {
     final result = await database.unit.select().get();
     final unitmap = UnitType.values.asNameMap();
-    return result
-        .map(
-          (e) => Unit(
-            type: unitmap[e.type]!,
-            id: e.id,
-            code: e.code,
-          ),
-        )
-        .toList();
+    return result.map((e) => Unit(type: unitmap[e.type]!, id: e.id, code: e.code)).toList();
   }
 }

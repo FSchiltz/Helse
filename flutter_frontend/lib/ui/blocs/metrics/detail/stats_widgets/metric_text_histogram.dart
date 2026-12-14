@@ -14,10 +14,7 @@ class MetricTextHistogram extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var color = Dependencies.theme.stateColor(
-      type.id.toString(),
-      StateType.metric,
-    );
+    var color = Dependencies.theme.stateColor(type.id.toString(), StateType.metric);
 
     final List<BarChartGroupData> bars = [];
     for (final step in stats.histogram.indexed) {
@@ -64,17 +61,12 @@ class MetricTextHistogram extends StatelessWidget {
             touchTooltipData: BarTouchTooltipData(
               getTooltipItem: (group, groupIndex, rod, rodIndex) {
                 final item = stats.histogram[groupIndex];
-                return BarTooltipItem(
-                  '${item.metrics.length} ${item.label}',
-                  Theme.of(context).textTheme.bodyMedium!,
-                );
+                return BarTooltipItem('${item.metrics.length} ${item.label}', Theme.of(context).textTheme.bodyMedium!);
               },
             ),
           ),
           titlesData: FlTitlesData(
-            leftTitles: AxisTitles(
-              sideTitles: SideTitles(showTitles: true, reservedSize: 36),
-            ),
+            leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 36)),
             bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
             topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
             rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),

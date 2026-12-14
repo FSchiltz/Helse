@@ -44,9 +44,7 @@ class _UserSessionsState extends State<UserSessions> {
 
   String? _getCurrentSessionId() {
     try {
-      final refreshToken = Dependencies.logics.authentication.account
-          .getToken()
-          ?.refreshToken;
+      final refreshToken = Dependencies.logics.authentication.account.getToken()?.refreshToken;
       if (refreshToken == null || refreshToken.isEmpty) return null;
       return JwtDecoder.decode(refreshToken)['session'] as String?;
     } catch (_) {
@@ -56,9 +54,7 @@ class _UserSessionsState extends State<UserSessions> {
 
   DateTime? _getAccessTokenExpiration() {
     try {
-      final accessToken = Dependencies.logics.authentication.account
-          .getToken()
-          ?.accessToken;
+      final accessToken = Dependencies.logics.authentication.account.getToken()?.accessToken;
       if (accessToken == null || accessToken.isEmpty) return null;
       return JwtDecoder.getExpirationDate(accessToken);
     } catch (_) {
@@ -85,10 +81,7 @@ class _UserSessionsState extends State<UserSessions> {
               children: [
                 Text(locale.sessions, style: theme.textTheme.displaySmall),
                 const SizedBox(width: 12),
-                Text(
-                  locale.sessionCount(data.length),
-                  style: theme.textTheme.headlineSmall,
-                ),
+                Text(locale.sessionCount(data.length), style: theme.textTheme.headlineSmall),
               ],
             ),
             actions: [
@@ -102,14 +95,8 @@ class _UserSessionsState extends State<UserSessions> {
                       title: Text(locale.cleanSessions),
                       content: Text(locale.confirmCleanSessions),
                       actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(context, false),
-                          child: Text(locale.cancel),
-                        ),
-                        TextButton(
-                          onPressed: () => Navigator.pop(context, true),
-                          child: Text(locale.ok),
-                        ),
+                        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(locale.cancel)),
+                        TextButton(onPressed: () => Navigator.pop(context, true), child: Text(locale.ok)),
                       ],
                     ),
                   );
@@ -120,9 +107,7 @@ class _UserSessionsState extends State<UserSessions> {
                 icon: const Icon(Icons.delete_sweep_outlined),
               ),
               IconButton(
-                tooltip: MaterialLocalizations.of(
-                  context,
-                ).refreshIndicatorSemanticLabel,
+                tooltip: MaterialLocalizations.of(context).refreshIndicatorSemanticLabel,
                 onPressed: () => setState(() => _sessionsKey = UniqueKey()),
                 icon: const Icon(Icons.refresh),
               ),
@@ -134,7 +119,7 @@ class _UserSessionsState extends State<UserSessions> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: UIConstants.formPad),                 
+                  SizedBox(height: UIConstants.formPad),
                   Expanded(
                     child: SingleChildScrollView(
                       child: ListView.builder(
@@ -171,33 +156,22 @@ class _UserSessionsState extends State<UserSessions> {
                                     child: Padding(
                                       padding: const EdgeInsets.only(top: 8),
                                       child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             isActive == true
                                                 ? locale.timeLeft(
-                                                    DateHelper.formatDuration(
-                                                      session.stop!.difference(
-                                                        _now,
-                                                      ),
-                                                      locale,
-                                                    ),
+                                                    DateHelper.formatDuration(session.stop!.difference(_now), locale),
                                                   )
-                                                : locale.timeLeft(
-                                                    locale.expired,
-                                                  ),
+                                                : locale.timeLeft(locale.expired),
                                             style: theme.textTheme.titleMedium,
                                           ),
                                           if (accessTokenExpiration != null)
                                             Text(
                                               locale.accessTokenExpires(
-                                                accessTokenExpiration.isAfter(
-                                                      _now,
-                                                    )
+                                                accessTokenExpiration.isAfter(_now)
                                                     ? DateHelper.formatDuration(
-                                                        accessTokenExpiration
-                                                            .difference(_now),
+                                                        accessTokenExpiration.difference(_now),
                                                         locale,
                                                       )
                                                     : locale.expired,

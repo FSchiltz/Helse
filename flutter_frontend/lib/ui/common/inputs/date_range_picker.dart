@@ -13,45 +13,19 @@ class DateRangePicker extends StatelessWidget {
   final DateTimeRange? initial;
   final String? offset;
 
-  const DateRangePicker(
-    this.setDate,
-    this.selected, {
-    this.range,
-    this.initial,
-    super.key,
-    this.offset,
-  });
+  const DateRangePicker(this.setDate, this.selected, {this.range, this.initial, super.key, this.offset});
 
   @override
   Widget build(BuildContext context) {
     List<MenuItemButton> presets = DatePreset.values
-        .where(
-          (e) =>
-              e.index > 0 &&
-              _isInRange(
-                e,
-                range ??
-                    DateTimeRange(start: DateTime(1000), end: DateTime(3000)),
-              ),
-        )
-        .map(
-          (v) => MenuItemButton(
-            onPressed: () => _setPreset(v),
-            child: Text(Translation.get(v, context)),
-          ),
-        )
+        .where((e) => e.index > 0 && _isInRange(e, range ?? DateTimeRange(start: DateTime(1000), end: DateTime(3000))))
+        .map((v) => MenuItemButton(onPressed: () => _setPreset(v), child: Text(Translation.get(v, context))))
         .toList();
     var preset = initial;
     if (preset != null) {
-      presets.add(
-        MenuItemButton(
-          onPressed: () => setDate(preset),
-          child: Text(Translation.of(context).initialrange),
-        ),
-      );
+      presets.add(MenuItemButton(onPressed: () => setDate(preset), child: Text(Translation.of(context).initialrange)));
     }
-    var isLargeScreen =
-        MediaQuery.of(context).size.width > UIConstants.displaySmall;
+    var isLargeScreen = MediaQuery.of(context).size.width > UIConstants.displaySmall;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -81,15 +55,10 @@ class DateRangePicker extends StatelessWidget {
           selected,
           isLargeScreen,
           showIcon: false,
-          range:
-              range ??
-              DateTimeRange(start: DateTime(1000), end: DateTime(3000)),
+          range: range ?? DateTimeRange(start: DateTime(1000), end: DateTime(3000)),
         ),
         SizedBox(
-          child: IconButton(
-            onPressed: (_nextIsAfter()) ? null : _nextPeriod,
-            icon: const Icon(Icons.skip_next_sharp),
-          ),
+          child: IconButton(onPressed: (_nextIsAfter()) ? null : _nextPeriod, icon: const Icon(Icons.skip_next_sharp)),
         ),
       ],
     );

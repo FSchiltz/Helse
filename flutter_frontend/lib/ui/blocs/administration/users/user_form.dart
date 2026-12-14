@@ -52,17 +52,9 @@ class _UserFormState extends State<UserForm> {
           icon: Icons.person_sharp,
           validator: validateUser,
         ),
-        SquareTextField(
-          controller: widget.controllerSurname,
-          label: locale.surname,
-          icon: Icons.person_sharp,
-        ),
+        SquareTextField(controller: widget.controllerSurname, label: locale.surname, icon: Icons.person_sharp),
         if (widget.controllerIdentifier != null)
-          SquareTextField(
-            controller: widget.controllerIdentifier,
-            label: locale.identifier,
-            icon: Icons.person_sharp,
-          ),
+          SquareTextField(controller: widget.controllerIdentifier, label: locale.identifier, icon: Icons.person_sharp),
         if (widget.controllerEmail != null)
           SquareTextField(
             controller: widget.controllerEmail,
@@ -73,11 +65,7 @@ class _UserFormState extends State<UserForm> {
             onEditingComplete: () => _focusNodePassword.requestFocus(),
           ),
         if (widget.controllerUsername != null)
-          UserNameInput(
-            controller: widget.controllerUsername,
-            nextFocus: _focusNodePassword,
-            validate: validateUser,
-          ),
+          UserNameInput(controller: widget.controllerUsername, nextFocus: _focusNodePassword, validate: validateUser),
         if (widget.controllerPassword != null)
           PasswordInput(
             controller: widget.controllerPassword,
@@ -156,13 +144,7 @@ class UserNameInput extends StatelessWidget {
   final FocusNode? nextFocus;
   final String? Function(String? value) validate;
 
-  const UserNameInput({
-    super.key,
-    this.focus,
-    this.controller,
-    this.nextFocus,
-    required this.validate,
-  });
+  const UserNameInput({super.key, this.focus, this.controller, this.nextFocus, required this.validate});
 
   @override
   Widget build(BuildContext context) {

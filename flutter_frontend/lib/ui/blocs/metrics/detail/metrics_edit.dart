@@ -14,13 +14,7 @@ class MetricsEdit extends StatefulWidget {
   final void Function() callback;
   final int? person;
   final List<Metric> edit;
-  const MetricsEdit(
-    this.type,
-    this.callback, {
-    super.key,
-    this.person,
-    required this.edit,
-  });
+  const MetricsEdit(this.type, this.callback, {super.key, this.person, required this.edit});
 
   @override
   State<MetricsEdit> createState() => _MetricsEditState();
@@ -48,10 +42,7 @@ class _MetricsEditState extends PopupSubmitState<MetricsEdit> {
       ids: widget.edit.map((e) => e.id).toList(),
     );
 
-    await Dependencies.services.metric.updateMetrics(
-      patch,
-      person: widget.person,
-    );
+    await Dependencies.services.metric.updateMetrics(patch, person: widget.person);
     widget.callback.call();
   }
 
@@ -67,10 +58,7 @@ class _MetricsEditState extends PopupSubmitState<MetricsEdit> {
     final locale = Translation.of(context);
     return SquareDialog(
       icon: const Icon(Icons.edit_note),
-      title: Text(
-        locale.bulkMetric(widget.edit.length),
-        style: Theme.of(context).textTheme.titleLarge,
-      ),
+      title: Text(locale.bulkMetric(widget.edit.length), style: Theme.of(context).textTheme.titleLarge),
       actions: [submitButton(locale.submit, _submit)],
       content: SingleChildScrollView(
         child: Column(
@@ -80,22 +68,14 @@ class _MetricsEditState extends PopupSubmitState<MetricsEdit> {
               label: locale.description,
               enabled: _updateValue,
               onChanged: (v) => setState(() => _updateValue = v),
-              child: SquareTextField(
-                icon: Icons.numbers_sharp,
-                label: locale.value,
-                controller: _value,
-              ),
+              child: SquareTextField(icon: Icons.numbers_sharp, label: locale.value, controller: _value),
             ),
 
             EnabledInput(
               label: locale.tag,
               enabled: _updateTag,
               onChanged: (v) => setState(() => _updateTag = v),
-              child: SquareTextField(
-                icon: Icons.tag_sharp,
-                label: locale.tag,
-                controller: _tag,
-              ),
+              child: SquareTextField(icon: Icons.tag_sharp, label: locale.tag, controller: _tag),
             ),
             EnabledInput(
               label: locale.start,

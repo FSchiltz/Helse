@@ -49,9 +49,7 @@ class WidgetGraph extends StatelessWidget {
         graphCount = 1;
     }
 
-    final Duration delta = Duration(
-      milliseconds: (range.duration.inMilliseconds * 0.20).toInt(),
-    );
+    final Duration delta = Duration(milliseconds: (range.duration.inMilliseconds * 0.20).toInt());
 
     final groups = MetricHelper.group(raw, range, tile, type);
     final spots = List<GraphRange>.generate(graphCount, (i) => GraphRange());
@@ -65,9 +63,7 @@ class WidgetGraph extends StatelessWidget {
         if (settings == GraphKind.bar) {
           // graph bar are simpler, no need to split them so we put everything in the same range
           if (spots[i].spots.isEmpty) {
-            spots[i].spots.add(
-              Range<FlSpot>(start: item.date, stop: item.date, index: i),
-            );
+            spots[i].spots.add(Range<FlSpot>(start: item.date, stop: item.date, index: i));
           }
 
           spots[i].spots[0].value.add(FlSpot(x, y));
@@ -75,10 +71,8 @@ class WidgetGraph extends StatelessWidget {
           // for line chart we split so that missing data are not extrapolated by the graph
           var existing = spots[i].spots.firstWhereOrNull(
             (e) =>
-                (e.start.isBefore(item.date) ||
-                    e.start.isAtSameMomentAs(item.date)) &&
-                (e.stop.isAfter(item.date) ||
-                    e.stop.isAtSameMomentAs(item.date)),
+                (e.start.isBefore(item.date) || e.start.isAtSameMomentAs(item.date)) &&
+                (e.stop.isAfter(item.date) || e.stop.isAtSameMomentAs(item.date)),
           );
 
           var start = item.date.subtract(delta);
@@ -112,9 +106,7 @@ class WidgetGraph extends StatelessWidget {
 
     for (final spot in spots) {
       for (final item in spot.value) {
-        bar.add(
-          CandlestickSpot(x: item.x, low: 0, high: item.y, close: 0, open: 0),
-        );
+        bar.add(CandlestickSpot(x: item.x, low: 0, high: item.y, close: 0, open: 0));
       }
     }
     return bar;
@@ -122,16 +114,11 @@ class WidgetGraph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return (settings == GraphKind.line)
-        ? _getLineGraph(context)
-        : _getBarGraph(context);
+    return (settings == GraphKind.line) ? _getLineGraph(context) : _getBarGraph(context);
   }
 
   Widget _getBarGraph(BuildContext context) {
-    var color = Dependencies.theme.stateColor(
-      MetricHelper.getStateKey(type, 0),
-      StateType.metric,
-    );
+    var color = Dependencies.theme.stateColor(MetricHelper.getStateKey(type, 0), StateType.metric);
 
     var spots = _getSpot(metrics, type);
 
@@ -162,10 +149,7 @@ class WidgetGraph extends StatelessWidget {
 
   Widget _getLineGraph(BuildContext context) {
     final spots = _getSpot(metrics, type).map((metric) {
-      var color = Dependencies.theme.stateColor(
-        MetricHelper.getStateKey(type, metric.index),
-        StateType.metric,
-      );
+      var color = Dependencies.theme.stateColor(MetricHelper.getStateKey(type, metric.index), StateType.metric);
 
       return LineChartBarData(
         barWidth: width ?? 3,

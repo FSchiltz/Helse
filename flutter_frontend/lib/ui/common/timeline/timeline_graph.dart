@@ -61,10 +61,7 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
     return widget.events.isEmpty
         ? Padding(
             padding: const EdgeInsets.only(top: 16.0),
-            child: Text(
-              Translation.of(context).nodata,
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
+            child: Text(Translation.of(context).nodata, style: Theme.of(context).textTheme.labelLarge),
           )
         : Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -81,12 +78,7 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
                   child: SingleChildScrollView(
                     controller: _scrollController,
                     scrollDirection: Axis.horizontal,
-                    child: _buildChart(
-                      widget.events,
-                      rowCount,
-                      widget.rowHeight,
-                      context,
-                    ),
+                    child: _buildChart(widget.events, rowCount, widget.rowHeight, context),
                   ),
                 ),
               ),
@@ -101,16 +93,13 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
     bool skipping = false;
     DateTime startSkipping = widget.date.start;
 
-    final viewRange =
-        (widget.date.end.difference(widget.date.start).inMinutes / 60).toInt();
+    final viewRange = (widget.date.end.difference(widget.date.start).inMinutes / 60).toInt();
 
     for (int i = 0; i < viewRange; i++) {
       var currentDate = tempDate;
       tempDate = tempDate.add(const Duration(hours: 1));
 
-      var existing = events.any(
-        (x) => x.start.isBefore(tempDate) && x.stop.isAfter(currentDate),
-      );
+      var existing = events.any((x) => x.start.isBefore(tempDate) && x.stop.isAfter(currentDate));
 
       if (existing) {
         if (skipping || currentDate.hour < 1) {
@@ -119,16 +108,12 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
           timeline.headerDay.add(TimelineFiller(boxWidth));
         }
 
-        timeline.header.add(
-          TimelineHeader(boxWidth: boxWidth, utc: currentDate),
-        );
+        timeline.header.add(TimelineHeader(boxWidth: boxWidth, utc: currentDate));
         timeline.grid.add(TimelineGrid(boxWidth: boxWidth));
 
         if (skipping) {
           skipping = false;
-          timeline.skipped.add(
-            DateTimeRange(start: startSkipping, end: currentDate),
-          );
+          timeline.skipped.add(DateTimeRange(start: startSkipping, end: currentDate));
         }
       } else {
         if (!skipping) {
@@ -149,12 +134,7 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
     return timeline;
   }
 
-  Widget _buildChart(
-    List<TimelineNode<T>> events,
-    int rowCount,
-    double rowHeight,
-    BuildContext context,
-  ) {
+  Widget _buildChart(List<TimelineNode<T>> events, int rowCount, double rowHeight, BuildContext context) {
     final timeline = _group(events, rowHeight);
     final layouts = _buildChartBars(events, timeline, rowHeight);
 
@@ -179,9 +159,7 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
             left: 0,
             right: 0,
             bottom: 0,
-            child: IgnorePointer(
-              child: CustomPaint(painter: EventTransitionPainter(layouts)),
-            ),
+            child: IgnorePointer(child: CustomPaint(painter: EventTransitionPainter(layouts))),
           ),
         Container(
           margin: const EdgeInsets.only(top: 52.0),
@@ -195,27 +173,16 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
     );
   }
 
-  double _distanceToLeftBorder(
-    DateTime projectStartedAt,
-    List<DateTimeRange<DateTime>> skipped,
-  ) {
+  double _distanceToLeftBorder(DateTime projectStartedAt, List<DateTimeRange<DateTime>> skipped) {
     if (projectStartedAt.compareTo(widget.date.start) <= 0) return 0;
 
     var skipping = skipped
-        .where(
-          (x) =>
-              x.end.isBefore(projectStartedAt) ||
-              x.end.isAtSameMomentAs(projectStartedAt),
-        )
+        .where((x) => x.end.isBefore(projectStartedAt) || x.end.isAtSameMomentAs(projectStartedAt))
         .toList();
 
-    final widthToSkip =
-        skipping.map((a) => a.duration.inMinutes).sum -
-        (skipping.length * skippedWidth);
+    final widthToSkip = skipping.map((a) => a.duration.inMinutes).sum - (skipping.length * skippedWidth);
 
-    final fullDistance = projectStartedAt
-        .difference(widget.date.start)
-        .inMinutes;
+    final fullDistance = projectStartedAt.difference(widget.date.start).inMinutes;
 
     return (fullDistance - widthToSkip).toDouble() * widget.widthCoef;
   }
@@ -230,11 +197,7 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
     return max(1, end.difference(start).inMinutes);
   }
 
-  List<EventLayout<T>> _buildChartBars(
-    List<TimelineNode<T>> events,
-    TimelineItems timeline,
-    double rowHeight,
-  ) {
+  List<EventLayout<T>> _buildChartBars(List<TimelineNode<T>> events, TimelineItems timeline, double rowHeight) {
     List<EventLayout<T>> layouts = [];
 
     final Map<String, List<TimelineNode<T>>> orderedData = {};
@@ -275,10 +238,7 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
             child: Container(
               width: widgetWidth,
               height: rowHeight - 8,
-              decoration: BoxDecoration(
-                color: color.withAlpha(150),
-                borderRadius: BorderRadius.circular(3),
-              ),
+              decoration: BoxDecoration(color: color.withAlpha(150), borderRadius: BorderRadius.circular(3)),
             ),
           ),
         );
@@ -290,8 +250,7 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
               left: left + (widgetWidth / 2) - (touchWidth / 2),
               top: rowTop,
               child: Tooltip(
-                message:
-                    "${item.label}: ${item.start.toLocal()} => ${item.stop.toLocal()}",
+                message: "${item.label}: ${item.start.toLocal()} => ${item.stop.toLocal()}",
                 child: InkWell(
                   onTap: () => callback(item.items),
                   child: SizedBox(width: touchWidth, height: rowHeight - 8),

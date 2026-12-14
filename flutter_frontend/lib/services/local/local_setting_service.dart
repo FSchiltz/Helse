@@ -11,33 +11,20 @@ class LocalSettingService extends LocalService implements SettingService {
   Future<PatientsSettings> getPatientsSettings() async {
     var settings = Dependencies.logics.patientsSettings.patientsSettings();
 
-    settings = settings.copyWith(
-      $default: settings.$default ?? PatientSettings(),
-      patients: settings.patients ?? [],
-    );
+    settings = settings.copyWith($default: settings.$default ?? PatientSettings(), patients: settings.patients ?? []);
 
-    final metricTypes = await Dependencies.services.metric.metricsType(
-      false,
-      null,
-    );
+    final metricTypes = await Dependencies.services.metric.metricsType(false, null);
     final metricGroups = await Dependencies.services.metric.metricsGroup();
     final eventTypes = await Dependencies.services.event.eventsType(false);
 
     final patients = <PatientSettings>[];
 
     for (final patient in settings.patients!) {
-      patients.add(
-        updatePatient(patient, metricTypes, metricGroups, eventTypes),
-      );
+      patients.add(updatePatient(patient, metricTypes, metricGroups, eventTypes));
     }
 
     return settings.copyWith(
-      $default: updatePatient(
-        settings.$default,
-        metricTypes,
-        metricGroups,
-        eventTypes,
-      ),
+      $default: updatePatient(settings.$default, metricTypes, metricGroups, eventTypes),
       patients: patients,
     );
   }
@@ -47,18 +34,12 @@ class LocalSettingService extends LocalService implements SettingService {
     var settings = Dependencies.logics.settings.userSettings();
 
     settings = settings.copyWith(
-      metricSettings:
-          settings.metricSettings ?? MetricSettings(displaySettings: []),
+      metricSettings: settings.metricSettings ?? MetricSettings(displaySettings: []),
       groups: settings.groups ?? MetricGroupSettings(displaySettings: []),
-      eventSettings:
-          settings.eventSettings ??
-          EventSettings(displaySettings: [], displayValueSettings: []),
+      eventSettings: settings.eventSettings ?? EventSettings(displaySettings: [], displayValueSettings: []),
     );
 
-    final metricTypes = await Dependencies.services.metric.metricsType(
-      false,
-      null,
-    );
+    final metricTypes = await Dependencies.services.metric.metricsType(false, null);
 
     updateMetrics(settings.metricSettings!.displaySettings, metricTypes ?? []);
 
@@ -102,66 +83,41 @@ class LocalSettingService extends LocalService implements SettingService {
   @override
   Future<void> updateSmtp(Smtp settings) async {}
 
-  void updateMetrics(
-    List<OrderedItem> displaySettings,
-    List<MetricType> metricTypes,
-  ) {
+  void updateMetrics(List<OrderedItem> displaySettings, List<MetricType> metricTypes) {
     final data = displaySettings.toList();
     displaySettings.clear();
     for (var metric in metricTypes) {
-      var existing = data.firstWhereOrNull(
-        (element) => element.id == metric.id,
-      );
+      var existing = data.firstWhereOrNull((element) => element.id == metric.id);
       if (existing != null) {
-        displaySettings.add(
-          existing.copyWith(name: metric.name, parent: metric.groupId),
-        );
+        displaySettings.add(existing.copyWith(name: metric.name, parent: metric.groupId));
       } else {
-        displaySettings.add(
-          Dependencies.logics.settings.getDefaultMetricType(metric),
-        );
+        displaySettings.add(Dependencies.logics.settings.getDefaultMetricType(metric));
       }
     }
   }
 
-  void updateMetricGroups(
-    List<OrderedItem> displaySettings,
-    List<Group> metricGroups,
-  ) {
+  void updateMetricGroups(List<OrderedItem> displaySettings, List<Group> metricGroups) {
     final data = displaySettings.toList();
     displaySettings.clear();
     for (final group in metricGroups) {
-      final existing = data.firstWhereOrNull(
-        (element) => element.id == group.id,
-      );
+      final existing = data.firstWhereOrNull((element) => element.id == group.id);
       if (existing != null) {
         displaySettings.add(existing.copyWith(name: group.name));
       } else {
-        displaySettings.add(
-          Dependencies.logics.settings.getDefaultGroupType(group),
-        );
+        displaySettings.add(Dependencies.logics.settings.getDefaultGroupType(group));
       }
     }
   }
 
-  void updateEvents(
-    List<OrderedItem> displaySettings,
-    List<EventType> eventTypes,
-  ) {
+  void updateEvents(List<OrderedItem> displaySettings, List<EventType> eventTypes) {
     final data = displaySettings.toList();
     displaySettings.clear();
     for (final event in eventTypes) {
-      final existing = data.firstWhereOrNull(
-        (element) => element.id == event.id,
-      );
+      final existing = data.firstWhereOrNull((element) => element.id == event.id);
       if (existing != null) {
-        displaySettings.add(
-          existing.copyWith(name: event.name, parent: event.groupId),
-        );
+        displaySettings.add(existing.copyWith(name: event.name, parent: event.groupId));
       } else {
-        displaySettings.add(
-          Dependencies.logics.settings.getDefaultEventType(event),
-        );
+        displaySettings.add(Dependencies.logics.settings.getDefaultEventType(event));
       }
     }
   }
@@ -174,18 +130,12 @@ class LocalSettingService extends LocalService implements SettingService {
   ) {
     settings =
         settings?.copyWith(
-          metricSettings:
-              settings.metricSettings ?? MetricSettings(displaySettings: []),
+          metricSettings: settings.metricSettings ?? MetricSettings(displaySettings: []),
           groups: settings.groups ?? MetricGroupSettings(displaySettings: []),
-          eventSettings:
-              settings.eventSettings ??
-              EventSettings(displaySettings: [], displayValueSettings: []),
+          eventSettings: settings.eventSettings ?? EventSettings(displaySettings: [], displayValueSettings: []),
         ) ??
         PatientSettings(
-          eventSettings: EventSettings(
-            displaySettings: [],
-            displayValueSettings: [],
-          ),
+          eventSettings: EventSettings(displaySettings: [], displayValueSettings: []),
           groups: MetricGroupSettings(displaySettings: []),
           metricSettings: MetricSettings(displaySettings: []),
         );

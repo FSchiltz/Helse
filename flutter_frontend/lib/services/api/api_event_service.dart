@@ -4,7 +4,7 @@ import 'package:helse/services/event_service.dart';
 
 import '../swagger/generated_code/helseapi.swagger.dart';
 
-class ApiEventService extends CachedApiService implements EventService {  
+class ApiEventService extends CachedApiService implements EventService {
   ApiEventService(super.account);
 
   @override
@@ -37,24 +37,12 @@ class ApiEventService extends CachedApiService implements EventService {
   }
 
   @override
-  Future<List<Event>?> events(
-    int type,
-    DateTime start,
-    DateTime end, {
-    int? person,
-  }) async {
+  Future<List<Event>?> events(int type, DateTime start, DateTime end, {int? person}) async {
     return profileDataRead('event.api.events', (profile) async {
       final api = await profile.measure('service', getService);
       final result = await profile.measure(
         'request',
-        () => call(
-          () => api.apiEventsGet(
-            type: type,
-            start: start.toUtc(),
-            end: end.toUtc(),
-            personId: person,
-          ),
-        ),
+        () => call(() => api.apiEventsGet(type: type, start: start.toUtc(), end: end.toUtc(), personId: person)),
       );
       profile.itemCount = result?.length;
       if (result != null) {
@@ -65,24 +53,12 @@ class ApiEventService extends CachedApiService implements EventService {
   }
 
   @override
-  Future<EventStats?> eventsSummary(
-    int type,
-    DateTime start,
-    DateTime end, {
-    int? person,
-  }) async {
+  Future<EventStats?> eventsSummary(int type, DateTime start, DateTime end, {int? person}) async {
     return profileDataRead('event.api.summaries', (profile) async {
       final api = await profile.measure('service', getService);
       final result = await profile.measure(
         'request',
-        () => call(
-          () => api.apiEventsSummaryGet(
-            type: type,
-            start: start.toUtc(),
-            end: end.toUtc(),
-            personId: person,
-          ),
-        ),
+        () => call(() => api.apiEventsSummaryGet(type: type, start: start.toUtc(), end: end.toUtc(), personId: person)),
       );
       final events = result?.events;
       profile.itemCount = events?.length;
@@ -99,10 +75,7 @@ class ApiEventService extends CachedApiService implements EventService {
       final api = await profile.measure('service', getService);
       final result = await profile.measure(
         'request',
-        () => call(
-          () =>
-              api.apiPatientsAgendaGet(start: start?.toUtc(), end: end?.toUtc()),
-        ),
+        () => call(() => api.apiPatientsAgendaGet(start: start?.toUtc(), end: end?.toUtc())),
       );
       profile.itemCount = result?.length;
       if (result != null) {
@@ -148,24 +121,12 @@ class ApiEventService extends CachedApiService implements EventService {
   }
 
   @override
-  Future<List<Event>?> searchEvents(
-    int? person,
-    SearchEvent search,
-    int page,
-    int pageSize,
-  ) async {
+  Future<List<Event>?> searchEvents(int? person, SearchEvent search, int page, int pageSize) async {
     return profileDataRead('event.api.search', (profile) async {
       final api = await profile.measure('service', getService);
       final result = await profile.measure(
         'request',
-        () => call(
-          () => api.apiEventsSearchPost(
-            body: search,
-            personId: person,
-            page: page,
-            pageSize: pageSize,
-          ),
-        ),
+        () => call(() => api.apiEventsSearchPost(body: search, personId: person, page: page, pageSize: pageSize)),
       );
       profile.itemCount = result?.length;
       if (result != null) {
@@ -191,9 +152,7 @@ class ApiEventService extends CachedApiService implements EventService {
   @override
   Future<void> deleteEvents(List<Event> events, {int? person}) async {
     final api = await getService();
-    final ids = await Future.wait(
-      events.map((event) => cache.eventServerId(event.id)),
-    );
+    final ids = await Future.wait(events.map((event) => cache.eventServerId(event.id)));
     await call(() => api.apiEventsDeletePost(body: ids, person: person));
     for (final id in ids) {
       await cache.removeEvent(id);

@@ -1,11 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class TimelineLabels extends StatelessWidget {
-  const TimelineLabels({
-    super.key,
-    required this.labels,
-    required this.height,
-  });
+  const TimelineLabels({super.key, required this.labels, required this.height});
 
   final List<String> labels;
   final double height;

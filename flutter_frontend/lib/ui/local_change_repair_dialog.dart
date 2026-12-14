@@ -26,8 +26,7 @@ class LocalChangeRepairDialog extends StatefulWidget {
   const LocalChangeRepairDialog({super.key});
 
   @override
-  State<LocalChangeRepairDialog> createState() =>
-      _LocalChangeRepairDialogState();
+  State<LocalChangeRepairDialog> createState() => _LocalChangeRepairDialogState();
 }
 
 class _LocalChangeRepairDialogState extends State<LocalChangeRepairDialog> {
@@ -50,73 +49,42 @@ class _LocalChangeRepairDialogState extends State<LocalChangeRepairDialog> {
     final metricTypes = await metricService.metricsType(true, null) ?? [];
     final eventTypes = await eventService.eventsType(true) ?? [];
     final validMetricTypes = metricTypes
-        .where(
-          (type) =>
-              type.type != null &&
-              type.type != MetricDataType.swaggerGeneratedUnknown,
-        )
+        .where((type) => type.type != null && type.type != MetricDataType.swaggerGeneratedUnknown)
         .toList();
 
-    final metricRows = await (database.select(
-      database.metric,
-    )..where((row) => row.synced.equals(false))).get();
+    final metricRows = await (database.select(database.metric)..where((row) => row.synced.equals(false))).get();
     final metrics = <_MetricRepair>[];
     for (final row in metricRows) {
-      final type = metricTypes
-          .where((candidate) => candidate.id == row.type)
-          .firstOrNull;
-      final issue = validateMetricValue(
-        row.value,
-        type?.type,
-        valueCount: type?.valueCount,
-      );
-      if (type != null &&
-          type.type != MetricDataType.swaggerGeneratedUnknown &&
-          issue == null) {
+      final type = metricTypes.where((candidate) => candidate.id == row.type).firstOrNull;
+      final issue = validateMetricValue(row.value, type?.type, valueCount: type?.valueCount);
+      if (type != null && type.type != MetricDataType.swaggerGeneratedUnknown && issue == null) {
         continue;
       }
 
       final selectedType =
-          validMetricTypes
-              .where((candidate) => candidate.id == row.type)
-              .firstOrNull ??
-          validMetricTypes.firstOrNull;
+          validMetricTypes.where((candidate) => candidate.id == row.type).firstOrNull ?? validMetricTypes.firstOrNull;
       _metricTypeIds[row.id] = selectedType?.id;
       metrics.add(
-        _MetricRepair(
-          row,
-          type == null ||
-              type.type == null ||
-              type.type == MetricDataType.swaggerGeneratedUnknown,
-        ),
+        _MetricRepair(row, type == null || type.type == null || type.type == MetricDataType.swaggerGeneratedUnknown),
       );
     }
 
-    final eventRows = await (database.select(
-      database.event,
-    )..where((row) => row.synced.equals(false))).get();
+    final eventRows = await (database.select(database.event)..where((row) => row.synced.equals(false))).get();
     final events = <_EventRepair>[];
     for (final row in eventRows) {
-      final type = eventTypes
-          .where((candidate) => candidate.id == row.type)
-          .firstOrNull;
+      final type = eventTypes.where((candidate) => candidate.id == row.type).firstOrNull;
       final invalidDates = row.end.isBefore(row.start);
       final invalidType = type == null;
       if (!invalidDates && !invalidType) continue;
 
       final selectedType =
-          eventTypes
-              .where((candidate) => candidate.id == row.type)
-              .firstOrNull ??
-          eventTypes.firstOrNull;
+          eventTypes.where((candidate) => candidate.id == row.type).firstOrNull ?? eventTypes.firstOrNull;
       _eventTypeIds[row.id] = selectedType?.id;
       events.add(_EventRepair(row, invalidDates, invalidType));
     }
 
     final files = <local.FileData>[];
-    final fileRows = await (database.select(
-      database.file,
-    )..where((row) => row.synced.equals(false))).get();
+    final fileRows = await (database.select(database.file)..where((row) => row.synced.equals(false))).get();
     for (final row in fileRows) {
       if (row.content != null) continue;
       if (!kIsWeb) {
@@ -161,35 +129,22 @@ class _LocalChangeRepairDialogState extends State<LocalChangeRepairDialog> {
             }
 
             final data = snapshot.requireData;
-            if (data.metrics.isEmpty &&
-                data.events.isEmpty &&
-                data.files.isEmpty) {
+            if (data.metrics.isEmpty && data.events.isEmpty && data.files.isEmpty) {
               return Text(locale.noLocalChangesToRepair);
             }
 
             return ListView(
               children: [
                 if (data.metrics.isNotEmpty) ...[
-                  Text(
-                    locale.metrics,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  for (final repair in data.metrics)
-                    _metricTile(repair, data, locale),
+                  Text(locale.metrics, style: Theme.of(context).textTheme.titleMedium),
+                  for (final repair in data.metrics) _metricTile(repair, data, locale),
                 ],
                 if (data.events.isNotEmpty) ...[
-                  Text(
-                    locale.events,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  for (final repair in data.events)
-                    _eventTile(repair, data, locale),
+                  Text(locale.events, style: Theme.of(context).textTheme.titleMedium),
+                  for (final repair in data.events) _eventTile(repair, data, locale),
                 ],
                 if (data.files.isNotEmpty) ...[
-                  Text(
-                    locale.file,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  Text(locale.file, style: Theme.of(context).textTheme.titleMedium),
                   for (final file in data.files)
                     ListTile(
                       title: Text('${file.name} (#${file.id})'),
@@ -207,9 +162,7 @@ class _LocalChangeRepairDialogState extends State<LocalChangeRepairDialog> {
       ),
       actions: [
         SquareButton(locale.retrySync, () async {
-          await OfflineSyncService(
-            Dependencies.logics.authentication.account,
-          ).syncPendingChanges();
+          await OfflineSyncService(Dependencies.logics.authentication.account).syncPendingChanges();
           if (mounted) _reload();
         }),
         SquareButton(locale.cancel, () => Navigator.of(context).pop()),
@@ -217,11 +170,7 @@ class _LocalChangeRepairDialogState extends State<LocalChangeRepairDialog> {
     );
   }
 
-  Widget _metricTile(
-    _MetricRepair repair,
-    _RepairData data,
-    AppLocalizations locale,
-  ) {
+  Widget _metricTile(_MetricRepair repair, _RepairData data, AppLocalizations locale) {
     final types = data.metricTypes;
     final selectedTypeId = _metricTypeIds[repair.row.id];
     final type = types.where((item) => item.id == selectedTypeId).firstOrNull;
@@ -231,20 +180,11 @@ class _LocalChangeRepairDialogState extends State<LocalChangeRepairDialog> {
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              locale.invalid(repair.invalidType ? locale.type : locale.value),
-            ),
+            Text(locale.invalid(repair.invalidType ? locale.type : locale.value)),
             if (types.isNotEmpty)
               DropdownButton<int>(
                 value: selectedTypeId,
-                items: types
-                    .map(
-                      (item) => DropdownMenuItem(
-                        value: item.id,
-                        child: Text(item.name),
-                      ),
-                    )
-                    .toList(),
+                items: types.map((item) => DropdownMenuItem(value: item.id, child: Text(item.name))).toList(),
                 onChanged: (id) => setState(() {
                   _metricTypeIds[repair.row.id] = id;
                 }),
@@ -260,11 +200,7 @@ class _LocalChangeRepairDialogState extends State<LocalChangeRepairDialog> {
     );
   }
 
-  Widget _eventTile(
-    _EventRepair repair,
-    _RepairData data,
-    AppLocalizations locale,
-  ) {
+  Widget _eventTile(_EventRepair repair, _RepairData data, AppLocalizations locale) {
     final types = data.eventTypes;
     final selectedTypeId = _eventTypeIds[repair.row.id];
     final type = types.where((item) => item.id == selectedTypeId).firstOrNull;
@@ -287,14 +223,7 @@ class _LocalChangeRepairDialogState extends State<LocalChangeRepairDialog> {
             if (types.isNotEmpty)
               DropdownButton<int>(
                 value: selectedTypeId,
-                items: types
-                    .map(
-                      (item) => DropdownMenuItem(
-                        value: item.id,
-                        child: Text(item.name),
-                      ),
-                    )
-                    .toList(),
+                items: types.map((item) => DropdownMenuItem(value: item.id, child: Text(item.name))).toList(),
                 onChanged: (id) => setState(() {
                   _eventTypeIds[repair.row.id] = id;
                 }),
@@ -358,31 +287,16 @@ class _LocalChangeRepairDialogState extends State<LocalChangeRepairDialog> {
     );
   }
 
-  Future<void> _replaceFile(
-    local.FileData row,
-    LocalFileService service,
-  ) async {
+  Future<void> _replaceFile(local.FileData row, LocalFileService service) async {
     final locale = Translation.of(context);
     try {
       final file = await openFile();
       if (file == null) return;
-      await service.postFileData(
-        row.id,
-        file,
-        row.person == 0 ? null : row.person,
-      );
+      await service.postFileData(row.id, file, row.person == 0 ? null : row.person);
       if (mounted) _reload();
     } catch (error, stackTrace) {
-      appLogger.e(
-        '[OfflineRepair] Failed to replace missing file data',
-        error: error,
-        stackTrace: stackTrace,
-      );
-      Notify.show(
-        locale.error(error.toString()),
-        context: mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      appLogger.e('[OfflineRepair] Failed to replace missing file data', error: error, stackTrace: stackTrace);
+      Notify.show(locale.error(error.toString()), context: mounted ? context : null, kind: NotificationKind.error);
     }
   }
 }

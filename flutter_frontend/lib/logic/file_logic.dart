@@ -74,11 +74,7 @@ class FileLogic {
     }
 
     final Uint8List fileData = Uint8List.fromList(base64.decode(file.data));
-    final XFile textFile = XFile.fromData(
-      fileData,
-      mimeType: file.type,
-      name: fileName,
-    );
+    final XFile textFile = XFile.fromData(fileData, mimeType: file.type, name: fileName);
     await textFile.saveTo(path);
     Notify.showIcon(NotificationKind.success);
 
@@ -91,9 +87,7 @@ class FileLogic {
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       path = '/storage/emulated/0/Download${Platform.pathSeparator}$sub';
     } else {
-      final FileSaveLocation? result = await getSaveLocation(
-        suggestedName: fileName,
-      );
+      final FileSaveLocation? result = await getSaveLocation(suggestedName: fileName);
 
       path = result?.path;
     }

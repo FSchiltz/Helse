@@ -11,18 +11,11 @@ class MetricSearchButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 40,
-      child: IconButton(
-        onPressed: () => _open(context),
-        icon: const Icon(Icons.search_sharp),
-      ),
+      child: IconButton(onPressed: () => _open(context), icon: const Icon(Icons.search_sharp)),
     );
   }
 
   void _open(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => MetricSearch(type, person: person),
-      ),
-    );
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (context) => MetricSearch(type, person: person)));
   }
 }

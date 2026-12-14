@@ -15,18 +15,9 @@ class LocalSettingsPage extends StatelessWidget {
     var locale = Translation.of(context);
     return NavigationPage(
       locale.localSettings,
-      pages: [
-        GeneralSettings(),
-        SyncSettings(),
-        MetricsSettings(),
-        UserSessions(),
-      ],
+      pages: [GeneralSettings(), SyncSettings(), MetricsSettings(), UserSessions()],
       menu: [
-        MenuDestination(
-          icon: Icon(Icons.settings_sharp),
-          selectedIcon: Icon(Icons.settings),
-          label: locale.general,
-        ),
+        MenuDestination(icon: Icon(Icons.settings_sharp), selectedIcon: Icon(Icons.settings), label: locale.general),
         MenuDestination(
           icon: Icon(Icons.person_search_sharp),
           selectedIcon: Icon(Icons.person_search_outlined),

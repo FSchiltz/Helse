@@ -24,23 +24,15 @@ class EventInformation extends StatelessWidget {
         continue;
       }
 
-      var range = DateTimeRange(
-        start: interval.start,
-        end: interval.stop,
-      ).duration;
+      var range = DateTimeRange(start: interval.start, end: interval.stop).duration;
       duration = duration + range;
     }
 
-    var averageDuration = Duration(
-      milliseconds: (duration.inMilliseconds / data.length).toInt(),
-    );
+    var averageDuration = Duration(milliseconds: (duration.inMilliseconds / data.length).toInt());
 
     var locale = Translation.of(context);
     var theme = Theme.of(context).textTheme;
-    var color = Dependencies.theme.stateColor(
-      type.id.toString(),
-      StateType.events,
-    );
+    var color = Dependencies.theme.stateColor(type.id.toString(), StateType.events);
     return Wrap(
       runSpacing: 1,
       spacing: 8,
@@ -64,12 +56,7 @@ class EventInformation extends StatelessWidget {
           children: [
             Icon(Icons.numbers, color: color),
             SizedBox(width: 2),
-            Text(
-              data.length.toString(),
-              style: theme.bodyMedium,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+            Text(data.length.toString(), style: theme.bodyMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
           ],
         ),
       ],

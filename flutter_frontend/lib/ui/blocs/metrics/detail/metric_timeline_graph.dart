@@ -25,15 +25,10 @@ class MetricTimelineGraph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Dependencies.theme.stateColor(
-      type.id.toString(),
-      StateType.metric,
-    );
+    final color = Dependencies.theme.stateColor(type.id.toString(), StateType.metric);
 
     return TimelineGraph(
-      metrics
-          .map((e) => TimelineNode<Metric>(e.date, e.date, '', e.metrics))
-          .toList(),
+      metrics.map((e) => TimelineNode<Metric>(e.date, e.date, '', e.metrics)).toList(),
       date,
       onselect: selection.select,
       widthCoef: widthCoef,

@@ -44,13 +44,7 @@ class SessionChart extends StatelessWidget {
               SizedBox(
                 height: graphHeight,
                 width: graphHeight,
-                child: PieChart(
-                  PieChartData(
-                    sections: sections,
-                    centerSpaceRadius: radius,
-                    sectionsSpace: 0,
-                  ),
-                ),
+                child: PieChart(PieChartData(sections: sections, centerSpaceRadius: radius, sectionsSpace: 0)),
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,19 +83,12 @@ class SessionChart extends StatelessWidget {
       } else {
         charts.add(
           PieChartSectionData(
-            color: Dependencies.theme.stateColor(
-              entry.key,
-              StateType.eventValue,
-            ),
+            color: Dependencies.theme.stateColor(entry.key, StateType.eventValue),
             value: entry.value.toDouble(),
             title: entry.key,
             radius: radius,
             showTitle: false,
-            titleStyle: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 12,
-            ),
+            titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
           ),
         );
       }
@@ -110,19 +97,12 @@ class SessionChart extends StatelessWidget {
     if (otherValue > 0) {
       charts.add(
         PieChartSectionData(
-          color: Dependencies.theme.stateColor(
-            "other",
-            StateType.eventValue,
-          ),
+          color: Dependencies.theme.stateColor("other", StateType.eventValue),
           value: otherValue.toDouble(),
           title: "other",
           radius: radius,
           showTitle: false,
-          titleStyle: const TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-            fontSize: 12,
-          ),
+          titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
         ),
       );
     }

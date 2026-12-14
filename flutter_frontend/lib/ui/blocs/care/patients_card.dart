@@ -43,11 +43,7 @@ class _PatientsCardState extends State<PatientsCard> {
         }
       }
     } on TimeoutException catch (error, stackTrace) {
-      appLogger.w(
-        'Timed out loading patient profile picture',
-        error: error,
-        stackTrace: stackTrace,
-      );
+      appLogger.w('Timed out loading patient profile picture', error: error, stackTrace: stackTrace);
     } finally {
       if (mounted) {
         setState(() => _isLoadingProfilePicture = false);
@@ -67,32 +63,21 @@ class _PatientsCardState extends State<PatientsCard> {
             child: InkWell(
               onTap: () => Navigator.push(
                 context,
-                MaterialPageRoute<void>(
-                  builder: (context) => PatientsDashboard(widget.person, 0),
-                ),
+                MaterialPageRoute<void>(builder: (context) => PatientsDashboard(widget.person, 0)),
               ),
               child: Row(
                 children: [
                   Container(
                     margin: EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      border: BoxBorder.all(color: theme.onPrimary, width: 1),
-                    ),
+                    decoration: BoxDecoration(border: BoxBorder.all(color: theme.onPrimary, width: 1)),
                     child: SizedBox(
                       width: 60,
                       height: 60,
                       child: _profilePicture != null
-                          ? Image.memory(
-                              _profilePicture!,
-                              fit: BoxFit.cover,
-                            )
+                          ? Image.memory(_profilePicture!, fit: BoxFit.cover)
                           : _isLoadingProfilePicture
                           ? const HelseLoader(size: 32)
-                          : Icon(
-                              Icons.person_sharp,
-                              size: 40,
-                              color: Theme.of(context).colorScheme.onSurface,
-                            ),
+                          : Icon(Icons.person_sharp, size: 40, color: Theme.of(context).colorScheme.onSurface),
                     ),
                   ),
                   Text(

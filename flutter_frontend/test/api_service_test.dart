@@ -14,8 +14,7 @@ class TestApiService extends ApiService {
 
 void main() {
   test('concurrent services share one token refresh', () async {
-    SharedPreferencesAsyncPlatform.instance =
-        InMemorySharedPreferencesAsync.withData({});
+    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.withData({});
     final account = Account();
     await account.setup();
 
@@ -27,36 +26,18 @@ void main() {
       request.response
         ..headers.contentType = ContentType.json
         ..write(
-          jsonEncode({
-            'accessToken': 'new-access-token',
-            'refreshToken': 'new-refresh-token',
-            'roles': <String>[],
-          }),
+          jsonEncode({'accessToken': 'new-access-token', 'refreshToken': 'new-refresh-token', 'roles': <String>[]}),
         );
       await request.response.close();
     });
     addTearDown(() => server.close(force: true));
 
-    await account.set(
-      Account.url,
-      Uri(
-        scheme: 'http',
-        host: server.address.address,
-        port: server.port,
-      ).toString(),
-    );
+    await account.set(Account.url, Uri(scheme: 'http', host: server.address.address, port: server.port).toString());
     await account.setToken(
-      const ConnectionResponse(
-        accessToken: 'e30.eyJleHAiOjF9.sig',
-        refreshToken: 'old-refresh-token',
-        roles: [],
-      ),
+      const ConnectionResponse(accessToken: 'e30.eyJleHAiOjF9.sig', refreshToken: 'old-refresh-token', roles: []),
     );
 
-    await Future.wait([
-      TestApiService(account).getService(),
-      TestApiService(account).getService(),
-    ]);
+    await Future.wait([TestApiService(account).getService(), TestApiService(account).getService()]);
 
     expect(refreshCount, 1);
     expect(account.getToken()?.accessToken, 'new-access-token');

@@ -13,9 +13,7 @@ class LocalUserService extends LocalService implements UserService {
     if (person.userName?.trim().isNotEmpty == true ||
         person.password?.isNotEmpty == true ||
         person.types?.any((type) => type != UserType.patient) == true) {
-      throw UnsupportedError(
-        Translation.current.peopleWithCredentialsOnlineOnly,
-      );
+      throw UnsupportedError(Translation.current.peopleWithCredentialsOnlineOnly);
     }
 
     final newRow = await database
@@ -65,9 +63,7 @@ class LocalUserService extends LocalService implements UserService {
 
   @override
   Future<String?> patientProfilePicture(int patient) async {
-    final result = await (database.select(
-      database.person,
-    )..where((e) => e.id.equals(patient))).getSingleOrNull();
+    final result = await (database.select(database.person)..where((e) => e.id.equals(patient))).getSingleOrNull();
     return result?.profilePicture;
   }
 
@@ -79,17 +75,11 @@ class LocalUserService extends LocalService implements UserService {
   }
 
   @override
-  Future<void> sharePatient({
-    required int patient,
-    required int caregiver,
-    required bool edit,
-  }) async {}
+  Future<void> sharePatient({required int patient, required int caregiver, required bool edit}) async {}
 
   @override
   Future<void> updatePatient(UpdatePatient update) async {
-    await (database.update(
-      database.person,
-    )..where((person) => person.id.equals(update.id!))).write(
+    await (database.update(database.person)..where((person) => person.id.equals(update.id!))).write(
       PersonCompanion(
         id: Value(update.id!),
         identifier: Value(update.identifier!),
@@ -118,11 +108,7 @@ class LocalUserService extends LocalService implements UserService {
       name: e.name,
       phone: e.phone,
       surname: e.surname,
-      types: e.types
-          ?.split(';')
-          .map((type) => UserType.values.asNameMap()[type])
-          .whereType<UserType>()
-          .toList(),
+      types: e.types?.split(';').map((type) => UserType.values.asNameMap()[type]).whereType<UserType>().toList(),
     );
   }
 }

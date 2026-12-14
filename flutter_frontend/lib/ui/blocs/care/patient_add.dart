@@ -60,9 +60,7 @@ class _PatientAddState extends PopupSubmitState<PatientAdd> {
 
   Future<void> _loadProfilePicture(int patient) async {
     try {
-      final picture = await Dependencies.services.user.patientProfilePicture(
-        patient,
-      );
+      final picture = await Dependencies.services.user.patientProfilePicture(patient);
       if (picture != null) {
         final imageBytes = await compute(base64Decode, picture);
         if (mounted && _pictureData == null) {
@@ -84,9 +82,7 @@ class _PatientAddState extends PopupSubmitState<PatientAdd> {
           name: _controllerName.text,
           surname: _controllerSurname.text,
           identifier: _controllerNiss.text,
-          profilePicture: _pictureData != null
-              ? base64Encode(_pictureData!)
-              : null,
+          profilePicture: _pictureData != null ? base64Encode(_pictureData!) : null,
         ),
       );
     } else {
@@ -97,9 +93,7 @@ class _PatientAddState extends PopupSubmitState<PatientAdd> {
           surname: _controllerSurname.text,
           identifier: _controllerNiss.text,
           types: [],
-          profilePicture: _pictureData != null
-              ? base64Encode(_pictureData!)
-              : null,
+          profilePicture: _pictureData != null ? base64Encode(_pictureData!) : null,
         ),
       );
     }
@@ -132,35 +126,18 @@ class _PatientAddState extends PopupSubmitState<PatientAdd> {
                               height: 80,
                               color: Theme.of(context).colorScheme.surface,
                               child: _pictureData != null
-                                  ? Image.memory(
-                                      _pictureData!,
-                                      fit: BoxFit.cover,
-                                    )
+                                  ? Image.memory(_pictureData!, fit: BoxFit.cover)
                                   : _isLoadingProfilePicture
                                   ? const HelseLoader()
-                                  : Icon(
-                                      Icons.image_sharp,
-                                      size: 40,
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onSurface,
-                                    ),
+                                  : Icon(Icons.image_sharp, size: 40, color: Theme.of(context).colorScheme.onSurface),
                             ),
                             Positioned(
                               bottom: 0,
                               right: 0,
                               child: CircleAvatar(
                                 radius: 12,
-                                backgroundColor: Theme.of(
-                                  context,
-                                ).colorScheme.primary,
-                                child: Icon(
-                                  Icons.add_sharp,
-                                  size: 18,
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onPrimary,
-                                ),
+                                backgroundColor: Theme.of(context).colorScheme.primary,
+                                child: Icon(Icons.add_sharp, size: 18, color: Theme.of(context).colorScheme.onPrimary),
                               ),
                             ),
                           ],

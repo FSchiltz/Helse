@@ -5,6 +5,7 @@ import 'package:helse/l10n/app_localizations.dart';
 import 'package:helse/logic/settings/settings_logic.dart';
 import 'package:helse/ui/common/notification.dart';
 import 'package:helse/worker.dart';
+
 import 'logic/account/authentication_bloc.dart';
 import 'ui/home.dart';
 import 'ui/login.dart';
@@ -34,9 +35,7 @@ class App extends StatelessWidget {
         title: 'Helse',
         theme: ThemeData(
           useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color.fromARGB(255, 123, 250, 123),
-          ),
+          colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 123, 250, 123)),
         ),
         darkTheme: ThemeData(
           useMaterial3: true,

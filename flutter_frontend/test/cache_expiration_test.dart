@@ -112,31 +112,13 @@ void main() {
     final groups = await database.select(database.group).get();
     expect(groups.map((group) => group.name), contains('Recent server group'));
     expect(groups.map((group) => group.name), contains('Local group'));
+    expect(groups.map((group) => group.name), isNot(contains('Expired server group')));
+    expect(groups.map((group) => group.name), isNot(contains('Expired dependency group')));
+    expect(await (database.select(database.event)..where((event) => event.serverId.equals(102))).get(), isEmpty);
     expect(
-      groups.map((group) => group.name),
-      isNot(contains('Expired server group')),
-    );
-    expect(
-      groups.map((group) => group.name),
-      isNot(contains('Expired dependency group')),
-    );
-    expect(
-      await (database.select(
-        database.event,
-      )..where((event) => event.serverId.equals(102))).get(),
+      await (database.select(database.eventType)..where((eventType) => eventType.serverId.equals(102))).get(),
       isEmpty,
     );
-    expect(
-      await (database.select(
-        database.eventType,
-      )..where((eventType) => eventType.serverId.equals(102))).get(),
-      isEmpty,
-    );
-    expect(
-      await (database.select(
-        database.person,
-      )..where((person) => person.serverId.equals(102))).get(),
-      isEmpty,
-    );
+    expect(await (database.select(database.person)..where((person) => person.serverId.equals(102))).get(), isEmpty);
   });
 }

@@ -7,13 +7,7 @@ class UserRightInput extends StatelessWidget {
   final String? label;
   final List<UserType> value;
 
-  const UserRightInput(
-    this.types,
-    this.callback, {
-    super.key,
-    this.label,
-    required this.value,
-  });
+  const UserRightInput(this.types, this.callback, {super.key, this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -40,25 +34,16 @@ class UserRightInput extends StatelessWidget {
             }
           },
           child: Container(
-            margin: EdgeInsets.symmetric(
-              horizontal: isSelected ? 4 : 5,
-              vertical: 4,
-            ),
+            margin: EdgeInsets.symmetric(horizontal: isSelected ? 4 : 5, vertical: 4),
             padding: EdgeInsets.symmetric(vertical: 5, horizontal: 12),
             decoration: BoxDecoration(
               color: theme.onPrimary,
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                color: isSelected ? theme.primary : theme.inversePrimary,
-                width: isSelected ? 3 : 2,
-              ),
+              border: Border.all(color: isSelected ? theme.primary : theme.inversePrimary, width: isSelected ? 3 : 2),
             ),
             child: Text(
               hobby.name,
-              style: TextStyle(
-                color: isSelected ? theme.primary : theme.inversePrimary,
-                fontSize: 14,
-              ),
+              style: TextStyle(color: isSelected ? theme.primary : theme.inversePrimary, fontSize: 14),
             ),
           ),
         );

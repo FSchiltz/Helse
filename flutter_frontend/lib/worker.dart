@@ -31,10 +31,7 @@ class WorkHelper {
           jobName,
           jobName,
           frequency: Duration(minutes: 15),
-          constraints: Constraints(
-            networkType: NetworkType.unmetered,
-            requiresBatteryNotLow: true,
-          ),
+          constraints: Constraints(networkType: NetworkType.unmetered, requiresBatteryNotLow: true),
         );
       }
     }
@@ -54,22 +51,14 @@ class WorkHelper {
           appLogger.d("Background sync enabled");
           final result = await Dependencies.logics.health.sync();
           if (result.state == SubmissionStatus.failure) {
-            Notify.showSystem(
-              result.status ?? '',
-              kind: NotificationKind.info,
-              channel: "Health sync",
-            );
+            Notify.showSystem(result.status ?? '', kind: NotificationKind.info, channel: "Health sync");
           }
         }
       }
     } catch (ex) {
       appLogger.e("Background sync failed", error: ex);
 
-      Notify.showSystem(
-        ex.toString(),
-        kind: NotificationKind.error,
-        channel: "Health sync",
-      );
+      Notify.showSystem(ex.toString(), kind: NotificationKind.error, channel: "Health sync");
       Dependencies.logics.settings.setFitStatus("Error: $ex");
       return false;
     }

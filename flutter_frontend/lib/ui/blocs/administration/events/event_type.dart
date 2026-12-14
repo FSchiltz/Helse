@@ -26,10 +26,7 @@ class EventTypeView extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text(
-                  "Event Types",
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
+                Text("Event Types", style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(width: UIConstants.formPad),
                 IconButton(
                   onPressed: () {
@@ -61,9 +58,7 @@ class EventTypeView extends StatelessWidget {
                             DataCell(Text((type.id).toString())),
                             DataCell(Text(type.name)),
                             DataCell(Text(type.description ?? "")),
-                            DataCell(
-                              Checkbox(value: type.visible, onChanged: null),
-                            ),
+                            DataCell(Checkbox(value: type.visible, onChanged: null)),
                             DataCell(
                               Row(
                                 children: [
@@ -72,10 +67,7 @@ class EventTypeView extends StatelessWidget {
                                       showDialog<void>(
                                         context: context,
                                         builder: (BuildContext context) {
-                                          return EventTypeAdd(
-                                            reset,
-                                            edit: type,
-                                          );
+                                          return EventTypeAdd(reset, edit: type);
                                         },
                                       );
                                     },
@@ -113,11 +105,7 @@ class EventTypeView extends StatelessWidget {
 
       Notify.showIcon(NotificationKind.success);
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 }

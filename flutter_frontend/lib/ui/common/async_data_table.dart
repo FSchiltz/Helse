@@ -17,8 +17,7 @@ abstract class AsyncDataTable<T> extends StatefulWidget {
   final Future<List<T>> Function(int page, int i) callback;
 }
 
-abstract class AsyncDataTableState<U, T extends AsyncDataTable<U>>
-    extends State<T> {
+abstract class AsyncDataTableState<U, T extends AsyncDataTable<U>> extends State<T> {
   List<U> _items = [];
   int _page = 0;
   List<U> selected = [];

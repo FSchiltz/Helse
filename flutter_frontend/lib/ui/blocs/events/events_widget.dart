@@ -60,11 +60,7 @@ class _EventWidgetState extends State<EventWidget> {
           child: InkWell(
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (context) => EventDetailPage(
-                  date: widget.date,
-                  type: widget.type,
-                  person: widget.person,
-                ),
+                builder: (context) => EventDetailPage(date: widget.date, type: widget.type, person: widget.person),
               ),
             ),
             child: Column(
@@ -77,26 +73,16 @@ class _EventWidgetState extends State<EventWidget> {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     SizedBox(width: 6),
-                    Text(
-                      widget.type.name,
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
+                    Text(widget.type.name, style: Theme.of(context).textTheme.headlineSmall),
                     SizedBox(width: 12),
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(bottom: 3.0),
-                        child: EventInformation(
-                          data: data?.durations ?? [],
-                          type: widget.type,
-                        ),
+                        child: EventInformation(data: data?.durations ?? [], type: widget.type),
                       ),
                     ),
                     EventSearchButton(widget.type, person: widget.person),
-                    EventAddButton(
-                      widget.type,
-                      _resetEvents,
-                      person: widget.person,
-                    ),
+                    EventAddButton(widget.type, _resetEvents, person: widget.person),
                   ],
                 ),
                 Padding(
@@ -104,16 +90,9 @@ class _EventWidgetState extends State<EventWidget> {
                   child: (hasFullData)
                       ? ConstrainedBox(
                           constraints: BoxConstraints(minHeight: 100),
-                          child: EventsTimelineGraph(
-                            data.events,
-                            widget.date,
-                            widthCoef: 0.8,
-                          ),
+                          child: EventsTimelineGraph(data.events, widget.date, widthCoef: 0.8),
                         )
-                      : SizedBox(
-                          height: 200,
-                          child: EventsSummary(summaries, widget.date),
-                        ),
+                      : SizedBox(height: 200, child: EventsSummary(summaries, widget.date)),
                 ),
               ],
             ),

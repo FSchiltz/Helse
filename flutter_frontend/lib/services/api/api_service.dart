@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:chopper/chopper.dart';
 import 'package:helse/di/app_logger.dart';
 import 'package:helse/helpers/translation.dart';
@@ -6,6 +7,7 @@ import 'package:helse/services/api/refresh_authenticator.dart';
 import 'package:helse/services/api/service_error.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
+
 import '../../di/dependencies.dart';
 import '../account.dart';
 
@@ -33,20 +35,12 @@ abstract class ApiService {
     }
 
     if (response.statusCode == 401) {
-      appLogger.w(
-        '[Authentication] API request remained unauthorized after refresh',
-      );
-      await Dependencies.logics.authentication.logOutLocal(
-        preserveHealthSettings: true,
-      );
+      appLogger.w('[Authentication] API request remained unauthorized after refresh');
+      await Dependencies.logics.authentication.logOutLocal(preserveHealthSettings: true);
       return null;
     }
 
-    throw ServiceError(
-      response.statusCode,
-      message: "Error during the call",
-      description: response.error,
-    );
+    throw ServiceError(response.statusCode, message: "Error during the call", description: response.error);
   }
 
   int? createdId(Object? value) {
@@ -56,11 +50,7 @@ abstract class ApiService {
     throw StateError(Translation.current.createdRecordIdMissing);
   }
 
-  Future<String?> refreshToken(
-    ConnectionResponse? settings,
-    Uri url,
-    bool keepConnected,
-  ) async {
+  Future<String?> refreshToken(ConnectionResponse? settings, Uri url, bool keepConnected) async {
     if (settings == null || settings.refreshToken.isEmpty) {
       return null;
     }
@@ -81,24 +71,16 @@ abstract class ApiService {
     }
   }
 
-  Future<String?> _requestTokenRefresh(
-    ConnectionResponse settings,
-    Uri url,
-    bool keepConnected,
-  ) async {
+  Future<String?> _requestTokenRefresh(ConnectionResponse settings, Uri url, bool keepConnected) async {
     var client = Helseapi.create(
       baseUrl: url,
       interceptors: [
-        HeadersInterceptor({
-          'Authorization': 'Bearer ${settings.refreshToken}',
-        }),
+        HeadersInterceptor({'Authorization': 'Bearer ${settings.refreshToken}'}),
       ],
     );
     final response = await client.apiRefreshGet(keepConnected: keepConnected);
     if (!response.isSuccessful) {
-      appLogger.w(
-        '[Authentication] Refresh failed with status ${response.statusCode}',
-      );
+      appLogger.w('[Authentication] Refresh failed with status ${response.statusCode}');
       return null;
     }
 
@@ -145,11 +127,7 @@ abstract class ApiService {
 
     String? token = settings?.accessToken;
     if (token == null || token.isEmpty || _isExpired(token)) {
-      token = await refreshToken(
-        settings,
-        url,
-        account.isEnabled(Account.keepConnected),
-      );
+      token = await refreshToken(settings, url, account.isEnabled(Account.keepConnected));
     }
 
     return getApi(url, token);

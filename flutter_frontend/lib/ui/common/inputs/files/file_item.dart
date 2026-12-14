@@ -2,13 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:helse/ui/common/inputs/files/file_list_widget.dart';
 
 class FileItem extends StatelessWidget {
-  const FileItem({
-    super.key,
-    required this.file,
-    required this.onDelete,
-    required this.onTap,
-    this.selected = false,
-  });
+  const FileItem({super.key, required this.file, required this.onDelete, required this.onTap, this.selected = false});
 
   final bool selected;
   final UIFile file;
@@ -24,9 +18,7 @@ class FileItem extends StatelessWidget {
       leading: const Icon(Icons.insert_drive_file),
       title: Text(file.name),
       onTap: (file.id == null) ? null : () => onTap(),
-      trailing: (onDelete == null)
-          ? null
-          : IconButton(icon: const Icon(Icons.close), onPressed: onDelete),
+      trailing: (onDelete == null) ? null : IconButton(icon: const Icon(Icons.close), onPressed: onDelete),
     );
   }
 }

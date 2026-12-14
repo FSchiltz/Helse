@@ -14,13 +14,7 @@ class Logics {
   PatientsSettingsLogic patientsSettings;
   FileLogic files;
 
-  Logics.build(
-    this.authentication,
-    this.settings,
-    this.health,
-    this.patientsSettings,
-    this.files
-  );
+  Logics.build(this.authentication, this.settings, this.health, this.patientsSettings, this.files);
 
   factory Logics(Account account) {
     final settings = SettingsLogic(account);
@@ -29,7 +23,7 @@ class Logics {
       settings,
       HealthConnectLogic(settings),
       PatientsSettingsLogic(account),
-      FileLogic()
+      FileLogic(),
     );
   }
 }

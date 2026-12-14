@@ -13,6 +13,7 @@ import 'package:helse/ui/common/inputs/password_input.dart';
 import 'package:helse/ui/common/inputs/square_text_field.dart';
 import 'package:helse/ui/common/square_button.dart';
 import 'package:helse/ui/common/ui_constants.dart';
+
 import '../logic/event.dart';
 import '../services/swagger/generated_code/helseapi.swagger.dart';
 import 'blocs/administration/users/user_form.dart';
@@ -83,10 +84,7 @@ class _LoginState extends State<LoginPage> {
                   child: Column(
                     spacing: UIConstants.formPad,
                     children: [
-                      Text(
-                        locale.welcome,
-                        style: Theme.of(context).textTheme.headlineLarge,
-                      ),
+                      Text(locale.welcome, style: Theme.of(context).textTheme.headlineLarge),
                       const SizedBox(height: UIConstants.headerPad),
                       if (!kIsWeb)
                         SquareButton(
@@ -95,8 +93,7 @@ class _LoginState extends State<LoginPage> {
                           height: 55,
                           icon: Icons.location_off_outlined,
                         ),
-                      if (!kIsWeb)
-                        const SizedBox(height: UIConstants.headerPad),
+                      if (!kIsWeb) const SizedBox(height: UIConstants.headerPad),
                       SquareTextField(
                         label: locale.serverurl,
                         controller: _urlController,
@@ -106,8 +103,7 @@ class _LoginState extends State<LoginPage> {
                         key: const Key('loginForm_urlInput_textField'),
                         errorText: _urlError,
                       ),
-                      if (_status != SubmissionStatus.unkown)
-                        ..._getLoginForm(locale, status.state),
+                      if (_status != SubmissionStatus.unkown) ..._getLoginForm(locale, status.state),
                     ],
                   ),
                 ),
@@ -161,9 +157,7 @@ class _LoginState extends State<LoginPage> {
       }
 
       setState(() {
-        _status = ((isInit?.init == null)
-            ? SubmissionStatus.unkown
-            : SubmissionStatus.initial);
+        _status = ((isInit?.init == null) ? SubmissionStatus.unkown : SubmissionStatus.initial);
       });
     } catch (ex) {
       if (mounted && url == _url) {
@@ -205,12 +199,7 @@ class _LoginState extends State<LoginPage> {
     }
 
     await _runLogin(
-      () => Dependencies.logics.authentication.submitOauth(
-        url,
-        oauth,
-        state,
-        _keepConnected,
-      ),
+      () => Dependencies.logics.authentication.submitOauth(url, oauth, state, _keepConnected),
       notifyOnError: true,
     );
   }
@@ -264,11 +253,7 @@ class _LoginState extends State<LoginPage> {
       surname: surname,
     );
     await _runLogin(
-      () => Dependencies.logics.authentication.initAccount(
-        url: url,
-        person: person,
-        keepOpen: _keepConnected,
-      ),
+      () => Dependencies.logics.authentication.initAccount(url: url, person: person, keepOpen: _keepConnected),
     );
   }
 
@@ -289,19 +274,12 @@ class _LoginState extends State<LoginPage> {
     await _runLogin(
       () => Dependencies.logics.authentication.logIn(
         url: url,
-        connection: Connection(
-          user: user,
-          password: password,
-          keepConnected: _keepConnected,
-        ),
+        connection: Connection(user: user, password: password, keepConnected: _keepConnected),
       ),
     );
   }
 
-  Future<void> _runLogin(
-    Future<void> Function() action, {
-    bool notifyOnError = false,
-  }) async {
+  Future<void> _runLogin(Future<void> Function() action, {bool notifyOnError = false}) async {
     final locale = Translation.of(context);
     _start();
     try {
@@ -312,42 +290,23 @@ class _LoginState extends State<LoginPage> {
       try {
         await Dependencies.logics.authentication.clean();
       } catch (cleanupError, cleanupStackTrace) {
-        appLogger.e(
-          'Failed to clear authentication state',
-          error: cleanupError,
-          stackTrace: cleanupStackTrace,
-        );
+        appLogger.e('Failed to clear authentication state', error: cleanupError, stackTrace: cleanupStackTrace);
       }
       Dependencies.logics.authentication.setNoAuth();
       _reset(error: 'Login failed');
 
       if (notifyOnError) {
-        Notify.show(
-          locale.error(error.toString()),
-          context: mounted ? context : null,
-          kind: NotificationKind.error,
-        );
+        Notify.show(locale.error(error.toString()), context: mounted ? context : null, kind: NotificationKind.error);
       }
     }
   }
 
-  List<Widget> _providers(
-    List<OauthConnection>? oauths,
-    AppLocalizations locale,
-  ) {
+  List<Widget> _providers(List<OauthConnection>? oauths, AppLocalizations locale) {
     if (oauths == null) {
       return [];
     }
 
-    return oauths
-        .map(
-          (o) => SquareButton(
-            locale.loginwith(o.name),
-            () => _submitOauth(o),
-            height: 55,
-          ),
-        )
-        .toList();
+    return oauths.map((o) => SquareButton(locale.loginwith(o.name), () => _submitOauth(o), height: 55)).toList();
   }
 
   List<Widget> _getLoginForm(AppLocalizations locale, Status? state) {
@@ -357,22 +316,13 @@ class _LoginState extends State<LoginPage> {
 
     if (state?.init == true) {
       widgets = [
-        UserNameInput(
-          controller: _controllerUsername,
-          validate: validateUserName,
-        ),
+        UserNameInput(controller: _controllerUsername, validate: validateUserName),
         PasswordInput(controller: _controllerPassword, error: _loginError),
       ];
     } else {
       widgets = [
-        Text(
-          locale.createAccount,
-          style: Theme.of(context).textTheme.headlineLarge,
-        ),
-        Text(
-          locale.adminDescription,
-          style: Theme.of(context).textTheme.bodyLarge,
-        ),
+        Text(locale.createAccount, style: Theme.of(context).textTheme.headlineLarge),
+        Text(locale.adminDescription, style: Theme.of(context).textTheme.bodyLarge),
         const SizedBox(height: UIConstants.headerPad),
         UserForm(
           [UserType.admin],

@@ -13,14 +13,9 @@ class MetricOutliers extends StatelessWidget {
   Widget build(BuildContext context) {
     return CommonCard(
       child: KeyValueList(
-        stats.values.take(10)
-            .map(
-              (e) => KeyValue(
-                'Outliers',
-                icon: Icons.warning_amber_sharp,
-                value: e.toString(),
-              ),
-            )
+        stats.values
+            .take(10)
+            .map((e) => KeyValue('Outliers', icon: Icons.warning_amber_sharp, value: e.toString()))
             .toList(),
       ),
     );

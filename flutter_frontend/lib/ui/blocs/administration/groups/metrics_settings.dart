@@ -22,9 +22,7 @@ class _SettingsViewState extends State<GroupSettingsView> {
       _getData,
       builder: (context, data, reset) => Form(
         key: _formKey,
-        child: Column(children: [
-          ],
-        ),
+        child: Column(children: []),
       ),
     );
   }

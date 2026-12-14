@@ -14,10 +14,7 @@ abstract class PopupSubmitState<T extends StatefulWidget> extends State<T> {
 
   Widget submitButton(String label, Future<void> Function()? callback) {
     return status == SubmissionStatus.inProgress
-        ? ProgressIconButton(
-            state: SubmissionStatus.inProgress,
-            progress: progress,
-          )
+        ? ProgressIconButton(state: SubmissionStatus.inProgress, progress: progress)
         : SquareButton(label, () => submit(callback));
   }
 
@@ -32,8 +29,7 @@ abstract class PopupSubmitState<T extends StatefulWidget> extends State<T> {
         status = SubmissionStatus.inProgress;
       });
 
-      if (formKey.currentState == null ||
-          formKey.currentState?.validate() == true) {
+      if (formKey.currentState == null || formKey.currentState?.validate() == true) {
         await callback?.call();
 
         formKey.currentState?.reset();
@@ -53,11 +49,7 @@ abstract class PopupSubmitState<T extends StatefulWidget> extends State<T> {
       setState(() {
         status = SubmissionStatus.failure;
       });
-      Notify.show(
-        locale.error(ex.toString()),
-        context: mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: mounted ? context : null, kind: NotificationKind.error);
     }
   }
 }

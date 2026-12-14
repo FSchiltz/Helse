@@ -23,19 +23,14 @@ class ConstantsSettings extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                "Unit Types",
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
+              Text("Unit Types", style: Theme.of(context).textTheme.headlineMedium),
               SingleChildScrollView(
                 child: FittedBox(
                   child: DataTable(
                     columns: [
                       DataColumn(label: Expanded(child: Text(locale.id))),
                       DataColumn(label: Expanded(child: Text(locale.code))),
-                      DataColumn(
-                        label: Expanded(child: Text(locale.description)),
-                      ),
+                      DataColumn(label: Expanded(child: Text(locale.description))),
                       DataColumn(label: Expanded(child: Text(locale.type))),
                       DataColumn(label: Expanded(child: Text("Base unit"))),
                     ],

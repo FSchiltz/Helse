@@ -28,10 +28,7 @@ class MetricTypeView extends StatelessWidget {
               padding: const EdgeInsets.all(16.0),
               child: Row(
                 children: [
-                  Text(
-                    "Metric Types",
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
+                  Text("Metric Types", style: Theme.of(context).textTheme.headlineMedium),
                   const SizedBox(width: 10),
                   IconButton(
                     onPressed: () {
@@ -47,9 +44,7 @@ class MetricTypeView extends StatelessWidget {
                 ],
               ),
             ),
-            Text(
-              "Setup the default metric type information for new user. Those settings can be overidden by the user",
-            ),
+            Text("Setup the default metric type information for new user. Those settings can be overidden by the user"),
             Flexible(
               child: SingleChildScrollView(
                 child: FittedBox(
@@ -57,16 +52,12 @@ class MetricTypeView extends StatelessWidget {
                     columns: [
                       DataColumn(label: Expanded(child: Text(locale.id))),
                       DataColumn(label: Expanded(child: Text(locale.name))),
-                      DataColumn(
-                        label: Expanded(child: Text(locale.description)),
-                      ),
+                      DataColumn(label: Expanded(child: Text(locale.description))),
                       DataColumn(label: Expanded(child: Text("Unit"))),
                       DataColumn(label: Expanded(child: Text(locale.type))),
                       DataColumn(label: Expanded(child: Text("Summary"))),
                       DataColumn(label: Expanded(child: Text(locale.visible))),
-                      DataColumn(
-                        label: Expanded(child: Text("Show on dashboard")),
-                      ),
+                      DataColumn(label: Expanded(child: Text("Show on dashboard"))),
                       DataColumn(label: Expanded(child: Text("Group"))),
                       DataColumn(label: Expanded(child: Text(""))),
                     ],
@@ -80,15 +71,8 @@ class MetricTypeView extends StatelessWidget {
                               DataCell(Text(type.unit.code)),
                               DataCell(Text(_getTypeText(type))),
                               DataCell(Text(type.summaryType?.name ?? "")),
-                              DataCell(
-                                Checkbox(value: type.visible, onChanged: null),
-                              ),
-                              DataCell(
-                                Checkbox(
-                                  value: type.showOnDashboard,
-                                  onChanged: null,
-                                ),
-                              ),
+                              DataCell(Checkbox(value: type.visible, onChanged: null)),
+                              DataCell(Checkbox(value: type.showOnDashboard, onChanged: null)),
                               DataCell(Text(type.groupId.toString())),
                               DataCell(
                                 Row(
@@ -98,10 +82,7 @@ class MetricTypeView extends StatelessWidget {
                                         showDialog<void>(
                                           context: context,
                                           builder: (BuildContext context) {
-                                            return MetricTypeAdd(
-                                              reset,
-                                              edit: type,
-                                            );
+                                            return MetricTypeAdd(reset, edit: type);
                                           },
                                         );
                                       },
@@ -140,11 +121,7 @@ class MetricTypeView extends StatelessWidget {
 
       Notify.showIcon(NotificationKind.success);
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 

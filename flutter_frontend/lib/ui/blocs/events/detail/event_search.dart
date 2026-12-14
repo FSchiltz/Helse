@@ -49,11 +49,7 @@ class _EventSearchState extends State<EventSearch> {
                   spacing: UIConstants.formPad,
                   runSpacing: UIConstants.formPad,
                   children: [
-                    SquareTextField(
-                      icon: Icons.add_sharp,
-                      label: locale.value,
-                      controller: _value,
-                    ),
+                    SquareTextField(icon: Icons.add_sharp, label: locale.value, controller: _value),
                     DateInput(locale.start, _from, (v) => _from = v),
                     DateInput(locale.stop, _to, (v) => _to = v),
                     SizedBox(
@@ -61,14 +57,7 @@ class _EventSearchState extends State<EventSearch> {
                       child: ValuesInput(
                         value: _source,
                         ImportTypes.values
-                            .map(
-                              (x) => DropdownItem(
-                                x,
-                                (x == ImportTypes.swaggerGeneratedUnknown)
-                                    ? "All"
-                                    : x.name,
-                              ),
-                            )
+                            .map((x) => DropdownItem(x, (x == ImportTypes.swaggerGeneratedUnknown) ? "All" : x.name))
                             .toList(),
                         (value) => setState(() {
                           _source = value;
@@ -76,10 +65,7 @@ class _EventSearchState extends State<EventSearch> {
                         label: locale.source,
                       ),
                     ),
-                    IconButton(
-                      onPressed: (_working) ? null : _countEvents,
-                      icon: Icon(Icons.search_sharp),
-                    ),
+                    IconButton(onPressed: (_working) ? null : _countEvents, icon: Icon(Icons.search_sharp)),
                   ],
                 ),
                 const SizedBox(height: UIConstants.formPad),
@@ -90,13 +76,7 @@ class _EventSearchState extends State<EventSearch> {
                   type: widget.type,
                   reset: _countEvents,
                   callback: (page, count) async {
-                    return await Dependencies.services.event.searchEvents(
-                          widget.person,
-                          _search,
-                          page,
-                          count,
-                        ) ??
-                        [];
+                    return await Dependencies.services.event.searchEvents(widget.person, _search, page, count) ?? [];
                   },
                 ),
               ],
@@ -124,13 +104,9 @@ class _EventSearchState extends State<EventSearch> {
         from: _from,
         to: _to,
         source: source,
-        filterSource:
-            _source != null && _source != ImportTypes.swaggerGeneratedUnknown,
+        filterSource: _source != null && _source != ImportTypes.swaggerGeneratedUnknown,
       );
-      var events = await Dependencies.services.event.countEvents(
-        widget.person,
-        search,
-      );
+      var events = await Dependencies.services.event.countEvents(widget.person, search);
       setState(() {
         _count = events ?? 0;
         _search = search;

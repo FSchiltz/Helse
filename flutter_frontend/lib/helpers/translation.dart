@@ -5,8 +5,7 @@ import 'package:helse/l10n/app_localizations.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.enums.swagger.dart';
 
 class Translation {
-  static AppLocalizations get current =>
-      lookupAppLocalizations(PlatformDispatcher.instance.locale);
+  static AppLocalizations get current => lookupAppLocalizations(PlatformDispatcher.instance.locale);
 
   static AppLocalizations of(BuildContext context) {
     var local = AppLocalizations.of(context);

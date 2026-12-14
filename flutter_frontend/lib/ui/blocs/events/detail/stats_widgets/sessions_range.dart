@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart' hide Interval;
 import 'package:helse/helpers/date_helper.dart';
@@ -11,34 +12,19 @@ class SessionsRange extends StatelessWidget {
   final Color color;
   final double height;
   final List<Interval> sessions;
-  const SessionsRange({
-    super.key,
-    required this.color,
-    required this.height,
-    required this.sessions,
-  });
+  const SessionsRange({super.key, required this.color, required this.height, required this.sessions});
 
   @override
   Widget build(BuildContext context) {
     return CommonCard(child: _getRangeGraph(sessions, height));
   }
 
-  List<BarChartGroupData>? _map(
-    List<Interval> sessions,
-    double width,
-    Color color,
-  ) {
+  List<BarChartGroupData>? _map(List<Interval> sessions, double width, Color color) {
     final List<BarChartGroupData> bars = [];
     for (int i = 0; i < sessions.length; i++) {
       final session = sessions[i];
-      final start = Duration(
-        hours: session.start.hour,
-        minutes: session.start.minute,
-      );
-      final stop = Duration(
-        hours: session.stop.hour,
-        minutes: session.stop.minute,
-      );
+      final start = Duration(hours: session.start.hour, minutes: session.start.minute);
+      final stop = Duration(hours: session.stop.hour, minutes: session.stop.minute);
       bars.add(
         BarChartGroupData(
           x: i,
@@ -62,9 +48,7 @@ class SessionsRange extends StatelessWidget {
     if (sessions.isEmpty) {
       return Text("No data");
     }
-    final minDate = sessions
-        .map((e) => e.start)
-        .reduce((a, b) => a.isBefore(b) ? a : b);
+    final minDate = sessions.map((e) => e.start).reduce((a, b) => a.isBefore(b) ? a : b);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -82,26 +66,17 @@ class SessionsRange extends StatelessWidget {
                   fitInsideHorizontally: true,
                   fitInsideVertically: true,
                   tooltipPadding: const EdgeInsets.all(UIConstants.formPad),
-                  getTooltipItem:
-                      (
-                        BarChartGroupData group,
-                        int groupIndex,
-                        BarChartRodData rod,
-                        int rodIndex,
-                      ) {
-                        final event = sessions[groupIndex];
+                  getTooltipItem: (BarChartGroupData group, int groupIndex, BarChartRodData rod, int rodIndex) {
+                    final event = sessions[groupIndex];
 
-                        final duration = event.stop.difference(event.start);
-                        return BarTooltipItem(
-                          'Start: ${DateHelper.formatTime(event.start, context: context)}\n'
-                          'End: ${DateHelper.formatTime(event.stop, context: context)}\n'
-                          '${DateHelper.formatDuration(duration, Translation.of(context))}',
-                          const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        );
-                      },
+                    final duration = event.stop.difference(event.start);
+                    return BarTooltipItem(
+                      'Start: ${DateHelper.formatTime(event.start, context: context)}\n'
+                      'End: ${DateHelper.formatTime(event.stop, context: context)}\n'
+                      '${DateHelper.formatDuration(duration, Translation.of(context))}',
+                      const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                    );
+                  },
                 ),
               ),
 
@@ -115,14 +90,9 @@ class SessionsRange extends StatelessWidget {
                     showTitles: false,
                     reservedSize: 80,
                     getTitlesWidget: (value, meta) {
-                      final date = DateTime(
-                        0,
-                      ).add(Duration(minutes: value.toInt()));
+                      final date = DateTime(0).add(Duration(minutes: value.toInt()));
 
-                      return Text(
-                        DateHelper.formatTime(date, context: context),
-                        style: const TextStyle(fontSize: 12),
-                      );
+                      return Text(DateHelper.formatTime(date, context: context), style: const TextStyle(fontSize: 12));
                     },
                   ),
                 ),
@@ -130,14 +100,9 @@ class SessionsRange extends StatelessWidget {
                   sideTitles: SideTitles(
                     showTitles: false,
                     getTitlesWidget: (value, meta) {
-                      final date = minDate.add(
-                        Duration(minutes: value.toInt()),
-                      );
+                      final date = minDate.add(Duration(minutes: value.toInt()));
 
-                      return Text(
-                        '${date.day}/${date.month}',
-                        style: const TextStyle(fontSize: 10),
-                      );
+                      return Text('${date.day}/${date.month}', style: const TextStyle(fontSize: 10));
                     },
                   ),
                 ),

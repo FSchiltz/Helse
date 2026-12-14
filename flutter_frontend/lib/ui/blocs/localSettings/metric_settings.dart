@@ -22,13 +22,7 @@ class _SettingsData {
   final Map<int?, List<OrderedEditItem>> groupedMetrics;
   final Map<int?, List<OrderedEditItem>> groupedEvents;
 
-  _SettingsData(
-    this.groups,
-    this.metrics,
-    this.events, {
-    required this.groupedMetrics,
-    required this.groupedEvents,
-  });
+  _SettingsData(this.groups, this.metrics, this.events, {required this.groupedMetrics, required this.groupedEvents});
 }
 
 class MetricsSettings extends StatefulWidget {
@@ -47,43 +41,25 @@ class _MetricsSettingsState extends State<MetricsSettings> {
     EventSettings events;
 
     if (widget.isPatient) {
-      var settings = Dependencies.logics.patientsSettings.patientSettings(
-        widget.patient,
-      );
+      var settings = Dependencies.logics.patientsSettings.patientSettings(widget.patient);
       metrics = settings.metricSettings ?? MetricSettings(displaySettings: []);
       groups = settings.groups ?? MetricGroupSettings(displaySettings: []);
-      events =
-          settings.eventSettings ??
-          EventSettings(displaySettings: [], displayValueSettings: []);
+      events = settings.eventSettings ?? EventSettings(displaySettings: [], displayValueSettings: []);
     } else {
       var settings = Dependencies.logics.settings.userSettings();
       metrics = settings.metricSettings ?? MetricSettings(displaySettings: []);
       groups = settings.groups ?? MetricGroupSettings(displaySettings: []);
-      events =
-          settings.eventSettings ??
-          EventSettings(displaySettings: [], displayValueSettings: []);
+      events = settings.eventSettings ?? EventSettings(displaySettings: [], displayValueSettings: []);
     }
 
-    var editGroups = groups.displaySettings
-        .map((e) => OrderedEditItem.of(e))
-        .toList();
-    var editMetrics = metrics.displaySettings
-        .map((e) => OrderedEditItem.of(e))
-        .toList();
-    var editEvents = events.displaySettings
-        .map((e) => OrderedEditItem.of(e))
-        .toList();
+    var editGroups = groups.displaySettings.map((e) => OrderedEditItem.of(e)).toList();
+    var editMetrics = metrics.displaySettings.map((e) => OrderedEditItem.of(e)).toList();
+    var editEvents = events.displaySettings.map((e) => OrderedEditItem.of(e)).toList();
 
     final grouped = editMetrics.groupListsBy((e) => e.parent);
     final groupedEvent = editEvents.groupListsBy((e) => e.parent);
 
-    return _SettingsData(
-      editGroups,
-      editMetrics,
-      editEvents,
-      groupedMetrics: grouped,
-      groupedEvents: groupedEvent,
-    );
+    return _SettingsData(editGroups, editMetrics, editEvents, groupedMetrics: grouped, groupedEvents: groupedEvent);
   }
 
   Future<void> _submit(_SettingsData data) async {
@@ -95,18 +71,12 @@ class _MetricsSettingsState extends State<MetricsSettings> {
       var groupsToSave = data.groups.map((e) => e.ordered()).toList();
       // save the user's settings;
       if (widget.isPatient) {
-        final settings = Dependencies.logics.patientsSettings.patientSettings(
-          widget.patient,
-        );
+        final settings = Dependencies.logics.patientsSettings.patientSettings(widget.patient);
         await Dependencies.logics.patientsSettings.savePatientsSettings(
           settings.copyWith(
             groups: settings.groups?.copyWith(displaySettings: groupsToSave),
-            metricSettings: settings.metricSettings?.copyWith(
-              displaySettings: metricsToSave,
-            ),
-            eventSettings: settings.eventSettings?.copyWith(
-              displaySettings: eventsToSave,
-            ),
+            metricSettings: settings.metricSettings?.copyWith(displaySettings: metricsToSave),
+            eventSettings: settings.eventSettings?.copyWith(displaySettings: eventsToSave),
           ),
           true,
         );
@@ -115,23 +85,15 @@ class _MetricsSettingsState extends State<MetricsSettings> {
         await Dependencies.logics.settings.saveSettings(
           settings.copyWith(
             groups: settings.groups?.copyWith(displaySettings: groupsToSave),
-            metricSettings: settings.metricSettings?.copyWith(
-              displaySettings: metricsToSave,
-            ),
-            eventSettings: settings.eventSettings?.copyWith(
-              displaySettings: eventsToSave,
-            ),
+            metricSettings: settings.metricSettings?.copyWith(displaySettings: metricsToSave),
+            eventSettings: settings.eventSettings?.copyWith(displaySettings: eventsToSave),
           ),
           true,
         );
       }
       Notify.showIcon(NotificationKind.success);
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 
@@ -186,12 +148,7 @@ class _GroupCard extends StatelessWidget {
   final List<OrderedEditItem> metrics;
   final List<OrderedEditItem> events;
 
-  const _GroupCard({
-    super.key,
-    required this.group,
-    required this.metrics,
-    required this.events,
-  });
+  const _GroupCard({super.key, required this.group, required this.metrics, required this.events});
 
   @override
   Widget build(BuildContext context) {
@@ -202,10 +159,7 @@ class _GroupCard extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border(
             left: BorderSide(
-              color: Dependencies.theme.stateColor(
-                group.id.toString(),
-                StateType.metricGroup,
-              ),
+              color: Dependencies.theme.stateColor(group.id.toString(), StateType.metricGroup),
               width: 8,
             ),
           ),
@@ -244,11 +198,7 @@ class _GroupCard extends StatelessWidget {
               SizedBox(height: UIConstants.formPad),
               if (events.isNotEmpty) ...[
                 TableHeader(
-                  header: [
-                    Header(locale.name, 160),
-                    Header(locale.visible, 80),
-                    Header(locale.showOnDashboard, 80),
-                  ],
+                  header: [Header(locale.name, 160), Header(locale.visible, 80), Header(locale.showOnDashboard, 80)],
                 ),
                 ListView.builder(
                   shrinkWrap: true,
@@ -277,21 +227,9 @@ class _EventRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return TableRow([
-      RowData(
-        width: 160,
-        child: Text(event.name, style: theme.textTheme.titleLarge),
-      ),
-      RowData(
-        width: 80,
-        child: StatefullCheck(event.visible, (value) => event.visible = value),
-      ),
-      RowData(
-        width: 80,
-        child: StatefullCheck(
-          event.showOnDashboard,
-          (value) => event.showOnDashboard = value,
-        ),
-      ),
+      RowData(width: 160, child: Text(event.name, style: theme.textTheme.titleLarge)),
+      RowData(width: 80, child: StatefullCheck(event.visible, (value) => event.visible = value)),
+      RowData(width: 80, child: StatefullCheck(event.showOnDashboard, (value) => event.showOnDashboard = value)),
     ]);
   }
 }
@@ -311,24 +249,9 @@ class _MetricRow extends StatelessWidget {
     final locale = Translation.of(context);
     final theme = Theme.of(context);
     return TableRow([
-      RowData(
-        width: 160,
-        child: Text(metric.name, style: theme.textTheme.titleLarge),
-      ),
-      RowData(
-        width: 80,
-        child: StatefullCheck(
-          metric.visible,
-          (value) => metric.visible = value,
-        ),
-      ),
-      RowData(
-        width: 80,
-        child: StatefullCheck(
-          metric.showOnDashboard,
-          (value) => metric.showOnDashboard = value,
-        ),
-      ),
+      RowData(width: 160, child: Text(metric.name, style: theme.textTheme.titleLarge)),
+      RowData(width: 80, child: StatefullCheck(metric.visible, (value) => metric.visible = value)),
+      RowData(width: 80, child: StatefullCheck(metric.showOnDashboard, (value) => metric.showOnDashboard = value)),
 
       RowData(
         width: 160,

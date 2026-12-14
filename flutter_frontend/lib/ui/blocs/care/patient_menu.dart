@@ -45,12 +45,7 @@ class PatientMenu extends StatelessWidget {
         }),
 
         MenuButton(locale.patientsSettings, Icons.edit_sharp, () {
-          Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (context) => PatientSettingsPage(person.id),
-            ),
-          );
+          Navigator.push(context, MaterialPageRoute<void>(builder: (context) => PatientSettingsPage(person.id)));
         }),
       ],
     );

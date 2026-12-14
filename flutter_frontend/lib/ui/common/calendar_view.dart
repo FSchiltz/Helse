@@ -111,10 +111,7 @@ class _CalendarViewState<T> extends State<CalendarView<T>> {
               outsideDaysVisible: false,
             ),
             rangeSelectionMode: RangeSelectionMode.enforced,
-            headerStyle: HeaderStyle(
-              formatButtonVisible: !widget.compact,
-              titleCentered: widget.compact,
-            ),
+            headerStyle: HeaderStyle(formatButtonVisible: !widget.compact, titleCentered: widget.compact),
             onDaySelected: _onDaySelected,
           ),
         Container(
@@ -124,8 +121,7 @@ class _CalendarViewState<T> extends State<CalendarView<T>> {
             style: theme.titleLarge,
           ),
         ),
-        if (_selectedEvents.isEmpty)
-          Center(child: Text(locale.nodata, style: theme.titleSmall)),
+        if (_selectedEvents.isEmpty) Center(child: Text(locale.nodata, style: theme.titleSmall)),
         if (_selectedEvents.isNotEmpty)
           Flexible(
             child: ListView.separated(
@@ -139,13 +135,7 @@ class _CalendarViewState<T> extends State<CalendarView<T>> {
                   padding: EdgeInsets.only(left: UIConstants.formPad),
                   decoration: BoxDecoration(
                     border: Border(
-                      left: BorderSide(
-                        color: Dependencies.theme.stateColor(
-                          item.name,
-                          StateType.person,
-                        ),
-                        width: 4,
-                      ),
+                      left: BorderSide(color: Dependencies.theme.stateColor(item.name, StateType.person), width: 4),
                     ),
                   ),
                   child: Column(
@@ -153,16 +143,13 @@ class _CalendarViewState<T> extends State<CalendarView<T>> {
                     children: [
                       if (item.name.isNotEmpty)
                         Padding(
-                          padding: const EdgeInsets.only(
-                            bottom: UIConstants.textPad,
-                          ),
+                          padding: const EdgeInsets.only(bottom: UIConstants.textPad),
                           child: Text(item.name, style: theme.headlineSmall),
                         ),
                       ListView.builder(
                         shrinkWrap: true,
                         itemCount: item.events.length,
-                        itemBuilder: (x, index) =>
-                            widget.build(x, item.events[index]),
+                        itemBuilder: (x, index) => widget.build(x, item.events[index]),
                       ),
                     ],
                   ),

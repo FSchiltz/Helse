@@ -27,14 +27,9 @@ class TableHeader extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: theme.outlineVariant)),
       ),
-      padding: EdgeInsets.symmetric(
-        horizontal: UIConstants.formPad,
-        vertical: UIConstants.tablePad,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: UIConstants.formPad, vertical: UIConstants.tablePad),
       child: Row(
-        children: header
-            .map((e) => SizedBox(width: e.width, child: Text(e.label)))
-            .toList(),
+        children: header.map((e) => SizedBox(width: e.width, child: Text(e.label))).toList(),
       ),
     );
   }
@@ -52,14 +47,9 @@ class TableRow extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: theme.outlineVariant)),
       ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: UIConstants.formPad,
-        vertical: UIConstants.tablePad,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: UIConstants.formPad, vertical: UIConstants.tablePad),
       child: Row(
-        children: row
-            .map((e) => SizedBox(width: e.width, child: e.child))
-            .toList(),
+        children: row.map((e) => SizedBox(width: e.width, child: e.child)).toList(),
       ),
     );
   }

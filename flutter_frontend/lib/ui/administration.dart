@@ -49,11 +49,7 @@ class AdministrationPage extends StatelessWidget {
               selectedIcon: Icon(Icons.person),
               label: locale.users,
             ),
-            MenuDestination(
-              icon: Icon(Icons.subject),
-              selectedIcon: Icon(Icons.subject_outlined),
-              label: locale.group,
-            ),
+            MenuDestination(icon: Icon(Icons.subject), selectedIcon: Icon(Icons.subject_outlined), label: locale.group),
             MenuDestination(
               icon: Icon(Icons.post_add_sharp),
               selectedIcon: Icon(Icons.post_add_outlined),
@@ -64,11 +60,7 @@ class AdministrationPage extends StatelessWidget {
               selectedIcon: Icon(Icons.event),
               label: locale.events,
             ),
-            MenuDestination(
-              icon: Icon(Icons.list_alt_sharp),
-              selectedIcon: Icon(Icons.list),
-              label: locale.constants,
-            ),
+            MenuDestination(icon: Icon(Icons.list_alt_sharp), selectedIcon: Icon(Icons.list), label: locale.constants),
           ],
         );
       },

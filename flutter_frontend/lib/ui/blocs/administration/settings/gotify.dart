@@ -7,6 +7,7 @@ import 'package:helse/ui/common/loading_builder.dart';
 import 'package:helse/ui/common/notification.dart';
 import 'package:helse/ui/common/square_button.dart';
 import 'package:helse/ui/common/ui_constants.dart';
+
 import '../../../common/inputs/square_text_field.dart';
 
 class GotifyView extends StatelessWidget {
@@ -77,10 +78,7 @@ class _SmtpFormViewState extends State<GotifyFormView> {
           }),
           if (_enabled) ..._fields(theme),
           const SizedBox(height: UIConstants.formPad),
-          SizedBox(
-            width: 200,
-            child: SquareButton(locale.save, () => submit(context)),
-          ),
+          SizedBox(width: 200, child: SquareButton(locale.save, () => submit(context))),
         ],
       ),
     );
@@ -90,11 +88,7 @@ class _SmtpFormViewState extends State<GotifyFormView> {
     final locale = Translation.of(context);
     try {
       if (_formKey.currentState?.validate() ?? false) {
-        final smtp = Gotify(
-          url: _controllerUrl.text,
-          token: _controllerToken.text,
-          enabled: _enabled,
-        );
+        final smtp = Gotify(url: _controllerUrl.text, token: _controllerToken.text, enabled: _enabled);
 
         await Dependencies.services.settings.updateGotify(smtp);
 
@@ -102,11 +96,7 @@ class _SmtpFormViewState extends State<GotifyFormView> {
         widget.callback();
       }
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 

@@ -29,8 +29,7 @@ class _SignupState extends PopupSubmitState<UserAdd> {
   final TextEditingController _controllerSurname = TextEditingController();
   final TextEditingController _controllerEmail = TextEditingController();
   final TextEditingController _controllerPassword = TextEditingController();
-  final TextEditingController _controllerConFirmPassword =
-      TextEditingController();
+  final TextEditingController _controllerConFirmPassword = TextEditingController();
 
   @override
   void initState() {
@@ -66,14 +65,10 @@ class _SignupState extends PopupSubmitState<UserAdd> {
               const SizedBox(height: UIConstants.formPad),
               UserForm(
                 _type,
-                controllerConFirmPassword: (widget.edit != null)
-                    ? null
-                    : _controllerConFirmPassword,
+                controllerConFirmPassword: (widget.edit != null) ? null : _controllerConFirmPassword,
                 controllerEmail: _controllerEmail,
                 controllerName: _controllerName,
-                controllerPassword: (widget.edit != null)
-                    ? null
-                    : _controllerPassword,
+                controllerPassword: (widget.edit != null) ? null : _controllerPassword,
                 controllerSurname: _controllerSurname,
                 controllerUsername: _controllerUsername,
               ),

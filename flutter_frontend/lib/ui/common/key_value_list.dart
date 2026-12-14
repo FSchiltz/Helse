@@ -16,12 +16,7 @@ class _KeyValueRow {
   final int depth;
   final IconData? icon;
 
-  const _KeyValueRow({
-    required this.label,
-    this.value,
-    required this.depth,
-    this.icon,
-  });
+  const _KeyValueRow({required this.label, this.value, required this.depth, this.icon});
 }
 
 class KeyValueList extends StatelessWidget {
@@ -32,12 +27,7 @@ class KeyValueList extends StatelessWidget {
   List<_KeyValueRow> _flatten(List<KeyValue> items, [int depth = 0]) {
     return items.expand((item) {
       return [
-        _KeyValueRow(
-          label: item.label,
-          value: item.value,
-          depth: depth,
-          icon: item.icon,
-        ),
+        _KeyValueRow(label: item.label, value: item.value, depth: depth, icon: item.icon),
         ..._flatten(item.children ?? const [], depth + 1),
       ];
     }).toList();
@@ -49,19 +39,10 @@ class KeyValueList extends StatelessWidget {
     final rows = _flatten(items);
 
     return Table(
-      columnWidths: const {
-        0: IntrinsicColumnWidth(),
-        1: IntrinsicColumnWidth(),
-      },
+      columnWidths: const {0: IntrinsicColumnWidth(), 1: IntrinsicColumnWidth()},
       border: TableBorder(
-        horizontalInside: BorderSide(
-          color: theme.colorScheme.outlineVariant,
-          width: 0.3,
-        ),
-        verticalInside: BorderSide(
-          color: theme.colorScheme.outlineVariant,
-          width: 2,
-        ),
+        horizontalInside: BorderSide(color: theme.colorScheme.outlineVariant, width: 0.3),
+        verticalInside: BorderSide(color: theme.colorScheme.outlineVariant, width: 2),
       ),
       children: rows.map((row) {
         return TableRow(
@@ -85,10 +66,7 @@ class KeyValueList extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        vertical: UIConstants.tablePad,
-        horizontal: UIConstants.tablePad,
-      ),
+      padding: const EdgeInsets.symmetric(vertical: UIConstants.tablePad, horizontal: UIConstants.tablePad),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -96,12 +74,7 @@ class KeyValueList extends StatelessWidget {
             for (var i = 0; i < row.depth; i++)
               SizedBox(
                 width: 16,
-                child: Center(
-                  child: Container(
-                    width: 2,
-                    color: theme.colorScheme.outlineVariant,
-                  ),
-                ),
+                child: Center(child: Container(width: 2, color: theme.colorScheme.outlineVariant)),
               ),
             if (row.icon != null)
               Padding(

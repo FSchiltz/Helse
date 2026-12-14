@@ -14,31 +14,15 @@ class MetricGroupDetail extends StatelessWidget {
   final List<(EventType, OrderedItem)> events;
   final List<(MetricType, OrderedItem)> metrics;
 
-  const MetricGroupDetail(
-    this.date,
-    this.person,
-    this.group, {
-    super.key,
-    required this.events,
-    required this.metrics,
-  });
+  const MetricGroupDetail(this.date, this.person, this.group, {super.key, required this.events, required this.metrics});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        elevation: 10,
-        title: Text(
-          group.name,
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
-      ),
+      appBar: AppBar(elevation: 10, title: Text(group.name, style: Theme.of(context).textTheme.headlineMedium)),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          final maxHeight = min(
-            (constraints.maxWidth - 9 - 24) / 2,
-            200,
-          ).toDouble();
+          final maxHeight = min((constraints.maxWidth - 9 - 24) / 2, 200).toDouble();
           return SingleChildScrollView(
             child: Wrap(
               spacing: UIConstants.formPad,
@@ -48,10 +32,7 @@ class MetricGroupDetail extends StatelessWidget {
                     .where((e) => e.$2.visible == true)
                     .map(
                       (type) => ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: constraints.maxWidth,
-                          maxHeight: maxHeight,
-                        ),
+                        constraints: BoxConstraints(maxWidth: constraints.maxWidth, maxHeight: maxHeight),
                         child: MetricWidget(
                           type.$1,
                           type.$2,

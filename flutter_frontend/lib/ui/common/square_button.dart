@@ -5,13 +5,7 @@ class SquareButton extends StatelessWidget {
   final void Function()? onPressed;
   final IconData? icon;
   final double? height;
-  const SquareButton(
-    this.label,
-    this.onPressed, {
-    super.key,
-    this.icon,
-    this.height,
-  });
+  const SquareButton(this.label, this.onPressed, {super.key, this.icon, this.height});
 
   @override
   Widget build(BuildContext context) {
@@ -19,12 +13,7 @@ class SquareButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         elevation: 1,
         minimumSize: Size.fromHeight(height ?? 45),
-        shape: ContinuousRectangleBorder(
-          side: BorderSide(
-            color: Theme.of(context).colorScheme.onSurface,
-            width: 1,
-          ),
-        ),
+        shape: ContinuousRectangleBorder(side: BorderSide(color: Theme.of(context).colorScheme.onSurface, width: 1)),
       ),
 
       onPressed: onPressed,

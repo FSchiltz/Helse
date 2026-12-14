@@ -29,13 +29,7 @@ class _DateInputState extends State<DateInput> {
     var existing = date ?? DateTime.now();
     var newDate = picked == null
         ? null
-        : DateTime(
-            existing.year,
-            existing.month,
-            existing.day,
-            picked.hour,
-            picked.minute,
-          );
+        : DateTime(existing.year, existing.month, existing.day, picked.hour, picked.minute);
 
     if (newDate != null) {
       widget.callback(newDate);
@@ -52,13 +46,7 @@ class _DateInputState extends State<DateInput> {
     var existing = date ?? DateTime.now();
     var newDate = picked == null
         ? null
-        : DateTime(
-            picked.year,
-            picked.month,
-            picked.day,
-            existing.hour,
-            existing.minute,
-          );
+        : DateTime(picked.year, picked.month, picked.day, existing.hour, existing.minute);
 
     if (newDate != null) {
       widget.callback(newDate);
@@ -102,9 +90,7 @@ class _DateInputState extends State<DateInput> {
         children: [
           Flexible(
             child: SquareTextField(
-              controller: TextEditingController(
-                text: DateHelper.formatDate(date, context: context),
-              ),
+              controller: TextEditingController(text: DateHelper.formatDate(date, context: context)),
               onTap: () {
                 _setDate(context);
               },
@@ -114,9 +100,7 @@ class _DateInputState extends State<DateInput> {
           ),
           Flexible(
             child: SquareTextField(
-              controller: TextEditingController(
-                text: DateHelper.formatTime(date, context: context),
-              ),
+              controller: TextEditingController(text: DateHelper.formatTime(date, context: context)),
               onTap: () {
                 _setTime(context);
               },

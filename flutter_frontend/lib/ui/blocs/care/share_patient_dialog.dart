@@ -36,9 +36,7 @@ class _SharePatientDialogState extends PopupSubmitState<SharePatientDialog> {
   Widget build(BuildContext context) {
     var locale = Translation.of(context);
     return SquareDialog(
-      title: Text(
-        "${locale.share} ${widget.patient.name} ${widget.patient.surname}",
-      ),
+      title: Text("${locale.share} ${widget.patient.name} ${widget.patient.surname}"),
       actions: [submitButton(locale.share, (caregiver > 0) ? _submit : null)],
       content: LoadingBuilder(
         _getCaregiver,
@@ -78,10 +76,6 @@ class _SharePatientDialogState extends PopupSubmitState<SharePatientDialog> {
     // save the user
     var patient = widget.patient.id;
 
-    await Dependencies.services.user.sharePatient(
-      patient: patient,
-      caregiver: caregiver,
-      edit: edit,
-    );
+    await Dependencies.services.user.sharePatient(patient: patient, caregiver: caregiver, edit: edit);
   }
 }

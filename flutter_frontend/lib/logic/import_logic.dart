@@ -14,9 +14,7 @@ class ImportLogic {
   ImportLogic();
 
   bool isEnabled() {
-    return jobs.values.any(
-      (job) => job.status == JobStatus.inprogress || job.status == JobStatus.notstarted,
-    );
+    return jobs.values.any((job) => job.status == JobStatus.inprogress || job.status == JobStatus.notstarted);
   }
 
   Future<Execution> sync() async {

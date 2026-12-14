@@ -21,7 +21,6 @@ class EventTypeAdd extends StatefulWidget {
 }
 
 class _EventTypeAddState extends PopupSubmitState<EventTypeAdd> {
-
   final _name = TextEditingController();
   final _description = TextEditingController();
   final _timeDifference = TextEditingController();
@@ -56,12 +55,7 @@ class _EventTypeAddState extends PopupSubmitState<EventTypeAdd> {
     var locale = Translation.of(context);
     return SquareDialog(
       title: const Text("Add a new Event type"),
-      actions: [
-        submitButton(
-          widget.edit == null ? locale.create : locale.update,
-          _submit,
-        ),
-      ],
+      actions: [submitButton(widget.edit == null ? locale.create : locale.update, _submit)],
       content: Form(
         key: formKey,
         child: SingleChildScrollView(
@@ -74,11 +68,7 @@ class _EventTypeAddState extends PopupSubmitState<EventTypeAdd> {
                 validator: _validateName,
               ),
               const SizedBox(height: UIConstants.formPad),
-              SquareTextField(
-                controller: _description,
-                label: locale.description,
-                icon: Icons.person_sharp,
-              ),
+              SquareTextField(controller: _description, label: locale.description, icon: Icons.person_sharp),
               const SizedBox(height: UIConstants.formPad),
               HelseSwitch(
                 locale.visible,
@@ -98,11 +88,7 @@ class _EventTypeAddState extends PopupSubmitState<EventTypeAdd> {
               ),
               const SizedBox(height: UIConstants.formPad),
               Text(locale.timeShiftExplanation),
-              SquareTextField(
-                label: "Time difference",
-                icon: Icons.timeline,
-                controller: _timeDifference,
-              ),
+              SquareTextField(label: "Time difference", icon: Icons.timeline, controller: _timeDifference),
             ],
           ),
         ),
@@ -128,9 +114,7 @@ class _EventTypeAddState extends PopupSubmitState<EventTypeAdd> {
 
   Future<void> _submit() async {
     if (formKey.currentState?.validate() ?? false) {
-      final timeDifference = _timeDifference.text.isEmpty
-          ? null
-          : _timeDifference.text;
+      final timeDifference = _timeDifference.text.isEmpty ? null : _timeDifference.text;
 
       if (widget.edit == null) {
         final event = CreateEventType(

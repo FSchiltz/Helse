@@ -3,11 +3,7 @@ import 'package:helse/helpers/date_helper.dart';
 import 'package:helse/helpers/translation.dart';
 
 class DurationWidget extends StatelessWidget {
-  const DurationWidget({
-    super.key,
-    required this.color,
-    required this.duration,
-  });
+  const DurationWidget({super.key, required this.color, required this.duration});
 
   final Color color;
   final Duration duration;

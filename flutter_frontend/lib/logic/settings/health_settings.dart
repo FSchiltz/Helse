@@ -18,12 +18,7 @@ class HealthSettings {
       json[_syncHealth] as bool? ?? false,
       json[_history] as bool? ?? false,
       json[_background] as bool? ?? false,
-      recordsJson?.map(
-            (key, value) => MapEntry(
-              key,
-              HealthRecordSettings.fromJson(value as Map<String, dynamic>),
-            ),
-          ) ??
+      recordsJson?.map((key, value) => MapEntry(key, HealthRecordSettings.fromJson(value as Map<String, dynamic>))) ??
           {},
     );
   }

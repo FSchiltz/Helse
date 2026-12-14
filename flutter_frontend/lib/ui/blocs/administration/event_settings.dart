@@ -14,10 +14,7 @@ class EventSettings extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            Translation.of(context).eventSettings,
-            style: Theme.of(context).textTheme.displaySmall,
-          ),
+          Text(Translation.of(context).eventSettings, style: Theme.of(context).textTheme.displaySmall),
           const SizedBox(height: UIConstants.headerPad),
           const EventSettingsView(),
           const SizedBox(height: UIConstants.headerPad),

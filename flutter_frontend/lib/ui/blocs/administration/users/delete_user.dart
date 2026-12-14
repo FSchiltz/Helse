@@ -15,10 +15,7 @@ class DeleteUser extends StatelessWidget {
       icon: const Icon(Icons.delete_sharp),
       title: Text(locale.deleteUser),
       actions: <Widget>[
-        TextButton(
-          onPressed: () => Navigator.pop(context, 'Cancel'),
-          child: Text(locale.cancel),
-        ),
+        TextButton(onPressed: () => Navigator.pop(context, 'Cancel'), child: Text(locale.cancel)),
         TextButton(
           onPressed: () async {
             await callback();

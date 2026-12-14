@@ -10,5 +10,4 @@ Uri? startupOAuthUri(Iterable<String> arguments) {
   return null;
 }
 
-Uri? getStartupOAuthUri() =>
-    startupOAuthUri(Platform.executableArguments);
+Uri? getStartupOAuthUri() => startupOAuthUri(Platform.executableArguments);

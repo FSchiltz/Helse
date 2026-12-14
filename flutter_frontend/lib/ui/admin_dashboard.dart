@@ -72,10 +72,7 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'User Statistics',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          ),
+          const Text('User Statistics', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
           const SizedBox(height: UIConstants.formPad),
           Wrap(
             spacing: 16,
@@ -83,46 +80,24 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
             children: [
               SizedBox(
                 width: 420,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: _buildUserStats(),
-                ),
+                child: Padding(padding: const EdgeInsets.all(16.0), child: _buildUserStats()),
               ),
             ],
           ),
           const SizedBox(height: UIConstants.headerPad),
-          const Text(
-            'Metrics',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          ),
+          const Text('Metrics', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
           const SizedBox(height: UIConstants.formPad),
           Wrap(
             spacing: 16,
             runSpacing: 16,
-            children: [
-              countGraph(_metricSummaries),
-              countTypeGraph(_metricTypeCounts),
-            ],
+            children: [countGraph(_metricSummaries), countTypeGraph(_metricTypeCounts)],
           ),
           const SizedBox(height: UIConstants.headerPad),
-          const Text(
-            'Events',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          ),
+          const Text('Events', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
           const SizedBox(height: UIConstants.formPad),
-          Wrap(
-            spacing: 16,
-            runSpacing: 16,
-            children: [
-              countGraph(_eventSummaries),
-              countTypeGraph(_eventTypeCounts),
-            ],
-          ),
+          Wrap(spacing: 16, runSpacing: 16, children: [countGraph(_eventSummaries), countTypeGraph(_eventTypeCounts)]),
           const SizedBox(height: UIConstants.headerPad),
-          const Text(
-            'Jobs',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          ),
+          const Text('Jobs', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
           const SizedBox(height: UIConstants.formPad),
           ListView.builder(
             itemCount: _jobs.length,
@@ -133,11 +108,7 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
               var task = job.result;
               var theme = Theme.of(context).textTheme;
 
-              final progress = task.tasks.values
-                  .map(parseTaskResult)
-                  .sortedBy((x) => x.progress ?? 0)
-                  .first
-                  .progress;
+              final progress = task.tasks.values.map(parseTaskResult).sortedBy((x) => x.progress ?? 0).first.progress;
               return CommonCard(
                 child: Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
@@ -151,27 +122,17 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
                     ),
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        task.status?.name.toString() ?? '',
-                        style: theme.bodyLarge,
-                      ),
+                      child: Text(task.status?.name.toString() ?? '', style: theme.bodyLarge),
                     ),
 
                     if (progress != null && progress < 100) ...[
                       Padding(
                         padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          '${progress.toStringAsFixed(2)}%',
-                          style: theme.bodyLarge,
-                        ),
+                        child: Text('${progress.toStringAsFixed(2)}%', style: theme.bodyLarge),
                       ),
                       Padding(
                         padding: const EdgeInsets.all(8.0),
-                        child: SizedBox(
-                          width: 200,
-                          height: 12,
-                          child: LinearProgressIndicator(value: progress / 100),
-                        ),
+                        child: SizedBox(width: 200, height: 12, child: LinearProgressIndicator(value: progress / 100)),
                       ),
                     ],
                   ],
@@ -185,8 +146,7 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
   }
 
   SizedBox countTypeGraph(List<CountRecord> counts) {
-    final sortedTypes = counts.toList()
-      ..sort((a, b) => b.count.compareTo(a.count));
+    final sortedTypes = counts.toList()..sort((a, b) => b.count.compareTo(a.count));
 
     return SizedBox(
       width: 420,
@@ -195,10 +155,7 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Count by Type (last 7 days)',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
+            const Text('Count by Type (last 7 days)', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: UIConstants.formPad),
             SizedBox(
               height: 200,
@@ -208,10 +165,7 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
                   final entry = sortedTypes[index];
                   return ListTile(
                     title: Text(entry.id),
-                    trailing: Text(
-                      entry.count.toString(),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
+                    trailing: Text(entry.count.toString(), style: const TextStyle(fontWeight: FontWeight.bold)),
                   );
                 },
               ),
@@ -255,10 +209,7 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Record added',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
+            const Text('Record added', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: UIConstants.formPad),
             Padding(
               padding: const EdgeInsets.all(12.0),
@@ -270,12 +221,7 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
                     gridData: const FlGridData(show: true),
                     borderData: FlBorderData(show: true),
                     titlesData: FlTitlesData(
-                      leftTitles: AxisTitles(
-                        sideTitles: SideTitles(
-                          showTitles: true,
-                          reservedSize: 60,
-                        ),
-                      ),
+                      leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 60)),
                       bottomTitles: AxisTitles(
                         sideTitles: SideTitles(
                           showTitles: true,
@@ -283,20 +229,13 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
                           getTitlesWidget: (value, meta) {
                             return SideTitleWidget(
                               meta: meta,
-                              child: Text(
-                                labelForIndex(value, counts),
-                                style: const TextStyle(fontSize: 10),
-                              ),
+                              child: Text(labelForIndex(value, counts), style: const TextStyle(fontSize: 10)),
                             );
                           },
                         ),
                       ),
-                      topTitles: AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
-                      rightTitles: AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
+                      topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
                     ),
                   ),
                 ),
@@ -319,10 +258,7 @@ class _AdminDashBoardState extends State<AdminDashBoard> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              entry.count.toString(),
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
+            Text(entry.count.toString(), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
             Text(entry.id, style: const TextStyle(fontSize: 12)),
           ],
         );

@@ -4,7 +4,7 @@ import 'package:helse/services/settings_services.dart';
 
 import '../swagger/generated_code/helseapi.swagger.dart';
 
-class ApiSettingService extends ApiService implements SettingService{
+class ApiSettingService extends ApiService implements SettingService {
   ApiSettingService(super.account);
 
   @override
@@ -79,9 +79,7 @@ class ApiSettingService extends ApiService implements SettingService{
 
     final patients = settings.patients;
     if (patients != null) {
-      settings = settings.copyWith(
-        patients: patients.map((p) => p.normalized()).toList(),
-      );
+      settings = settings.copyWith(patients: patients.map((p) => p.normalized()).toList());
     }
 
     await call(() => api.apiPatientsSettingsPost(body: settings));

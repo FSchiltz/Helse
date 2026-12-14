@@ -81,8 +81,7 @@ class SettingsLogic extends BaseSettingsLogic {
 
   Future<void> loadSettings() async {
     if (!account.isEnabled(Account.pendingUserSettings)) {
-      final serverSettings = await Dependencies.services.settings
-          .getPersonSettings();
+      final serverSettings = await Dependencies.services.settings.getPersonSettings();
       appLogger.d("[Settings] Settings loaded from server");
       await saveSettings(serverSettings, false);
     }
@@ -91,9 +90,7 @@ class SettingsLogic extends BaseSettingsLogic {
     Dependencies.theme.loadColors(getColors());
     metrics.changed(true);
     events.changed(true);
-    themebloc.changed(
-      ThemeHelper.toSystem(userSettings().theme ?? InterfaceTheme.system),
-    );
+    themebloc.changed(ThemeHelper.toSystem(userSettings().theme ?? InterfaceTheme.system));
   }
 
   UserSettings userSettings() {
@@ -118,8 +115,7 @@ class SettingsLogic extends BaseSettingsLogic {
   }
 
   EventSettings getEvents() {
-    return (userSettings()).eventSettings ??
-        EventSettings(displaySettings: [], displayValueSettings: []);
+    return (userSettings()).eventSettings ?? EventSettings(displaySettings: [], displayValueSettings: []);
   }
 
   void setLastRun(String run) {
@@ -139,10 +135,7 @@ class SettingsLogic extends BaseSettingsLogic {
     return getString(fitStatus);
   }
 
-  Future<void> setColors(
-    Map<StateType, Map<String, Color>> colors, {
-    bool toServer = true,
-  }) async {
+  Future<void> setColors(Map<StateType, Map<String, Color>> colors, {bool toServer = true}) async {
     var settings = userSettings();
     for (var group in colors.entries) {
       List<OrderedItem>? list;
@@ -151,39 +144,25 @@ class SettingsLogic extends BaseSettingsLogic {
           list = settings.eventSettings?.displaySettings;
           if (list == null) {
             list = [];
-            settings = settings.copyWith(
-              eventSettings: settings.eventSettings?.copyWith(
-                displaySettings: list,
-              ),
-            );
+            settings = settings.copyWith(eventSettings: settings.eventSettings?.copyWith(displaySettings: list));
           }
         case StateType.metric:
           list = settings.metricSettings?.displaySettings;
           if (list == null) {
             list = [];
-            settings = settings.copyWith(
-              metricSettings: settings.metricSettings?.copyWith(
-                displaySettings: list,
-              ),
-            );
+            settings = settings.copyWith(metricSettings: settings.metricSettings?.copyWith(displaySettings: list));
           }
         case StateType.eventValue:
           list = settings.eventSettings?.displayValueSettings;
           if (list == null) {
             list = [];
-            settings = settings.copyWith(
-              eventSettings: settings.eventSettings?.copyWith(
-                displayValueSettings: list,
-              ),
-            );
+            settings = settings.copyWith(eventSettings: settings.eventSettings?.copyWith(displayValueSettings: list));
           }
         case StateType.metricGroup:
           list = settings.groups?.displaySettings;
           if (list == null) {
             list = [];
-            settings = settings.copyWith(
-              groups: settings.groups?.copyWith(displaySettings: list),
-            );
+            settings = settings.copyWith(groups: settings.groups?.copyWith(displaySettings: list));
           }
         case StateType.person:
           list = [];
@@ -207,9 +186,7 @@ class SettingsLogic extends BaseSettingsLogic {
       final newList = <OrderedItem>[];
       for (var entry in list) {
         // update the correct map
-        var color = group.value.entries.firstWhereOrNull(
-          (e) => e.key == (entry.key ?? entry.id.toString()),
-        );
+        var color = group.value.entries.firstWhereOrNull((e) => e.key == (entry.key ?? entry.id.toString()));
         if (color != null) {
           entry = entry.copyWith(color: color.value.toARGB32());
         }
@@ -227,12 +204,8 @@ class SettingsLogic extends BaseSettingsLogic {
 
     Map<StateType, Map<String, Color>> map = {};
     map[StateType.events] = _map(settings.eventSettings?.displaySettings ?? []);
-    map[StateType.eventValue] = _map(
-      settings.eventSettings?.displayValueSettings ?? [],
-    );
-    map[StateType.metric] = _map(
-      settings.metricSettings?.displaySettings ?? [],
-    );
+    map[StateType.eventValue] = _map(settings.eventSettings?.displayValueSettings ?? []);
+    map[StateType.metric] = _map(settings.metricSettings?.displaySettings ?? []);
     map[StateType.metricGroup] = _map(settings.groups?.displaySettings ?? []);
 
     return map;

@@ -45,10 +45,7 @@ class ApiLoginService extends ApiService implements LoginService {
   }
 
   @override
-  Future<String?> getGrant(
-    String url,
-    OauthConnection oauth,
-  ) async {
+  Future<String?> getGrant(String url, OauthConnection oauth) async {
     await account.set(Account.url, url);
 
     final grant = account.get(Account.grant);

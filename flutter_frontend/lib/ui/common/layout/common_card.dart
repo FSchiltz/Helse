@@ -4,12 +4,7 @@ class CommonCard extends StatelessWidget {
   final Widget child;
   final bool padding;
   final Color? color;
-  const CommonCard({
-    super.key,
-    required this.child,
-    this.padding = true,
-    this.color,
-  });
+  const CommonCard({super.key, required this.child, this.padding = true, this.color});
 
   @override
   Widget build(BuildContext context) {
