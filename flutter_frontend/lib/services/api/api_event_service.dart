@@ -1,4 +1,5 @@
 import 'package:helse/services/api/cached_api_service.dart';
+import 'package:helse/services/data_read_profiler.dart';
 import 'package:helse/services/event_service.dart';
 
 import '../swagger/generated_code/helseapi.swagger.dart';
@@ -42,19 +43,25 @@ class ApiEventService extends CachedApiService implements EventService {
     DateTime end, {
     int? person,
   }) async {
-    final api = await getService();
-    final result = await call(
-      () => api.apiEventsGet(
-        type: type,
-        start: start.toUtc(),
-        end: end.toUtc(),
-        personId: person,
-      ),
-    );
-    if (result != null) {
-      await cache.saveEvents(result);
-    }
-    return result;
+    return profileDataRead('event.api.events', (profile) async {
+      final api = await profile.measure('service', getService);
+      final result = await profile.measure(
+        'request',
+        () => call(
+          () => api.apiEventsGet(
+            type: type,
+            start: start.toUtc(),
+            end: end.toUtc(),
+            personId: person,
+          ),
+        ),
+      );
+      profile.itemCount = result?.length;
+      if (result != null) {
+        await profile.measure('cache', () => cache.saveEvents(result));
+      }
+      return result;
+    });
   }
 
   @override
@@ -64,32 +71,45 @@ class ApiEventService extends CachedApiService implements EventService {
     DateTime end, {
     int? person,
   }) async {
-    final api = await getService();
-    final result = await call(
-      () => api.apiEventsSummaryGet(
-        type: type,
-        start: start.toUtc(),
-        end: end.toUtc(),
-        personId: person,
-      ),
-    );
-    final events = result?.events;
-    if (events != null) {
-      await cache.saveEvents(events);
-    }
-    return result;
+    return profileDataRead('event.api.summaries', (profile) async {
+      final api = await profile.measure('service', getService);
+      final result = await profile.measure(
+        'request',
+        () => call(
+          () => api.apiEventsSummaryGet(
+            type: type,
+            start: start.toUtc(),
+            end: end.toUtc(),
+            personId: person,
+          ),
+        ),
+      );
+      final events = result?.events;
+      profile.itemCount = events?.length;
+      if (events != null) {
+        await profile.measure('cache', () => cache.saveEvents(events));
+      }
+      return result;
+    });
   }
 
   @override
   Future<List<Event>?> agenda(DateTime? start, DateTime? end) async {
-    final api = await getService();
-    final result = await call(
-      () => api.apiPatientsAgendaGet(start: start?.toUtc(), end: end?.toUtc()),
-    );
-    if (result != null) {
-      await cache.saveEvents(result);
-    }
-    return result;
+    return profileDataRead('event.api.agenda', (profile) async {
+      final api = await profile.measure('service', getService);
+      final result = await profile.measure(
+        'request',
+        () => call(
+          () =>
+              api.apiPatientsAgendaGet(start: start?.toUtc(), end: end?.toUtc()),
+        ),
+      );
+      profile.itemCount = result?.length;
+      if (result != null) {
+        await profile.measure('cache', () => cache.saveEvents(result));
+      }
+      return result;
+    });
   }
 
   @override
@@ -134,27 +154,38 @@ class ApiEventService extends CachedApiService implements EventService {
     int page,
     int pageSize,
   ) async {
-    final api = await getService();
-    final result = await call(
-      () => api.apiEventsSearchPost(
-        body: search,
-        personId: person,
-        page: page,
-        pageSize: pageSize,
-      ),
-    );
-    if (result != null) {
-      await cache.saveEvents(result);
-    }
-    return result;
+    return profileDataRead('event.api.search', (profile) async {
+      final api = await profile.measure('service', getService);
+      final result = await profile.measure(
+        'request',
+        () => call(
+          () => api.apiEventsSearchPost(
+            body: search,
+            personId: person,
+            page: page,
+            pageSize: pageSize,
+          ),
+        ),
+      );
+      profile.itemCount = result?.length;
+      if (result != null) {
+        await profile.measure('cache', () => cache.saveEvents(result));
+      }
+      return result;
+    });
   }
 
   @override
   Future<int?> countEvents(int? person, SearchEvent search) async {
-    final api = await getService();
-    return await call(
-      () => api.apiEventsCountPost(body: search, personId: person),
-    );
+    return profileDataRead('event.api.count', (profile) async {
+      final api = await profile.measure('service', getService);
+      final count = await profile.measure(
+        'request',
+        () => call(() => api.apiEventsCountPost(body: search, personId: person)),
+      );
+      profile.itemCount = count;
+      return count;
+    });
   }
 
   @override

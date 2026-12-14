@@ -3,6 +3,7 @@ import 'package:helse/helpers/translation.dart';
 import 'package:helse/services/local/database/database.dart';
 import 'package:helse/services/local/local_service.dart';
 import 'package:helse/services/metric_service.dart';
+import 'package:helse/services/data_read_profiler.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 
 class LocalMetricService extends LocalService implements MetricService {
@@ -69,30 +70,37 @@ class LocalMetricService extends LocalService implements MetricService {
 
   @override
   Future<int?> countMetrics(int? person, SearchMetric search) async {
-    var countExp = database.metric.id.count();
+    return profileDataRead('metric.local.count', (profile) async {
+      final countExp = database.metric.id.count();
 
-    final query = database.selectOnly(database.metric)..addColumns([countExp]);
+      final query = database.selectOnly(database.metric)
+        ..addColumns([countExp]);
 
-    query.where(database.metric.type.equals(search.type));
-    query.where(database.metric.person.equals(person ?? 0));
+      query.where(database.metric.type.equals(search.type));
+      query.where(database.metric.person.equals(person ?? 0));
 
-    if (search.from != null) {
-      query.where(database.metric.date.isBiggerOrEqualValue(search.from!));
-    }
+      if (search.from != null) {
+        query.where(database.metric.date.isBiggerOrEqualValue(search.from!));
+      }
 
-    if (search.to != null) {
-      query.where(database.metric.date.isSmallerOrEqualValue(search.to!));
-    }
+      if (search.to != null) {
+        query.where(database.metric.date.isSmallerOrEqualValue(search.to!));
+      }
 
-    if (search.value != null) {
-      query.where(database.metric.value.equals(search.value!));
-    }
+      if (search.value != null) {
+        query.where(database.metric.value.equals(search.value!));
+      }
 
-    if (search.filterSource != null) {
-      query.where(database.metric.source.equals(search.source!.name));
-    }
+      if (search.filterSource != null) {
+        query.where(database.metric.source.equals(search.source!.name));
+      }
 
-    return await query.map((row) => row.read(countExp)).getSingle();
+      return profile.measure('database', () async {
+        final count = await query.map((row) => row.read(countExp)).getSingle();
+        profile.itemCount = count;
+        return count;
+      });
+    });
   }
 
   @override
@@ -184,15 +192,21 @@ class LocalMetricService extends LocalService implements MetricService {
     DateTime end, {
     int? person,
   }) async {
-    final query = database.metric.select()
-      ..where((x) => x.type.equals(type))
-      ..where((x) => x.date.isBiggerOrEqualValue(start))
-      ..where((x) => x.date.isSmallerOrEqualValue(end));
+    return profileDataRead('metric.local.metrics', (profile) async {
+      final query = database.metric.select()
+        ..where((x) => x.type.equals(type))
+        ..where((x) => x.date.isBiggerOrEqualValue(start))
+        ..where((x) => x.date.isSmallerOrEqualValue(end));
 
-    query.where((x) => x.person.equals(person ?? 0));
+      query.where((x) => x.person.equals(person ?? 0));
 
-    final result = await query.get();
-    return result.map(_mapMetric).toList();
+      final result = await profile.measure('database', query.get);
+      profile.itemCount = result.length;
+      return profile.measureSync(
+        'mapping',
+        () => result.map(_mapMetric).toList(),
+      );
+    });
   }
 
   @override
@@ -256,30 +270,36 @@ class LocalMetricService extends LocalService implements MetricService {
     int page,
     int pageSize,
   ) async {
-    final query = database.metric.select();
+    return profileDataRead('metric.local.search', (profile) async {
+      final query = database.metric.select();
 
-    query.where((x) => x.type.equals(search.type));
-    query.where((x) => x.person.equals(person ?? 0));
+      query.where((x) => x.type.equals(search.type));
+      query.where((x) => x.person.equals(person ?? 0));
 
-    if (search.from != null) {
-      query.where((x) => x.date.isBiggerOrEqualValue(search.from!));
-    }
+      if (search.from != null) {
+        query.where((x) => x.date.isBiggerOrEqualValue(search.from!));
+      }
 
-    if (search.to != null) {
-      query.where((x) => x.date.isSmallerOrEqualValue(search.to!));
-    }
+      if (search.to != null) {
+        query.where((x) => x.date.isSmallerOrEqualValue(search.to!));
+      }
 
-    if (search.value != null) {
-      query.where((x) => x.value.equals(search.value ?? ''));
-    }
+      if (search.value != null) {
+        query.where((x) => x.value.equals(search.value ?? ''));
+      }
 
-    if (search.filterSource != null) {
-      query.where((x) => x.source.equals(search.source!.name));
-    }
+      if (search.filterSource != null) {
+        query.where((x) => x.source.equals(search.source!.name));
+      }
 
-    query.limit(pageSize, offset: pageSize * page);
-    final result = await query.get();
-    return result.map(_mapMetric).toList();
+      query.limit(pageSize, offset: pageSize * page);
+      final result = await profile.measure('database', query.get);
+      profile.itemCount = result.length;
+      return profile.measureSync(
+        'mapping',
+        () => result.map(_mapMetric).toList(),
+      );
+    });
   }
 
   @override

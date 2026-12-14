@@ -1,5 +1,7 @@
 import 'package:helse/services/api/cached_api_service.dart';
 import 'package:helse/services/metric_service.dart';
+import 'package:helse/services/data_read_profiler.dart';
+
 import '../swagger/generated_code/helseapi.swagger.dart';
 
 class ApiMetricService extends CachedApiService implements MetricService {
@@ -8,9 +10,7 @@ class ApiMetricService extends CachedApiService implements MetricService {
   @override
   Future<List<MetricType>?> metricsType(bool all, int? group) async {
     final api = await getService();
-    final result = await call(
-      () => api.apiMetricsTypeGet(all: all, group: group),
-    );
+    final result = await call(() => api.apiMetricsTypeGet(all: all, group: group));
     if (result != null) {
       await cache.saveMetricTypes(result);
     }
@@ -28,9 +28,7 @@ class ApiMetricService extends CachedApiService implements MetricService {
   @override
   Future<void> deleteMetrics(List<Metric> metrics, {int? person}) async {
     final api = await getService();
-    final ids = await Future.wait(
-      metrics.map((metric) => cache.metricServerId(metric.id)),
-    );
+    final ids = await Future.wait(metrics.map((metric) => cache.metricServerId(metric.id)));
     await call(() => api.apiMetricsDeletePost(body: ids, person: person));
     for (final id in ids) {
       await cache.removeMetric(id);
@@ -57,78 +55,70 @@ class ApiMetricService extends CachedApiService implements MetricService {
   }
 
   @override
-  Future<List<Metric>?> searchMetrics(
-    int? person,
-    SearchMetric search,
-    int page,
-    int pageSize,
-  ) async {
-    final api = await getService();
-    final result = await call(
-      () => api.apiMetricsSearchPost(
-        body: search,
-        personId: person,
-        page: page,
-        pageSize: pageSize,
-      ),
-    );
-    if (result != null) {
-      await cache.saveMetrics(result);
-    }
-    return result;
+  Future<List<Metric>?> searchMetrics(int? person, SearchMetric search, int page, int pageSize) async {
+    return profileDataRead('metric.api.search', (profile) async {
+      final api = await profile.measure('service', getService);
+      final result = await profile.measure(
+        'request',
+        () => call(() => api.apiMetricsSearchPost(body: search, personId: person, page: page, pageSize: pageSize)),
+      );
+      profile.itemCount = result?.length;
+      if (result != null) {
+        await profile.measure('cache', () => cache.saveMetrics(result));
+      }
+      return result;
+    });
   }
 
   @override
   Future<int?> countMetrics(int? person, SearchMetric search) async {
-    final api = await getService();
-    return await call(
-      () => api.apiMetricsCountPost(body: search, personId: person),
-    );
+    return profileDataRead('metric.api.count', (profile) async {
+      final api = await profile.measure('service', getService);
+      final count = await profile.measure(
+        'request',
+        () => call(() => api.apiMetricsCountPost(body: search, personId: person)),
+      );
+      profile.itemCount = count;
+      return count;
+    });
   }
 
   @override
-  Future<List<Metric>> metrics(
-    int type,
-    DateTime start,
-    DateTime end, {
-    int? person,
-  }) async {
-    final api = await getService();
-    List<Metric>? metrics = await call(
-      () => api.apiMetricsGet(
-        type: type,
-        start: start.toUtc(),
-        end: end.toUtc(),
-        personId: person,
-      ),
-    );
-
-    final result = metrics ?? [];
-    await cache.saveMetrics(result);
-    return result;
+  Future<List<Metric>> metrics(int type, DateTime start, DateTime end, {int? person}) async {
+    return profileDataRead('metric.api.metrics', (profile) async {
+      final api = await profile.measure('service', getService);
+      final metrics = await profile.measure(
+        'request',
+        () => call(() => api.apiMetricsGet(type: type, start: start.toUtc(), end: end.toUtc(), personId: person)),
+      );
+      final result = metrics ?? [];
+      profile.itemCount = result.length;
+      await profile.measure('cache', () => cache.saveMetrics(result));
+      return result;
+    });
   }
 
   @override
-  Future<MetricSummaries> metricSummaries(
-    int type,
-    DateTime start,
-    DateTime end, {
-    int? person,
-    int? tile,
-  }) async {
-    final api = await getService();
-    final result = await call(
-      () => api.apiMetricsSummaryGet(
-        tile: tile,
-        type: type,
-        start: start.toUtc(),
-        end: end.toUtc(),
-        personId: person,
-      ),
-    );
-    final summaries = result ?? MetricSummaries(metrics: []);
-    await cache.saveMetrics(summaries.metrics);
-    return summaries;
+  Future<MetricSummaries> metricSummaries(int type, DateTime start, DateTime end, {int? person, int? tile}) async {
+    return profileDataRead('metric.api.summaries', (profile) async {
+      final api = await profile.measure('service', getService);
+      final result = await profile.measure(
+        'request',
+        () => call(
+          () => api.apiMetricsSummaryGet(
+            tile: tile,
+            type: type,
+            start: start.toUtc(),
+            end: end.toUtc(),
+            personId: person,
+          ),
+        ),
+      );
+      final summaries = result ?? MetricSummaries(metrics: []);
+      profile.itemCount = summaries.metrics.length;
+      await profile.measure('cache', () => cache.saveMetrics(summaries.metrics));
+      return summaries;
+    });
   }
 
   @override
