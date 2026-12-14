@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:collection/collection.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart';
@@ -11,10 +13,41 @@ import 'package:open_file/open_file.dart';
 
 class ImportLogic {
   final Map<String, JobResult> jobs = {};
+  final Map<String, ({DateTime start, DateTime end})> _taskImportRanges = {};
+  final StreamController<({DateTime start, DateTime end})> _completedImportRanges =
+      StreamController<({DateTime start, DateTime end})>.broadcast();
+
   ImportLogic();
+
+  Stream<({DateTime start, DateTime end})> get completedImportRanges => _completedImportRanges.stream;
 
   bool isEnabled() {
     return jobs.values.any((job) => job.status == JobStatus.inprogress || job.status == JobStatus.notstarted);
+  }
+
+  static ({DateTime start, DateTime end})? dateRangeFor(ImportData data) {
+    DateTime? start;
+    DateTime? end;
+
+    void include(DateTime first, DateTime last) {
+      final rangeStart = first.isBefore(last) ? first : last;
+      final rangeEnd = first.isAfter(last) ? first : last;
+      if (start == null || rangeStart.isBefore(start!)) {
+        start = rangeStart;
+      }
+      if (end == null || rangeEnd.isAfter(end!)) {
+        end = rangeEnd;
+      }
+    }
+
+    for (final metric in data.metrics ?? <CreateMetric>[]) {
+      include(metric.date, metric.date);
+    }
+    for (final event in data.events ?? <CreateEvent>[]) {
+      include(event.start, event.stop);
+    }
+
+    return start == null || end == null ? null : (start: start!, end: end!);
   }
 
   Future<Execution> sync() async {
@@ -31,8 +64,19 @@ class ImportLogic {
             Notify.showSystem('${status.description} done', description: status.description, channel: "Imports");
           }
 
-          for (final value in status.tasks.values) {
-            final task = parseTaskResult(value);
+          for (final entry in status.tasks.entries) {
+            final task = parseTaskResult(entry.value);
+            final previousTask = serverJob.value.tasks[entry.key];
+            if (task.status == JobStatus.done &&
+                (previousTask == null || parseTaskResult(previousTask).status != JobStatus.done)) {
+              final importRange = _taskImportRanges.remove(entry.key);
+              if (importRange != null) {
+                _completedImportRanges.add(importRange);
+              }
+            } else if (task.status == JobStatus.inerror || task.status == JobStatus.cancel) {
+              _taskImportRanges.remove(entry.key);
+            }
+
             if (status.status == JobStatus.inerror) {
               Notify.showSystem(
                 '${task.description} failed',
@@ -54,7 +98,12 @@ class ImportLogic {
     return Execution(DateTime.now(), result, [TaskExecution(progress: (count > 0) ? progress / count : 100)]);
   }
 
-  void add(String id, String taskId, String description) {
+  void add(String id, String taskId, String description, {ImportData? data}) {
+    final importRange = data == null ? null : dateRangeFor(data);
+    if (importRange != null) {
+      _taskImportRanges[taskId] = importRange;
+    }
+
     var job = jobs.putIfAbsent(
       id,
       () => JobResult(

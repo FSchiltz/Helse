@@ -124,7 +124,7 @@ class HealthConnectLogic {
       );
       if (result != null) {
         jobId = result.jobId;
-        Dependencies.logics.import.add(result.jobId, result.id, description);
+        Dependencies.logics.import.add(result.jobId, result.id, description, data: converted);
       }
     }
 

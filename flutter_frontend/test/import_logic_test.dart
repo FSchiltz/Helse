@@ -33,4 +33,17 @@ void main() {
 
     expect(logic.jobs['job-id']!.status, JobStatus.notstarted);
   });
+
+  test('derives imported date range from metric dates and event intervals', () {
+    final range = ImportLogic.dateRangeFor(
+      ImportData(
+        source: ImportTypes.none,
+        metrics: [CreateMetric(date: DateTime(2024, 3, 10), value: '1', type: 1, sourceId: 'metric')],
+        events: [CreateEvent(type: 1, start: DateTime(2024, 3, 5), stop: DateTime(2024, 3, 12), sourceId: 'event')],
+      ),
+    );
+
+    expect(range?.start, DateTime(2024, 3, 5));
+    expect(range?.end, DateTime(2024, 3, 12));
+  });
 }
