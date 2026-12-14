@@ -21,8 +21,6 @@ class OfflineAppBarTitle extends StatelessWidget {
             // TODO add a button here to allow to connect to a server from an offline mode
             return _OfflineInfoMenu(
               message: Translation.of(context).offlineLocalStorage,
-              backgroundColor: theme.colorScheme.secondaryContainer,
-              textColor: theme.colorScheme.onSecondaryContainer,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
@@ -36,8 +34,6 @@ class OfflineAppBarTitle extends StatelessWidget {
 
           return _OfflineInfoMenu(
             message: Translation.of(context).offlineConnectionLost,
-            backgroundColor: theme.colorScheme.errorContainer,
-            textColor: theme.colorScheme.onErrorContainer,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
@@ -65,29 +61,22 @@ class OfflineAppBarTitle extends StatelessWidget {
   }
 }
 
-class const _OfflineInfoMenu({
-  required final String message,
-  final Color? backgroundColor,
-  final Color? textColor,
-  required final Widget child,
-}) extends StatelessWidget {
+class const _OfflineInfoMenu({required final String message, required final Widget child}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MenuAnchor(
-      style: MenuStyle(backgroundColor: WidgetStatePropertyAll(backgroundColor)),
+      style: MenuStyle(padding: WidgetStatePropertyAll(EdgeInsetsGeometry.zero)),
       menuChildren: [
         SizedBox(
-          width: 240,
+          width: 400,
           child: Container(
-            margin: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: backgroundColor,
-              border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
-              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: Theme.of(context).colorScheme.outlineVariant, width: 2),
+              borderRadius: BorderRadius.circular(0),
             ),
             child: Padding(
               padding: const EdgeInsets.all(12),
-              child: Text(message, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: textColor)),
+              child: Text(message, style: Theme.of(context).textTheme.bodyLarge),
             ),
           ),
         ),
