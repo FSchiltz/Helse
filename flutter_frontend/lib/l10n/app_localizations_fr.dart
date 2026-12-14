@@ -408,7 +408,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get offline => 'Utiliser l’application hors ligne';
 
   @override
-  String get offlineBanner => 'Mode hors ligne';
+  String get offlineBanner => 'Déconnecté';
+
+  @override
+  String get offlineConnectionLost =>
+      'Connexion perdue. Les modifications effectuées hors ligne seront synchronisées une fois la connexion rétablie. Certaines données peuvent ne pas être visibles d’ici là.';
+
+  @override
+  String get offlineLocalStorage => 'Tout est stocké localement sur cet appareil dans une base de données SQLite.';
 
   @override
   String get savedToServer => 'Sauvegardé sur le serveur';

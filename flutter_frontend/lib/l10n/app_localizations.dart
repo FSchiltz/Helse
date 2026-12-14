@@ -824,8 +824,20 @@ abstract class AppLocalizations {
   /// No description provided for @offlineBanner.
   ///
   /// In en, this message translates to:
-  /// **'Offline mode'**
+  /// **'Currently offline'**
   String get offlineBanner;
+
+  /// No description provided for @offlineConnectionLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost. Changes made offline will sync once you\'re back online. Some data may not be visible until then.'**
+  String get offlineConnectionLost;
+
+  /// No description provided for @offlineLocalStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is stored locally on this device in a SQLite database.'**
+  String get offlineLocalStorage;
 
   /// No description provided for @savedToServer.
   ///

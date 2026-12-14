@@ -407,7 +407,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offline => 'Use the app offline';
 
   @override
-  String get offlineBanner => 'Offline mode';
+  String get offlineBanner => 'Currently offline';
+
+  @override
+  String get offlineConnectionLost =>
+      'Connection lost. Changes made offline will sync once you\'re back online. Some data may not be visible until then.';
+
+  @override
+  String get offlineLocalStorage => 'Everything is stored locally on this device in a SQLite database.';
 
   @override
   String get savedToServer => 'Saved to server';
