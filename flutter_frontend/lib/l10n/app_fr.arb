@@ -88,6 +88,7 @@
   "notificationTime": "Date de notification",
   "offline": "Utiliser l’application hors ligne",
   "offlineBanner": "Déconnecté",
+  "offlineConnectionLost": "Connexion perdue. Les modifications effectuées hors ligne seront synchronisées une fois la connexion rétablie. Certaines données peuvent ne pas être visibles d’ici là.",
   "offlineLocalStorage": "Tout est stocké localement sur cet appareil dans une base de données SQLite.",
   "savedToServer": "Sauvegardé sur le serveur",
   "localOnlyCopy": "Copie locale uniquement",
