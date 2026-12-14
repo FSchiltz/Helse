@@ -14,10 +14,7 @@ class GroupSettings extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Text(
-            Translation.of(context).metricSettings,
-            style: Theme.of(context).textTheme.displaySmall,
-          ),
+          Text(Translation.of(context).metricSettings, style: Theme.of(context).textTheme.displaySmall),
           GroupSettingsView(),
 
           Flexible(child: MetricGroupView()),

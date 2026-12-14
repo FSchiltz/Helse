@@ -23,9 +23,7 @@ class _SettingsViewState extends State<MetricSettingsView> {
       _getData,
       builder: (context, data, reset) => Form(
         key: _formKey,
-        child: Column(children: [
-          ],
-        ),
+        child: Column(children: []),
       ),
     );
   }
@@ -39,12 +37,7 @@ class _SettingsViewState extends State<MetricSettingsView> {
         Notify.showIcon(NotificationKind.success);
       }
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 }

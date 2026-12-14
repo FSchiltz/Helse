@@ -62,14 +62,7 @@ class _MetricSearchState extends State<MetricSearch> {
                       child: ValuesInput(
                         value: _source,
                         ImportTypes.values
-                            .map(
-                              (x) => DropdownItem(
-                                x,
-                                (x == ImportTypes.swaggerGeneratedUnknown)
-                                    ? "All"
-                                    : x.name,
-                              ),
-                            )
+                            .map((x) => DropdownItem(x, (x == ImportTypes.swaggerGeneratedUnknown) ? "All" : x.name))
                             .toList(),
                         (value) => setState(() {
                           _source = value;
@@ -77,10 +70,7 @@ class _MetricSearchState extends State<MetricSearch> {
                         label: locale.source,
                       ),
                     ),
-                    IconButton(
-                      onPressed: (_working) ? null : _countEvents,
-                      icon: Icon(Icons.search_sharp),
-                    ),
+                    IconButton(onPressed: (_working) ? null : _countEvents, icon: Icon(Icons.search_sharp)),
                   ],
                 ),
                 const SizedBox(height: UIConstants.formPad),
@@ -91,13 +81,7 @@ class _MetricSearchState extends State<MetricSearch> {
                   type: widget.type,
                   reset: _countEvents,
                   callback: (page, count) async =>
-                      await Dependencies.services.metric.searchMetrics(
-                        widget.person,
-                        _search,
-                        page,
-                        count,
-                      ) ??
-                      [],
+                      await Dependencies.services.metric.searchMetrics(widget.person, _search, page, count) ?? [],
                 ),
               ],
             ),
@@ -129,13 +113,9 @@ class _MetricSearchState extends State<MetricSearch> {
         from: _from,
         to: _to,
         source: source,
-        filterSource:
-            _source != null && _source != ImportTypes.swaggerGeneratedUnknown,
+        filterSource: _source != null && _source != ImportTypes.swaggerGeneratedUnknown,
       );
-      var events = await Dependencies.services.metric.countMetrics(
-        widget.person,
-        search,
-      );
+      var events = await Dependencies.services.metric.countMetrics(widget.person, search);
       setState(() {
         _count = events ?? 0;
         _search = search;
@@ -149,13 +129,7 @@ class _MetricSearchState extends State<MetricSearch> {
 
   List<Widget> _getFilter(ColorScheme theme, AppLocalizations locale) {
     if (widget.type.type == MetricDataType.text) {
-      return [
-        SquareTextField(
-          icon: Icons.add_sharp,
-          label: locale.value,
-          controller: _value,
-        ),
-      ];
+      return [SquareTextField(icon: Icons.add_sharp, label: locale.value, controller: _value)];
     }
 
     if (widget.type.type == MetricDataType.number) {

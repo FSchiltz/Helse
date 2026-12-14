@@ -9,19 +9,9 @@ abstract interface class EventService {
 
   Future<void> deleteEventsType(int event);
 
-  Future<List<Event>?> events(
-    int type,
-    DateTime start,
-    DateTime end, {
-    int? person,
-  });
+  Future<List<Event>?> events(int type, DateTime start, DateTime end, {int? person});
 
-  Future<EventStats?> eventsSummary(
-    int type,
-    DateTime start,
-    DateTime end, {
-    int? person,
-  });
+  Future<EventStats?> eventsSummary(int type, DateTime start, DateTime end, {int? person});
 
   Future<List<Event>?> agenda(DateTime? start, DateTime? end);
 
@@ -31,12 +21,7 @@ abstract interface class EventService {
 
   Future<void> deleteEvent(int event);
 
-  Future<List<Event>?> searchEvents(
-    int? person,
-    SearchEvent search,
-    int page,
-    int pageSize,
-  );
+  Future<List<Event>?> searchEvents(int? person, SearchEvent search, int page, int pageSize);
 
   Future<int?> countEvents(int? person, SearchEvent search);
 

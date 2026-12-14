@@ -55,9 +55,7 @@ class _SyncSettingsState extends State<SyncSettings> {
 
     try {
       // save the user's settings
-      await Dependencies.logics.settings.saveHealth(
-        HealthSettings(_healthEnabled, _history, _background, _records),
-      );
+      await Dependencies.logics.settings.saveHealth(HealthSettings(_healthEnabled, _history, _background, _records));
 
       Notify.showIcon(NotificationKind.success);
       if (_healthEnabled) {
@@ -72,11 +70,7 @@ class _SyncSettingsState extends State<SyncSettings> {
         await Dependencies.logics.health.requestBackgroundPermission();
       }
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 
@@ -103,10 +97,7 @@ class _SyncSettingsState extends State<SyncSettings> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                locale.syncFit,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
+              Text(locale.syncFit, style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: UIConstants.formPad),
               HelseSwitch(locale.enable, _healthEnabled, (bool? value) async {
                 setState(() {
@@ -137,9 +128,7 @@ class _SyncSettingsState extends State<SyncSettings> {
         reset();
       }),
       const SizedBox(height: UIConstants.formPad),
-      HelseSwitch(locale.syncBackgroundToggle, _background, (
-        bool? value,
-      ) async {
+      HelseSwitch(locale.syncBackgroundToggle, _background, (bool? value) async {
         setState(() {
           _background = value == true;
         });
@@ -148,15 +137,9 @@ class _SyncSettingsState extends State<SyncSettings> {
         reset();
       }),
       const SizedBox(height: UIConstants.formPad),
-      Text(
-        locale.lastRun(_lastRun ?? ''),
-        style: Theme.of(context).textTheme.bodyMedium,
-      ),
+      Text(locale.lastRun(_lastRun ?? ''), style: Theme.of(context).textTheme.bodyMedium),
       const SizedBox(height: UIConstants.formPad),
-      Text(
-        locale.lastStatus(_status ?? ''),
-        style: Theme.of(context).textTheme.bodyMedium,
-      ),
+      Text(locale.lastStatus(_status ?? ''), style: Theme.of(context).textTheme.bodyMedium),
       const SizedBox(height: UIConstants.formPad),
       ConstrainedBox(
         constraints: BoxConstraints(maxWidth: 320),
@@ -181,12 +164,7 @@ class _SyncSettingsState extends State<SyncSettings> {
             rows: _records.entries
                 .map(
                   (e) => DataRow(
-                    cells: [
-                      DataCell(Text(e.key)),
-                      DataCell(
-                       CustomSwitch(e.value.sync, (v) => e.value.sync = v),
-                      ),
-                    ],
+                    cells: [DataCell(Text(e.key)), DataCell(CustomSwitch(e.value.sync, (v) => e.value.sync = v))],
                   ),
                 )
                 .toList(),

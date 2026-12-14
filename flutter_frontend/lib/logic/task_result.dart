@@ -8,7 +8,5 @@ TaskResult parseTaskResult(Object? value) {
     return TaskResult.fromJson(value);
   }
 
-  throw FormatException(
-    'Expected a task result or JSON object, received ${value.runtimeType}',
-  );
+  throw FormatException('Expected a task result or JSON object, received ${value.runtimeType}');
 }

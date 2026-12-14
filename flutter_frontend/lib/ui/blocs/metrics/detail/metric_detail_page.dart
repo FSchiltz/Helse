@@ -60,15 +60,8 @@ class _MetricDetailPageState extends State<MetricDetailPage> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(8.0),
-          child:
-              (widget.type.type == MetricDataType.text ||
-                  widget.settings == GraphKind.text
-              ? MetricTextDisplay(
-                  widget.date,
-                  key: ValueKey(_refreshVersion),
-                  type: widget.type,
-                  person: widget.person,
-                )
+          child: (widget.type.type == MetricDataType.text || widget.settings == GraphKind.text
+              ? MetricTextDisplay(widget.date, key: ValueKey(_refreshVersion), type: widget.type, person: widget.person)
               : MetricNumberDisplay(
                   widget.date,
                   widget.settings,

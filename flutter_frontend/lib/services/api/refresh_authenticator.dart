@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:chopper/chopper.dart';
 import 'package:helse/services/account.dart';
 import 'package:helse/services/api/api_service.dart';
@@ -9,11 +10,7 @@ class RefreshAuthenticator extends Authenticator {
   RefreshAuthenticator(this._service);
 
   @override
-  Future<Request?> authenticate(
-    Request request,
-    Response<dynamic> response, [
-    Request? originalRequest,
-  ]) async {
+  Future<Request?> authenticate(Request request, Response<dynamic> response, [Request? originalRequest]) async {
     if (response.statusCode != 401) {
       return null;
     }

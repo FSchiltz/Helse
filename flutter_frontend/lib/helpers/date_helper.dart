@@ -9,12 +9,7 @@ class DateHelper {
     return DateTimeRange(start: now.subtract(Duration(days: 1)), end: now);
   }
 
-  static String format(
-    DateTime? date, {
-    bool second = false,
-    bool short = false,
-    required BuildContext context,
-  }) {
+  static String format(DateTime? date, {bool second = false, bool short = false, required BuildContext context}) {
     if (date == null) return "";
     var tag = Localizations.maybeLocaleOf(context)?.toLanguageTag();
 
@@ -89,14 +84,7 @@ class DateHelper {
   static DateTime endOfToday() {
     var now = DateTime.now();
 
-    return DateTime(
-      now.year,
-      now.month,
-      now.day,
-      0,
-      0,
-      0,
-    ).add(Duration(days: 1));
+    return DateTime(now.year, now.month, now.day, 0, 0, 0).add(Duration(days: 1));
   }
 
   static DateTimeRange currentMonths({int count = 1}) {
@@ -167,19 +155,13 @@ class DateHelper {
     return date1;
   }
 
-  static DateTimeRange<DateTime> offset(
-    DateTimeRange<DateTime> date,
-    String? timeDifference,
-  ) {
+  static DateTimeRange<DateTime> offset(DateTimeRange<DateTime> date, String? timeDifference) {
     if (timeDifference == null) {
       return date;
     }
 
     final duration = parseDuration(timeDifference);
-    return DateTimeRange(
-      start: date.start.subtract(duration),
-      end: date.end.subtract(duration),
-    );
+    return DateTimeRange(start: date.start.subtract(duration), end: date.end.subtract(duration));
   }
 
   static Duration parseDuration(String s) {

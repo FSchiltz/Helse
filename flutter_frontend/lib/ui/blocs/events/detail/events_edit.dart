@@ -14,13 +14,7 @@ class EventsEdit extends StatefulWidget {
   final void Function() callback;
   final int? person;
   final List<Event> edit;
-  const EventsEdit(
-    this.type,
-    this.callback, {
-    super.key,
-    this.person,
-    required this.edit,
-  });
+  const EventsEdit(this.type, this.callback, {super.key, this.person, required this.edit});
 
   @override
   State<EventsEdit> createState() => _EventsEditState();
@@ -52,10 +46,7 @@ class _EventsEditState extends PopupSubmitState<EventsEdit> {
       sourceId: '',
     );
 
-    await Dependencies.services.event.updateEvents(
-      patch,
-      person: widget.person,
-    );
+    await Dependencies.services.event.updateEvents(patch, person: widget.person);
     widget.callback.call();
   }
 
@@ -71,10 +62,7 @@ class _EventsEditState extends PopupSubmitState<EventsEdit> {
     final locale = Translation.of(context);
     return SquareDialog(
       icon: const Icon(Icons.edit_note),
-      title: Text(
-        locale.bulkEvent(widget.edit.length),
-        style: Theme.of(context).textTheme.titleLarge,
-      ),
+      title: Text(locale.bulkEvent(widget.edit.length), style: Theme.of(context).textTheme.titleLarge),
       actions: [submitButton(locale.submit, _submit)],
       content: SingleChildScrollView(
         child: Column(
@@ -95,11 +83,7 @@ class _EventsEditState extends PopupSubmitState<EventsEdit> {
               label: locale.tag,
               enabled: _updateTag,
               onChanged: (v) => setState(() => _updateTag = v),
-              child: SquareTextField(
-                icon: Icons.tag_sharp,
-                label: locale.tag,
-                controller: _tag,
-              ),
+              child: SquareTextField(icon: Icons.tag_sharp, label: locale.tag, controller: _tag),
             ),
             EnabledInput(
               label: locale.start,

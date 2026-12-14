@@ -16,7 +16,7 @@ class WidgetText extends StatelessWidget {
       spacing: UIConstants.textPad,
       children: [
         Text('${metrics.count} items'),
-        ...metrics.metrics.map((e) => Text('- ${e.value}', style: Theme.of(context).textTheme.bodySmall,)),
+        ...metrics.metrics.map((e) => Text('- ${e.value}', style: Theme.of(context).textTheme.bodySmall)),
       ],
     );
   }

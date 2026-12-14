@@ -37,8 +37,7 @@ class _WidgetGridState extends State<WidgetGrid> {
 
     try {
       final model = await Dependencies.services.metric.metricsGroup();
-      final metrics =
-          await Dependencies.services.metric.metricsType(true, null) ?? [];
+      final metrics = await Dependencies.services.metric.metricsType(true, null) ?? [];
       final events = await Dependencies.services.event.eventsType(true) ?? [];
 
       MetricSettings metricSettings;
@@ -46,24 +45,14 @@ class _WidgetGridState extends State<WidgetGrid> {
       MetricGroupSettings groupSettings;
       if (widget.person == null) {
         final settings = Dependencies.logics.settings.userSettings();
-        metricSettings =
-            settings.metricSettings ?? MetricSettings(displaySettings: []);
-        eventSettings =
-            settings.eventSettings ??
-            EventSettings(displaySettings: [], displayValueSettings: []);
-        groupSettings =
-            settings.groups ?? MetricGroupSettings(displaySettings: []);
+        metricSettings = settings.metricSettings ?? MetricSettings(displaySettings: []);
+        eventSettings = settings.eventSettings ?? EventSettings(displaySettings: [], displayValueSettings: []);
+        groupSettings = settings.groups ?? MetricGroupSettings(displaySettings: []);
       } else {
-        final settings = Dependencies.logics.patientsSettings.patientSettings(
-          widget.person,
-        );
-        metricSettings =
-            settings.metricSettings ?? MetricSettings(displaySettings: []);
-        eventSettings =
-            settings.eventSettings ??
-            EventSettings(displaySettings: [], displayValueSettings: []);
-        groupSettings =
-            settings.groups ?? MetricGroupSettings(displaySettings: []);
+        final settings = Dependencies.logics.patientsSettings.patientSettings(widget.person);
+        metricSettings = settings.metricSettings ?? MetricSettings(displaySettings: []);
+        eventSettings = settings.eventSettings ?? EventSettings(displaySettings: [], displayValueSettings: []);
+        groupSettings = settings.groups ?? MetricGroupSettings(displaySettings: []);
       }
 
       List<Group> filtered = [];
@@ -73,47 +62,39 @@ class _WidgetGridState extends State<WidgetGrid> {
         // filter the group to only show what the user wants
         for (var item in model) {
           OrderedItem setting =
-              groupSettings.displaySettings.firstWhereOrNull(
-                (element) => element.id == item.id,
-              ) ??
+              groupSettings.displaySettings.firstWhereOrNull((element) => element.id == item.id) ??
               Dependencies.logics.settings.getDefaultGroupType(item);
 
           if (setting.visible == true) filtered.add(item);
         }
       }
 
-      final Map<int, List<(EventType, OrderedItem)>> orderedEvent = events
-          .groupFoldBy((e) => e.groupId, (e, type) {
-            // find the settings
-            e ??= [];
+      final Map<int, List<(EventType, OrderedItem)>> orderedEvent = events.groupFoldBy((e) => e.groupId, (e, type) {
+        // find the settings
+        e ??= [];
 
-            OrderedItem setting =
-                eventSettings.displaySettings.firstWhereOrNull(
-                  (element) => element.id == type.id,
-                ) ??
-                Dependencies.logics.settings.getDefaultEventType(type);
+        OrderedItem setting =
+            eventSettings.displaySettings.firstWhereOrNull((element) => element.id == type.id) ??
+            Dependencies.logics.settings.getDefaultEventType(type);
 
-            e.add((type, setting));
-            return e;
-          });
+        e.add((type, setting));
+        return e;
+      });
 
-      final Map<int, List<(MetricType, OrderedItem)>> orderedMetric = metrics
-          .groupFoldBy((e) => e.groupId, (e, type) {
-            e ??= [];
-            // find the settings
-            if (type.showOnDashboard != true) {
-              return e;
-            }
+      final Map<int, List<(MetricType, OrderedItem)>> orderedMetric = metrics.groupFoldBy((e) => e.groupId, (e, type) {
+        e ??= [];
+        // find the settings
+        if (type.showOnDashboard != true) {
+          return e;
+        }
 
-            OrderedItem setting =
-                metricSettings.displaySettings.firstWhereOrNull(
-                  (element) => element.id == type.id,
-                ) ??
-                Dependencies.logics.settings.getDefaultMetricType(type);
+        OrderedItem setting =
+            metricSettings.displaySettings.firstWhereOrNull((element) => element.id == type.id) ??
+            Dependencies.logics.settings.getDefaultMetricType(type);
 
-            e.add((type, setting));
-            return e;
-          });
+        e.add((type, setting));
+        return e;
+      });
 
       setState(() {
         _groups = filtered;
@@ -121,11 +102,7 @@ class _WidgetGridState extends State<WidgetGrid> {
         _metrics = orderedMetric;
       });
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: (mounted) ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: (mounted) ? context : null, kind: NotificationKind.error);
 
       appLogger.e('Failed to load dashboard data', error: ex);
     }

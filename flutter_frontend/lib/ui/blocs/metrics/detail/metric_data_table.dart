@@ -26,8 +26,7 @@ class MetricDataTable extends AsyncDataTable<Metric> {
   State<MetricDataTable> createState() => _MetricDataTableState();
 }
 
-class _MetricDataTableState
-    extends AsyncDataTableState<Metric, MetricDataTable> {
+class _MetricDataTableState extends AsyncDataTableState<Metric, MetricDataTable> {
   @override
   Widget build(BuildContext context) {
     final locale = Translation.of(context);
@@ -41,12 +40,7 @@ class _MetricDataTableState
                 showDialog<void>(
                   context: context,
                   builder: (BuildContext context) {
-                    return MetricsEdit(
-                      widget.type,
-                      widget.reset,
-                      person: widget.person,
-                      edit: selected,
-                    );
+                    return MetricsEdit(widget.type, widget.reset, person: widget.person, edit: selected);
                   },
                 );
               },
@@ -58,10 +52,7 @@ class _MetricDataTableState
                   context: context,
                   builder: (BuildContext context) {
                     return DeleteMetric(() async {
-                      await Dependencies.services.metric.deleteMetrics(
-                        selected,
-                        person: widget.person,
-                      );
+                      await Dependencies.services.metric.deleteMetrics(selected, person: widget.person);
                       widget.reset();
                     }, person: widget.person);
                   },
@@ -82,11 +73,7 @@ class _MetricDataTableState
     return buildTable(columns, _builder, menu, extended);
   }
 
-  List<DataRow> _builder(
-    List<Metric> items,
-    List<Metric> selected,
-    bool extended,
-  ) {
+  List<DataRow> _builder(List<Metric> items, List<Metric> selected, bool extended) {
     return items.map((m) {
       return DataRow(
         selected: selected.contains(m),
@@ -102,26 +89,12 @@ class _MetricDataTableState
         cells: [
           if (extended) DataCell(Text((m.id).toString())),
           DataCell(Text('${m.value} ${widget.type.unit.code}')),
-          DataCell(
-            Text(
-              DateHelper.format(
-                m.date.toLocal(),
-                context: context,
-                short: true,
-              ),
-            ),
-          ),
+          DataCell(Text(DateHelper.format(m.date.toLocal(), context: context, short: true))),
           if (extended) DataCell(Text(m.tag.toString())),
           if (extended) DataCell(Text(m.source?.name ?? '')),
           DataCell(
             Row(
-              children: MetricHelper.getButtons(
-                m,
-                widget.type,
-                widget.reset,
-                context: context,
-                person: widget.person,
-              ),
+              children: MetricHelper.getButtons(m, widget.type, widget.reset, context: context, person: widget.person),
             ),
           ),
         ],

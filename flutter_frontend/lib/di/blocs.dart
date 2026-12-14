@@ -29,11 +29,7 @@ class Blocs {
         const Duration(minutes: 5),
         FitHelper.isSupported,
       ),
-      TaskBloc(
-        logic.import.sync,
-        const Duration(seconds: 3),
-        logic.import.isEnabled,
-      ),
+      TaskBloc(logic.import.sync, const Duration(seconds: 3), logic.import.isEnabled),
       AuthenticationBloc(),
       ServerState(),
     );

@@ -25,9 +25,7 @@ void main() {
           ),
         );
 
-    final file = await (database.select(
-      database.file,
-    )..where((row) => row.id.equals(id))).getSingle();
+    final file = await (database.select(database.file)..where((row) => row.id.equals(id))).getSingle();
 
     expect(file.content, orderedEquals(bytes));
   });

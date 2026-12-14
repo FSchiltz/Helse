@@ -28,11 +28,7 @@ class Notify {
       android: AndroidInitializationSettings("@mipmap/ic_launcher"),
       linux: LinuxInitializationSettings(defaultActionName: "open"),
     );
-    enabled =
-        await _localNotifications?.initialize(
-          settings: initializationSettings,
-        ) ??
-        false;
+    enabled = await _localNotifications?.initialize(settings: initializationSettings) ?? false;
 
     await _askPermission();
   }
@@ -46,9 +42,7 @@ class Notify {
 
     final controller = IconOverlayController();
 
-    final entry = OverlayEntry(
-      builder: (_) => IconOverlay(kind, controller: controller),
-    );
+    final entry = OverlayEntry(builder: (_) => IconOverlay(kind, controller: controller));
 
     _entry = entry;
     overlay.insert(entry);
@@ -77,11 +71,7 @@ class Notify {
     }
   }
 
-  static void show(
-    String content, {
-    NotificationKind kind = NotificationKind.info,
-    BuildContext? context,
-  }) {
+  static void show(String content, {NotificationKind kind = NotificationKind.info, BuildContext? context}) {
     TextStyle? style;
     Color? color;
     if (context != null) {
@@ -128,17 +118,13 @@ class Notify {
   static Future<void> _askPermission() async {
     // ask for permission on android
     final android = _localNotifications
-        ?.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
+        ?.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
 
     if (android == null) return;
 
     var isEnabled = await android.areNotificationsEnabled();
     if (enabled != true) {
-      var alreadyAsked = Dependencies.logics.settings.getBool(
-        notificationSettings,
-      );
+      var alreadyAsked = Dependencies.logics.settings.getBool(notificationSettings);
 
       if (alreadyAsked != true) {
         isEnabled = await android.requestNotificationsPermission();
@@ -149,20 +135,14 @@ class Notify {
     enabled = isEnabled == true;
   }
 
-  static Future<void> _showSystem(
-    String content,
-    String? description,
-    NotificationKind kind,
-    String? channel,
-  ) async {
-    AndroidNotificationDetails androidNotificationDetails =
-        AndroidNotificationDetails(
-          channel ?? 'helse',
-          channel ?? 'helse',
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
-          ticker: 'ticker',
-        );
+  static Future<void> _showSystem(String content, String? description, NotificationKind kind, String? channel) async {
+    AndroidNotificationDetails androidNotificationDetails = AndroidNotificationDetails(
+      channel ?? 'helse',
+      channel ?? 'helse',
+      importance: Importance.defaultImportance,
+      priority: Priority.defaultPriority,
+      ticker: 'ticker',
+    );
     NotificationDetails notificationDetails = NotificationDetails(
       android: androidNotificationDetails,
       linux: LinuxNotificationDetails(

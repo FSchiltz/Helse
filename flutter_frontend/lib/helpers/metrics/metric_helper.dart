@@ -41,19 +41,12 @@ class MetricHelper {
     return values.map((e) => double.parse(e)).toList();
   }
 
-  static RangeList group(
-    List<Metric> metrics,
-    DateTimeRange range,
-    int tile,
-    MetricType type,
-  ) {
+  static RangeList group(List<Metric> metrics, DateTimeRange range, int tile, MetricType type) {
     final stopwatch = Stopwatch()..start();
 
     final bucketLength = range.duration.inMilliseconds / tile;
     final skipGroup = metrics.length <= tile * 2;
-    appLogger.d(
-      '[Metrics] - grouping with bucket lenght: $bucketLength for $range',
-    );
+    appLogger.d('[Metrics] - grouping with bucket lenght: $bucketLength for $range');
     int graphCount = max(1, type.valueCount ?? 1);
     Map<int, MetricGrouped> groups = {};
 
@@ -62,17 +55,12 @@ class MetricHelper {
     List<double> maximum = List<double>.filled(graphCount, 0);
     List<double> minimum = List<double>.filled(graphCount, double.maxFinite);
     List<double> mean = List<double>.filled(graphCount, 0);
-    final List<List<(int, double)>> allValues =
-        List<List<(int, double)>>.generate(graphCount, (index) => []);
+    final List<List<(int, double)>> allValues = List<List<(int, double)>>.generate(graphCount, (index) => []);
 
     for (var metric in metrics) {
       List<double> values;
-      if (type.type == MetricDataType.number ||
-          type.type == MetricDataType.numberrange) {
-        values = getNumericValues(
-          metric.value,
-          type.type ?? MetricDataType.text,
-        );
+      if (type.type == MetricDataType.number || type.type == MetricDataType.numberrange) {
+        values = getNumericValues(metric.value, type.type ?? MetricDataType.text);
 
         for (var j = 0; j < graphCount; j++) {
           allValues[j].add((metric.id, values[j]));
@@ -111,14 +99,10 @@ class MetricHelper {
         final bucket = groups[index];
         // if it does not exists create it
         if (bucket == null) {
-          final start = range.start.add(
-            Duration(milliseconds: (index * bucketLength).toInt()),
-          );
-          groups[index] = MetricGrouped(
-            start.add(Duration(milliseconds: (bucketLength / 2).toInt())),
-            [metric],
-            value: values,
-          );
+          final start = range.start.add(Duration(milliseconds: (index * bucketLength).toInt()));
+          groups[index] = MetricGrouped(start.add(Duration(milliseconds: (bucketLength / 2).toInt())), [
+            metric,
+          ], value: values);
         } else {
           for (int i = 0; i < graphCount; i++) {
             bucket.value ??= [];
@@ -133,14 +117,7 @@ class MetricHelper {
 
     List<RawStats> stats = [];
     for (var i = 0; i < graphCount; i++) {
-      stats.add(
-        RawStats(
-          allValues[i],
-          min: minimum[i],
-          max: maximum[i],
-          mean: mean[i] / metrics.length,
-        ),
-      );
+      stats.add(RawStats(allValues[i], min: minimum[i], max: maximum[i], mean: mean[i] / metrics.length));
     }
 
     appLogger.d('[Metrics] - _group() executed in ${stopwatch.elapsed}');
@@ -151,16 +128,9 @@ class MetricHelper {
     return map.join(';');
   }
 
-  static Widget getTextInfo(
-    List<Metric> metrics,
-    MetricType type,
-    BuildContext context,
-  ) {
+  static Widget getTextInfo(List<Metric> metrics, MetricType type, BuildContext context) {
     var theme = Theme.of(context).textTheme;
-    var color = Dependencies.theme.stateColor(
-      getStateKey(type, 0),
-      StateType.metric,
-    );
+    var color = Dependencies.theme.stateColor(getStateKey(type, 0), StateType.metric);
 
     List<Widget> widgets = [];
     switch (type.summaryType) {
@@ -185,12 +155,7 @@ class MetricHelper {
           }
 
           widgets.add(
-            _getWidget(
-              (mean / metrics.length).toStringAsFixed(2),
-              type,
-              theme,
-              icon: Icon(Icons.update, color: color),
-            ),
+            _getWidget((mean / metrics.length).toStringAsFixed(2), type, theme, icon: Icon(Icons.update, color: color)),
           );
         }
         break;
@@ -202,26 +167,14 @@ class MetricHelper {
     return Wrap(spacing: 2, runSpacing: 2, children: widgets);
   }
 
-  static Widget _getWidget(
-    String value,
-    MetricType type,
-    TextTheme theme, {
-    Icon? icon,
-  }) {
-    var text = Text(
-      _getValue(value, type),
-      style: theme.bodyMedium,
-      textAlign: TextAlign.start,
-    );
+  static Widget _getWidget(String value, MetricType type, TextTheme theme, {Icon? icon}) {
+    var text = Text(_getValue(value, type), style: theme.bodyMedium, textAlign: TextAlign.start);
 
     if (icon == null) {
       return text;
     }
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [icon, SizedBox(width: 2), text],
-    );
+    return Row(mainAxisSize: MainAxisSize.min, children: [icon, SizedBox(width: 2), text]);
   }
 
   static String _getValue(String value, MetricType type) {
@@ -231,19 +184,11 @@ class MetricHelper {
       case MetricDataType.number:
         var asDouble = double.parse(value);
 
-        return _withUnit(
-          (asDouble % 1 == 0)
-              ? asDouble.toString()
-              : asDouble.toStringAsFixed(2),
-          type.unit.code,
-        );
+        return _withUnit((asDouble % 1 == 0) ? asDouble.toString() : asDouble.toStringAsFixed(2), type.unit.code);
       case MetricDataType.bool:
         return value;
       case MetricDataType.numberrange:
-        return value
-            .split(';')
-            .map((e) => _withUnit(e, type.unit.code))
-            .join(' - ');
+        return value.split(';').map((e) => _withUnit(e, type.unit.code)).join(' - ');
       default:
         return value;
     }
@@ -280,12 +225,7 @@ class MetricHelper {
             showDialog<void>(
               context: context,
               builder: (BuildContext context) {
-                return MetricMoreInfo(
-                  type,
-                  reset,
-                  person: person,
-                  metric: metric,
-                );
+                return MetricMoreInfo(type, reset, person: person, metric: metric);
               },
             );
           },
@@ -329,9 +269,7 @@ class MetricHelper {
       final current = expanded[i];
 
       if (i < expanded.length - 1) {
-        totalMilliseconds += expanded[i + 1].date
-            .difference(current.date)
-            .inMilliseconds;
+        totalMilliseconds += expanded[i + 1].date.difference(current.date).inMilliseconds;
       }
 
       final key = current.value.trim().toLowerCase();
@@ -341,20 +279,12 @@ class MetricHelper {
     }
 
     List<HistogramBar> indexedValues = [];
-    var ordered = values.entries.sorted(
-      (b, a) => a.value.length.compareTo(b.value.length),
-    );
+    var ordered = values.entries.sorted((b, a) => a.value.length.compareTo(b.value.length));
 
-    indexedValues = ordered
-        .take(5)
-        .map((e) => HistogramBar(e.value, e.key))
-        .toList();
+    indexedValues = ordered.take(5).map((e) => HistogramBar(e.value, e.key)).toList();
 
     if (values.length > 6) {
-      final rest = ordered
-          .skip(5)
-          .fold(<Metric>[], (p, e) => p..addAll(e.value))
-          .toList();
+      final rest = ordered.skip(5).fold(<Metric>[], (p, e) => p..addAll(e.value)).toList();
 
       indexedValues.add(HistogramBar(rest, "Other"));
     } else if (values.length == 5) {

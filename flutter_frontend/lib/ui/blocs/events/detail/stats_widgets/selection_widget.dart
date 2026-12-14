@@ -47,10 +47,7 @@ class _SelectionWidgetState extends State<SelectionWidget> {
               reset: widget.reset,
               state: state,
               callback: (page, count) async {
-                return widget.selection.selected
-                    .skip(page * count)
-                    .take(count)
-                    .toList();
+                return widget.selection.selected.skip(page * count).take(count).toList();
               },
             ),
     );

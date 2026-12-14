@@ -14,10 +14,7 @@ class MetricSettings extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Text(
-            Translation.of(context).metricSettings,
-            style: Theme.of(context).textTheme.displaySmall,
-          ),
+          Text(Translation.of(context).metricSettings, style: Theme.of(context).textTheme.displaySmall),
           MetricSettingsView(),
           Flexible(child: MetricTypeView()),
         ],

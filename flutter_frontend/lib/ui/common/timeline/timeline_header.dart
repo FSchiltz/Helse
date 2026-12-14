@@ -1,11 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class TimelineHeader extends StatelessWidget {
-  const TimelineHeader({
-    super.key,
-    required this.boxWidth,
-    required this.utc,
-  });
+  const TimelineHeader({super.key, required this.boxWidth, required this.utc});
 
   final double boxWidth;
   final DateTime utc;

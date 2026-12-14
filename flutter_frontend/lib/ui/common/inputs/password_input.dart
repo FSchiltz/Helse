@@ -11,15 +11,7 @@ class PasswordInput extends StatefulWidget {
   final String? text;
   final String? error;
 
-  const PasswordInput({
-    super.key,
-    this.controller,
-    this.nextFocus,
-    this.validate,
-    this.focus,
-    this.text,
-    this.error,
-  });
+  const PasswordInput({super.key, this.controller, this.nextFocus, this.validate, this.focus, this.text, this.error});
 
   @override
   State<PasswordInput> createState() => _PasswordInputState();
@@ -36,9 +28,7 @@ class _PasswordInputState extends State<PasswordInput> {
   Widget build(BuildContext context) {
     var iconButton = IconButton(
       onPressed: togglePasswordVisibility,
-      icon: _obscurePassword
-          ? const Icon(Icons.visibility_sharp)
-          : const Icon(Icons.visibility_off_sharp),
+      icon: _obscurePassword ? const Icon(Icons.visibility_sharp) : const Icon(Icons.visibility_off_sharp),
     );
 
     return SquareTextField(

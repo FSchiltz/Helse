@@ -12,18 +12,11 @@ class EventSearchButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: UIConstants.icon,
-      child: IconButton(
-        onPressed: () => _open(context),
-        icon: const Icon(Icons.search_sharp),
-      ),
+      child: IconButton(onPressed: () => _open(context), icon: const Icon(Icons.search_sharp)),
     );
   }
 
   void _open(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => EventSearch(type, person: person),
-      ),
-    );
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (context) => EventSearch(type, person: person)));
   }
 }

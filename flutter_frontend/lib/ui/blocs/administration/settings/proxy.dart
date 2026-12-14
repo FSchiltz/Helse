@@ -68,15 +68,9 @@ class _ProxyFormViewState extends State<ProxyFormView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "Proxy Authentification",
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
+          Text("Proxy Authentification", style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 5),
-          Text(
-            "Only enable if you are behind a trusted proxy",
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
+          Text("Only enable if you are behind a trusted proxy", style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: UIConstants.headerPad),
           HelseSwitch(locale.enable, _proxyAuth, (bool? value) {
             setState(() {
@@ -86,10 +80,7 @@ class _ProxyFormViewState extends State<ProxyFormView> {
 
           if (_proxyAuth) ..._fields(theme),
           const SizedBox(height: UIConstants.formPad),
-          SizedBox(
-            width: 200,
-            child: SquareButton(locale.save, () => submit(context)),
-          ),
+          SizedBox(width: 200, child: SquareButton(locale.save, () => submit(context))),
         ],
       ),
     );
@@ -101,11 +92,7 @@ class _ProxyFormViewState extends State<ProxyFormView> {
       if (_formKey.currentState?.validate() ?? false) {
         // save the user
         await Dependencies.services.settings.updateProxy(
-          Proxy(
-            autoRegister: _proxyAutoRegister,
-            proxyAuth: _proxyAuth,
-            header: _controllerHeader.text,
-          ),
+          Proxy(autoRegister: _proxyAutoRegister, proxyAuth: _proxyAuth, header: _controllerHeader.text),
         );
 
         Notify.showIcon(NotificationKind.success);
@@ -113,11 +100,7 @@ class _ProxyFormViewState extends State<ProxyFormView> {
         widget.callback();
       }
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 
@@ -132,11 +115,7 @@ class _ProxyFormViewState extends State<ProxyFormView> {
       const SizedBox(height: UIConstants.formPad),
       SizedBox(
         width: 400,
-        child: SquareTextField(
-          controller: _controllerHeader,
-          label: "Header name",
-          icon: Icons.text_fields_sharp,
-        ),
+        child: SquareTextField(controller: _controllerHeader, label: "Header name", icon: Icons.text_fields_sharp),
       ),
     ];
   }

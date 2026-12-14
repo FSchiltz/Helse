@@ -14,19 +14,12 @@ class PatientsSettingsLogic extends BaseSettingsLogic {
 
   PatientsSettingsLogic(super.account);
 
-  Future<void> savePatientsSettings(
-    PatientSettings settings,
-    bool toServer,
-  ) async {
+  Future<void> savePatientsSettings(PatientSettings settings, bool toServer) async {
     var full = patientsSettings();
     if (settings.patientId == null) {
       full = full.copyWith($default: settings, patients: full.patients);
     } else {
-      var patients =
-          full.patients
-              ?.where((e) => e.patientId != settings.patientId)
-              .toList() ??
-          [];
+      var patients = full.patients?.where((e) => e.patientId != settings.patientId).toList() ?? [];
       patients.add(settings);
       full = full.copyWith($default: full.$default, patients: patients);
     }
@@ -50,28 +43,14 @@ class PatientsSettingsLogic extends BaseSettingsLogic {
     }
   }
 
-  Future<void> saveMetrics(
-    MetricSettings metric,
-    bool toServer,
-    int? person,
-  ) async {
+  Future<void> saveMetrics(MetricSettings metric, bool toServer, int? person) async {
     var settings = patientSettings(person);
-    await savePatientsSettings(
-      settings.copyWith(metricSettings: metric, patientId: person),
-      toServer,
-    );
+    await savePatientsSettings(settings.copyWith(metricSettings: metric, patientId: person), toServer);
   }
 
-  Future<void> saveEvents(
-    EventSettings events,
-    bool toServer,
-    int? person,
-  ) async {
+  Future<void> saveEvents(EventSettings events, bool toServer, int? person) async {
     var settings = patientSettings(person);
-    await savePatientsSettings(
-      settings.copyWith(eventSettings: events, patientId: person),
-      toServer,
-    );
+    await savePatientsSettings(settings.copyWith(eventSettings: events, patientId: person), toServer);
   }
 
   PatientsSettings patientsSettings() {
@@ -80,9 +59,7 @@ class PatientsSettingsLogic extends BaseSettingsLogic {
       return PatientsSettings();
     }
 
-    return PatientsSettings.fromJson(
-      json.decode(encoded) as Map<String, Object?>,
-    );
+    return PatientsSettings.fromJson(json.decode(encoded) as Map<String, Object?>);
   }
 
   PatientSettings patientSettings(int? person) {
@@ -90,31 +67,22 @@ class PatientsSettingsLogic extends BaseSettingsLogic {
     if (person == null) {
       return object.$default ?? PatientSettings(version: settingsVersion);
     }
-    var specificSettings = object.patients?.firstWhereOrNull(
-      (e) => e.patientId == person,
-    );
+    var specificSettings = object.patients?.firstWhereOrNull((e) => e.patientId == person);
 
-    return specificSettings ??
-        object.$default ??
-        PatientSettings(version: settingsVersion);
+    return specificSettings ?? object.$default ?? PatientSettings(version: settingsVersion);
   }
 
   MetricSettings getMetrics(int? person) {
-    return (patientSettings(person)).metricSettings ??
-        MetricSettings(displaySettings: []);
+    return (patientSettings(person)).metricSettings ?? MetricSettings(displaySettings: []);
   }
 
   EventSettings getEvents(int? person) {
-    return (patientSettings(person)).eventSettings ??
-        EventSettings(displaySettings: [], displayValueSettings: []);
+    return (patientSettings(person)).eventSettings ?? EventSettings(displaySettings: [], displayValueSettings: []);
   }
 
   Future<void> setDateRange(DatePreset run, int person) async {
     var settings = patientSettings(person);
-    await savePatientsSettings(
-      settings.copyWith(datePreset: run, patientId: person),
-      true,
-    );
+    await savePatientsSettings(settings.copyWith(datePreset: run, patientId: person), true);
   }
 
   DatePreset getPatientsDateRange(int? person) {
@@ -128,8 +96,7 @@ class PatientsSettingsLogic extends BaseSettingsLogic {
       return;
     }
 
-    var serverSettings = await Dependencies.services.settings
-        .getPatientsSettings();
+    var serverSettings = await Dependencies.services.settings.getPatientsSettings();
     appLogger.d("[Settings] Patients settings loaded from server");
     await save(patientsName, serverSettings.toJson());
     init = true;

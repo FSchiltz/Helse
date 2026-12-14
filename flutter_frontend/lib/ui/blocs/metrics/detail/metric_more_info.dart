@@ -16,31 +16,16 @@ class MetricMoreInfo extends StatelessWidget {
   final void Function() reset;
   final int? person;
 
-  const MetricMoreInfo(
-    this.type,
-    this.reset, {
-    super.key,
-    required this.metric,
-    this.person,
-  });
+  const MetricMoreInfo(this.type, this.reset, {super.key, required this.metric, this.person});
 
   @override
   Widget build(BuildContext context) {
     final locale = Translation.of(context);
     final Unit unit = (metric.unit ?? type.unit) as Unit;
     return SquareDialog(
-      actions: MetricHelper.getButtons(
-        metric,
-        type,
-        reset,
-        context: context,
-        open: false,
-      ),
+      actions: MetricHelper.getButtons(metric, type, reset, context: context, open: false),
       icon: const Icon(Icons.open_in_new_sharp),
-      title: Text(
-        locale.detailof(metric.id.toString()),
-        style: Theme.of(context).textTheme.titleLarge,
-      ),
+      title: Text(locale.detailof(metric.id.toString()), style: Theme.of(context).textTheme.titleLarge),
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: UIConstants.formPad,
@@ -48,9 +33,7 @@ class MetricMoreInfo extends StatelessWidget {
           FutureBuilder<bool>(
             future: LocalCacheService(Account()).metricSynced(metric.id),
             builder: (context, snapshot) {
-              final syncLabel = snapshot.data == false
-                  ? locale.localOnlyCopy
-                  : locale.savedToServer;
+              final syncLabel = snapshot.data == false ? locale.localOnlyCopy : locale.savedToServer;
               return KeyValueList([
                 KeyValue(locale.id, value: metric.id.toString()),
                 KeyValue(locale.syncStatus, value: syncLabel),
@@ -63,10 +46,7 @@ class MetricMoreInfo extends StatelessWidget {
                     KeyValue('Unit', value: unit.code),
                   ],
                 ),
-                KeyValue(
-                  locale.date,
-                  value: DateHelper.format(metric.date, context: context),
-                ),
+                KeyValue(locale.date, value: DateHelper.format(metric.date, context: context)),
                 KeyValue(locale.tag, value: metric.tag),
                 KeyValue(locale.source, value: metric.source?.name),
                 KeyValue("Source id", value: metric.sourceId),

@@ -7,8 +7,7 @@ import 'package:helse/di/app_logger.dart';
 import 'package:helse/services/local/database/database.dart';
 import 'package:helse/services/local/local_service.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.enums.swagger.dart';
-import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart'
-    as api;
+import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart' as api;
 import 'package:path_provider/path_provider.dart';
 
 class LocalCacheService extends LocalService {
@@ -21,9 +20,7 @@ class LocalCacheService extends LocalService {
       database.metric,
     )..where((metric) => metric.serverId.equals(id))).getSingleOrNull();
     if (byServerId != null) return byServerId.serverId ?? byServerId.id;
-    final byId = await (database.select(
-      database.metric,
-    )..where((metric) => metric.id.equals(id))).getSingleOrNull();
+    final byId = await (database.select(database.metric)..where((metric) => metric.id.equals(id))).getSingleOrNull();
     return byId?.serverId ?? id;
   }
 
@@ -32,9 +29,7 @@ class LocalCacheService extends LocalService {
       database.event,
     )..where((event) => event.serverId.equals(id))).getSingleOrNull();
     if (byServerId != null) return byServerId.serverId ?? byServerId.id;
-    final byId = await (database.select(
-      database.event,
-    )..where((event) => event.id.equals(id))).getSingleOrNull();
+    final byId = await (database.select(database.event)..where((event) => event.id.equals(id))).getSingleOrNull();
     return byId?.serverId ?? id;
   }
 
@@ -43,9 +38,7 @@ class LocalCacheService extends LocalService {
       database.metric,
     )..where((metric) => metric.serverId.equals(id))).getSingleOrNull();
     if (byServerId != null) return byServerId.synced;
-    final byId = await (database.select(
-      database.metric,
-    )..where((metric) => metric.id.equals(id))).getSingleOrNull();
+    final byId = await (database.select(database.metric)..where((metric) => metric.id.equals(id))).getSingleOrNull();
     return byId?.synced ?? true;
   }
 
@@ -54,9 +47,7 @@ class LocalCacheService extends LocalService {
       database.event,
     )..where((event) => event.serverId.equals(id))).getSingleOrNull();
     if (byServerId != null) return byServerId.synced;
-    final byId = await (database.select(
-      database.event,
-    )..where((event) => event.id.equals(id))).getSingleOrNull();
+    final byId = await (database.select(database.event)..where((event) => event.id.equals(id))).getSingleOrNull();
     return byId?.synced ?? true;
   }
 
@@ -65,29 +56,17 @@ class LocalCacheService extends LocalService {
       database.metric,
     )..where((metric) => metric.serverId.equals(id))).getSingleOrNull();
     final local =
-        row ??
-        await (database.select(
-          database.metric,
-        )..where((metric) => metric.id.equals(id))).getSingleOrNull();
+        row ?? await (database.select(database.metric)..where((metric) => metric.id.equals(id))).getSingleOrNull();
     if (local == null) return;
-    await (database.delete(
-      database.metric,
-    )..where((metric) => metric.id.equals(local.id))).go();
+    await (database.delete(database.metric)..where((metric) => metric.id.equals(local.id))).go();
   }
 
   Future<void> removeEvent(int id) async {
-    final row = await (database.select(
-      database.event,
-    )..where((event) => event.serverId.equals(id))).getSingleOrNull();
+    final row = await (database.select(database.event)..where((event) => event.serverId.equals(id))).getSingleOrNull();
     final local =
-        row ??
-        await (database.select(
-          database.event,
-        )..where((event) => event.id.equals(id))).getSingleOrNull();
+        row ?? await (database.select(database.event)..where((event) => event.id.equals(id))).getSingleOrNull();
     if (local == null) return;
-    await (database.delete(
-      database.event,
-    )..where((event) => event.id.equals(local.id))).go();
+    await (database.delete(database.event)..where((event) => event.id.equals(local.id))).go();
   }
 
   Future<void> saveGroups(List<api.Group> values) async {
@@ -99,16 +78,9 @@ class LocalCacheService extends LocalService {
         database.group,
       )..where((row) => row.serverId.equals(id))).getSingleOrNull();
       if (byServerId != null && !byServerId.synced) continue;
-      final byId = await (database.select(
-        database.group,
-      )..where((row) => row.id.equals(id))).getSingleOrNull();
+      final byId = await (database.select(database.group)..where((row) => row.id.equals(id))).getSingleOrNull();
       final existing =
-          byServerId ??
-          (byId != null &&
-                  byId.synced &&
-                  (byId.serverId == null || byId.serverId == id)
-              ? byId
-              : null);
+          byServerId ?? (byId != null && byId.synced && (byId.serverId == null || byId.serverId == id) ? byId : null);
       final localId = existing?.id ?? (byId == null ? id : null);
 
       await database
@@ -139,16 +111,9 @@ class LocalCacheService extends LocalService {
           database.metricType,
         )..where((row) => row.serverId.equals(id))).getSingleOrNull();
         if (byServerId != null && !byServerId.synced) continue;
-        final byId = await (database.select(
-          database.metricType,
-        )..where((row) => row.id.equals(id))).getSingleOrNull();
+        final byId = await (database.select(database.metricType)..where((row) => row.id.equals(id))).getSingleOrNull();
         final existing =
-            byServerId ??
-            (byId != null &&
-                    byId.synced &&
-                    (byId.serverId == null || byId.serverId == id)
-                ? byId
-                : null);
+            byServerId ?? (byId != null && byId.synced && (byId.serverId == null || byId.serverId == id) ? byId : null);
         final localId = existing?.id ?? (byId == null ? id : null);
 
         await database
@@ -185,16 +150,9 @@ class LocalCacheService extends LocalService {
         database.eventType,
       )..where((row) => row.serverId.equals(id))).getSingleOrNull();
       if (byServerId != null && !byServerId.synced) continue;
-      final byId = await (database.select(
-        database.eventType,
-      )..where((row) => row.id.equals(id))).getSingleOrNull();
+      final byId = await (database.select(database.eventType)..where((row) => row.id.equals(id))).getSingleOrNull();
       final existing =
-          byServerId ??
-          (byId != null &&
-                  byId.synced &&
-                  (byId.serverId == null || byId.serverId == id)
-              ? byId
-              : null);
+          byServerId ?? (byId != null && byId.synced && (byId.serverId == null || byId.serverId == id) ? byId : null);
       final localId = existing?.id ?? (byId == null ? id : null);
 
       await database
@@ -218,10 +176,7 @@ class LocalCacheService extends LocalService {
     }
   }
 
-  Future<void> savePersons(
-    List<api.Person> values, {
-    bool addPatientType = false,
-  }) async {
+  Future<void> savePersons(List<api.Person> values, {bool addPatientType = false}) async {
     for (final value in values) {
       final id = value.id;
 
@@ -229,16 +184,9 @@ class LocalCacheService extends LocalService {
         database.person,
       )..where((row) => row.serverId.equals(id))).getSingleOrNull();
       if (byServerId != null && !byServerId.synced) continue;
-      final byId = await (database.select(
-        database.person,
-      )..where((row) => row.id.equals(id))).getSingleOrNull();
+      final byId = await (database.select(database.person)..where((row) => row.id.equals(id))).getSingleOrNull();
       final existing =
-          byServerId ??
-          (byId != null &&
-                  byId.synced &&
-                  (byId.serverId == null || byId.serverId == id)
-              ? byId
-              : null);
+          byServerId ?? (byId != null && byId.synced && (byId.serverId == null || byId.serverId == id) ? byId : null);
       final localId = existing?.id ?? (byId == null ? id : null);
 
       await database
@@ -252,11 +200,7 @@ class LocalCacheService extends LocalService {
               email: Value(value.email),
               phone: Value(value.phone),
               surname: Value(value.surname),
-              types: Value(
-                addPatientType
-                    ? UserType.patient.name
-                    : value.types?.map((type) => type.name).join(';'),
-              ),
+              types: Value(addPatientType ? UserType.patient.name : value.types?.map((type) => type.name).join(';')),
               created: value.created ?? DateTime.now().toUtc(),
               synced: const Value(true),
               serverId: Value(value.id),
@@ -268,18 +212,12 @@ class LocalCacheService extends LocalService {
 
   Future<void> saveProfilePicture(int person, String? picture) async {
     final existing =
-        await (database.select(
-          database.person,
-        )..where((row) => row.serverId.equals(person))).getSingleOrNull() ??
-        await (database.select(
-          database.person,
-        )..where((row) => row.id.equals(person))).getSingleOrNull();
+        await (database.select(database.person)..where((row) => row.serverId.equals(person))).getSingleOrNull() ??
+        await (database.select(database.person)..where((row) => row.id.equals(person))).getSingleOrNull();
     if (existing != null && !existing.synced) return;
     final localId = existing?.id ?? await _ensurePerson(person);
 
-    await (database.update(
-      database.person,
-    )..where((row) => row.id.equals(localId))).write(
+    await (database.update(database.person)..where((row) => row.id.equals(localId))).write(
       PersonCompanion(
         profilePicture: Value(picture),
         synced: const Value(true),
@@ -295,12 +233,7 @@ class LocalCacheService extends LocalService {
     }
   }
 
-  Future<void> saveFiles(
-    List<api.File> values,
-    int? person, {
-    int? metricId,
-    int? eventId,
-  }) async {
+  Future<void> saveFiles(List<api.File> values, int? person, {int? metricId, int? eventId}) async {
     await database.transaction(() async {
       for (final value in values) {
         final id = value.id;
@@ -315,15 +248,9 @@ class LocalCacheService extends LocalService {
           database.file,
         )..where((row) => row.serverId.equals(id))).getSingleOrNull();
         if (byServerId != null && !byServerId.synced) continue;
-        final byId = await (database.select(
-          database.file,
-        )..where((row) => row.id.equals(id))).getSingleOrNull();
+        final byId = await (database.select(database.file)..where((row) => row.id.equals(id))).getSingleOrNull();
         final existing =
-            byServerId ??
-            (byId?.synced == true &&
-                    (byId?.serverId == null || byId?.serverId == id)
-                ? byId
-                : null);
+            byServerId ?? (byId?.synced == true && (byId?.serverId == null || byId?.serverId == id) ? byId : null);
         final localId = existing?.id ?? (byId == null ? id : null);
 
         final localFileId = await database
@@ -359,21 +286,18 @@ class LocalCacheService extends LocalService {
   Future<void> saveFileData(int id, String? encoded) async {
     if (encoded == null) return;
 
-    final existing = await (database.select(
-      database.file,
-    )..where((row) => row.serverId.equals(id))).getSingleOrNull();
+    final existing = await (database.select(database.file)..where((row) => row.serverId.equals(id))).getSingleOrNull();
     final localId = existing?.id ?? id;
     if (kIsWeb) {
-      await (database.file.update()..where((row) => row.id.equals(localId)))
-          .write(FileCompanion(content: Value(base64.decode(encoded))));
+      await (database.file.update()..where((row) => row.id.equals(localId))).write(
+        FileCompanion(content: Value(base64.decode(encoded))),
+      );
       return;
     }
 
     final directory = await getApplicationSupportDirectory();
     final files = await io.Directory('${directory.path}/files').create();
-    await io.File(
-      '${files.path}/$localId',
-    ).writeAsBytes(base64.decode(encoded));
+    await io.File('${files.path}/$localId').writeAsBytes(base64.decode(encoded));
   }
 
   Future<void> saveMetrics(List<api.Metric> values) async {
@@ -506,17 +430,11 @@ class LocalCacheService extends LocalService {
       database.group,
     )..where((row) => row.serverId.equals(id))).getSingleOrNull();
     if (byServerId != null) return byServerId.id;
-    final byId = await (database.select(
-      database.group,
-    )..where((row) => row.id.equals(id))).getSingleOrNull();
+    final byId = await (database.select(database.group)..where((row) => row.id.equals(id))).getSingleOrNull();
     if (byId != null && byId.synced && byId.serverId == null) {
-      await (database.group.update()..where((row) => row.id.equals(byId.id)))
-          .write(
-            GroupCompanion(
-              serverId: Value(id),
-              syncTime: Value(DateTime.now().toUtc()),
-            ),
-          );
+      await (database.group.update()..where((row) => row.id.equals(byId.id))).write(
+        GroupCompanion(serverId: Value(id), syncTime: Value(DateTime.now().toUtc())),
+      );
       return byId.id;
     }
 
@@ -542,18 +460,11 @@ class LocalCacheService extends LocalService {
       database.metricType,
     )..where((row) => row.serverId.equals(id))).getSingleOrNull();
     if (byServerId != null) return byServerId.id;
-    final byId = await (database.select(
-      database.metricType,
-    )..where((row) => row.id.equals(id))).getSingleOrNull();
+    final byId = await (database.select(database.metricType)..where((row) => row.id.equals(id))).getSingleOrNull();
     if (byId != null && byId.synced && byId.serverId == null) {
-      await (database.metricType.update()
-            ..where((row) => row.id.equals(byId.id)))
-          .write(
-            MetricTypeCompanion(
-              serverId: Value(id),
-              syncTime: Value(DateTime.now().toUtc()),
-            ),
-          );
+      await (database.metricType.update()..where((row) => row.id.equals(byId.id))).write(
+        MetricTypeCompanion(serverId: Value(id), syncTime: Value(DateTime.now().toUtc())),
+      );
       return byId.id;
     }
 
@@ -583,18 +494,11 @@ class LocalCacheService extends LocalService {
       database.eventType,
     )..where((row) => row.serverId.equals(id))).getSingleOrNull();
     if (byServerId != null) return byServerId.id;
-    final byId = await (database.select(
-      database.eventType,
-    )..where((row) => row.id.equals(id))).getSingleOrNull();
+    final byId = await (database.select(database.eventType)..where((row) => row.id.equals(id))).getSingleOrNull();
     if (byId != null && byId.synced && byId.serverId == null) {
-      await (database.eventType.update()
-            ..where((row) => row.id.equals(byId.id)))
-          .write(
-            EventTypeCompanion(
-              serverId: Value(id),
-              syncTime: Value(DateTime.now().toUtc()),
-            ),
-          );
+      await (database.eventType.update()..where((row) => row.id.equals(byId.id))).write(
+        EventTypeCompanion(serverId: Value(id), syncTime: Value(DateTime.now().toUtc())),
+      );
       return byId.id;
     }
 
@@ -622,17 +526,11 @@ class LocalCacheService extends LocalService {
       database.person,
     )..where((row) => row.serverId.equals(id))).getSingleOrNull();
     if (byServerId != null) return byServerId.id;
-    final byId = await (database.select(
-      database.person,
-    )..where((row) => row.id.equals(id))).getSingleOrNull();
+    final byId = await (database.select(database.person)..where((row) => row.id.equals(id))).getSingleOrNull();
     if (byId != null && byId.synced && byId.serverId == null) {
-      await (database.person.update()..where((row) => row.id.equals(byId.id)))
-          .write(
-            PersonCompanion(
-              serverId: Value(id),
-              syncTime: Value(DateTime.now().toUtc()),
-            ),
-          );
+      await (database.person.update()..where((row) => row.id.equals(byId.id))).write(
+        PersonCompanion(serverId: Value(id), syncTime: Value(DateTime.now().toUtc())),
+      );
       return byId.id;
     }
 
@@ -656,15 +554,9 @@ class LocalCacheService extends LocalService {
       database.unit,
     )..where((row) => row.serverId.equals(id))).getSingleOrNull();
     if (byServerId != null && !byServerId.synced) return byServerId.id;
-    final byId = await (database.select(
-      database.unit,
-    )..where((row) => row.id.equals(id))).getSingleOrNull();
+    final byId = await (database.select(database.unit)..where((row) => row.id.equals(id))).getSingleOrNull();
     final existing =
-        byServerId ??
-        (byId?.synced == true &&
-                (byId?.serverId == null || byId?.serverId == id)
-            ? byId
-            : null);
+        byServerId ?? (byId?.synced == true && (byId?.serverId == null || byId?.serverId == id) ? byId : null);
     final localId = existing?.id ?? (byId == null ? id : null);
     final baseUnit = value.baseUnit;
 
@@ -676,9 +568,7 @@ class LocalCacheService extends LocalService {
             code: value.code,
             description: value.description ?? '',
             type: value.type.name,
-            baseUnit: Value(
-              baseUnit is int ? await _ensureUnit(baseUnit) : null,
-            ),
+            baseUnit: Value(baseUnit is int ? await _ensureUnit(baseUnit) : null),
             created: DateTime.now().toUtc(),
             synced: const Value(true),
             serverId: Value(id),
@@ -686,27 +576,17 @@ class LocalCacheService extends LocalService {
           ),
         );
 
-    return (await (database.select(
-      database.unit,
-    )..where((row) => row.serverId.equals(id))).getSingle()).id;
+    return (await (database.select(database.unit)..where((row) => row.serverId.equals(id))).getSingle()).id;
   }
 
   Future<int> _ensureUnit(int id) async {
-    final existing = await (database.select(
-      database.unit,
-    )..where((row) => row.serverId.equals(id))).getSingleOrNull();
+    final existing = await (database.select(database.unit)..where((row) => row.serverId.equals(id))).getSingleOrNull();
     if (existing != null) return existing.id;
-    final byId = await (database.select(
-      database.unit,
-    )..where((row) => row.id.equals(id))).getSingleOrNull();
+    final byId = await (database.select(database.unit)..where((row) => row.id.equals(id))).getSingleOrNull();
     if (byId != null && byId.synced && byId.serverId == null) {
-      await (database.unit.update()..where((row) => row.id.equals(byId.id)))
-          .write(
-            UnitCompanion(
-              serverId: Value(id),
-              syncTime: Value(DateTime.now().toUtc()),
-            ),
-          );
+      await (database.unit.update()..where((row) => row.id.equals(byId.id))).write(
+        UnitCompanion(serverId: Value(id), syncTime: Value(DateTime.now().toUtc())),
+      );
       return byId.id;
     }
     return await database
@@ -726,11 +606,7 @@ class LocalCacheService extends LocalService {
         );
   }
 
-  Future<void> _linkFile(
-    int fileId,
-    int recordId, {
-    required bool isEvent,
-  }) async {
+  Future<void> _linkFile(int fileId, int recordId, {required bool isEvent}) async {
     if (fileId <= 0 || recordId <= 0) {
       appLogger.w(
         '[OfflineCache] Skipped file link with invalid local ID '
@@ -741,25 +617,18 @@ class LocalCacheService extends LocalService {
 
     if (isEvent) {
       final localEvent =
-          await (database.select(database.event)
-                ..where((event) => event.serverId.equals(recordId)))
-              .getSingleOrNull() ??
           await (database.select(
             database.event,
-          )..where((event) => event.id.equals(recordId))).getSingleOrNull();
+          )..where((event) => event.serverId.equals(recordId))).getSingleOrNull() ??
+          await (database.select(database.event)..where((event) => event.id.equals(recordId))).getSingleOrNull();
       if (localEvent == null) {
-        appLogger.w(
-          '[OfflineCache] Skipped event file link; event $recordId is not cached',
-        );
+        appLogger.w('[OfflineCache] Skipped event file link; event $recordId is not cached');
         return;
       }
 
-      final exists =
-          await (database.select(database.eventFiles)..where(
-                (row) =>
-                    row.file.equals(fileId) & row.event.equals(localEvent.id),
-              ))
-              .getSingleOrNull();
+      final exists = await (database.select(
+        database.eventFiles,
+      )..where((row) => row.file.equals(fileId) & row.event.equals(localEvent.id))).getSingleOrNull();
       if (exists == null) {
         await database.eventFiles.insertOne(
           EventFilesCompanion.insert(
@@ -772,25 +641,18 @@ class LocalCacheService extends LocalService {
       }
     } else {
       final localMetric =
-          await (database.select(database.metric)
-                ..where((metric) => metric.serverId.equals(recordId)))
-              .getSingleOrNull() ??
           await (database.select(
             database.metric,
-          )..where((metric) => metric.id.equals(recordId))).getSingleOrNull();
+          )..where((metric) => metric.serverId.equals(recordId))).getSingleOrNull() ??
+          await (database.select(database.metric)..where((metric) => metric.id.equals(recordId))).getSingleOrNull();
       if (localMetric == null) {
-        appLogger.w(
-          '[OfflineCache] Skipped metric file link; metric $recordId is not cached',
-        );
+        appLogger.w('[OfflineCache] Skipped metric file link; metric $recordId is not cached');
         return;
       }
 
-      final exists =
-          await (database.select(database.metricFiles)..where(
-                (row) =>
-                    row.file.equals(fileId) & row.metric.equals(localMetric.id),
-              ))
-              .getSingleOrNull();
+      final exists = await (database.select(
+        database.metricFiles,
+      )..where((row) => row.file.equals(fileId) & row.metric.equals(localMetric.id))).getSingleOrNull();
       if (exists == null) {
         await database.metricFiles.insertOne(
           MetricFilesCompanion.insert(

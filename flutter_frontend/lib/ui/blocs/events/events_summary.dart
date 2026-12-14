@@ -15,10 +15,7 @@ class EventsSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return (events.isEmpty
-        ? Text(
-            Translation.of(context).nodata,
-            style: Theme.of(context).textTheme.labelLarge,
-          )
+        ? Text(Translation.of(context).nodata, style: Theme.of(context).textTheme.labelLarge)
         : EventTimeline(events, date));
   }
 }
@@ -62,14 +59,7 @@ class EventTimeline extends StatelessWidget {
           padding: EdgeInsets.only(left: 1 * width, right: 1 * width),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
-            children: _map(
-              d,
-              tick,
-              theme.primary,
-              context,
-              coeff: coeff,
-              widthCoeff: width,
-            ),
+            children: _map(d, tick, theme.primary, context, coeff: coeff, widthCoeff: width),
           ),
         ),
       );
@@ -91,12 +81,7 @@ class EventTimeline extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.end,
-          children: _buildChartBars(
-            userData,
-            context,
-            width: widthCoeff,
-            height: constraints.maxHeight,
-          ),
+          children: _buildChartBars(userData, context, width: widthCoeff, height: constraints.maxHeight),
         );
       },
     );
@@ -119,12 +104,7 @@ class EventTimeline extends StatelessWidget {
           Tooltip(
             message: entry.key,
             child: Container(
-              decoration: BoxDecoration(
-                color: Dependencies.theme.stateColor(
-                  entry.key,
-                  StateType.eventValue,
-                ), 
-              ),
+              decoration: BoxDecoration(color: Dependencies.theme.stateColor(entry.key, StateType.eventValue)),
               width: 12 * widthCoeff,
               height: (coeff * count).ceilToDouble(),
             ),

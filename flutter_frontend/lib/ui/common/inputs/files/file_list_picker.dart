@@ -22,9 +22,7 @@ class _FileListPickerState extends State<FileListPicker> {
   Future<void> _getFileList() async {
     final result = await Dependencies.services.files.getFiles(widget.person);
 
-    final xfiles = result?.items
-        .map((e) => UIFile(null, e.name, e.id, e.description))
-        .toList();
+    final xfiles = result?.items.map((e) => UIFile(null, e.name, e.id, e.description)).toList();
 
     setState(() {
       _files = xfiles;
@@ -41,9 +39,7 @@ class _FileListPickerState extends State<FileListPicker> {
   Widget build(BuildContext context) {
     final locale = Translation.of(context);
     return SquareDialog(
-      actions: [
-        SquareButton(locale.ok, () => Navigator.pop(context, _selected)),
-      ],
+      actions: [SquareButton(locale.ok, () => Navigator.pop(context, _selected))],
       content: _files == null
           ? HelseLoader()
           : Column(

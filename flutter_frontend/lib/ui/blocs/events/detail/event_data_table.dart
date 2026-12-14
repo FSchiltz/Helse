@@ -27,11 +27,7 @@ class EventDataTable extends AsyncDataTable<Event> {
 }
 
 class _EventDataTableState extends AsyncDataTableState<Event, EventDataTable> {
-  List<DataRow> _builder(
-    List<Event> items,
-    List<Event> selected,
-    bool extended,
-  ) {
+  List<DataRow> _builder(List<Event> items, List<Event> selected, bool extended) {
     return items
         .map(
           (m) => DataRow(
@@ -48,12 +44,8 @@ class _EventDataTableState extends AsyncDataTableState<Event, EventDataTable> {
             cells: [
               if (extended) DataCell(Text((m.id).toString())),
               DataCell(Text('${m.description}')),
-              DataCell(
-                Text(DateHelper.format(m.start.toLocal(), context: context)),
-              ),
-              DataCell(
-                Text(DateHelper.format(m.stop.toLocal(), context: context)),
-              ),
+              DataCell(Text(DateHelper.format(m.start.toLocal(), context: context))),
+              DataCell(Text(DateHelper.format(m.stop.toLocal(), context: context))),
               if (extended) DataCell(Text(m.tag.toString())),
               if (extended) DataCell(Text(m.source?.name ?? '')),
               DataCell(
@@ -96,12 +88,7 @@ class _EventDataTableState extends AsyncDataTableState<Event, EventDataTable> {
                   showDialog<void>(
                     context: context,
                     builder: (BuildContext context) {
-                      return EventsEdit(
-                        widget.type,
-                        widget.reset,
-                        person: widget.person,
-                        edit: selected,
-                      );
+                      return EventsEdit(widget.type, widget.reset, person: widget.person, edit: selected);
                     },
                   );
                 },
@@ -116,10 +103,7 @@ class _EventDataTableState extends AsyncDataTableState<Event, EventDataTable> {
                     context: context,
                     builder: (BuildContext context) {
                       return DeleteEvent(() async {
-                        await Dependencies.services.event.deleteEvents(
-                          selected,
-                          person: widget.person,
-                        );
+                        await Dependencies.services.event.deleteEvents(selected, person: widget.person);
                         widget.reset();
                       }, person: widget.person);
                     },

@@ -6,9 +6,5 @@ class MenuDestination {
 
   final Icon selectedIcon;
 
-  const MenuDestination({
-    required this.icon,
-    required this.label,
-    required this.selectedIcon,
-  });
+  const MenuDestination({required this.icon, required this.label, required this.selectedIcon});
 }

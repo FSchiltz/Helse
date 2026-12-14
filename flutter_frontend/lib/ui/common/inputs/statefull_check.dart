@@ -10,20 +10,20 @@ class StatefullCheck extends StatefulWidget {
   State<StatefullCheck> createState() => _StatefullCheckState();
 }
 
-
 class _StatefullCheckState extends State<StatefullCheck> {
   late bool check = widget.value;
 
   @override
   Widget build(BuildContext context) {
     return Checkbox(
-        value: check,
-        onChanged: (value) {
-          setState(() {
-            check = value ?? false;
-          });
-
-          widget.callback(value ?? false);
+      value: check,
+      onChanged: (value) {
+        setState(() {
+          check = value ?? false;
         });
+
+        widget.callback(value ?? false);
+      },
+    );
   }
 }

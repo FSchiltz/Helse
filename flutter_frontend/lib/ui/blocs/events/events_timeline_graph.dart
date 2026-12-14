@@ -12,31 +12,17 @@ class EventsTimelineGraph extends StatelessWidget {
   final void Function(List<Event> event)? onselect;
 
   final double widthCoef;
-  const EventsTimelineGraph(
-    this.events,
-    this.date, {
-    super.key,
-    this.onselect,
-    this.widthCoef = 2,
-  });
+  const EventsTimelineGraph(this.events, this.date, {super.key, this.onselect, this.widthCoef = 2});
 
   @override
   Widget build(BuildContext context) {
     return TimelineGraph(
-      events
-          .map(
-            (e) =>
-                TimelineNode<Event>(e.start, e.stop, e.description ?? '', [e]),
-          )
-          .toList(),
+      events.map((e) => TimelineNode<Event>(e.start, e.stop, e.description ?? '', [e])).toList(),
       date,
       onselect: onselect,
       widthCoef: widthCoef,
       getColor: (label) {
-        return Dependencies.theme.stateColor(
-          label,
-          StateType.eventValue,
-        );
+        return Dependencies.theme.stateColor(label, StateType.eventValue);
       },
     );
   }

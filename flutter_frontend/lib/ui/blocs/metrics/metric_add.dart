@@ -22,14 +22,7 @@ class MetricAdd extends StatefulWidget {
   final Metric? edit;
   final bool localRepair;
 
-  const MetricAdd(
-    this.type,
-    this.callback, {
-    super.key,
-    this.person,
-    this.edit,
-    this.localRepair = false,
-  });
+  const MetricAdd(this.type, this.callback, {super.key, this.person, this.edit, this.localRepair = false});
 
   @override
   State<MetricAdd> createState() => _MetricAddState();
@@ -48,13 +41,8 @@ class _MetricAddState extends PopupSubmitState<MetricAdd> {
     final edit = widget.edit;
     if (edit != null) {
       _date = edit.date.toLocal();
-      final values = MetricHelper.getValue(
-        edit.value,
-        widget.type.type ?? MetricDataType.text,
-      );
-      _values = values
-          .map((e) => TextEditingController(text: e.toString()))
-          .toList();
+      final values = MetricHelper.getValue(edit.value, widget.type.type ?? MetricDataType.text);
+      _values = values.map((e) => TextEditingController(text: e.toString())).toList();
 
       _tag.text = edit.tag ?? '';
     } else {
@@ -90,15 +78,11 @@ class _MetricAddState extends PopupSubmitState<MetricAdd> {
                       validator: identical(e, _values.first)
                           ? (_) {
                               final issue = validateMetricValue(
-                                MetricHelper().joinValue(
-                                  _values.map((value) => value.text),
-                                ),
+                                MetricHelper().joinValue(_values.map((value) => value.text)),
                                 widget.type.type,
                                 valueCount: widget.type.valueCount,
                               );
-                              return issue == null
-                                  ? null
-                                  : locale.invalid(locale.value);
+                              return issue == null ? null : locale.invalid(locale.value);
                             }
                           : null,
                       type: (widget.type.type == MetricDataType.number)
@@ -107,11 +91,7 @@ class _MetricAddState extends PopupSubmitState<MetricAdd> {
                     ),
                   ],
                 ),
-                SquareTextField(
-                  icon: Icons.design_services_outlined,
-                  label: locale.tag,
-                  controller: _tag,
-                ),
+                SquareTextField(icon: Icons.design_services_outlined, label: locale.tag, controller: _tag),
                 DateInput(
                   locale.date,
                   _date,
@@ -167,10 +147,7 @@ class _MetricAddState extends PopupSubmitState<MetricAdd> {
         sourceId: "",
       );
 
-      metricId = await Dependencies.services.metric.addMetrics(
-        metric,
-        person: widget.person,
-      );
+      metricId = await Dependencies.services.metric.addMetrics(metric, person: widget.person);
     }
 
     if (metricId != null && !widget.localRepair) {
@@ -181,39 +158,23 @@ class _MetricAddState extends PopupSubmitState<MetricAdd> {
       if (widget.edit == null) {
         fileToAdd = _files;
       } else {
-        final newId = _files
-            .where((e) => e.id != null)
-            .map((e) => e.id)
-            .toSet();
+        final newId = _files.where((e) => e.id != null).map((e) => e.id).toSet();
 
         final oldId = _oldFiles?.map((e) => e.id).toSet() ?? {};
 
         fileToAdd = _files
-            .where(
-              (e) =>
-                  (e.id == null || e.id == 0 && e.file != null) ||
-                  !oldId.contains(e.id),
-            )
+            .where((e) => (e.id == null || e.id == 0 && e.file != null) || !oldId.contains(e.id))
             .toList();
 
-        fileToDelete =
-            _oldFiles?.where((e) => !newId.contains(e.id)).toList() ?? [];
+        fileToDelete = _oldFiles?.where((e) => !newId.contains(e.id)).toList() ?? [];
       }
 
       await Dependencies.logics.files.syncFiles(
         fileToAdd,
         fileToDelete.map((e) => e.id ?? 0),
         widget.person,
-        (int fileId) => Dependencies.services.files.linkMetric(
-          fileId,
-          metricId!,
-          widget.person,
-        ),
-        (int fileId) => Dependencies.services.files.unlinkMetric(
-          fileId,
-          metricId!,
-          widget.person,
-        ),
+        (int fileId) => Dependencies.services.files.linkMetric(fileId, metricId!, widget.person),
+        (int fileId) => Dependencies.services.files.unlinkMetric(fileId, metricId!, widget.person),
         (double progress, String status) => setState(() {
           progress = progress;
           stateInfo = status;

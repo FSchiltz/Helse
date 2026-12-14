@@ -57,12 +57,7 @@ class _ChangeRoleState extends PopupSubmitState<ChangeRole> {
   Future<void> _submit() async {
     // save the user
     await Dependencies.services.user.updatePerson(
-      UpdatePerson(
-        id: widget.id,
-        types: types
-            .where((x) => x != UserType.swaggerGeneratedUnknown)
-            .toList(),
-      ),
+      UpdatePerson(id: widget.id, types: types.where((x) => x != UserType.swaggerGeneratedUnknown).toList()),
     );
 
     widget.callback.call();

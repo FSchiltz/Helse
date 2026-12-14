@@ -22,10 +22,8 @@ class EventHelper {
       final expandedStop = e.stop.add(delta);
       var duration = durations.firstWhereOrNull(
         (x) =>
-            (expandedStop.isAfter(x.start) ||
-                expandedStop.isAtSameMomentAs(x.start)) &&
-            (expandedStart.isBefore(x.stop) ||
-                expandedStart.isAtSameMomentAs(x.stop)),
+            (expandedStop.isAfter(x.start) || expandedStop.isAtSameMomentAs(x.start)) &&
+            (expandedStart.isBefore(x.stop) || expandedStart.isAtSameMomentAs(x.stop)),
       );
       if (duration == null) {
         durations.add(MutableInterval(start: e.start, stop: e.stop));
@@ -41,9 +39,7 @@ class EventHelper {
         }
       }
     }
-    return durations
-        .map((e) => Interval(start: e.start, stop: e.stop))
-        .toList();
+    return durations.map((e) => Interval(start: e.start, stop: e.stop)).toList();
   }
 
   static List<Widget> getButtons(

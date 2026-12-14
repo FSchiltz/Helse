@@ -1,21 +1,11 @@
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 
-enum MetricValueIssue {
-  invalidNumber,
-  insufficientRangeValues,
-  invalidRangeNumber,
-}
+enum MetricValueIssue { invalidNumber, insufficientRangeValues, invalidRangeNumber }
 
-MetricValueIssue? validateMetricValue(
-  String value,
-  MetricDataType? type, {
-  int? valueCount,
-}) {
+MetricValueIssue? validateMetricValue(String value, MetricDataType? type, {int? valueCount}) {
   switch (type) {
     case MetricDataType.number:
-      return double.tryParse(value) == null
-          ? MetricValueIssue.invalidNumber
-          : null;
+      return double.tryParse(value) == null ? MetricValueIssue.invalidNumber : null;
     case MetricDataType.numberrange:
       final values = value.split(';');
       if (values.length < (valueCount ?? 0)) {

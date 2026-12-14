@@ -6,10 +6,7 @@ class LocalAdminService extends LocalService implements AdminService {
   LocalAdminService(super.account);
 
   @override
-  Future<EventCreationStats?> getEventStats(
-    DateTime? start,
-    DateTime? end,
-  ) async {
+  Future<EventCreationStats?> getEventStats(DateTime? start, DateTime? end) async {
     return null;
   }
 
@@ -19,10 +16,7 @@ class LocalAdminService extends LocalService implements AdminService {
   }
 
   @override
-  Future<MetricCreationStats?> getMetricStats(
-    DateTime? start,
-    DateTime? end,
-  ) async {
+  Future<MetricCreationStats?> getMetricStats(DateTime? start, DateTime? end) async {
     return null;
   }
 

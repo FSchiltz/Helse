@@ -8,6 +8,7 @@ import 'package:helse/ui/common/loading_builder.dart';
 import 'package:helse/ui/common/notification.dart';
 import 'package:helse/ui/common/square_button.dart';
 import 'package:helse/ui/common/ui_constants.dart';
+
 import '../../../common/inputs/square_text_field.dart';
 
 class SmtpView extends StatelessWidget {
@@ -88,10 +89,7 @@ class _SmtpFormViewState extends State<SmtpFormView> {
           }),
           if (_enabled) ..._fields(theme, locale),
           const SizedBox(height: UIConstants.formPad),
-          SizedBox(
-            width: 200,
-            child: SquareButton(locale.save, () => submit(context)),
-          ),
+          SizedBox(width: 200, child: SquareButton(locale.save, () => submit(context))),
         ],
       ),
     );
@@ -160,11 +158,7 @@ class _SmtpFormViewState extends State<SmtpFormView> {
       const SizedBox(height: UIConstants.formPad),
       SizedBox(
         width: 400,
-        child: SquareTextField(
-          controller: _controllerUserName,
-          label: locale.username,
-          icon: Icons.person_sharp,
-        ),
+        child: SquareTextField(controller: _controllerUserName, label: locale.username, icon: Icons.person_sharp),
       ),
       const SizedBox(height: UIConstants.formPad),
       SizedBox(
@@ -188,12 +182,8 @@ class _SmtpFormViewState extends State<SmtpFormView> {
           smtpPort: int.tryParse(_controllerPort.text) ?? 587,
           enableSsl: _enableSsl,
           fromEmail: _controllerFromEmail.text,
-          userName: _controllerUserName.text.isNotEmpty
-              ? _controllerUserName.text
-              : null,
-          password: _controllerPassword.text.isNotEmpty
-              ? _controllerPassword.text
-              : null,
+          userName: _controllerUserName.text.isNotEmpty ? _controllerUserName.text : null,
+          password: _controllerPassword.text.isNotEmpty ? _controllerPassword.text : null,
           enabled: _enabled,
         );
 
@@ -203,11 +193,7 @@ class _SmtpFormViewState extends State<SmtpFormView> {
         widget.callback();
       }
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 }

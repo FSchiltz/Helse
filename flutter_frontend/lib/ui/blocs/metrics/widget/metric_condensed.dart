@@ -13,24 +13,12 @@ class MetricCondensed extends StatelessWidget {
   final OrderedItem settings;
   final int tile;
 
-  const MetricCondensed(
-    this.metrics,
-    this.type,
-    this.settings,
-    this.date, {
-    super.key,
-    required this.tile,
-  });
+  const MetricCondensed(this.metrics, this.type, this.settings, this.date, {super.key, required this.tile});
 
   @override
   Widget build(BuildContext context) {
     return metrics.metrics.isEmpty
-        ? Center(
-            child: Text(
-              Translation.of(context).nodata,
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-          )
+        ? Center(child: Text(Translation.of(context).nodata, style: Theme.of(context).textTheme.labelLarge))
         : (type.type == MetricDataType.text || settings.graph == GraphKind.text
               ? Center(child: WidgetText(metrics, date, type))
               : Padding(

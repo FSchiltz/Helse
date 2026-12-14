@@ -28,10 +28,7 @@ class MetricGroupView extends StatelessWidget {
               padding: const EdgeInsets.all(16.0),
               child: Row(
                 children: [
-                  Text(
-                    "Metric Groups",
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
+                  Text("Metric Groups", style: Theme.of(context).textTheme.headlineMedium),
                   const SizedBox(width: 10),
                   IconButton(
                     onPressed: () {
@@ -56,9 +53,7 @@ class MetricGroupView extends StatelessWidget {
                   columns: [
                     DataColumn(label: Expanded(child: Text(locale.id))),
                     DataColumn(label: Expanded(child: Text(locale.name))),
-                    DataColumn(
-                      label: Expanded(child: Text(locale.description)),
-                    ),
+                    DataColumn(label: Expanded(child: Text(locale.description))),
                     DataColumn(label: Expanded(child: Text(locale.visible))),
                     DataColumn(label: Expanded(child: Text(""))),
                   ],
@@ -69,12 +64,7 @@ class MetricGroupView extends StatelessWidget {
                             DataCell(Text((type.id).toString())),
                             DataCell(Text(type.name)),
                             DataCell(Text(type.description)),
-                            DataCell(
-                              Checkbox(
-                                value: type.showOnDashboard ?? false,
-                                onChanged: null,
-                              ),
-                            ),
+                            DataCell(Checkbox(value: type.showOnDashboard ?? false, onChanged: null)),
 
                             DataCell(
                               Row(
@@ -84,10 +74,7 @@ class MetricGroupView extends StatelessWidget {
                                       showDialog<void>(
                                         context: context,
                                         builder: (BuildContext context) {
-                                          return MetricGroupAdd(
-                                            reset,
-                                            edit: type,
-                                          );
+                                          return MetricGroupAdd(reset, edit: type);
                                         },
                                       );
                                     },

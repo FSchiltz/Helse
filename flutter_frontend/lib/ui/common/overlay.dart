@@ -18,18 +18,14 @@ class IconOverlay extends StatefulWidget {
   State<IconOverlay> createState() => _IconOverlayState();
 }
 
-class _IconOverlayState extends State<IconOverlay>
-    with SingleTickerProviderStateMixin {
+class _IconOverlayState extends State<IconOverlay> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
   @override
   void initState() {
     super.initState();
 
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 300),
-    )..forward();
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 300))..forward();
 
     widget.controller._hide = () => _controller.reverse();
   }

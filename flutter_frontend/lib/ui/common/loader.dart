@@ -7,31 +7,22 @@ class HelseLoader extends StatefulWidget {
   final void Function()? onTouch;
   final IconData? icon;
 
-  const HelseLoader({
-    super.key,
-    this.static = false,
-    this.color,
-    this.size = 40,
-    this.onTouch,
-    this.icon,
-  });
+  const HelseLoader({super.key, this.static = false, this.color, this.size = 40, this.onTouch, this.icon});
 
   @override
   State<HelseLoader> createState() => HelseLoaderState();
 }
 
-class HelseLoaderState extends State<HelseLoader>
-    with SingleTickerProviderStateMixin {
+class HelseLoaderState extends State<HelseLoader> with SingleTickerProviderStateMixin {
   late AnimationController controller;
   late Animation<double> animation;
 
   @override
   void initState() {
     super.initState();
-    controller =
-        AnimationController(vsync: this, duration: const Duration(seconds: 1))
-          ..forward()
-          ..repeat(reverse: true);
+    controller = AnimationController(vsync: this, duration: const Duration(seconds: 1))
+      ..forward()
+      ..repeat(reverse: true);
     animation = Tween<double>(begin: 0.0, end: 1.0).animate(controller);
   }
 
@@ -49,10 +40,7 @@ class HelseLoaderState extends State<HelseLoader>
       child: FadeTransition(
         opacity: TweenSequence([
           TweenSequenceItem<double>(
-            tween: Tween<double>(
-              begin: widget.static ? 1 : 0,
-              end: 1,
-            ).chain(CurveTween(curve: Curves.easeInOut)),
+            tween: Tween<double>(begin: widget.static ? 1 : 0, end: 1).chain(CurveTween(curve: Curves.easeInOut)),
             weight: 1,
           ),
         ]).animate(controller),

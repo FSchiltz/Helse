@@ -18,10 +18,9 @@ class LocalFileService extends LocalService implements FileService {
 
   @override
   Future<FileData?> getData(int id, int? person) async {
-    final row =
-        await (database.select(database.file)
-              ..where((file) => file.id.equals(id) | file.serverId.equals(id)))
-            .getSingleOrNull();
+    final row = await (database.select(
+      database.file,
+    )..where((file) => file.id.equals(id) | file.serverId.equals(id))).getSingleOrNull();
     if (row?.content case final content?) {
       return FileData(type: row!.dataType, data: base64.encode(content));
     }
@@ -43,8 +42,7 @@ class LocalFileService extends LocalService implements FileService {
               ..join([
                 innerJoin(
                   database.eventFiles,
-                  database.eventFiles.file.equalsExp(database.file.id) &
-                      database.eventFiles.event.equals(id),
+                  database.eventFiles.file.equalsExp(database.file.id) & database.eventFiles.event.equals(id),
                   useColumns: false,
                 ),
               ])
@@ -69,10 +67,7 @@ class LocalFileService extends LocalService implements FileService {
 
   @override
   Future<PaginatedOfFile?> getFiles(int? person) async {
-    final result =
-        await (database.file.select()
-              ..where((x) => x.person.equals(person ?? 0)))
-            .get();
+    final result = await (database.file.select()..where((x) => x.person.equals(person ?? 0))).get();
 
     final typeMap = FileType.values.asNameMap();
     return PaginatedOfFile(
@@ -100,8 +95,7 @@ class LocalFileService extends LocalService implements FileService {
               ..join([
                 innerJoin(
                   database.metricFiles,
-                  database.metricFiles.file.equalsExp(database.file.id) &
-                      database.metricFiles.metric.equals(id),
+                  database.metricFiles.file.equalsExp(database.file.id) & database.metricFiles.metric.equals(id),
                   useColumns: false,
                 ),
               ])
@@ -127,11 +121,7 @@ class LocalFileService extends LocalService implements FileService {
   @override
   Future<void> linkEvent(int fileId, int eventId, int? person) async {
     await database.eventFiles.insertOne(
-      db.EventFilesCompanion.insert(
-        created: DateTime.now().toUtc(),
-        file: fileId,
-        event: eventId,
-      ),
+      db.EventFilesCompanion.insert(created: DateTime.now().toUtc(), file: fileId, event: eventId),
     );
     await markChanged();
   }
@@ -139,11 +129,7 @@ class LocalFileService extends LocalService implements FileService {
   @override
   Future<void> linkMetric(int fileId, int metricId, int? person) async {
     await database.metricFiles.insertOne(
-      db.MetricFilesCompanion.insert(
-        created: DateTime.now().toUtc(),
-        file: fileId,
-        metric: metricId,
-      ),
+      db.MetricFilesCompanion.insert(created: DateTime.now().toUtc(), file: fileId, metric: metricId),
     );
     await markChanged();
   }
@@ -173,8 +159,9 @@ class LocalFileService extends LocalService implements FileService {
   Future<void> postFileData(int fileId, XFile file, int? person) async {
     if (kIsWeb) {
       final content = await file.readAsBytes();
-      await (database.file.update()..where((row) => row.id.equals(fileId)))
-          .write(db.FileCompanion(content: Value(content)));
+      await (database.file.update()..where((row) => row.id.equals(fileId))).write(
+        db.FileCompanion(content: Value(content)),
+      );
       await markChanged();
       return;
     }
@@ -187,61 +174,39 @@ class LocalFileService extends LocalService implements FileService {
 
   @override
   Future<void> unlinkEvent(int fileId, int eventId, int? person) async {
-    final link =
-        await (database.select(database.eventFiles)..where(
-              (row) => row.file.equals(fileId) & row.event.equals(eventId),
-            ))
-            .getSingleOrNull();
+    final link = await (database.select(
+      database.eventFiles,
+    )..where((row) => row.file.equals(fileId) & row.event.equals(eventId))).getSingleOrNull();
     if (link != null && link.synced) {
-      final file = await (database.select(
-        database.file,
-      )..where((row) => row.id.equals(fileId))).getSingleOrNull();
-      final event = await (database.select(
-        database.event,
-      )..where((row) => row.id.equals(eventId))).getSingleOrNull();
+      final file = await (database.select(database.file)..where((row) => row.id.equals(fileId))).getSingleOrNull();
+      final event = await (database.select(database.event)..where((row) => row.id.equals(eventId))).getSingleOrNull();
       if (file?.serverId case final remoteFileId?) {
         if (event?.serverId case final remoteEventId?) {
-          await queueDeletion(
-            'eventFile',
-            remoteFileId,
-            relatedId: remoteEventId,
-          );
+          await queueDeletion('eventFile', remoteFileId, relatedId: remoteEventId);
         }
       }
     }
-    await database.eventFiles.deleteWhere(
-      (x) => x.file.equals(fileId) & x.event.equals(eventId),
-    );
+    await database.eventFiles.deleteWhere((x) => x.file.equals(fileId) & x.event.equals(eventId));
     await markChanged();
   }
 
   @override
   Future<void> unlinkMetric(int fileId, int metricId, int? person) async {
-    final link =
-        await (database.select(database.metricFiles)..where(
-              (row) => row.file.equals(fileId) & row.metric.equals(metricId),
-            ))
-            .getSingleOrNull();
+    final link = await (database.select(
+      database.metricFiles,
+    )..where((row) => row.file.equals(fileId) & row.metric.equals(metricId))).getSingleOrNull();
     if (link != null && link.synced) {
-      final file = await (database.select(
-        database.file,
-      )..where((row) => row.id.equals(fileId))).getSingleOrNull();
+      final file = await (database.select(database.file)..where((row) => row.id.equals(fileId))).getSingleOrNull();
       final metric = await (database.select(
         database.metric,
       )..where((row) => row.id.equals(metricId))).getSingleOrNull();
       if (file?.serverId case final remoteFileId?) {
         if (metric?.serverId case final remoteMetricId?) {
-          await queueDeletion(
-            'metricFile',
-            remoteFileId,
-            relatedId: remoteMetricId,
-          );
+          await queueDeletion('metricFile', remoteFileId, relatedId: remoteMetricId);
         }
       }
     }
-    await database.metricFiles.deleteWhere(
-      (x) => x.file.equals(fileId) & x.metric.equals(metricId),
-    );
+    await database.metricFiles.deleteWhere((x) => x.file.equals(fileId) & x.metric.equals(metricId));
     await markChanged();
   }
 }

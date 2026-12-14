@@ -48,14 +48,9 @@ class _FileImportState extends PopupSubmitState<FileImport> {
         padding: const EdgeInsets.all(30.0),
         child: Column(
           children: [
-            Text(
-              locale.importLabel,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+            Text(locale.importLabel, style: Theme.of(context).textTheme.bodyMedium),
             ValuesInput(
-              types
-                  .map((type) => DropdownItem(type.type, type.name ?? ''))
-                  .toList(),
+              types.map((type) => DropdownItem(type.type, type.name ?? '')).toList(),
               (value) => setState(() {
                 selected = value;
               }),
@@ -67,10 +62,7 @@ class _FileImportState extends PopupSubmitState<FileImport> {
                 file = value;
               });
             }, locale.file),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text(file?.name ?? ""),
-            ),
+            Padding(padding: const EdgeInsets.all(8.0), child: Text(file?.name ?? "")),
           ],
         ),
       ),

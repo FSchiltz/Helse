@@ -97,10 +97,7 @@ class _OauthFormViewState extends State<OauthFormView> {
 
           if (_enabled) ..._fields(theme),
           const SizedBox(height: UIConstants.formPad),
-          SizedBox(
-            width: 200,
-            child: SquareButton(locale.save, () => submit(context)),
-          ),
+          SizedBox(width: 200, child: SquareButton(locale.save, () => submit(context))),
         ],
       ),
     );
@@ -126,60 +123,30 @@ class _OauthFormViewState extends State<OauthFormView> {
           );
         }
         // save the oauth
-        await Dependencies.services.settings.updateOauth(
-          Oauth(enabled: _enabled, providers: providers),
-        );
+        await Dependencies.services.settings.updateOauth(Oauth(enabled: _enabled, providers: providers));
 
         Notify.showIcon(NotificationKind.success);
 
         widget.callback();
       }
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 
   List<Widget> _fields(ColorScheme theme) {
     return [
-      SquareTextField(
-        controller: _controllerId,
-        label: "Client id",
-        icon: Icons.person_sharp,
-      ),
+      SquareTextField(controller: _controllerId, label: "Client id", icon: Icons.person_sharp),
       const SizedBox(height: UIConstants.formPad),
-      SquareTextField(
-        controller: _controllerName,
-        label: "Name",
-        icon: Icons.connect_without_contact,
-      ),
+      SquareTextField(controller: _controllerName, label: "Name", icon: Icons.connect_without_contact),
       const SizedBox(height: UIConstants.formPad),
-      SquareTextField(
-        controller: _controllerSecret,
-        label: "Client secret",
-        icon: Icons.password_sharp,
-      ),
+      SquareTextField(controller: _controllerSecret, label: "Client secret", icon: Icons.password_sharp),
       const SizedBox(height: UIConstants.formPad),
-      SquareTextField(
-        controller: _controllerAuth,
-        label: "Auth url",
-        icon: Icons.connect_without_contact_sharp,
-      ),
+      SquareTextField(controller: _controllerAuth, label: "Auth url", icon: Icons.connect_without_contact_sharp),
       const SizedBox(height: UIConstants.formPad),
-      SquareTextField(
-        controller: _controllerToken,
-        label: "Token url",
-        icon: Icons.token_sharp,
-      ),
+      SquareTextField(controller: _controllerToken, label: "Token url", icon: Icons.token_sharp),
       const SizedBox(height: UIConstants.formPad),
-      SquareTextField(
-        controller: _controllerClaims,
-        label: "Claims url",
-        icon: Icons.token_sharp,
-      ),
+      SquareTextField(controller: _controllerClaims, label: "Claims url", icon: Icons.token_sharp),
       const SizedBox(height: UIConstants.formPad),
       HelseSwitch("Auto register", _autoregister, (bool? value) {
         setState(() {

@@ -38,9 +38,7 @@ class DataReadProfile {
   void log() {
     if (!_profileDataReads) return;
 
-    final phases = _phases.entries
-        .map((entry) => '${entry.key}=${_milliseconds(entry.value)}ms')
-        .join(', ');
+    final phases = _phases.entries.map((entry) => '${entry.key}=${_milliseconds(entry.value)}ms').join(', ');
     final items = itemCount == null ? '' : ' items=$itemCount';
     final status = _failed ? ' status=failed' : '';
     appLogger.i(
@@ -53,14 +51,10 @@ class DataReadProfile {
     _failed = true;
   }
 
-  static String _milliseconds(Duration duration) =>
-      (duration.inMicroseconds / 1000).toStringAsFixed(2);
+  static String _milliseconds(Duration duration) => (duration.inMicroseconds / 1000).toStringAsFixed(2);
 }
 
-Future<T> profileDataRead<T>(
-  String operation,
-  Future<T> Function(DataReadProfile profile) action,
-) async {
+Future<T> profileDataRead<T>(String operation, Future<T> Function(DataReadProfile profile) action) async {
   final profile = DataReadProfile(operation);
   try {
     return await action(profile);

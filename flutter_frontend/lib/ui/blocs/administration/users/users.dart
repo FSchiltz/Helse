@@ -31,10 +31,7 @@ class _UsersViewState extends State<UsersView> {
           children: [
             Row(
               children: [
-                Text(
-                  "Users",
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
+                Text("Users", style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(width: 10),
                 IconButton(
                   onPressed: () {
@@ -67,11 +64,7 @@ class _UsersViewState extends State<UsersView> {
                         (user) => DataRow(
                           cells: [
                             DataCell(Text(user.id.toString())),
-                            DataCell(
-                              Text(
-                                user.types?.map((x) => x.name).join(';') ?? '0',
-                              ),
-                            ),
+                            DataCell(Text(user.types?.map((x) => x.name).join(';') ?? '0')),
                             DataCell(Text(user.userName ?? "")),
                             DataCell(Text(user.email ?? "")),
                             DataCell(Text(user.name ?? "")),
@@ -96,8 +89,7 @@ class _UsersViewState extends State<UsersView> {
                                         context: context,
                                         builder: (BuildContext context) {
                                           return DeleteUser(() async {
-                                            await Dependencies.services.user
-                                                .deletePerson(user.id);
+                                            await Dependencies.services.user.deletePerson(user.id);
                                             reset();
                                           }, person: user);
                                         },

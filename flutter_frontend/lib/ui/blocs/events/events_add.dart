@@ -19,14 +19,7 @@ class EventAdd extends StatefulWidget {
   final Event? edit;
   final bool localRepair;
 
-  const EventAdd(
-    this.type,
-    this.callback, {
-    super.key,
-    this.person,
-    this.edit,
-    this.localRepair = false,
-  });
+  const EventAdd(this.type, this.callback, {super.key, this.person, this.edit, this.localRepair = false});
 
   @override
   State<EventAdd> createState() => _EventAddState();
@@ -73,10 +66,7 @@ class _EventAddState extends PopupSubmitState<EventAdd> {
         sourceId: '',
         tag: _tag.text,
       );
-      eventId = await Dependencies.services.event.addEvent(
-        event,
-        person: widget.person,
-      );
+      eventId = await Dependencies.services.event.addEvent(event, person: widget.person);
     }
 
     if (eventId != null && !widget.localRepair) {
@@ -86,39 +76,23 @@ class _EventAddState extends PopupSubmitState<EventAdd> {
       if (widget.edit == null) {
         fileToAdd = _files;
       } else {
-        final newId = _files
-            .where((e) => e.id != null)
-            .map((e) => e.id)
-            .toSet();
+        final newId = _files.where((e) => e.id != null).map((e) => e.id).toSet();
 
         final oldId = _oldFiles?.map((e) => e.id).toSet() ?? {};
 
         fileToAdd = _files
-            .where(
-              (e) =>
-                  (e.id == null || e.id == 0 && e.file != null) ||
-                  !oldId.contains(e.id),
-            )
+            .where((e) => (e.id == null || e.id == 0 && e.file != null) || !oldId.contains(e.id))
             .toList();
 
-        fileToDelete =
-            _oldFiles?.where((e) => !newId.contains(e.id)).toList() ?? [];
+        fileToDelete = _oldFiles?.where((e) => !newId.contains(e.id)).toList() ?? [];
       }
 
       await Dependencies.logics.files.syncFiles(
         fileToAdd,
         fileToDelete.map((e) => e.id ?? 0),
         widget.person,
-        (int fileId) => Dependencies.services.files.linkEvent(
-          fileId,
-          eventId!,
-          widget.person,
-        ),
-        (int fileId) => Dependencies.services.files.unlinkEvent(
-          fileId,
-          eventId!,
-          widget.person,
-        ),
+        (int fileId) => Dependencies.services.files.linkEvent(fileId, eventId!, widget.person),
+        (int fileId) => Dependencies.services.files.unlinkEvent(fileId, eventId!, widget.person),
         (double progress, String status) => setState(() {
           progress = progress;
           stateInfo = status;
@@ -157,16 +131,8 @@ class _EventAddState extends PopupSubmitState<EventAdd> {
           child: Column(
             spacing: UIConstants.formPad,
             children: [
-              SquareTextField(
-                icon: Icons.description_sharp,
-                label: locale.description,
-                controller: _description,
-              ),
-              SquareTextField(
-                icon: Icons.tag_sharp,
-                label: locale.tag,
-                controller: _tag,
-              ),
+              SquareTextField(icon: Icons.description_sharp, label: locale.description, controller: _description),
+              SquareTextField(icon: Icons.tag_sharp, label: locale.tag, controller: _tag),
               DateInput(
                 locale.start,
                 _start,
@@ -184,16 +150,10 @@ class _EventAddState extends PopupSubmitState<EventAdd> {
                 }),
               ),
               FormField<void>(
-                validator: (_) =>
-                    _stop.isBefore(_start) ? locale.invalid(locale.end) : null,
+                validator: (_) => _stop.isBefore(_start) ? locale.invalid(locale.end) : null,
                 builder: (state) => state.errorText == null
                     ? const SizedBox.shrink()
-                    : Text(
-                        state.errorText!,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                      ),
+                    : Text(state.errorText!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
               ),
               HelseSwitch(
                 "Notify: ",

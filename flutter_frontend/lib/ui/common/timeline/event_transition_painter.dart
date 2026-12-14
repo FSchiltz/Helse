@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:helse/ui/common/timeline/event_layout.dart';
 
@@ -11,17 +12,13 @@ class EventTransitionPainter<T> extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (layouts.length < 2) return;
 
-    final sorted = [...layouts]
-      ..sort((a, b) => a.event.start.compareTo(b.event.start));
+    final sorted = [...layouts]..sort((a, b) => a.event.start.compareTo(b.event.start));
 
     for (int i = 0; i < sorted.length - 1; i++) {
       final current = sorted[i];
       final next = sorted[i + 1];
 
-      final gap = next.event.start
-          .difference(current.event.stop)
-          .inMinutes
-          .abs();
+      final gap = next.event.start.difference(current.event.stop).inMinutes.abs();
 
       if (gap > 15) continue;
 

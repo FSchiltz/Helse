@@ -13,8 +13,7 @@ class LocalService {
 
   Future<void> markChanged() => database.markLocalChanges();
 
-  Never onlineOnly() =>
-      throw UnsupportedError(Translation.current.administrationOnlineOnly);
+  Never onlineOnly() => throw UnsupportedError(Translation.current.administrationOnlineOnly);
 
   void requireUserInitiatedOffline() {
     if (account.isEnabled(Account.offline) != true) {
@@ -22,11 +21,7 @@ class LocalService {
     }
   }
 
-  Future<void> queueDeletion(
-    String entity,
-    int serverId, {
-    int? relatedId,
-  }) async {
+  Future<void> queueDeletion(String entity, int serverId, {int? relatedId}) async {
     await database
         .into(database.pendingDeletion)
         .insert(

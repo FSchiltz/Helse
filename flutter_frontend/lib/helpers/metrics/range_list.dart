@@ -21,12 +21,7 @@ class RawStats {
   final double max;
   final double mean;
   final List<(int, double)> values;
-  RawStats(
-    this.values, {
-    required this.min,
-    required this.max,
-    required this.mean,
-  });
+  RawStats(this.values, {required this.min, required this.max, required this.mean});
 }
 
 class RangeList {

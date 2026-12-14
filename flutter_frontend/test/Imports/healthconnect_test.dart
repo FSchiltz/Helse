@@ -26,17 +26,13 @@ void main() {
     Dependencies.services.import = importService;
 
     fitLogic = HealthConnectLogic(settingsLogic);
-    when(
-      () => settingsLogic.getHealth(),
-    ).thenReturn(HealthSettings(false, false, false, {}));
+    when(() => settingsLogic.getHealth()).thenReturn(HealthSettings(false, false, false, {}));
   });
 
   test('isEnabled reflects whether health sync is enabled', () {
     expect(fitLogic.isEnabled(), isFalse);
 
-    when(
-      () => settingsLogic.getHealth(),
-    ).thenReturn(HealthSettings(true, false, false, {}));
+    when(() => settingsLogic.getHealth()).thenReturn(HealthSettings(true, false, false, {}));
 
     expect(fitLogic.isEnabled(), isTrue);
   });

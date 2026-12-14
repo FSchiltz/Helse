@@ -3,6 +3,7 @@ import 'package:helse/di/logics.dart';
 import 'package:helse/di/services.dart';
 import 'package:helse/services/account.dart';
 import 'package:health/health.dart';
+
 import '../logic/theme_helper.dart';
 
 class Dependencies {
@@ -27,7 +28,7 @@ class Dependencies {
 
   static Services get offlineServices {
     var a = _offline;
-     if (a == null) {
+    if (a == null) {
       throw Exception("Invalid access");
     }
     return a;

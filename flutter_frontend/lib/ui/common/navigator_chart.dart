@@ -6,13 +6,7 @@ class NavigatorChart extends StatefulWidget {
   final DateTimeRange subDate;
   final void Function(DateTimeRange<DateTime> value) setDate;
   final Widget graph;
-  const NavigatorChart(
-    this.date,
-    this.subDate,
-    this.setDate, {
-    super.key,
-    required this.graph,
-  });
+  const NavigatorChart(this.date, this.subDate, this.setDate, {super.key, required this.graph});
 
   @override
   State<NavigatorChart> createState() => _NavigatorChartState();
@@ -27,13 +21,9 @@ class _NavigatorChartState extends State<NavigatorChart> {
     var navigatorEnd = _navigatorEnd;
     final total = widget.date.duration.inMilliseconds;
 
-    final start = widget.date.start.add(
-      Duration(milliseconds: (total * navigatorStart).round()),
-    );
+    final start = widget.date.start.add(Duration(milliseconds: (total * navigatorStart).round()));
 
-    final end = widget.date.start.add(
-      Duration(milliseconds: (total * navigatorEnd).round()),
-    );
+    final end = widget.date.start.add(Duration(milliseconds: (total * navigatorEnd).round()));
 
     widget.setDate(DateTimeRange(start: start, end: end));
   }
@@ -89,12 +79,9 @@ class _NavigatorChartState extends State<NavigatorChart> {
       return;
     }
 
-    _navigatorStart =
-        widget.subDate.start.difference(widget.date.start).inMilliseconds /
-        total;
+    _navigatorStart = widget.subDate.start.difference(widget.date.start).inMilliseconds / total;
 
-    _navigatorEnd =
-        widget.subDate.end.difference(widget.date.start).inMilliseconds / total;
+    _navigatorEnd = widget.subDate.end.difference(widget.date.start).inMilliseconds / total;
   }
 
   @override
@@ -127,10 +114,7 @@ class _NavigatorChartState extends State<NavigatorChart> {
                         final range = _navigatorEnd - _navigatorStart;
 
                         setState(() {
-                          _navigatorStart = (_navigatorStart + delta).clamp(
-                            0.0,
-                            1.0 - range,
-                          );
+                          _navigatorStart = (_navigatorStart + delta).clamp(0.0, 1.0 - range);
 
                           _navigatorEnd = _navigatorStart + range;
                         });
@@ -149,19 +133,9 @@ class _NavigatorChartState extends State<NavigatorChart> {
                     ),
                   ),
 
-                  Positioned(
-                    left: left,
-                    top: 0,
-                    bottom: 0,
-                    child: _navigatorHandle(true, width),
-                  ),
+                  Positioned(left: left, top: 0, bottom: 0, child: _navigatorHandle(true, width)),
 
-                  Positioned(
-                    left: right - 10,
-                    top: 0,
-                    bottom: 0,
-                    child: _navigatorHandle(false, width),
-                  ),
+                  Positioned(left: right - 10, top: 0, bottom: 0, child: _navigatorHandle(false, width)),
                 ],
               ),
             ),

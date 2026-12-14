@@ -17,11 +17,7 @@ class TimelineSkip extends StatelessWidget {
           Expanded(child: Divider(thickness: 1, color: theme.outlineVariant)),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Icon(
-              Icons.fast_forward_sharp,
-              size: 14,
-              color: theme.primary,
-            ),
+            child: Icon(Icons.fast_forward_sharp, size: 14, color: theme.primary),
           ),
           Expanded(child: Divider(thickness: 1, color: theme.outlineVariant)),
         ],

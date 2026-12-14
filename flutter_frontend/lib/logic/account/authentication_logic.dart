@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:app_links/app_links.dart';
 import 'package:collection/collection.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -13,8 +14,7 @@ import 'package:helse/services/local/local_cache_service.dart';
 import 'package:helse/services/local/offline_sync_service.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 import 'package:helse/helpers/translation.dart';
-import 'package:helse/helpers/url_dummy.dart'
-    if (dart.library.html) 'package:helse/helpers/url.dart';
+import 'package:helse/helpers/url_dummy.dart' if (dart.library.html) 'package:helse/helpers/url.dart';
 
 import '../../services/account.dart';
 import '../../di/dependencies.dart';
@@ -33,9 +33,7 @@ class AuthenticationLogic {
   Future<bool> checkLogin() async {
     appLogger.d('[Authentication] Checking saved session');
     if (getGrant() != null) {
-      appLogger.d(
-        '[Authentication] Skipping restoration because an OAuth grant is pending',
-      );
+      appLogger.d('[Authentication] Skipping restoration because an OAuth grant is pending');
       return false;
     }
 
@@ -49,9 +47,7 @@ class AuthenticationLogic {
     await _load();
     token = account.getToken()?.refreshToken;
     if (token == null || token.isEmpty) {
-      appLogger.d(
-        '[Authentication] Restoration cleared the saved refresh token',
-      );
+      appLogger.d('[Authentication] Restoration cleared the saved refresh token');
       return false;
     }
 
@@ -73,10 +69,7 @@ class AuthenticationLogic {
   }
 
   /// Call the login service
-  Future<void> logIn({
-    required String url,
-    required Connection connection,
-  }) async {
+  Future<void> logIn({required String url, required Connection connection}) async {
     await account.set(Account.url, url);
     var token = await Dependencies.services.login.login(connection);
 
@@ -91,10 +84,7 @@ class AuthenticationLogic {
         await account.remove(Account.grant);
       }
 
-      await account.setBool(
-        Account.keepConnected,
-        connection.keepConnected ?? false,
-      );
+      await account.setBool(Account.keepConnected, connection.keepConnected ?? false);
       await account.setToken(token);
 
       // todo add a bloc for the settings and load async
@@ -114,22 +104,14 @@ class AuthenticationLogic {
   }
 
   /// Init the account for a first connection
-  Future<void> initAccount({
-    required String url,
-    required PersonCreation person,
-    required bool keepOpen,
-  }) async {
+  Future<void> initAccount({required String url, required PersonCreation person, required bool keepOpen}) async {
     await account.set(Account.url, url);
     await Dependencies.services.user.addPerson(person);
 
     // after a succes, we auto login
     await logIn(
       url: url,
-      connection: Connection(
-        user: person.userName ?? '',
-        password: person.password ?? '',
-        keepConnected: keepOpen,
-      ),
+      connection: Connection(user: person.userName ?? '', password: person.password ?? '', keepConnected: keepOpen),
     );
   }
 
@@ -180,18 +162,13 @@ class AuthenticationLogic {
         port = null;
       }
 
-      url =
-          "${Uri.base.scheme}://${Uri.base.host}${port != null ? ":$port" : ""}";
+      url = "${Uri.base.scheme}://${Uri.base.host}${port != null ? ":$port" : ""}";
     }
 
     return url;
   }
 
-  Future<void> _submit({
-    required String url,
-    required String token,
-    required bool keepOpen,
-  }) async {
+  Future<void> _submit({required String url, required String token, required bool keepOpen}) async {
     String? issuer;
     String? redirect;
 
@@ -201,13 +178,7 @@ class AuthenticationLogic {
 
     await logIn(
       url: url,
-      connection: Connection(
-        password: token,
-        issuer: issuer,
-        user: '',
-        redirect: redirect,
-        keepConnected: keepOpen,
-      ),
+      connection: Connection(password: token, issuer: issuer, user: '', redirect: redirect, keepConnected: keepOpen),
     );
   }
 
@@ -215,11 +186,7 @@ class AuthenticationLogic {
     AppLinks().uriLinkStream.listen(
       (uri) => unawaited(_handleOAuthLink(uri)),
       onError: (Object error, StackTrace stackTrace) {
-        appLogger.e(
-          '[Authentication] Failed to receive OAuth callback',
-          error: error,
-          stackTrace: stackTrace,
-        );
+        appLogger.e('[Authentication] Failed to receive OAuth callback', error: error, stackTrace: stackTrace);
         setNoAuth();
       },
     );
@@ -230,9 +197,7 @@ class AuthenticationLogic {
     if (!uri.toString().startsWith(redirect)) return false;
 
     try {
-      final code = await Dependencies.services.login.getCode(
-        uri.queryParameters,
-      );
+      final code = await Dependencies.services.login.getCode(uri.queryParameters);
       if (code == null) {
         setNoAuth();
         return true;
@@ -249,11 +214,7 @@ class AuthenticationLogic {
         keepOpen: account.isEnabled(Account.keepConnected),
       );
     } catch (error, stackTrace) {
-      appLogger.e(
-        '[Authentication] OAuth callback processing failed',
-        error: error,
-        stackTrace: stackTrace,
-      );
+      appLogger.e('[Authentication] OAuth callback processing failed', error: error, stackTrace: stackTrace);
       setNoAuth();
     }
 
@@ -268,9 +229,7 @@ class AuthenticationLogic {
 
   String normalizeServerUrl(String value) {
     final input = value.trim();
-    if (input.isEmpty ||
-        input.startsWith('http://') ||
-        input.startsWith('https://')) {
+    if (input.isEmpty || input.startsWith('http://') || input.startsWith('https://')) {
       return input;
     }
 
@@ -312,23 +271,14 @@ class AuthenticationLogic {
         }
       } else if (isInit.externalAuth == true) {
         // directly start the login procedure
-        await _submit(
-          url: uri.toString(),
-          token: 'Header',
-          keepOpen: keepConnected,
-        );
+        await _submit(url: uri.toString(), token: 'Header', keepOpen: keepConnected);
       }
     }
 
     return isInit;
   }
 
-  Future<void> submitOauth(
-    String url,
-    OauthConnection oauth,
-    Status isInit,
-    bool keepConnected,
-  ) async {
+  Future<void> submitOauth(String url, OauthConnection oauth, Status isInit, bool keepConnected) async {
     // Save the keep connected for the redirect
     await account.setBool(Account.keepConnected, keepConnected);
     var grant = await Dependencies.services.login.getGrant(url, oauth);
@@ -342,8 +292,7 @@ class AuthenticationLogic {
     listen();
 
     final startupUri = getStartupOAuthUri();
-    final handledStartupUri =
-        startupUri != null && await _handleOAuthLink(startupUri);
+    final handledStartupUri = startupUri != null && await _handleOAuthLink(startupUri);
     if (!handledStartupUri) {
       if (await isOffline()) {
         await useOffline();
@@ -355,22 +304,14 @@ class AuthenticationLogic {
     _connectivitySubscription ??= Connectivity().onConnectivityChanged.listen(
       (results) => unawaited(_handleConnectivity(results)),
       onError: (Object error, StackTrace stackTrace) {
-        appLogger.e(
-          '[Network] Connectivity monitoring failed',
-          error: error,
-          stackTrace: stackTrace,
-        );
+        appLogger.e('[Network] Connectivity monitoring failed', error: error, stackTrace: stackTrace);
       },
     );
     _connectivityPoll ??= Timer.periodic(const Duration(minutes: 1), (_) async {
       try {
         await _handleConnectivity(await Connectivity().checkConnectivity());
       } catch (error, stackTrace) {
-        appLogger.e(
-          '[Network] Connectivity check failed',
-          error: error,
-          stackTrace: stackTrace,
-        );
+        appLogger.e('[Network] Connectivity check failed', error: error, stackTrace: stackTrace);
       }
     });
   }
@@ -400,11 +341,7 @@ class AuthenticationLogic {
         await OfflineSyncService(account).syncPendingChanges();
       }
     } catch (error, stackTrace) {
-      appLogger.e(
-        '[Authentication] Failed to check saved server URL',
-        error: error,
-        stackTrace: stackTrace,
-      );
+      appLogger.e('[Authentication] Failed to check saved server URL', error: error, stackTrace: stackTrace);
       await _setOffline();
     }
   }
@@ -436,12 +373,9 @@ class AuthenticationLogic {
       }
 
       Dependencies.blocs.server.setStatus(status);
-      var canSync =
-          Dependencies.blocs.auth.state == AuthenticationStatus.authenticated;
-      if (wasOffline ||
-          Dependencies.blocs.auth.state == AuthenticationStatus.unknown) {
-        final hasSavedSession =
-            account.getToken()?.refreshToken.isNotEmpty == true;
+      var canSync = Dependencies.blocs.auth.state == AuthenticationStatus.authenticated;
+      if (wasOffline || Dependencies.blocs.auth.state == AuthenticationStatus.unknown) {
+        final hasSavedSession = account.getToken()?.refreshToken.isNotEmpty == true;
         if (hasSavedSession) {
           try {
             canSync = await checkLogin();
@@ -464,11 +398,7 @@ class AuthenticationLogic {
         await OfflineSyncService(account).syncPendingChanges();
       }
     } catch (error, stackTrace) {
-      appLogger.w(
-        '[Network] Server is unreachable; using local data',
-        error: error,
-        stackTrace: stackTrace,
-      );
+      appLogger.w('[Network] Server is unreachable; using local data', error: error, stackTrace: stackTrace);
       await _setOffline();
     } finally {
       _checkingConnectivity = false;
@@ -489,11 +419,7 @@ class AuthenticationLogic {
     try {
       await LocalCacheService(account).expireServerCache();
     } catch (error, stackTrace) {
-      appLogger.e(
-        '[OfflineCache] Failed to expire stale server data',
-        error: error,
-        stackTrace: stackTrace,
-      );
+      appLogger.e('[OfflineCache] Failed to expire stale server data', error: error, stackTrace: stackTrace);
     }
   }
 
@@ -501,9 +427,7 @@ class AuthenticationLogic {
     await _expireOfflineCache();
     Dependencies.blocs.server.setOffline(userInitiated: true);
     if (account.getToken() == null) {
-      final token = await Dependencies.services.login.login(
-        Connection(user: '', password: ''),
-      );
+      final token = await Dependencies.services.login.login(Connection(user: '', password: ''));
       if (token == null) {
         throw StateError(Translation.current.offlineLoginFailed);
       }

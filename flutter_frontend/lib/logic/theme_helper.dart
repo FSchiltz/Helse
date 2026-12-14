@@ -32,12 +32,7 @@ class ThemeHelper {
 
   static Color randomColor() {
     var r = Random();
-    return Color.fromRGBO(
-      r.nextInt(155) + 100,
-      r.nextInt(155) + 100,
-      r.nextInt(155) + 100,
-      1,
-    );
+    return Color.fromRGBO(r.nextInt(155) + 100, r.nextInt(155) + 100, r.nextInt(155) + 100, 1);
   }
 
   Color stateColor(String state, StateType type) {

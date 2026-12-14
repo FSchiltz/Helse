@@ -8,12 +8,7 @@ import 'package:helse/ui/common/ui_constants.dart';
 import '../../../../services/swagger/generated_code/helseapi.swagger.dart';
 
 class EventDetailPage extends StatefulWidget {
-  const EventDetailPage({
-    super.key,
-    required this.date,
-    required this.type,
-    required this.person,
-  });
+  const EventDetailPage({super.key, required this.date, required this.type, required this.person});
 
   final DateTimeRange date;
   final EventType type;
@@ -40,10 +35,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
           EventSearchButton(widget.type, person: widget.person),
           EventAddButton(widget.type, _resetEvents, person: widget.person),
         ],
-        title: Text(
-          locale.detailof(widget.type.name),
-          style: Theme.of(context).textTheme.displaySmall,
-        ),
+        title: Text(locale.detailof(widget.type.name), style: Theme.of(context).textTheme.displaySmall),
       ),
       body: Padding(
         padding: const EdgeInsets.all(UIConstants.formPad),

@@ -23,9 +23,7 @@ class _SettingsViewState extends State<EventSettingsView> {
       builder: (context, data, reset) {
         return Form(
           key: _formKey,
-          child: const Column(children: [
-            ],
-          ),
+          child: const Column(children: []),
         );
       },
     );

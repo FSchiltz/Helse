@@ -14,10 +14,7 @@ class UserSettings extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Text(
-            Translation.of(context).userSettings,
-            style: Theme.of(context).textTheme.displaySmall,
-          ),
+          Text(Translation.of(context).userSettings, style: Theme.of(context).textTheme.displaySmall),
           const SizedBox(height: UIConstants.formPad),
           const UsersView(),
         ],

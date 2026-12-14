@@ -7,13 +7,7 @@ import 'package:helse/ui/common/layout/common_card.dart';
 import 'package:helse/ui/common/ui_constants.dart';
 
 class SessionList extends StatelessWidget {
-  const SessionList({
-    super.key,
-    required this.height,
-    required this.sessions,
-    required this.color,
-    required this.type,
-  });
+  const SessionList({super.key, required this.height, required this.sessions, required this.color, required this.type});
 
   final EventType type;
   final double height;
@@ -31,7 +25,7 @@ class SessionList extends StatelessWidget {
           spacing: UIConstants.formPad,
           children: [
             EventInformation(data: sessions, type: type),
-            Divider(thickness: 2,),
+            Divider(thickness: 2),
             SizedBox(height: height, child: _getSessionsList(sessions)),
           ],
         ),
@@ -49,18 +43,11 @@ class SessionList extends StatelessWidget {
           spacing: UIConstants.textPad,
           runSpacing: UIConstants.textPad,
           children: [
-            Text(
-              DateHelper.format(session.start, context: context, short: true),
-            ),
+            Text(DateHelper.format(session.start, context: context, short: true)),
             Text('-'),
-            Text(
-              DateHelper.format(session.stop, context: context, short: true),
-            ),
+            Text(DateHelper.format(session.stop, context: context, short: true)),
             const SizedBox(width: UIConstants.formPad),
-            DurationWidget(
-              color: color,
-              duration: session.stop.difference(session.start),
-            ),
+            DurationWidget(color: color, duration: session.stop.difference(session.start)),
 
             Divider(),
           ],

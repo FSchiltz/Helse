@@ -72,12 +72,7 @@ class _MetricTypeAddState extends PopupSubmitState<MetricTypeAdd> {
     var locale = Translation.of(context);
     return SquareDialog(
       title: const Text("Add a new metric type"),
-      actions: [
-        submitButton(
-          widget.edit == null ? locale.create : locale.update,
-          _submit,
-        ),
-      ],
+      actions: [submitButton(widget.edit == null ? locale.create : locale.update, _submit)],
       content: Form(
         key: formKey,
         child: SingleChildScrollView(
@@ -111,9 +106,7 @@ class _MetricTypeAddState extends PopupSubmitState<MetricTypeAdd> {
         const SizedBox(height: UIConstants.formPad),
         ValuesInput(
           value: _unit,
-          _units
-              .map((x) => DropdownItem(x.id, x.description ?? x.code))
-              .toList(),
+          _units.map((x) => DropdownItem(x.id, x.description ?? x.code)).toList(),
           (value) => setState(() {
             _unit = value ?? 0;
           }),
@@ -130,11 +123,7 @@ class _MetricTypeAddState extends PopupSubmitState<MetricTypeAdd> {
         ),
         if (_type == MetricDataType.numberrange) SizedBox(height: 10),
         if (_type == MetricDataType.numberrange)
-          SquareTextField(
-            icon: Icons.numbers_sharp,
-            controller: _valueCount,
-            label: locale.value,
-          ),
+          SquareTextField(icon: Icons.numbers_sharp, controller: _valueCount, label: locale.value),
         SizedBox(height: UIConstants.formPad),
         ValuesInput(
           value: _groupId,
@@ -171,23 +160,15 @@ class _MetricTypeAddState extends PopupSubmitState<MetricTypeAdd> {
         ),
         const SizedBox(height: UIConstants.formPad),
         Text(locale.timeShiftExplanation),
-        SquareTextField(
-          label: "Time difference",
-          icon: Icons.timeline,
-          controller: _timeDifference,
-        ),
+        SquareTextField(label: "Time difference", icon: Icons.timeline, controller: _timeDifference),
       ],
     );
   }
 
   Future<void> _submit() async {
-    final int? valueCount = (_valueCount.text.isNotEmpty)
-        ? int.parse(_valueCount.text)
-        : null;
+    final int? valueCount = (_valueCount.text.isNotEmpty) ? int.parse(_valueCount.text) : null;
 
-    final timeDifference = _timeDifference.text.isEmpty
-        ? null
-        : _timeDifference.text;
+    final timeDifference = _timeDifference.text.isEmpty ? null : _timeDifference.text;
     if (widget.edit == null) {
       var metric = CreateMetricType(
         description: _description.text,

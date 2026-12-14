@@ -1,13 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class SquareDialog extends StatelessWidget {
-  const SquareDialog({
-    super.key,
-    required this.content,
-    this.actions,
-    this.title,
-    this.icon,
-  });
+  const SquareDialog({super.key, required this.content, this.actions, this.title, this.icon});
 
   final Icon? icon;
   final Widget? content;
@@ -29,9 +23,7 @@ class SquareDialog extends StatelessWidget {
           ? null
           : Container(
               decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(color: theme.outlineVariant, width: 2),
-                ),
+                border: Border(bottom: BorderSide(color: theme.outlineVariant, width: 2)),
               ),
               child: icon == null
                   ? title

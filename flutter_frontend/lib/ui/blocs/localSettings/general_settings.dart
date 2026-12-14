@@ -48,11 +48,7 @@ class _GeneralSettingsState extends State<GeneralSettings> {
 
       Notify.showIcon(NotificationKind.success);
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 
@@ -73,23 +69,11 @@ class _GeneralSettingsState extends State<GeneralSettings> {
 
           switch (key) {
             case StateType.metric:
-              name =
-                  settings.metricSettings?.displaySettings
-                      .firstWhereOrNull((m) => m.id == id)
-                      ?.name ??
-                  e.key;
+              name = settings.metricSettings?.displaySettings.firstWhereOrNull((m) => m.id == id)?.name ?? e.key;
             case StateType.events:
-              name =
-                  settings.eventSettings?.displaySettings
-                      .firstWhereOrNull((m) => m.id == id)
-                      ?.name ??
-                  e.key;
+              name = settings.eventSettings?.displaySettings.firstWhereOrNull((m) => m.id == id)?.name ?? e.key;
             case StateType.metricGroup:
-              name =
-                  settings.groups?.displaySettings
-                      .firstWhereOrNull((m) => m.id == id)
-                      ?.name ??
-                  e.key;
+              name = settings.groups?.displaySettings.firstWhereOrNull((m) => m.id == id)?.name ?? e.key;
             default:
           }
           if (split.length > 1) {
@@ -112,11 +96,7 @@ class _GeneralSettingsState extends State<GeneralSettings> {
       await Dependencies.logics.settings.setDateRange(value);
       Notify.showIcon(NotificationKind.success);
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 
@@ -133,10 +113,7 @@ class _GeneralSettingsState extends State<GeneralSettings> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                locale.interface,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
+              Text(locale.interface, style: Theme.of(context).textTheme.headlineSmall),
               SizedBox(height: UIConstants.formPad),
               Wrap(
                 spacing: UIConstants.formPad,
@@ -151,21 +128,14 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                   ),
                   SizedBox(
                     width: 200,
-                    child: ValuesInput(
-                      _getRangeValues(context),
-                      (v) async => await rangeCallback(v),
-                      value: _range,
-                    ),
+                    child: ValuesInput(_getRangeValues(context), (v) async => await rangeCallback(v), value: _range),
                   ),
                 ],
               ),
               SizedBox(height: UIConstants.formPad),
               Row(
                 children: [
-                  Text(
-                    locale.color,
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
+                  Text(locale.color, style: Theme.of(context).textTheme.headlineSmall),
                   SizedBox(width: 12),
                   SizedBox(
                     width: 120,
@@ -190,36 +160,21 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(
-                                left: 12.0,
-                                top: 12,
-                              ),
-                              child: Text(
-                                group.key.name,
-                                style: theme.textTheme.titleMedium,
-                              ),
+                              padding: const EdgeInsets.only(left: 12.0, top: 12),
+                              child: Text(group.key.name, style: theme.textTheme.titleMedium),
                             ),
                             DataTable(
                               dataRowMinHeight: 48,
                               dataRowMaxHeight: 60,
                               columns: [
-                                DataColumn(
-                                  label: Expanded(child: Text(locale.name)),
-                                ),
-                                DataColumn(
-                                  label: Expanded(child: Text(locale.color)),
-                                ),
+                                DataColumn(label: Expanded(child: Text(locale.name))),
+                                DataColumn(label: Expanded(child: Text(locale.color))),
                               ],
                               rows: (group.value)
                                   .map(
                                     (item) => DataRow(
                                       cells: [
-                                        DataCell(
-                                          Text(
-                                            item.name,
-                                            style: theme.textTheme.bodyMedium,
-                                          ),
-                                        ),
+                                        DataCell(Text(item.name, style: theme.textTheme.bodyMedium)),
                                         DataCell(
                                           SizedBox(
                                             height: 40,
@@ -255,28 +210,19 @@ class _GeneralSettingsState extends State<GeneralSettings> {
     final locale = Translation.of(context);
 
     try {
-      var mapped = colors.map(
-        (key, value) => MapEntry(key, {for (var e in value) e.key: e.color}),
-      );
+      var mapped = colors.map((key, value) => MapEntry(key, {for (var e in value) e.key: e.color}));
 
       await Dependencies.logics.settings.setColors(mapped);
       Dependencies.theme.loadColors(mapped);
 
       Notify.showIcon(NotificationKind.success);
     } catch (ex) {
-      Notify.show(
-        locale.error(ex.toString()),
-        context: context.mounted ? context : null,
-        kind: NotificationKind.error,
-      );
+      Notify.show(locale.error(ex.toString()), context: context.mounted ? context : null, kind: NotificationKind.error);
     }
   }
 
   List<DropdownItem<InterfaceTheme>> _getThemeValues() {
-    return InterfaceTheme.values
-        .where((e) => e.index > 0)
-        .map((type) => DropdownItem(type, type.name))
-        .toList();
+    return InterfaceTheme.values.where((e) => e.index > 0).map((type) => DropdownItem(type, type.name)).toList();
   }
 
   List<DropdownItem<DatePreset>> _getRangeValues(BuildContext context) {

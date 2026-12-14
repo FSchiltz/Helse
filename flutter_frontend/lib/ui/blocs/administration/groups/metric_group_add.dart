@@ -53,9 +53,7 @@ class _MetricGroupAddState extends PopupSubmitState<MetricGroupAdd> {
     var locale = Translation.of(context);
     return SquareDialog(
       title: const Text("Add a new metric type"),
-      actions: [
-        submitButton(widget.edit == null ? locale.create : locale.edit, _submit),
-      ],
+      actions: [submitButton(widget.edit == null ? locale.create : locale.edit, _submit)],
       content: Form(
         key: formKey,
         child: SingleChildScrollView(
@@ -69,8 +67,7 @@ class _MetricGroupAddState extends PopupSubmitState<MetricGroupAdd> {
                     focusNode: _focusNodeName,
                     label: locale.name,
                     validator: validateName,
-                    onEditingComplete: () =>
-                        _focusNodeDescription.requestFocus(),
+                    onEditingComplete: () => _focusNodeDescription.requestFocus(),
                   ),
                   const SizedBox(height: UIConstants.formPad),
                   SquareTextField(

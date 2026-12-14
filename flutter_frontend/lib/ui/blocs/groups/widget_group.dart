@@ -28,10 +28,7 @@ class WidgetGroups extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var color = Dependencies.theme.stateColor(
-      "${group.id}",
-      StateType.metricGroup,
-    );
+    var color = Dependencies.theme.stateColor("${group.id}", StateType.metricGroup);
 
     return Container(
       decoration: BoxDecoration(
@@ -44,20 +41,14 @@ class WidgetGroups extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(width: 6),
-              Text(
-                group.name,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
+              Text(group.name, style: Theme.of(context).textTheme.headlineSmall),
               SizedBox(width: 12),
               _openAll(context),
             ],
           ),
           LayoutBuilder(
             builder: (context, constraints) {
-              final maxHeight = min(
-                (constraints.maxWidth - 9 - 24) / 2,
-                200,
-              ).toDouble();
+              final maxHeight = min((constraints.maxWidth - 9 - 24) / 2, 200).toDouble();
               final maxWidth = maxHeight;
               return Wrap(
                 runSpacing: 6,
@@ -67,10 +58,7 @@ class WidgetGroups extends StatelessWidget {
                       .where((e) => e.$2.showOnDashboard == true)
                       .map(
                         (type) => ConstrainedBox(
-                          constraints: BoxConstraints(
-                            maxWidth: maxWidth,
-                            maxHeight: maxHeight,
-                          ),
+                          constraints: BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight),
                           child: MetricWidget(
                             type.$1,
                             type.$2,
@@ -81,9 +69,7 @@ class WidgetGroups extends StatelessWidget {
                           ),
                         ),
                       ),
-                  ...events.where((e) => e.$2.showOnDashboard == true).map((
-                    type,
-                  ) {
+                  ...events.where((e) => e.$2.showOnDashboard == true).map((type) {
                     return EventWidget(
                       type.$1,
                       DateHelper.offset(date, type.$1.timeDifference),
@@ -104,13 +90,7 @@ class WidgetGroups extends StatelessWidget {
     return IconButton(
       onPressed: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (context) => MetricGroupDetail(
-            date,
-            person,
-            group,
-            metrics: metrics,
-            events: events,
-          ),
+          builder: (context) => MetricGroupDetail(date, person, group, metrics: metrics, events: events),
         ),
       ),
       icon: const Icon(Icons.open_in_new_sharp),

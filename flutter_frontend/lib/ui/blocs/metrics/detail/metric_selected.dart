@@ -5,12 +5,7 @@ import 'package:helse/ui/blocs/metrics/detail/metric_data_table.dart';
 import 'package:helse/ui/common/layout/common_card.dart';
 
 class MetricSelected extends StatefulWidget {
-  const MetricSelected({
-    super.key,
-    required this.selection,
-    required this.type,
-    required this.reset,
-  });
+  const MetricSelected({super.key, required this.selection, required this.type, required this.reset});
 
   final MetricType type;
   final SelectionController<Metric> selection;
@@ -43,10 +38,7 @@ class _MetricSelectedState extends State<MetricSelected> {
               reset: widget.reset,
               state: state,
               callback: (page, count) async {
-                return widget.selection.selected
-                    .skip(page * count)
-                    .take(count)
-                    .toList();
+                return widget.selection.selected.skip(page * count).take(count).toList();
               },
             ),
     );

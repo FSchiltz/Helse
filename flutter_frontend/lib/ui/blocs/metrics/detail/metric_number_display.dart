@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:graphic/graphic.dart';
@@ -19,21 +20,14 @@ import '../../../../helpers/date_helper.dart';
 class MetricNumberDisplay extends MetricDetails {
   static const int valueCount = 24;
 
-  const MetricNumberDisplay(
-    super.date,
-    super.settings, {
-    super.key,
-    super.person,
-    required super.type,
-  });
+  const MetricNumberDisplay(super.date, super.settings, {super.key, super.person, required super.type});
 
   @override
   State<MetricNumberDisplay> createState() => _MetricGraphState();
 }
 
 class _MetricGraphState extends MetricDetailsState<MetricNumberDisplay> {
-  final StreamController<Map<String, Set<int>>?> _selection =
-      StreamController.broadcast();
+  final StreamController<Map<String, Set<int>>?> _selection = StreamController.broadcast();
 
   @override
   void initState() {
@@ -48,24 +42,14 @@ class _MetricGraphState extends MetricDetailsState<MetricNumberDisplay> {
       spacing: UIConstants.formPad,
       children: [
         ...buildHeader(),
-        if (withStats)
-          Expanded(
-            child: _grapichChart(context, max(widget.type.valueCount ?? 1, 1)),
-          ),
+        if (withStats) Expanded(child: _grapichChart(context, max(widget.type.valueCount ?? 1, 1))),
         Flexible(
           child: SingleChildScrollView(
             child: Wrap(
               alignment: WrapAlignment.start,
               children: [
-                if (withStats)
-                  ...filteredMetrics.stats.map(
-                    (e) => MetricStatisticsCard(stats: e, type: widget.type),
-                  ),
-                MetricSelected(
-                  selection: selection,
-                  type: widget.type,
-                  reset: reset,
-                ),
+                if (withStats) ...filteredMetrics.stats.map((e) => MetricStatisticsCard(stats: e, type: widget.type)),
+                MetricSelected(selection: selection, type: widget.type, reset: reset),
               ],
             ),
           ),
@@ -79,10 +63,7 @@ class _MetricGraphState extends MetricDetailsState<MetricNumberDisplay> {
     marks = [];
 
     for (var i = 0; i < graphCount; i++) {
-      var color = Dependencies.theme.stateColor(
-        MetricHelper.getStateKey(widget.type, i),
-        StateType.metric,
-      );
+      var color = Dependencies.theme.stateColor(MetricHelper.getStateKey(widget.type, i), StateType.metric);
       if (widget.settings == GraphKind.line) {
         marks.add(
           LineMark(
@@ -138,9 +119,7 @@ class _MetricGraphState extends MetricDetailsState<MetricNumberDisplay> {
       );
     }
 
-    appLogger.d(
-      '[Metrics] created graph for $selectedDate and ${filteredMetrics.values.length}',
-    );
+    appLogger.d('[Metrics] created graph for $selectedDate and ${filteredMetrics.values.length}');
     return filteredMetrics.values.isEmpty
         ? Text('No data')
         : Chart(
@@ -150,20 +129,12 @@ class _MetricGraphState extends MetricDetailsState<MetricNumberDisplay> {
             selections: {
               'hover': PointSelection(on: {GestureType.hover}, dim: Dim.x),
               'click': PointSelection(
-                on: {
-                  GestureType.tap,
-                  GestureType.tapDown,
-                  GestureType.longPressMoveUpdate,
-                },
+                on: {GestureType.tap, GestureType.tapDown, GestureType.longPressMoveUpdate},
                 dim: Dim.x,
               ),
             },
             crosshair: CrosshairGuide(followPointer: [false, false]),
-            tooltip: TooltipGuide(
-              followPointer: [true, true],
-              align: Alignment.topLeft,
-              offset: const Offset(0, -0),
-            ),
+            tooltip: TooltipGuide(followPointer: [true, true], align: Alignment.topLeft, offset: const Offset(0, -0)),
             axes: [Defaults.horizontalAxis, Defaults.verticalAxis],
           );
   }

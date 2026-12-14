@@ -17,10 +17,7 @@ class GeneralSettings extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Text(
-              Translation.of(context).generalSettings,
-              style: Theme.of(context).textTheme.displaySmall,
-            ),
+            child: Text(Translation.of(context).generalSettings, style: Theme.of(context).textTheme.displaySmall),
           ),
           const TabBar(
             isScrollable: true,
@@ -37,31 +34,19 @@ class GeneralSettings extends StatelessWidget {
             child: TabBarView(
               children: [
                 SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 30.0,
-                    vertical: 10.0,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 10.0),
                   child: const ProxyView(),
                 ),
                 SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 30.0,
-                    vertical: 10.0,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 10.0),
                   child: const OauthView(),
                 ),
                 SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 30.0,
-                    vertical: 10.0,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 10.0),
                   child: const SmtpView(),
                 ),
                 SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 30.0,
-                    vertical: 10.0,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 10.0),
                   child: const GotifyView(),
                 ),
               ],

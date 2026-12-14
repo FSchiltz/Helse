@@ -12,10 +12,7 @@ class DeleteMetric extends StatelessWidget {
       icon: const Icon(Icons.delete_sharp),
       title: Text(locale.deleteMetric),
       actions: <Widget>[
-        TextButton(
-          onPressed: () => Navigator.pop(context, 'Cancel'),
-          child: Text(locale.cancel),
-        ),
+        TextButton(onPressed: () => Navigator.pop(context, 'Cancel'), child: Text(locale.cancel)),
         TextButton(
           onPressed: () async {
             await callback();

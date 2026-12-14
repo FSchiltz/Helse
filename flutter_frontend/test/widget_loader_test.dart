@@ -9,12 +9,7 @@ void main() {
     final completer = Completer<String>();
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: LoadingBuilder<String>(
-          (_) => completer.future,
-          builder: (_, data, _) => Text(data),
-        ),
-      ),
+      MaterialApp(home: LoadingBuilder<String>((_) => completer.future, builder: (_, data, _) => Text(data))),
     );
 
     expect(find.byType(CircularProgressIndicator), findsNothing);
@@ -24,12 +19,7 @@ void main() {
 
   testWidgets('renders loaded data', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
-        home: LoadingBuilder<String>(
-          (_) async => 'hello',
-          builder: (_, data, _) => Text(data),
-        ),
-      ),
+      MaterialApp(home: LoadingBuilder<String>((_) async => 'hello', builder: (_, data, _) => Text(data))),
     );
 
     await tester.pumpAndSettle();

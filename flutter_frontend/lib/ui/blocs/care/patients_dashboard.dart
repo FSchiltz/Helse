@@ -20,20 +20,11 @@ class _PatientDashboardState extends State<PatientsDashboard> {
       appBar: AppBar(
         title: Padding(
           padding: const EdgeInsets.all(8.0),
-          child: Text(
-            widget.person.name ?? "",
-            style: Theme.of(context).textTheme.displayMedium,
-          ),
+          child: Text(widget.person.name ?? "", style: Theme.of(context).textTheme.displayMedium),
         ),
       ),
       body: Row(
-        children: [
-          Expanded(
-            child: PatientDashboard(
-              person: widget.person.id,
-            ),
-          ),
-        ],
+        children: [Expanded(child: PatientDashboard(person: widget.person.id))],
       ),
     );
   }

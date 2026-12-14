@@ -25,8 +25,7 @@ class Dashboard extends StatelessWidget {
       tabs.add(CareDashBoard());
     }
 
-    if (types.contains(UserType.admin) &&
-        !Dependencies.blocs.server.isOffline) {
+    if (types.contains(UserType.admin) && !Dependencies.blocs.server.isOffline) {
       icons.add(Icons.admin_panel_settings_sharp);
       tabs.add(AdminDashBoard());
     }

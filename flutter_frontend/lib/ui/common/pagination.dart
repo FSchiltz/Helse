@@ -43,9 +43,7 @@ class Pagination extends StatelessWidget {
         if (selected > 0) Text('$selected selected'),
         if (maxPage > 1)
           IconButton(
-            onPressed: page >= maxPage
-                ? null
-                : () => callBack(min(maxPage, page + 1)),
+            onPressed: page >= maxPage ? null : () => callBack(min(maxPage, page + 1)),
             icon: Icon(Icons.arrow_right),
             iconSize: 40,
             padding: EdgeInsets.all(2),

@@ -49,7 +49,7 @@ class SquareTextField extends StatelessWidget {
         onTap: onTap,
         onChanged: onChanged,
         enabled: enabled,
-        
+
         decoration: InputDecoration(
           labelText: label,
           alignLabelWithHint: false,

@@ -100,9 +100,7 @@ class LocalEventService extends LocalService implements EventService {
 
   @override
   Future<void> deleteEvent(int event) async {
-    final row = await (database.select(
-      database.event,
-    )..where((item) => item.id.equals(event))).getSingleOrNull();
+    final row = await (database.select(database.event)..where((item) => item.id.equals(event))).getSingleOrNull();
     if (row?.serverId case final serverId?) {
       await queueDeletion('event', serverId);
     }
@@ -113,22 +111,16 @@ class LocalEventService extends LocalService implements EventService {
   @override
   Future<void> deleteEvents(List<Event> events, {int? person}) async {
     for (final item in events) {
-      final row =
-          await (database.select(database.event)..where(
-                (event) =>
-                    event.person.equals(person ?? 0) & event.id.equals(item.id),
-              ))
-              .getSingleOrNull();
+      final row = await (database.select(
+        database.event,
+      )..where((event) => event.person.equals(person ?? 0) & event.id.equals(item.id))).getSingleOrNull();
       if (row?.serverId case final serverId?) {
         await queueDeletion('event', serverId);
       }
     }
     await database.batch((batch) {
       for (var event in events) {
-        batch.deleteWhere(
-          database.event,
-          (tbl) => tbl.person.equals(person ?? 0) & tbl.id.equals(event.id),
-        );
+        batch.deleteWhere(database.event, (tbl) => tbl.person.equals(person ?? 0) & tbl.id.equals(event.id));
       }
     });
     await markChanged();
@@ -137,13 +129,9 @@ class LocalEventService extends LocalService implements EventService {
   @override
   Future<void> deleteEventsType(int event) async {
     requireUserInitiatedOffline();
-    final row = await (database.select(
-      database.eventType,
-    )..where((type) => type.id.equals(event))).getSingleOrNull();
+    final row = await (database.select(database.eventType)..where((type) => type.id.equals(event))).getSingleOrNull();
     await database.transaction(() async {
-      await (database.eventType.delete()
-            ..where((type) => type.id.equals(event)))
-          .go();
+      await (database.eventType.delete()..where((type) => type.id.equals(event))).go();
       if (row?.serverId case final serverId?) {
         await queueDeletion('eventType', serverId);
       }
@@ -167,12 +155,7 @@ class LocalEventService extends LocalService implements EventService {
   }
 
   @override
-  Future<EventStats?> eventsSummary(
-    int type,
-    DateTime start,
-    DateTime end, {
-    int? person,
-  }) async {
+  Future<EventStats?> eventsSummary(int type, DateTime start, DateTime end, {int? person}) async {
     final data = await events(type, start, end, person: person) ?? [];
 
     return EventStats(summaries: [], durations: [], events: data);
@@ -254,26 +237,15 @@ class LocalEventService extends LocalService implements EventService {
     }
 
     final updated =
-        await (database.event.update()..where(
-              (event) => event.id.isIn(ids) & event.person.equals(person ?? 0),
-            ))
-            .write(
-              EventCompanion(
-                start: patch.updateStart == true
-                    ? Value(patch.start)
-                    : Value.absent(),
-                end: patch.updateStop == true
-                    ? Value(patch.stop)
-                    : Value.absent(),
-                description: patch.updateDescription == true
-                    ? Value(patch.description)
-                    : Value.absent(),
-                tag: patch.updateTag == true
-                    ? Value(patch.tag)
-                    : Value.absent(),
-                synced: const Value(false),
-              ),
-            );
+        await (database.event.update()..where((event) => event.id.isIn(ids) & event.person.equals(person ?? 0))).write(
+          EventCompanion(
+            start: patch.updateStart == true ? Value(patch.start) : Value.absent(),
+            end: patch.updateStop == true ? Value(patch.stop) : Value.absent(),
+            description: patch.updateDescription == true ? Value(patch.description) : Value.absent(),
+            tag: patch.updateTag == true ? Value(patch.tag) : Value.absent(),
+            synced: const Value(false),
+          ),
+        );
 
     if (updated > 0) {
       await markChanged();
@@ -283,19 +255,17 @@ class LocalEventService extends LocalService implements EventService {
   @override
   Future<void> updateEventsType(UpdateEventType event) async {
     requireUserInitiatedOffline();
-    await (database.eventType.update()
-          ..where((type) => type.id.equals(event.id)))
-        .write(
-          EventTypeCompanion(
-            name: Value(event.name),
-            description: Value(event.description),
-            standAlone: Value(event.standAlone ?? false),
-            visible: Value(event.visible ?? false),
-            timeDifference: Value(event.timeDifference),
-            groupId: Value(event.groupId),
-            synced: const Value(false),
-          ),
-        );
+    await (database.eventType.update()..where((type) => type.id.equals(event.id))).write(
+      EventTypeCompanion(
+        name: Value(event.name),
+        description: Value(event.description),
+        standAlone: Value(event.standAlone ?? false),
+        visible: Value(event.visible ?? false),
+        timeDifference: Value(event.timeDifference),
+        groupId: Value(event.groupId),
+        synced: const Value(false),
+      ),
+    );
     await markChanged();
   }
 

@@ -12,8 +12,7 @@ import 'package:helse/ui/patient_settings.dart';
 class CareDashBoard extends StatelessWidget {
   const CareDashBoard({super.key});
 
-  Future<List<Person>> _getData(bool refresh) async =>
-      await Dependencies.services.user.patients() ?? [];
+  Future<List<Person>> _getData(bool refresh) async => await Dependencies.services.user.patients() ?? [];
 
   @override
   Widget build(BuildContext context) {
@@ -23,21 +22,13 @@ class CareDashBoard extends StatelessWidget {
         return Column(
           children: [
             Padding(
-              padding: const EdgeInsets.only(
-                left: UIConstants.formPad,
-                right: UIConstants.formPad,
-              ),
+              padding: const EdgeInsets.only(left: UIConstants.formPad, right: UIConstants.formPad),
               child: _getHeader(context, reset, data),
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.only(
-                  left: UIConstants.formPad,
-                  right: UIConstants.formPad,
-                ),
-                child: ListView(
-                  children: data.map((e) => PatientsCard(e, reset)).toList(),
-                ),
+                padding: const EdgeInsets.only(left: UIConstants.formPad, right: UIConstants.formPad),
+                child: ListView(children: data.map((e) => PatientsCard(e, reset)).toList()),
               ),
             ),
           ],
@@ -46,11 +37,7 @@ class CareDashBoard extends StatelessWidget {
     );
   }
 
-  Widget _getHeader(
-    BuildContext context,
-    void Function() reset,
-    List<Person> data,
-  ) {
+  Widget _getHeader(BuildContext context, void Function() reset, List<Person> data) {
     var locale = Translation.of(context);
     var theme = Theme.of(context).colorScheme;
 
@@ -60,10 +47,7 @@ class CareDashBoard extends StatelessWidget {
         SizedBox(width: UIConstants.formPad),
         IconButton(
           onPressed: () {
-            showDialog<void>(
-              context: context,
-              builder: (context) => PatientAdd(reset),
-            );
+            showDialog<void>(context: context, builder: (context) => PatientAdd(reset));
           },
           icon: const Icon(Icons.add_sharp),
           iconSize: 35,
@@ -75,10 +59,7 @@ class CareDashBoard extends StatelessWidget {
             MenuButton(locale.patientsSettings, Icons.edit_sharp, () {
               Navigator.push(
                 context,
-                MaterialPageRoute<void>(
-                  builder: (context) =>
-                      PatientSettingsPage(null, patients: data),
-                ),
+                MaterialPageRoute<void>(builder: (context) => PatientSettingsPage(null, patients: data)),
               );
             }),
           ],

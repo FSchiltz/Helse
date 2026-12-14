@@ -13,19 +13,13 @@ class ApiAdminService extends ApiService implements AdminService {
   }
 
   @override
-  Future<EventCreationStats?> getEventStats(
-    DateTime? start,
-    DateTime? end,
-  ) async {
+  Future<EventCreationStats?> getEventStats(DateTime? start, DateTime? end) async {
     final api = await getService();
     return call(() => api.apiAdminStatsEventsGet(start: start, end: end));
   }
 
   @override
-  Future<MetricCreationStats?> getMetricStats(
-    DateTime? start,
-    DateTime? end,
-  ) async {
+  Future<MetricCreationStats?> getMetricStats(DateTime? start, DateTime? end) async {
     final api = await getService();
     return call(() => api.apiAdminStatsMetricsGet(start: start, end: end));
   }

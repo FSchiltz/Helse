@@ -1,13 +1,12 @@
 import 'dart:convert';
+
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Token storage abstraction
 class Account {
   Future<SharedPreferencesWithCache> get _instance async =>
-      _storage ??= await SharedPreferencesWithCache.create(
-        cacheOptions: SharedPreferencesWithCacheOptions(),
-      );
+      _storage ??= await SharedPreferencesWithCache.create(cacheOptions: SharedPreferencesWithCacheOptions());
 
   SharedPreferencesWithCache? _storage;
   SharedPreferencesWithCache get storage {
@@ -63,9 +62,7 @@ class Account {
     var s = storage;
     var oldUrl = s.getString(url);
     var oldId = preserveHealthSettings ? s.getString(id) : null;
-    var oldHealthSettings = preserveHealthSettings
-        ? s.getString(healthSettings)
-        : null;
+    var oldHealthSettings = preserveHealthSettings ? s.getString(healthSettings) : null;
     await s.clear();
     if (oldUrl != null) await s.setString(url, oldUrl);
     if (oldId != null) await s.setString(id, oldId);
@@ -77,9 +74,7 @@ class Account {
   ConnectionResponse? getToken() {
     var token = get(Account.refresh);
     if (token == null) return null;
-    return ConnectionResponse.fromJson(
-      json.decode(token) as Map<String, Object?>,
-    );
+    return ConnectionResponse.fromJson(json.decode(token) as Map<String, Object?>);
   }
 
   Future<void> setToken(ConnectionResponse token) async {

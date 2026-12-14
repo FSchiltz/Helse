@@ -4,12 +4,7 @@ import 'package:helse/helpers/translation.dart';
 import 'package:helse/ui/common/square_button.dart';
 
 class ColorSelector extends StatefulWidget {
-  const ColorSelector({
-    super.key,
-    required this.color,
-    required this.context,
-    required this.callback,
-  });
+  const ColorSelector({super.key, required this.color, required this.context, required this.callback});
 
   final Color color;
   final BuildContext context;
@@ -68,9 +63,7 @@ class _ColorSelectorState extends State<ColorSelector> {
               //   onColorsChanged: changeColors,
               // ),
             ),
-            actions: <Widget>[
-              SquareButton(locale.ok, () => Navigator.of(context).pop()),
-            ],
+            actions: <Widget>[SquareButton(locale.ok, () => Navigator.of(context).pop())],
           ),
         );
       },

@@ -13,10 +13,7 @@ class MetricHistogram extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var color = Dependencies.theme.stateColor(
-      type.id.toString(),
-      StateType.metric,
-    );
+    var color = Dependencies.theme.stateColor(type.id.toString(), StateType.metric);
     final Map<int, double> steps = {};
     final double step = (stats.max - stats.min) / 100;
     if (step > 0) {
@@ -31,14 +28,7 @@ class MetricHistogram extends StatelessWidget {
       bars.add(
         BarChartGroupData(
           x: step.key,
-          barRods: [
-            BarChartRodData(
-              toY: step.value,
-              color: color,
-              width: 12,
-              borderRadius: BorderRadius.circular(0),
-            ),
-          ],
+          barRods: [BarChartRodData(toY: step.value, color: color, width: 12, borderRadius: BorderRadius.circular(0))],
         ),
       );
     }
@@ -52,12 +42,8 @@ class MetricHistogram extends StatelessWidget {
           gridData: const FlGridData(show: true),
           borderData: FlBorderData(show: true),
           titlesData: FlTitlesData(
-            leftTitles: AxisTitles(
-              sideTitles: SideTitles(showTitles: false, reservedSize: 0),
-            ),
-            bottomTitles: AxisTitles(
-              sideTitles: SideTitles(showTitles: false, reservedSize: 0),
-            ),
+            leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: false, reservedSize: 0)),
+            bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: false, reservedSize: 0)),
             topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
             rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
           ),

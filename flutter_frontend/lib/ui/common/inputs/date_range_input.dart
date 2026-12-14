@@ -29,25 +29,19 @@ class DateRangeInput extends StatelessWidget {
     }
   }
 
-  Future<DateTimeRange?> _pick(
-    BuildContext context,
-    DateTimeRange initial,
-  ) async {
+  Future<DateTimeRange?> _pick(BuildContext context, DateTimeRange initial) async {
     var selectedDate = await showDateRangePicker(
       context: context,
       initialDateRange: initial, //get today's date
       firstDate: range.start,
-      lastDate: range.end ,
+      lastDate: range.end,
     );
     if (selectedDate == null) return null;
 
     var start = selectedDate.start;
     var end = selectedDate.end;
 
-    return DateTimeRange(
-      start: start,
-      end: DateTime(end.year, end.month, end.day, 23, 59, 59),
-    );
+    return DateTimeRange(start: start, end: DateTime(end.year, end.month, end.day, 23, 59, 59));
   }
 
   @override
@@ -59,16 +53,10 @@ class DateRangeInput extends StatelessWidget {
       },
       child: Row(
         children: [
-          if (showIcon)
-            const Padding(
-              padding: EdgeInsets.only(right: 8.0),
-              child: Icon(Icons.edit_calendar_sharp),
-            ),
+          if (showIcon) const Padding(padding: EdgeInsets.only(right: 8.0), child: Icon(Icons.edit_calendar_sharp)),
           Text(
             _displayDate(initial),
-            style: large
-                ? theme.textTheme.bodyMedium
-                : theme.textTheme.bodySmall,
+            style: large ? theme.textTheme.bodyMedium : theme.textTheme.bodySmall,
             softWrap: true,
             maxLines: 2,
           ),

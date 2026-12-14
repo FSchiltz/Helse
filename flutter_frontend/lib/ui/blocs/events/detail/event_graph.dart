@@ -33,12 +33,7 @@ class EventsGraph extends StatefulWidget {
   final EventType type;
   final int? person;
 
-  const EventsGraph({
-    super.key,
-    required this.range,
-    required this.type,
-    required this.person,
-  });
+  const EventsGraph({super.key, required this.range, required this.type, required this.person});
 
   @override
   State<EventsGraph> createState() => _EventsGraphState();
@@ -63,11 +58,7 @@ class _EventsGraphState extends State<EventsGraph> {
   }
 
   void _setSubDate(DateTimeRange value) {
-    var filter = _events
-        .where(
-          (x) => x.stop.isAfter(value.start) && x.start.isBefore(value.end),
-        )
-        .toList();
+    var filter = _events.where((x) => x.stop.isAfter(value.start) && x.start.isBefore(value.end)).toList();
 
     final stats = _group(filter, value);
     final sessions = EventHelper.getSessions(filter);
@@ -114,10 +105,7 @@ class _EventsGraphState extends State<EventsGraph> {
     _selectedDate = widget.range;
     _subDate = widget.range;
 
-    _color = Dependencies.theme.stateColor(
-      widget.type.id.toString(),
-      StateType.events,
-    );
+    _color = Dependencies.theme.stateColor(widget.type.id.toString(), StateType.events);
   }
 
   @override
@@ -132,12 +120,7 @@ class _EventsGraphState extends State<EventsGraph> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: UIConstants.formPad,
           children: [
-            DateRangePicker(
-              _setDate,
-              _selectedDate,
-              offset: widget.type.timeDifference,
-              initial: widget.range,
-            ),
+            DateRangePicker(_setDate, _selectedDate, offset: widget.type.timeDifference, initial: widget.range),
             SizedBox(
               child: NavigatorChart(
                 _selectedDate,
@@ -149,11 +132,7 @@ class _EventsGraphState extends State<EventsGraph> {
             if (_withStats)
               Flexible(
                 child: (_filteredEvents.length < 200)
-                    ? EventsTimelineGraph(
-                        _filteredEvents,
-                        _subDate,
-                        onselect: _selection.select,
-                      )
+                    ? EventsTimelineGraph(_filteredEvents, _subDate, onselect: _selection.select)
                     : EventsSummary(_stats.groups, _subDate),
               ),
             Expanded(
@@ -178,19 +157,8 @@ class _EventsGraphState extends State<EventsGraph> {
                         radius: radius,
                         stats: _stats,
                       ),
-                    if (_withStats)
-                      SessionList(
-                        height: height,
-                        color: _color,
-                        sessions: _sessions,
-                        type: widget.type,
-                      ),
-                    if (_withStats)
-                      SessionsRange(
-                        height: height,
-                        color: _color,
-                        sessions: _sessions,
-                      ),
+                    if (_withStats) SessionList(height: height, color: _color, sessions: _sessions, type: widget.type),
+                    if (_withStats) SessionsRange(height: height, color: _color, sessions: _sessions),
                   ],
                 ),
               ),
@@ -210,14 +178,9 @@ class _EventsGraphState extends State<EventsGraph> {
     // First create the buckets
     final bucketLength = range.duration.inMilliseconds / buckets;
 
-    appLogger.d(
-      '[Events] grouping with buckets: $buckets and bucket lenght: $bucketLength for $_selectedDate',
-    );
+    appLogger.d('[Events] grouping with buckets: $buckets and bucket lenght: $bucketLength for $_selectedDate');
 
-    final groups = List<EventSummary>.generate(
-      buckets,
-      (_) => EventSummary(data: {}),
-    );
+    final groups = List<EventSummary>.generate(buckets, (_) => EventSummary(data: {}));
 
     final Map<String, int> counts = {};
     int total = 0;

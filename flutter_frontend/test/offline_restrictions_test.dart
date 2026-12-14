@@ -14,8 +14,7 @@ void main() {
   late Account account;
 
   setUp(() async {
-    SharedPreferencesAsyncPlatform.instance =
-        InMemorySharedPreferencesAsync.withData({});
+    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.withData({});
     account = Account();
     await account.setup();
   });
@@ -33,43 +32,34 @@ void main() {
     expect(server.isUserInitiatedOffline, isFalse);
   });
 
-  test(
-    'local change flag is set and cleared by synchronization state',
-    () async {
-      final database = Database(NativeDatabase.memory());
-      addTearDown(database.close);
+  test('local change flag is set and cleared by synchronization state', () async {
+    final database = Database(NativeDatabase.memory());
+    addTearDown(database.close);
 
-      expect(await database.hasLocalChanges(), isFalse);
-      await database.markLocalChanges();
-      expect(await database.hasLocalChanges(), isTrue);
-      await database.clearLocalChanges();
-      expect(await database.hasLocalChanges(), isFalse);
-    },
-  );
+    expect(await database.hasLocalChanges(), isFalse);
+    await database.markLocalChanges();
+    expect(await database.hasLocalChanges(), isTrue);
+    await database.clearLocalChanges();
+    expect(await database.hasLocalChanges(), isFalse);
+  });
 
   test('offline person creation rejects account credentials', () async {
     await expectLater(
-      LocalUserService(account).addPerson(
-        const PersonCreation(userName: 'offline-user', password: 'secret'),
-      ),
+      LocalUserService(account).addPerson(const PersonCreation(userName: 'offline-user', password: 'secret')),
       throwsUnsupportedError,
     );
   });
 
   test('offline metric type creation is rejected', () async {
     await expectLater(
-      LocalMetricService(account).addMetricsType(
-        const CreateMetricType(name: 'Offline type', unit: 0, groupId: 1),
-      ),
+      LocalMetricService(account).addMetricsType(const CreateMetricType(name: 'Offline type', unit: 0, groupId: 1)),
       throwsUnsupportedError,
     );
   });
 
   test('offline event type creation is rejected', () async {
     await expectLater(
-      LocalEventService(
-        account,
-      ).addEventsType(const CreateEventType(name: 'Offline type', groupId: 1)),
+      LocalEventService(account).addEventsType(const CreateEventType(name: 'Offline type', groupId: 1)),
       throwsUnsupportedError,
     );
   });

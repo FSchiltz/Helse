@@ -13,20 +13,13 @@ class ServerState extends Cubit<ServerStatus> {
   ServerState() : super(ServerStatus(null, false));
 
   bool get isOffline => state.offline;
-  bool get isUserInitiatedOffline =>
-      state.offline && state.userInitiatedOffline;
+  bool get isUserInitiatedOffline => state.offline && state.userInitiatedOffline;
 
   void setStatus(Status? state) {
     emit(ServerStatus(state, false));
   }
 
   void setOffline({bool userInitiated = false}) {
-    emit(
-      ServerStatus(
-        Status(init: true, externalAuth: false, oauths: []),
-        true,
-        userInitiatedOffline: userInitiated,
-      ),
-    );
+    emit(ServerStatus(Status(init: true, externalAuth: false, oauths: []), true, userInitiatedOffline: userInitiated));
   }
 }

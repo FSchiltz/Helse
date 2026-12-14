@@ -10,12 +10,9 @@ class DeleteEvent extends StatelessWidget {
     var locale = Translation.of(context);
     return AlertDialog(
       icon: const Icon(Icons.delete_sharp),
-      title:  Text(locale.deleteEvent),
+      title: Text(locale.deleteEvent),
       actions: <Widget>[
-        TextButton(
-          onPressed: () => Navigator.pop(context, 'Cancel'),
-          child: Text(locale.cancel),
-        ),
+        TextButton(onPressed: () => Navigator.pop(context, 'Cancel'), child: Text(locale.cancel)),
         TextButton(
           onPressed: () async {
             await callback();

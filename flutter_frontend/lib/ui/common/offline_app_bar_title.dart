@@ -25,17 +25,11 @@ class OfflineAppBarTitle extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    Icons.cloud_off,
-                    size: 18,
-                    color: theme.colorScheme.onSecondaryContainer,
-                  ),
+                  Icon(Icons.cloud_off, size: 18, color: theme.colorScheme.onSecondaryContainer),
                   const SizedBox(width: 6),
                   Text(
                     Translation.of(context).offlineBanner,
-                    style: TextStyle(
-                      color: theme.colorScheme.onSecondaryContainer,
-                    ),
+                    style: TextStyle(color: theme.colorScheme.onSecondaryContainer),
                   ),
                 ],
               ),

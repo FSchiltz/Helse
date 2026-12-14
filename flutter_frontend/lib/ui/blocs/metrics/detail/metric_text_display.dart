@@ -12,12 +12,8 @@ import 'package:helse/ui/common/layout/common_card.dart';
 import 'package:helse/ui/common/ui_constants.dart';
 
 class MetricTextDisplay extends MetricDetails {
-  const MetricTextDisplay(
-    DateTimeRange date, {
-    super.key,
-    super.person,
-    required super.type,
-  }) : super(date, GraphKind.text);
+  const MetricTextDisplay(DateTimeRange date, {super.key, super.person, required super.type})
+    : super(date, GraphKind.text);
 
   @override
   State<MetricTextDisplay> createState() => _MetricTextDisplayState();
@@ -36,12 +32,7 @@ class _MetricTextDisplayState extends MetricDetailsState<MetricTextDisplay> {
         if (withStats)
           SizedBox(
             height: 120,
-            child: MetricTimelineGraph(
-              filteredMetrics.values,
-              widget.initialDate,
-              widget.type,
-              selection: selection,
-            ),
+            child: MetricTimelineGraph(filteredMetrics.values, widget.initialDate, widget.type, selection: selection),
           ),
         Flexible(
           child: SingleChildScrollView(
@@ -70,11 +61,7 @@ class _MetricTextDisplayState extends MetricDetailsState<MetricTextDisplay> {
                       ],
                     ),
                   ),
-                MetricSelected(
-                  selection: selection,
-                  type: widget.type,
-                  reset: reset,
-                ),
+                MetricSelected(selection: selection, type: widget.type, reset: reset),
               ],
             ),
           ),

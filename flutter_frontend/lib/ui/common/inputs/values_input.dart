@@ -14,14 +14,7 @@ class ValuesInput<T> extends StatelessWidget {
   final T? value;
   final IconData? icon;
 
-  const ValuesInput(
-    this.types,
-    this.callback, {
-    super.key,
-    this.label,
-    this.value,
-    this.icon,
-  });
+  const ValuesInput(this.types, this.callback, {super.key, this.label, this.value, this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -30,14 +23,7 @@ class ValuesInput<T> extends StatelessWidget {
     return DropdownButtonFormField(
       onChanged: callback,
       initialValue: value,
-      items: types
-          .map(
-            (type) => DropdownMenuItem(
-              value: type.value,
-              child: Text(type.description),
-            ),
-          )
-          .toList(),
+      items: types.map((type) => DropdownMenuItem(value: type.value, child: Text(type.description))).toList(),
       decoration: InputDecoration(
         labelText: label ?? 'Type',
         prefixIcon: Icon(icon ?? Icons.list_sharp),

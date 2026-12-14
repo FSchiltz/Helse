@@ -17,20 +17,9 @@ abstract interface class MetricService {
 
   Future<void> deleteMetricsGroup(int group);
 
-  Future<List<Metric>> metrics(
-    int type,
-    DateTime start,
-    DateTime end, {
-    int? person,
-  });
+  Future<List<Metric>> metrics(int type, DateTime start, DateTime end, {int? person});
 
-  Future<MetricSummaries> metricSummaries(
-    int type,
-    DateTime start,
-    DateTime end, {
-    int? person,
-    int? tile,
-  });
+  Future<MetricSummaries> metricSummaries(int type, DateTime start, DateTime end, {int? person, int? tile});
 
   Future<int?> addMetrics(CreateMetric metric, {int? person});
 
@@ -40,12 +29,7 @@ abstract interface class MetricService {
 
   Future<void> deleteMetrics(List<Metric> metrics, {int? person});
 
-  Future<List<Metric>?> searchMetrics(
-    int? person,
-    SearchMetric search,
-    int page,
-    int pageSize,
-  );
+  Future<List<Metric>?> searchMetrics(int? person, SearchMetric search, int page, int pageSize);
 
   Future<int?> countMetrics(int? person, SearchMetric search);
 

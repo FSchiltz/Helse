@@ -36,9 +36,7 @@ class ApiUserService extends CachedApiService implements UserService {
   @override
   Future<String?> patientProfilePicture(int patient) async {
     final api = await getService();
-    final picture = await call(
-      () => api.apiPatientsPatientProfilePictureGet(patient: patient),
-    );
+    final picture = await call(() => api.apiPatientsPatientProfilePictureGet(patient: patient));
     await cache.saveProfilePicture(patient, picture?.data);
     return picture?.data;
   }
@@ -70,19 +68,9 @@ class ApiUserService extends CachedApiService implements UserService {
   }
 
   @override
-  Future<void> sharePatient({
-    required int patient,
-    required int caregiver,
-    required bool edit,
-  }) async {
+  Future<void> sharePatient({required int patient, required int caregiver, required bool edit}) async {
     final api = await getService();
-    return await call(
-      () => api.apiPatientsShareGet(
-        patient: patient,
-        caregiver: caregiver,
-        edit: edit,
-      ),
-    );
+    return await call(() => api.apiPatientsShareGet(patient: patient, caregiver: caregiver, edit: edit));
   }
 
   @override

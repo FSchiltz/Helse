@@ -37,15 +37,9 @@ class MetricStats {
     final p99 = percentile(0.99, sorted);
 
     // loop once more to finish the stats
-    double variance =
-        stats.values
-            .map((v) => pow(v.$2 - stats.mean, 2))
-            .reduce((a, b) => a + b) /
-        stats.values.length;
+    double variance = stats.values.map((v) => pow(v.$2 - stats.mean, 2)).reduce((a, b) => a + b) / stats.values.length;
     final stdDev = sqrt(variance);
-    final double coefficientOfVariation = (stats.mean == 0)
-        ? 0
-        : (stdDev / stats.mean) * 100;
+    final double coefficientOfVariation = (stats.mean == 0) ? 0 : (stdDev / stats.mean) * 100;
 
     return MetricStats(
       minValue: stats.min,

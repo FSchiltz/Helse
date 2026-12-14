@@ -10,13 +10,7 @@ class MetricFileList extends StatefulWidget {
   final void Function(List<UIFile>)? onChange;
   final bool readonly;
 
-  const MetricFileList({
-    super.key,
-    this.person,
-    this.metric,
-    this.onChange,
-    this.readonly = false,
-  });
+  const MetricFileList({super.key, this.person, this.metric, this.onChange, this.readonly = false});
 
   @override
   State<MetricFileList> createState() => _MetricFileListState();
@@ -28,14 +22,9 @@ class _MetricFileListState extends State<MetricFileList> {
   Future<void> _getFileList() async {
     final edit = widget.metric;
     if (edit != null) {
-      final result = await Dependencies.services.files.getMetricFiles(
-        edit,
-        widget.person,
-      );
+      final result = await Dependencies.services.files.getMetricFiles(edit, widget.person);
 
-      final xfiles = result
-          .map((e) => UIFile(null, e.name, e.id, e.description))
-          .toList();
+      final xfiles = result.map((e) => UIFile(null, e.name, e.id, e.description)).toList();
 
       setState(() {
         _files = xfiles;
@@ -60,12 +49,7 @@ class _MetricFileListState extends State<MetricFileList> {
     return Container(
       padding: EdgeInsets.only(left: UIConstants.formPad),
       decoration: BoxDecoration(
-        border: Border(
-          left: BorderSide(
-            width: 3,
-            color: Theme.of(context).colorScheme.outlineVariant,
-          ),
-        ),
+        border: Border(left: BorderSide(width: 3, color: Theme.of(context).colorScheme.outlineVariant)),
       ),
       child: (_files == null)
           ? HelseLoader()
@@ -81,11 +65,7 @@ class _MetricFileListState extends State<MetricFileList> {
               person: widget.person,
               onTap: (x) {
                 if (x.id != null) {
-                  Dependencies.logics.files.download(
-                    x.id!,
-                    x.name,
-                    widget.person,
-                  );
+                  Dependencies.logics.files.download(x.id!, x.name, widget.person);
                 }
               },
               onDelete: (deleted, x) {
