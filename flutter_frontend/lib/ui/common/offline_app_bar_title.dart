@@ -65,12 +65,12 @@ class OfflineAppBarTitle extends StatelessWidget {
   }
 }
 
-class const _OfflineInfoMenu(
-  final String message,
-  final Color backgroundColor,
-  final Color textColor,
-  final Widget child,
-) extends StatelessWidget {
+class const _OfflineInfoMenu({
+  required final String message,
+  final Color? backgroundColor,
+  final Color? textColor,
+  required final Widget child,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MenuAnchor(
