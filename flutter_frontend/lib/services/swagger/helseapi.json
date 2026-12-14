@@ -2910,11 +2910,26 @@
             }
           },
           {
-            "name": "jobId",
+            "name": "Name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Id",
             "in": "query",
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "TaskName",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -3058,7 +3073,14 @@
             }
           },
           {
-            "name": "jobId",
+            "name": "Name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Id",
             "in": "query",
             "schema": {
               "type": "string",
@@ -3066,8 +3088,9 @@
             }
           },
           {
-            "name": "taskName",
+            "name": "TaskName",
             "in": "query",
+            "required": true,
             "schema": {
               "type": "string"
             }

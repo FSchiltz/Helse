@@ -19,7 +19,7 @@ class ApiImportService extends ApiService implements ImportService {
     final api = await getService();
 
     final part = await Dependencies.logics.files.extract(file);
-    return await call(() => api.apiImportTypePost(file: part, type: type, patient: patient));
+    return await call(() => api.apiImportTypePost(file: part, type: type, patient: patient, taskName: "File import"));
   }
 
   @override
@@ -30,9 +30,11 @@ class ApiImportService extends ApiService implements ImportService {
   }
 
   @override
-  Future<TaskId?> importData(ImportData file, String? jobId, {int? patient, String? taskName}) async {
+  Future<TaskId?> importData(ImportData file, String? jobId, {int? patient, String? taskName, String? name}) async {
     final api = await getService();
-    return await call(() => api.apiImportListPost(body: file, jobId: jobId, patient: patient, taskName: taskName));
+    return await call(
+      () => api.apiImportListPost(body: file, id: jobId, patient: patient, taskName: taskName, name: name),
+    );
   }
 
   @override

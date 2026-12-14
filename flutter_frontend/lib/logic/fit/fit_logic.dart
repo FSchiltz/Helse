@@ -120,6 +120,7 @@ class HealthConnectLogic {
         converted,
         jobId,
         taskName: FitHelper.taskNameForTypes(page.points.map((point) => point.type)),
+        name: "Health connect",
       );
       if (result != null) {
         jobId = result.jobId;

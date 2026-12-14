@@ -8,7 +8,7 @@ abstract interface class ImportService {
 
   Future<JobResult?> status(String id);
 
-  Future<TaskId?> importData(ImportData file, String? jobId, {int? patient, String? taskName});
+  Future<TaskId?> importData(ImportData file, String? jobId, {int? patient, String? taskName, String? name});
 
   Future<List<JobResultInfo>> getJobs();
 
