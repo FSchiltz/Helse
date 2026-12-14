@@ -827,6 +827,12 @@ abstract class AppLocalizations {
   /// **'Currently offline'**
   String get offlineBanner;
 
+  /// No description provided for @offlineLocalStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is stored locally on this device in a SQLite database.'**
+  String get offlineLocalStorage;
+
   /// No description provided for @savedToServer.
   ///
   /// In en, this message translates to:

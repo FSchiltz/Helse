@@ -411,6 +411,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get offlineBanner => 'Déconnecté';
 
   @override
+  String get offlineLocalStorage => 'Tout est stocké localement sur cet appareil dans une base de données SQLite.';
+
+  @override
   String get savedToServer => 'Sauvegardé sur le serveur';
 
   @override

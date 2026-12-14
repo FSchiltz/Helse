@@ -88,6 +88,7 @@
   "notificationTime": "Date de notification",
   "offline": "Utiliser l’application hors ligne",
   "offlineBanner": "Déconnecté",
+  "offlineLocalStorage": "Tout est stocké localement sur cet appareil dans une base de données SQLite.",
   "savedToServer": "Sauvegardé sur le serveur",
   "localOnlyCopy": "Copie locale uniquement",
   "syncStatus": "Statut de synchronisation",

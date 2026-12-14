@@ -410,6 +410,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineBanner => 'Currently offline';
 
   @override
+  String get offlineLocalStorage => 'Everything is stored locally on this device in a SQLite database.';
+
+  @override
   String get savedToServer => 'Saved to server';
 
   @override

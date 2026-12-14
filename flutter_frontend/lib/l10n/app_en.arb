@@ -345,6 +345,8 @@
     "@offline": {},
     "offlineBanner": "Currently offline",
     "@offlineBanner": {},
+    "offlineLocalStorage": "Everything is stored locally on this device in a SQLite database.",
+    "@offlineLocalStorage": {},
     "savedToServer": "Saved to server",
     "@savedToServer": {},
     "localOnlyCopy": "Local only copy",

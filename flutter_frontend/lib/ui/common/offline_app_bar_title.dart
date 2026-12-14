@@ -18,13 +18,28 @@ class OfflineAppBarTitle extends StatelessWidget {
       builder: (context, status) {
         if (status.offline) {
           if (status.userInitiatedOffline) {
-            return Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.secondaryContainer,
-                borderRadius: BorderRadius.circular(0),
+            return MenuAnchor(
+              menuChildren: [
+                SizedBox(
+                  width: 240,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(Translation.of(context).offlineLocalStorage),
+                    // TODO add a button here to allow to connect to a server from an offline mode
+                  ),
+                ),
+              ],
+              builder: (context, controller, child) => InkWell(
+                onTap: () => controller.isOpen ? controller.close() : controller.open(),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.secondaryContainer,
+                    borderRadius: BorderRadius.circular(0),
+                  ),
+                  child: Icon(Icons.cloud_off, size: 24, color: theme.colorScheme.onSecondaryContainer),
+                ),
               ),
-              child: Icon(Icons.cloud_off, size: 24, color: theme.colorScheme.onSecondaryContainer),
             );
           }
 
