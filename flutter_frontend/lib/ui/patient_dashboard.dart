@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:helse/helpers/date_helper.dart';
 import 'package:helse/di/dependencies.dart';
@@ -16,6 +18,8 @@ class PatientDashboard extends StatefulWidget {
 
 class _PatientDashboardState extends State<PatientDashboard> with AutomaticKeepAliveClientMixin {
   DateTimeRange date = DateHelper.now();
+  Key _refreshKey = UniqueKey();
+  late final StreamSubscription<({DateTime start, DateTime end})> _completedImportSubscription;
 
   void _setDate(DateTimeRange value) {
     setState(() {
@@ -40,7 +44,20 @@ class _PatientDashboardState extends State<PatientDashboard> with AutomaticKeepA
   @override
   void initState() {
     super.initState();
+    _completedImportSubscription = Dependencies.logics.import.completedImportRanges.listen((importRange) {
+      if (mounted && !importRange.start.isAfter(date.end) && !importRange.end.isBefore(date.start)) {
+        setState(() {
+          _refreshKey = UniqueKey();
+        });
+      }
+    });
     _setDefaultRange();
+  }
+
+  @override
+  void dispose() {
+    _completedImportSubscription.cancel();
+    super.dispose();
   }
 
   @override
@@ -52,7 +69,7 @@ class _PatientDashboardState extends State<PatientDashboard> with AutomaticKeepA
         child: Column(
           children: [
             Padding(padding: const EdgeInsets.all(8.0), child: DateRangePicker(_setDate, date)),
-            WidgetGrid(date: date, person: widget.person),
+            WidgetGrid(key: _refreshKey, date: date, person: widget.person),
           ],
         ),
       ),
