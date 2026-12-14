@@ -41,12 +41,12 @@ class LocalImportService extends LocalService implements ImportService {
   }
 
   @override
-  Future<TaskId?> importData(ImportData file, String? jobId, {int? patient, String? taskName}) async {
+  Future<TaskId?> importData(ImportData file, String? jobId, {int? patient, String? taskName, String? name}) async {
     final id = jobId ?? _jobs.length.toString();
     JobResult result;
     if (!_jobs.containsKey(id)) {
       result = JobResult(
-        description: "Health connect sync",
+        description: name ?? "Import raw",
         userId: patient ?? 0,
         enque: DateTime.now(),
         status: JobStatus.inprogress,

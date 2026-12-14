@@ -53,7 +53,7 @@ class WorkHelper {
         if (settings.background) {
           appLogger.d("Background sync enabled");
           final result = await Dependencies.logics.health.sync();
-          if (result.state == SubmissionStatus.success) {
+          if (result.state == SubmissionStatus.failure) {
             Notify.showSystem(
               result.status ?? '',
               kind: NotificationKind.info,

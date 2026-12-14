@@ -181,12 +181,12 @@ internal static class ImportLogic
         var report = "";
         if (results.Metrics.Skipped != 0 || results.Metrics.Imported != 0)
         {
-            report += $"Imported {results.Metrics.Imported} and skipped {results.Metrics.Skipped} {input.Kind} metrics.";
+            report += $"{results.Metrics.Imported} ({results.Metrics.Skipped} skipped) {input.Kind} metrics.";
         }
 
         if (results.Events.Skipped != 0 || results.Events.Imported != 0)
         {
-            report += $" Imported {results.Events.Imported} and skipped {results.Events.Skipped} {input.Kind} events.";
+            report += $"{results.Events.Imported} ({results.Events.Skipped}  skipped){input.Kind} events.";
         }
 
         return report;
