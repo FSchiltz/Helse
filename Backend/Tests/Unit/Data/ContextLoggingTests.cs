@@ -13,11 +13,11 @@ public class ContextLoggingTests
         using var db = new DataConnection(new DataOptions().UseSQLite("Data Source=:memory:"));
         var request = new WideRequest();
 
-        _ = new CommonContext(db, request);
+        _ = new CommonRepo(db, request);
 
         var logEvent = Assert.Single(request.Events());
         Assert.Equal("Using database context {Context}", logEvent.Message);
-        Assert.Equal(nameof(CommonContext), Assert.Single(logEvent.Values));
+        Assert.Equal(nameof(CommonRepo), Assert.Single(logEvent.Values));
     }
 
     [Fact]
@@ -35,7 +35,7 @@ public class ContextLoggingTests
         Assert.Equal(nameof(TestContext.Run), logEvent.Values[1]);
     }
 
-    private sealed class TestContext(DataConnection db, WideRequest request) : BaseContext(db, request)
+    private sealed class TestContext(DataConnection db, WideRequest request) : BaseRepo(db, request)
     {
         public void Run() => LogCall();
     }

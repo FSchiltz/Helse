@@ -52,7 +52,7 @@ internal static class AuthLogic
         return api;
     }
 
-    public static async Task<IResult> LogoutAsync(IUserContext users, ITokenService token, WideRequest log)
+    public static async Task<IResult> LogoutAsync(IUserRepo users, ITokenService token, WideRequest log)
     {
         log.Scope = "auth.logout";
         var isRefresh = token.IsRefresh();
@@ -91,7 +91,7 @@ internal static class AuthLogic
         return TypedResults.Unauthorized();
     }
 
-    public static async Task<IResult> GetSessions(IUserContext users, ITokenService token, WideRequest log)
+    public static async Task<IResult> GetSessions(IUserRepo users, ITokenService token, WideRequest log)
     {
         log.Scope = "auth.sessions";
         var user = token.GetUser();
@@ -126,7 +126,7 @@ internal static class AuthLogic
     /// If false, some steps are missing:
     ///     - Missing first user
     /// </summary>
-    public static async Task<IResult> StatusAsync(ISettingsContext settings, IUserContext users, IProxyAuthenticator proxyAuth, WideRequest log)
+    public static async Task<IResult> StatusAsync(ISettingsRepo settings, IUserRepo users, IProxyAuthenticator proxyAuth, WideRequest log)
     {
         log.Scope = "auth.status";
         // check if the server is already init
@@ -165,7 +165,7 @@ internal static class AuthLogic
 
     }
 
-    public static async Task<IResult> RefreshAsync(bool keepConnected, IUserContext users, ITokenService token, WideRequest log)
+    public static async Task<IResult> RefreshAsync(bool keepConnected, IUserRepo users, ITokenService token, WideRequest log)
     {
         log.Scope = "auth.refresh";
         log.Set("KeepConnected", keepConnected);
@@ -201,7 +201,7 @@ internal static class AuthLogic
     /// Connect and get a token
     /// </summary>
     /// <returns></returns>
-    public static async Task<IResult> AuthAsync(Connection user, IAuthenticator connector, IUserContext users, ITokenService token, WideRequest log)
+    public static async Task<IResult> AuthAsync(Connection user, IAuthenticator connector, IUserRepo users, ITokenService token, WideRequest log)
     {
         log.Scope = "auth.login";
 
@@ -223,7 +223,7 @@ internal static class AuthLogic
         return TypedResults.Ok(new ConnectionResponse(fromDb.Identifier, access, refresh, roles));
     }
 
-    private static async Task<(string Access, string Refresh)> GetToken(ITokenService token, IUserContext users, User fromDb, bool keepConnected, string? oldToken)
+    private static async Task<(string Access, string Refresh)> GetToken(ITokenService token, IUserRepo users, User fromDb, bool keepConnected, string? oldToken)
     {
         var result = token.GenerateTokens(fromDb, keepConnected);
 

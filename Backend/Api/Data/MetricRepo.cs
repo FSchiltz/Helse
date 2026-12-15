@@ -10,7 +10,7 @@ using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class MetricContext(DataConnection db, WideRequest log) : BaseContext(db, log), IMetricContext
+internal class MetricRepo(DataConnection db, WideRequest log) : BaseRepo(db, log), IMetricRepo
 {
     /// <summary>
     /// Chunked metric for the summary

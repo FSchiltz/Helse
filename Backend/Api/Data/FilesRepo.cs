@@ -8,7 +8,7 @@ using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class FilesContext(DataConnection db, WideRequest interceptor) : BaseContext(db, interceptor), IFilesContext
+internal class FilesRepo(DataConnection db, WideRequest interceptor) : BaseRepo(db, interceptor), IFilesRepo
 {
     public Task<long> CreateAsync(CreateFile file, long personId)
     {

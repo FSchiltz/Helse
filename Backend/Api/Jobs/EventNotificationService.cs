@@ -37,8 +37,8 @@ internal class EventNotificationService(IServiceProvider serviceProvider, ILogge
         var end = now.AddMinutes(1);
 
         using var scope = serviceProvider.CreateScope();
-        var health = scope.ServiceProvider.GetRequiredService<IEventContext>();
-        var settings = scope.ServiceProvider.GetRequiredService<ISettingsContext>();
+        var health = scope.ServiceProvider.GetRequiredService<IEventRepo>();
+        var settings = scope.ServiceProvider.GetRequiredService<ISettingsRepo>();
 
         var smtpSettings = await settings.GetSettings<Smtp>(Smtp.Name);
         var gotifySettings = await settings.GetSettings<Gotify>(Gotify.Name);

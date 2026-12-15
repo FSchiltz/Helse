@@ -78,7 +78,7 @@ internal static class EventsLogic
         return api;
     }
 
-    public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IEventContext events, WideRequest logger)
+    public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.list";
         logger.Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
@@ -102,7 +102,7 @@ internal static class EventsLogic
         return TypedResults.Ok(result);
     }
 
-    public static async Task<IResult> GetSummaryAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IEventContext events, WideRequest logger)
+    public static async Task<IResult> GetSummaryAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.summary";
         logger.Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
@@ -125,7 +125,7 @@ internal static class EventsLogic
         return TypedResults.Ok(data.Summarize(start, end));
     }
 
-    public static async Task<IResult> CreateAsync(CreateEvent e, long? personId, IRequestService request, IEventContext events, WideRequest logger)
+    public static async Task<IResult> CreateAsync(CreateEvent e, long? personId, IRequestService request, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.create";
         logger.Set("Type", e.Type).Set("PersonId", personId);
@@ -158,7 +158,7 @@ internal static class EventsLogic
         }
     }
 
-    public static async Task<IResult> UpdateAsync(UpdateEvent e, IRequestService request, IEventContext events, WideRequest logger)
+    public static async Task<IResult> UpdateAsync(UpdateEvent e, IRequestService request, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.update";
         logger.Set("EventId", e.Id);
@@ -182,7 +182,7 @@ internal static class EventsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> UpdateBulkAsync(PatchEvent e, long? personId, IRequestService request, IEventContext events, WideRequest logger)
+    public static async Task<IResult> UpdateBulkAsync(PatchEvent e, long? personId, IRequestService request, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.update-bulk";
         logger.Set("PersonId", personId);
@@ -207,7 +207,7 @@ internal static class EventsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteAsync(long id, IRequestService request, IEventContext events, WideRequest logger)
+    public static async Task<IResult> DeleteAsync(long id, IRequestService request, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.delete";
         logger.Set("EventId", id);
@@ -240,7 +240,7 @@ internal static class EventsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteBulkAsync([FromBody] long[] ids, long? person, IRequestService request, IEventContext events, WideRequest logger)
+    public static async Task<IResult> DeleteBulkAsync([FromBody] long[] ids, long? person, IRequestService request, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.delete-bulk";
         logger.Set("Count", ids.Length).Set("PersonId", person);
@@ -263,7 +263,7 @@ internal static class EventsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> GetTypeAsync(bool? all, IEventContext events, WideRequest logger)
+    public static async Task<IResult> GetTypeAsync(bool? all, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.types.list";
         logger.Set("All", all);
@@ -272,7 +272,7 @@ internal static class EventsLogic
         return TypedResults.Ok(types.Select(EventMapper.Map));
     }
 
-    public static async Task<IResult> CreateTypeAsync(CreateEventType type, IRequestService request, IEventContext events, WideRequest logger)
+    public static async Task<IResult> CreateTypeAsync(CreateEventType type, IRequestService request, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.types.create";
         var admin = await request.IsAdmin();
@@ -288,7 +288,7 @@ internal static class EventsLogic
         return TypedResults.Created(default(Uri), id);
     }
 
-    public static async Task<IResult> UpdateTypeAsync(UpdateEventType type, IRequestService request, IEventContext events, WideRequest logger)
+    public static async Task<IResult> UpdateTypeAsync(UpdateEventType type, IRequestService request, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.types.update";
         logger.Set("EventTypeId", type.Id);
@@ -304,7 +304,7 @@ internal static class EventsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteTypeAsync(long id, IRequestService request, IEventContext events, WideRequest logger)
+    public static async Task<IResult> DeleteTypeAsync(long id, IRequestService request, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "events.types.delete";
         logger.Set("EventTypeId", id);
@@ -328,7 +328,7 @@ internal static class EventsLogic
         }
     }
 
-    internal static async Task<IResult> SearchAsync(SearchEvent search, long? personId, [AsParameters] Pagination pagination, IRequestService request, IEventContext db, WideRequest logger)
+    internal static async Task<IResult> SearchAsync(SearchEvent search, long? personId, [AsParameters] Pagination pagination, IRequestService request, IEventRepo db, WideRequest logger)
     {
         logger.Scope = "events.search";
         logger.Set("Type", search.Type).Set("PersonId", personId).Set("Page", pagination.Page).Set("PageSize", pagination.PageSize);
@@ -350,7 +350,7 @@ internal static class EventsLogic
         return TypedResults.Ok(results.Select(EventMapper.Map));
     }
 
-    internal static async Task<IResult> CountAsync(SearchEvent search, long? personId, IRequestService request, IEventContext db, WideRequest logger)
+    internal static async Task<IResult> CountAsync(SearchEvent search, long? personId, IRequestService request, IEventRepo db, WideRequest logger)
     {
         logger.Scope = "events.count";
         logger.Set("Type", search.Type).Set("PersonId", personId);

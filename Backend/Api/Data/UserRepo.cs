@@ -12,7 +12,7 @@ namespace Helse.Api.Data;
 
 internal record PersonFromDb(User User, Models.Persons.Person Person);
 
-internal class UserContext(DataConnection db, WideRequest interceptor, HybridCache cache) : BaseContext(db, interceptor), IUserContext
+internal class UserRepo(DataConnection db, WideRequest interceptor, HybridCache cache) : BaseRepo(db, interceptor), IUserRepo
 {
     /// <summary>
     /// Check that a user has the given right over someone

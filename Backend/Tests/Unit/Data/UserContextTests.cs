@@ -27,7 +27,7 @@ public class UserContextTests(DatabaseFixture fixture) : ContextTests(fixture), 
     {
         // Arrange
         var db = await GetDb();
-        var context = new UserContext(db, _interceptor, Cache);
+        var context = new UserRepo(db, _interceptor, Cache);
 
         // Act
         var count = await context.Count();
@@ -58,7 +58,7 @@ public class UserContextTests(DatabaseFixture fixture) : ContextTests(fixture), 
             Created = DateTime.Now,
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new UserContext(db, _interceptor, Cache);
+        var context = new UserRepo(db, _interceptor, Cache);
 
         // Act
         var count = await context.Count();
@@ -72,7 +72,7 @@ public class UserContextTests(DatabaseFixture fixture) : ContextTests(fixture), 
     {
         // Arrange
         var db = await GetDb();
-        var context = new UserContext(db, _interceptor, Cache);
+        var context = new UserRepo(db, _interceptor, Cache);
 
         // Act
         var result = await context.Get("nonexistent");
@@ -104,7 +104,7 @@ public class UserContextTests(DatabaseFixture fixture) : ContextTests(fixture), 
             Created = DateTime.Now,
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new UserContext(db, _interceptor, Cache);
+        var context = new UserRepo(db, _interceptor, Cache);
 
         // Act
         var result = await context.Get("john_user");
@@ -144,7 +144,7 @@ public class UserContextTests(DatabaseFixture fixture) : ContextTests(fixture), 
             Created = DateTime.Now,
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new UserContext(db, _interceptor, Cache);
+        var context = new UserRepo(db, _interceptor, Cache);
         var now = DateTime.UtcNow;
 
         // Act
@@ -195,7 +195,7 @@ public class UserContextTests(DatabaseFixture fixture) : ContextTests(fixture), 
             Created = DateTime.Now,
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new UserContext(db, _interceptor, Cache);
+        var context = new UserRepo(db, _interceptor, Cache);
 
         // Act
         var result = await context.HasRightAsync(userId, person2Id, Helse.Models.Persons.RightType.View, now);

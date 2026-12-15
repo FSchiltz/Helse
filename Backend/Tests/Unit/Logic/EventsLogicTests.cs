@@ -8,7 +8,7 @@ namespace Tests.Unit.Logic;
 
 public class EventsLogicTests : LogicTests
 {
-    private readonly IEventContext _db = Substitute.For<IEventContext>();
+    private readonly IEventRepo _db = Substitute.For<IEventRepo>();
 
     [Fact]
     public async Task EventType_NonAdmin()

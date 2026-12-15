@@ -55,7 +55,7 @@ internal static class PersonLogic
         return api;
     }
 
-    public static async Task<IResult> GetUserSettings(IRequestService users, ISettingsContext settings, IMetricContext metrics, IEventContext events, WideRequest logger)
+    public static async Task<IResult> GetUserSettings(IRequestService users, ISettingsRepo settings, IMetricRepo metrics, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "person.settings.get";
         var (error, user) = await users.GetUser();
@@ -71,7 +71,7 @@ internal static class PersonLogic
     /// <param name="settings"></param>
     /// <param name="users"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostUserSettingsAsync(UserSettings settings, IRequestService users, ISettingsContext db, WideRequest logger)
+    public static async Task<IResult> PostUserSettingsAsync(UserSettings settings, IRequestService users, ISettingsRepo db, WideRequest logger)
     {
         logger.Scope = "person.settings.save";
 
@@ -85,7 +85,7 @@ internal static class PersonLogic
     /// </summary>
     /// <param name="db"></param>
     /// <returns></returns>
-    public static async Task<IResult> GetAsync(IRequestService request, IUserContext db, WideRequest logger)
+    public static async Task<IResult> GetAsync(IRequestService request, IUserRepo db, WideRequest logger)
     {
         logger.Scope = "person.list";
         var admin = await request.IsAdmin();
@@ -142,7 +142,7 @@ internal static class PersonLogic
     /// The caller needs to be another caregiver
     /// </summary>
     /// <returns></returns>
-    public static async Task<IResult> GetCaregiverAsync(IRequestService request, IUserContext db, WideRequest logger)
+    public static async Task<IResult> GetCaregiverAsync(IRequestService request, IUserRepo db, WideRequest logger)
     {
         logger.Scope = "person.caregivers.list";
         var (error, user) = await request.GetUser();
@@ -181,7 +181,7 @@ internal static class PersonLogic
     /// <param name="rights"></param>
     /// <param name="users"></param>
     /// <returns></returns>
-    public static async Task<IResult> SetRight(long personId, List<Right> rights, IUserContext db, IRequestService users, WideRequest logger)
+    public static async Task<IResult> SetRight(long personId, List<Right> rights, IUserRepo db, IRequestService users, WideRequest logger)
     {
         logger.Scope = "person.rights.set";
         logger.Set("PersonId", personId).Set("RightCount", rights.Count);
@@ -244,7 +244,7 @@ internal static class PersonLogic
     /// Only admin role unless no user exists (App setup) or caregiver if the new person is only a patient(no connection).
     /// </summary>
     /// <returns></returns>
-    public static async Task<IResult> CreateAsync(PersonCreation newUser, ITokenService token, IUserContext db, IUserService users, WideRequest logger)
+    public static async Task<IResult> CreateAsync(PersonCreation newUser, ITokenService token, IUserRepo db, IUserService users, WideRequest logger)
     {
         logger.Scope = "person.create";
         logger.Set("Types", newUser.Types);
@@ -287,7 +287,7 @@ internal static class PersonLogic
         return TypedResults.Created(default(string), result);
     }
 
-    public static async Task<IResult> DeleteAsync(long userId, IRequestService request, IUserContext db, WideRequest logger)
+    public static async Task<IResult> DeleteAsync(long userId, IRequestService request, IUserRepo db, WideRequest logger)
     {
         logger.Scope = "person.delete";
         logger.Set("UserId", userId);
@@ -321,7 +321,7 @@ internal static class PersonLogic
     /// <param name="update"></param>
     /// <param name="db"></param>
     /// <returns></returns>
-    public static async Task<IResult> UpdatePersonAsync(UpdatePerson update, IRequestService request, IUserContext db, WideRequest logger)
+    public static async Task<IResult> UpdatePersonAsync(UpdatePerson update, IRequestService request, IUserRepo db, WideRequest logger)
     {
         logger.Scope = "person.update";
         logger.Set("UserId", update.Id);

@@ -10,7 +10,7 @@ using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class EventContext(DataConnection db, WideRequest log) : BaseContext(db, log), IEventContext
+internal class EventRepo(DataConnection db, WideRequest log) : BaseRepo(db, log), IEventRepo
 {
     /// <inheritdoc/>
     public Task<long> Insert(Helse.Models.Events.CreateEvent e, long person, long user)

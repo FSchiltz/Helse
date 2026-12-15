@@ -7,7 +7,7 @@ using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class HealthContext(DataConnection db, WideRequest log) : BaseContext(db, log), IHealthContext
+internal class HealthRepo(DataConnection db, WideRequest log) : BaseRepo(db, log), IHealthRepo
 {
     /// <inheritdoc/>
     public Task<Models.Persons.Person[]> GetPatients(long user, DateTime now, RightType right)

@@ -9,7 +9,7 @@ namespace Helse.Api.Data;
 /// <summary>
 /// Class for calling the database for the settings
 /// </summary>
-internal class SettingsContext(DataConnection db, WideRequest log) : BaseContext(db, log), ISettingsContext
+internal class SettingsRepo(DataConnection db, WideRequest log) : BaseRepo(db, log), ISettingsRepo
 {
     public Task Delete(string name)
     {

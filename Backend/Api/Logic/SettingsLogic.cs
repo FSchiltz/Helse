@@ -12,7 +12,7 @@ namespace Helse.Api.Logic;
 /// </summary>
 internal static class SettingsLogic
 {
-    public static async Task<Created> Save<T>(this ISettingsContext db, T settings, WideRequest log)
+    public static async Task<Created> Save<T>(this ISettingsRepo db, T settings, WideRequest log)
     where T : IJsonSettings
     {
         var data = JsonSerializer.Serialize(settings);
@@ -23,7 +23,7 @@ internal static class SettingsLogic
         return TypedResults.Created();
     }
 
-    public static async Task<Created> Save<T>(this ISettingsContext db, T settings, long user, WideRequest log) where T : IJsonSettings
+    public static async Task<Created> Save<T>(this ISettingsRepo db, T settings, long user, WideRequest log) where T : IJsonSettings
     {
         var data = JsonSerializer.Serialize(settings);
         await db.Upsert(T.Name, user, data);
@@ -33,7 +33,7 @@ internal static class SettingsLogic
         return TypedResults.Created();
     }
 
-    public static async Task Upgrade(PatientsSettings data, IMetricContext metrics, IEventContext events)
+    public static async Task Upgrade(PatientsSettings data, IMetricRepo metrics, IEventRepo events)
     {
         if (data.Version < 2)
         {
@@ -74,7 +74,7 @@ internal static class SettingsLogic
         }
     }
 
-    public static async Task Upgrade(UserSettings data, IEventContext events, IMetricContext metrics)
+    public static async Task Upgrade(UserSettings data, IEventRepo events, IMetricRepo metrics)
     {
         if (data.Version < 2)
         {

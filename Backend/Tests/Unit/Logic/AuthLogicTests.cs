@@ -14,8 +14,8 @@ public class AuthLogicTests : LogicTests
     public async Task StatusAsync_ReturnsNotInit_WhenNoUsers()
     {
         // Arrange
-        var settings = Substitute.For<ISettingsContext>();
-        var users = Substitute.For<IUserContext>();
+        var settings = Substitute.For<ISettingsRepo>();
+        var users = Substitute.For<IUserRepo>();
         users.Count().Returns(0);
 
         // Act
@@ -32,8 +32,8 @@ public class AuthLogicTests : LogicTests
     public async Task StatusAsync_ReturnsInit_WhenUsersExist()
     {
         // Arrange
-        var settings = Substitute.For<ISettingsContext>();
-        var users = Substitute.For<IUserContext>();
+        var settings = Substitute.For<ISettingsRepo>();
+        var users = Substitute.For<IUserRepo>();
         users.Count().Returns(1);
         var oauth = new Oauth
         {
@@ -61,7 +61,7 @@ public class AuthLogicTests : LogicTests
     public async Task StatusAsync_ReturnsOauthDetails_WhenOauthEnabled()
     {
         // Arrange
-        var settings = Substitute.For<ISettingsContext>();
+        var settings = Substitute.For<ISettingsRepo>();
         var oauth = new Oauth
         {
             Enabled = true,
@@ -73,7 +73,7 @@ public class AuthLogicTests : LogicTests
          Url = "http://oauth.com", ClientId = "client123", AutoLogin = true }],
         };
         settings.GetSettings<Oauth>(Oauth.Name).Returns(oauth);
-        var users = Substitute.For<IUserContext>();
+        var users = Substitute.For<IUserRepo>();
         users.Count().Returns(1);
 
         // Act
@@ -92,8 +92,8 @@ public class AuthLogicTests : LogicTests
     public async Task StatusAsync_LogsAndRethrowsExceptions()
     {
         var exception = new InvalidOperationException("Database unavailable");
-        var settings = Substitute.For<ISettingsContext>();
-        var users = Substitute.For<IUserContext>();
+        var settings = Substitute.For<ISettingsRepo>();
+        var users = Substitute.For<IUserRepo>();
         users.Count().Returns(_ => Task.FromException<long>(exception));
 
         var thrown = await Assert.ThrowsAsync<InvalidOperationException>(

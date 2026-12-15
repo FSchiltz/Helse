@@ -10,7 +10,7 @@ namespace Helse.Api.Logic.Import;
 /// </summary>
 /// <param name="user"></param>
 /// <param name="patient"></param>
-internal abstract class Importer(IEventContext eventDb, IMetricContext metricDb, long user, long patient) : IDisposable
+internal abstract class Importer(IEventRepo eventDb, IMetricRepo metricDb, long user, long patient) : IDisposable
 {
     protected abstract void Dispose(bool disposing);
 

@@ -33,7 +33,7 @@ public class AdminLogicTests : LogicTests
     {
         // Arrange
         var users = SetupUser(UserType.User);
-        var settings = Substitute.For<ISettingsContext>();
+        var settings = Substitute.For<ISettingsRepo>();
 
         // Act
         var result = await AdminLogic.GetOauthAsync(users, settings, log);
@@ -46,7 +46,7 @@ public class AdminLogicTests : LogicTests
     public async Task GetUserStatsAsync_ReturnsForbidden_WhenUserIsNotAdmin()
     {
         // Arrange
-        var stats = Substitute.For<IStatsContext>();
+        var stats = Substitute.For<IStatsRepo>();
         var users = SetupUser(UserType.User);
 
         // Act
@@ -61,7 +61,7 @@ public class AdminLogicTests : LogicTests
     public async Task GetUserStatsAsync_ReturnsUserStats_WhenUserIsAdmin()
     {
         // Arrange
-        var stats = Substitute.For<IStatsContext>();
+        var stats = Substitute.For<IStatsRepo>();
         var users = SetupUser(UserType.Admin);
         var userSummaries = new[]
         {
@@ -83,8 +83,8 @@ public class AdminLogicTests : LogicTests
     public async Task GetMetricStatsAsync_ReturnsForbidden_WhenUserIsNotAdmin()
     {
         // Arrange
-        var metrics = Substitute.For<IMetricContext>();
-        var stats = Substitute.For<IStatsContext>();
+        var metrics = Substitute.For<IMetricRepo>();
+        var stats = Substitute.For<IStatsRepo>();
         var users = SetupUser(UserType.User);
 
         var start = DateTime.UtcNow.AddMonths(-1);
@@ -103,8 +103,8 @@ public class AdminLogicTests : LogicTests
     {
         // Arrange
         var users = SetupUser(UserType.Admin);
-        var health = Substitute.For<IMetricContext>();
-        var stats = Substitute.For<IStatsContext>();
+        var health = Substitute.For<IMetricRepo>();
+        var stats = Substitute.For<IStatsRepo>();
 
         var start = DateTime.UtcNow.AddMonths(-1);
         var end = DateTime.UtcNow;
@@ -144,8 +144,8 @@ public class AdminLogicTests : LogicTests
     public async Task GetEventStatsAsync_ReturnsForbidden_WhenUserIsNotAdmin()
     {
         // Arrange
-        var health = Substitute.For<IEventContext>();
-        var stats = Substitute.For<IStatsContext>();
+        var health = Substitute.For<IEventRepo>();
+        var stats = Substitute.For<IStatsRepo>();
         var users = SetupUser(UserType.User);
 
         var start = DateTime.UtcNow.AddMonths(-1);
@@ -164,7 +164,7 @@ public class AdminLogicTests : LogicTests
     {
         // Arrange
         var users = SetupUser(UserType.Admin);
-        var stats = Substitute.For<IStatsContext>();
+        var stats = Substitute.For<IStatsRepo>();
 
         var start = DateTime.UtcNow.AddMonths(-1);
         var end = DateTime.UtcNow;

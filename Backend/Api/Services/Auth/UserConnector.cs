@@ -10,7 +10,7 @@ internal interface IAuthenticator
     Task<(bool, User?)> Connect(Models.Connection user);
 }
 
-internal class Authenticator(ISettingsContext settings, IPasswordAuthenticator passwordConnector, IProxyAuthenticator proxyAuth, IOauthAuthenticator oauthAuth, WideRequest log) : IAuthenticator
+internal class Authenticator(ISettingsRepo settings, IPasswordAuthenticator passwordConnector, IProxyAuthenticator proxyAuth, IOauthAuthenticator oauthAuth, WideRequest log) : IAuthenticator
 {
     public async Task<(bool, User?)> Connect(Models.Connection user)
     {

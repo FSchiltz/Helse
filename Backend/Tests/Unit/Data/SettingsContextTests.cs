@@ -14,7 +14,7 @@ public class SettingsContextTests(DatabaseFixture fixture) : ContextTests(fixtur
     {
         // Arrange
         var db = await GetDb();
-        var context = new SettingsContext(db, _interceptor);
+        var context = new SettingsRepo(db, _interceptor);
 
         // Act
         var result = await context.GetSettings<Oauth>("non-existent");
@@ -46,7 +46,7 @@ public class SettingsContextTests(DatabaseFixture fixture) : ContextTests(fixtur
         var json = System.Text.Json.JsonSerializer.Serialize(settings);
         await db.GetTable<Settings>().InsertAsync(() => new Settings { Name = "oauth", Blob = json }, token: TestContext.Current.CancellationToken);
 
-        var context = new SettingsContext(db, _interceptor);
+        var context = new SettingsRepo(db, _interceptor);
 
         // Act
         var result = await context.GetSettings<Oauth>("oauth");
@@ -65,7 +65,7 @@ public class SettingsContextTests(DatabaseFixture fixture) : ContextTests(fixtur
         var db = await GetDb();
         var proxy = new Proxy { ProxyAuth = true, Header = "X-Auth" };
         var json = System.Text.Json.JsonSerializer.Serialize(proxy);
-        var context = new SettingsContext(db, _interceptor);
+        var context = new SettingsRepo(db, _interceptor);
 
         // Act
         await context.Upsert("proxy", json);
@@ -87,7 +87,7 @@ public class SettingsContextTests(DatabaseFixture fixture) : ContextTests(fixtur
 
         var newSettings = new Proxy { ProxyAuth = true, Header = "X-Auth-New" };
         var newJson = System.Text.Json.JsonSerializer.Serialize(newSettings);
-        var context = new SettingsContext(db, _interceptor);
+        var context = new SettingsRepo(db, _interceptor);
 
         // Act
         await context.Upsert("proxy", newJson);

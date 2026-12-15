@@ -3,7 +3,7 @@ using Helse.Models.Common;
 
 namespace Helse.Api.Data;
 
-internal interface IMetricContext : IContext
+internal interface IMetricRepo : IRepository
 {
     Task<MetricType[]> GetMetricTypes(bool? all, long? group);
 

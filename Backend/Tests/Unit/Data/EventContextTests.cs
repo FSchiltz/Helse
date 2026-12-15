@@ -14,7 +14,7 @@ public class EventContextTests(DatabaseFixture fixture) : ContextTests(fixture)
     {
         // Arrange
         await using var db = await GetDb();
-        var context = new EventContext(db, _interceptor);
+        var context = new EventRepo(db, _interceptor);
 
         // Act
         var result = await context.GetEventTypes(false);
@@ -49,7 +49,7 @@ public class EventContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             GroupId = 1
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new EventContext(db, _interceptor);
+        var context = new EventRepo(db, _interceptor);
 
         // Act
         var result = await context.GetEventTypes(false);
@@ -64,7 +64,7 @@ public class EventContextTests(DatabaseFixture fixture) : ContextTests(fixture)
     {
         // Arrange
         await using var db = await GetDb();
-        var context = new EventContext(db, _interceptor);
+        var context = new EventRepo(db, _interceptor);
 
         // Act
         var result = await context.GetEvent(999);
@@ -107,7 +107,7 @@ public class EventContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             Source = 0,
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new EventContext(db, _interceptor);
+        var context = new EventRepo(db, _interceptor);
 
         // Act
         var result = await context.GetEvent(id);
@@ -152,7 +152,7 @@ public class EventContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             SourceId = "source-id",
         };
 
-        var context = new EventContext(db, _interceptor);
+        var context = new EventRepo(db, _interceptor);
 
         // Act
         await context.Insert(model, person, user);
@@ -187,7 +187,7 @@ public class EventContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             GroupId = 1,
         };
 
-        var context = new EventContext(db, _interceptor);
+        var context = new EventRepo(db, _interceptor);
 
         // Act
         await context.Insert(model);
@@ -230,7 +230,7 @@ public class EventContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             GroupId = groupId,
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new EventContext(db, _interceptor);
+        var context = new EventRepo(db, _interceptor);
 
         var update = new Helse.Models.Events.UpdateEventType
         {
@@ -291,7 +291,7 @@ public class EventContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             Created = DateTime.UtcNow,
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new EventContext(db, _interceptor);
+        var context = new EventRepo(db, _interceptor);
 
         var update = new Helse.Models.Events.UpdateEvent
         {

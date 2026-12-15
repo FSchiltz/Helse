@@ -5,9 +5,9 @@ using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal abstract class BaseContext : IContext
+internal abstract class BaseRepo : IRepository
 {
-    protected BaseContext(DataConnection db, WideRequest log)
+    protected BaseRepo(DataConnection db, WideRequest log)
     {
         Db = db;
         db.AddInterceptor(new SlowQueryLogInterceptor(log));

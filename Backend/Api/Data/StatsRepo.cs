@@ -10,7 +10,7 @@ using WideLogs;
 namespace Helse.Api.Data;
 
 /// <inheritdoc/>
-internal class StatsContext(DataConnection db, WideRequest log) : BaseContext(db, log), IStatsContext
+internal class StatsRepo(DataConnection db, WideRequest log) : BaseRepo(db, log), IStatsRepo
 {
     public Task<CountByDate[]> GetEventStats(DateTime start, DateTime end)
     {

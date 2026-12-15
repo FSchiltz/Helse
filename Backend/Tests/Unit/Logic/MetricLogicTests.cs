@@ -8,7 +8,7 @@ namespace Tests.Unit.Logic;
 
 public class MetricLogicTests : LogicTests
 {
-    private readonly IMetricContext _db = Substitute.For<IMetricContext>();
+    private readonly IMetricRepo _db = Substitute.For<IMetricRepo>();
 
     [Fact]
     public async Task MetricType_NonAdmin()

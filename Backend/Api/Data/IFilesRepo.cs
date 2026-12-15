@@ -4,7 +4,7 @@ using Helse.Models.Files;
 
 namespace Helse.Api.Data;
 
-internal interface IFilesContext : IContext
+internal interface IFilesRepo : IRepository
 {
     Task<long> CreateAsync(CreateFile file, long personId);
 

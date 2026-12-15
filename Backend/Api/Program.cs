@@ -46,14 +46,14 @@ builder.Services.AddHybridCache();
 builder.Services.AddScoped<WideRequest>();
 
 builder.Services.AddSingleton<TokenService>()
-    .AddTransient<IUserContext, UserContext>()
-    .AddTransient<ISettingsContext, SettingsContext>()
-    .AddTransient<IHealthContext, HealthContext>()
-    .AddTransient<IMetricContext, MetricContext>()
-    .AddTransient<IEventContext, EventContext>()
-    .AddTransient<IStatsContext, StatsContext>()
-    .AddTransient<ICommonContext, CommonContext>()
-    .AddTransient<IFilesContext, FilesContext>();
+    .AddTransient<IUserRepo, UserRepo>()
+    .AddTransient<ISettingsRepo, SettingsRepo>()
+    .AddTransient<IHealthRepo, HealthRepo>()
+    .AddTransient<IMetricRepo, MetricRepo>()
+    .AddTransient<IEventRepo, EventRepo>()
+    .AddTransient<IStatsRepo, StatsRepo>()
+    .AddTransient<ICommonRepo, CommonRepo>()
+    .AddTransient<IFilesRepo, FilesRepo>();
 
 builder.Services.AddTransient<IRequestService, RequestService>()
     .AddTransient<ITokenService, TokenService>()

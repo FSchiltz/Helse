@@ -5,7 +5,7 @@ namespace Helse.Api.Data;
 /// <summary>
 /// Interface for the health context.
 /// </summary>
-internal interface IHealthContext : IContext
+internal interface IHealthRepo : IRepository
 {
     Task<Models.Persons.Person[]> GetPatients(long id, DateTime now, RightType view);
 

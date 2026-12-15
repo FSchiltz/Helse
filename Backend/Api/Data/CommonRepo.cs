@@ -6,7 +6,7 @@ using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class CommonContext(DataConnection db, WideRequest log) : BaseContext(db, log), ICommonContext
+internal class CommonRepo(DataConnection db, WideRequest log) : BaseRepo(db, log), ICommonRepo
 {
     public Task<Units?> GetUnitAsync(int unitsId)
     {

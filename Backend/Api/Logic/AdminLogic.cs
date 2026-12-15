@@ -68,7 +68,7 @@ internal static class AdminLogic
     /// </summary>
     /// <param name="request">The user context</param>
     /// <returns>The settings</returns>
-    public static async Task<IResult> GetOauthAsync(IRequestService request, ISettingsContext settings, WideRequest logger)
+    public static async Task<IResult> GetOauthAsync(IRequestService request, ISettingsRepo settings, WideRequest logger)
     {
         logger.Scope = "admin.settings.oauth.get";
         var admin = await request.IsAdmin();
@@ -80,7 +80,7 @@ internal static class AdminLogic
     /// </summary>
     /// <param name="request">The user context</param>
     /// <returns>The settings</returns>
-    public static async Task<IResult> GetProxyAsync(IRequestService request, ISettingsContext settings, WideRequest logger)
+    public static async Task<IResult> GetProxyAsync(IRequestService request, ISettingsRepo settings, WideRequest logger)
     {
         logger.Scope = "admin.settings.proxy.get";
         var admin = await request.IsAdmin();
@@ -93,7 +93,7 @@ internal static class AdminLogic
     /// <param name="settings"></param>
     /// <param name="request"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostOauthAsync(Oauth settings, IRequestService request, ISettingsContext db, WideRequest logger)
+    public static async Task<IResult> PostOauthAsync(Oauth settings, IRequestService request, ISettingsRepo db, WideRequest logger)
     {
         logger.Scope = "admin.settings.oauth.save";
         var admin = await request.IsAdmin();
@@ -106,7 +106,7 @@ internal static class AdminLogic
     /// <param name="settings"></param>
     /// <param name="request"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostProxyAsync(Proxy settings, IRequestService request, ISettingsContext db, WideRequest logger)
+    public static async Task<IResult> PostProxyAsync(Proxy settings, IRequestService request, ISettingsRepo db, WideRequest logger)
     {
         logger.Scope = "admin.settings.proxy.save";
         var admin = await request.IsAdmin();
@@ -118,7 +118,7 @@ internal static class AdminLogic
     /// </summary>
     /// <param name="request">The user context</param>
     /// <returns>The settings</returns>
-    public static async Task<IResult> GetSmtpAsync(IRequestService request, ISettingsContext settings, WideRequest logger)
+    public static async Task<IResult> GetSmtpAsync(IRequestService request, ISettingsRepo settings, WideRequest logger)
     {
         logger.Scope = "admin.settings.smtp.get";
         var admin = await request.IsAdmin();
@@ -131,7 +131,7 @@ internal static class AdminLogic
     /// <param name="settings"></param>
     /// <param name="request"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostSmtpAsync(Smtp settings, IRequestService request, ISettingsContext db, WideRequest logger)
+    public static async Task<IResult> PostSmtpAsync(Smtp settings, IRequestService request, ISettingsRepo db, WideRequest logger)
     {
         logger.Scope = "admin.settings.smtp.save";
         var admin = await request.IsAdmin();
@@ -143,7 +143,7 @@ internal static class AdminLogic
     /// </summary>
     /// <param name="request">The user context</param>
     /// <returns>The settings</returns>
-    public static async Task<IResult> GetGotifyAsync(IRequestService request, ISettingsContext settings, WideRequest logger)
+    public static async Task<IResult> GetGotifyAsync(IRequestService request, ISettingsRepo settings, WideRequest logger)
     {
         logger.Scope = "admin.settings.gotify.get";
         var admin = await request.IsAdmin();
@@ -156,14 +156,14 @@ internal static class AdminLogic
     /// <param name="settings"></param>
     /// <param name="request"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostGotifyAsync(Gotify settings, IRequestService request, ISettingsContext db, WideRequest logger)
+    public static async Task<IResult> PostGotifyAsync(Gotify settings, IRequestService request, ISettingsRepo db, WideRequest logger)
     {
         logger.Scope = "admin.settings.gotify.save";
         var admin = await request.IsAdmin();
         return admin ?? await db.Save(settings, logger);
     }
 
-    public static async Task<IResult> GetUsersStatsAsync(IRequestService request, IStatsContext stats, WideRequest logger)
+    public static async Task<IResult> GetUsersStatsAsync(IRequestService request, IStatsRepo stats, WideRequest logger)
     {
         logger.Scope = "admin.stats.request";
         var admin = await request.IsAdmin();
@@ -179,7 +179,7 @@ internal static class AdminLogic
     }
 
 
-    public static async Task<IResult> GetMetricStatsAsync(DateTime start, DateTime end, IRequestService request, IMetricContext health, IStatsContext stats, WideRequest logger)
+    public static async Task<IResult> GetMetricStatsAsync(DateTime start, DateTime end, IRequestService request, IMetricRepo health, IStatsRepo stats, WideRequest logger)
     {
         logger.Scope = "admin.stats.metrics";
         logger.Set("Start", start).Set("End", end);
@@ -202,7 +202,7 @@ internal static class AdminLogic
         return TypedResults.Ok(new MetricCreationStats(events, countWithDescription));
     }
 
-    public static async Task<IResult> GetEventStatsAsync(DateTime start, DateTime end, IRequestService request, IEventContext health, IStatsContext stats, WideRequest logger)
+    public static async Task<IResult> GetEventStatsAsync(DateTime start, DateTime end, IRequestService request, IEventRepo health, IStatsRepo stats, WideRequest logger)
     {
         logger.Scope = "admin.stats.events";
         logger.Set("Start", start).Set("End", end);

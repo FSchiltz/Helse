@@ -5,7 +5,7 @@ namespace Helse.Api.Data;
 /// <summary>
 /// Context for statistics related database access
 /// </summary>
-internal interface IStatsContext : IContext
+internal interface IStatsRepo : IRepository
 {
     /// <summary>
     /// Get the event stats for a given time frame
