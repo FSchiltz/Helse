@@ -144,7 +144,7 @@ internal static class EventsLogic
         var targetPersonId = personId ?? user.PersonId;
         var id = await events.Insert(e, targetPersonId, user.Id);
         logger.Set("EventId", id).Set("TargetPersonId", targetPersonId);
-        logger.LogInfo("Created event {EventId} for person {PersonId}", id, targetPersonId);
+        logger.LogDebug("Created event {EventId} for person {PersonId}", id, targetPersonId);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -176,7 +176,7 @@ internal static class EventsLogic
 
         Validate(e);
         await events.Update(e);
-        logger.LogInfo("Updated event {EventId}", e.Id);
+        logger.LogDebug("Updated event {EventId}", e.Id);
 
         return TypedResults.NoContent();
     }
@@ -201,7 +201,7 @@ internal static class EventsLogic
 
         Validate(e);
         await events.UpdateBulk(e, personId.Value);
-        logger.LogInfo("Updated events for person {PersonId}", personId.Value);
+        logger.LogDebug("Updated events for person {PersonId}", personId.Value);
 
         return TypedResults.NoContent();
     }
@@ -234,7 +234,7 @@ internal static class EventsLogic
         await events.DeleteEvent(id);
 
         await transaction.CommitAsync();
-        logger.LogInfo("Deleted event {EventId}", id);
+        logger.LogDebug("Deleted event {EventId}", id);
 
         return TypedResults.NoContent();
     }
@@ -257,7 +257,7 @@ internal static class EventsLogic
 
         await events.DeleteEvents(ids, person.Value);
         logger.Set("TargetPersonId", person.Value);
-        logger.LogInfo("Deleted {Count} events for person {PersonId}", ids.Length, person.Value);
+        logger.LogDebug("Deleted {Count} events for person {PersonId}", ids.Length, person.Value);
 
         return TypedResults.NoContent();
     }
@@ -282,7 +282,7 @@ internal static class EventsLogic
 
         var id = await events.Insert(type);
         logger.Set("EventTypeId", id);
-        logger.LogInfo("Created event type {EventTypeId}", id);
+        logger.LogDebug("Created event type {EventTypeId}", id);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -298,7 +298,7 @@ internal static class EventsLogic
         }
 
         await events.Update(type);
-        logger.LogInfo("Updated event type {EventTypeId}", type.Id);
+        logger.LogDebug("Updated event type {EventTypeId}", type.Id);
 
         return TypedResults.NoContent();
     }
@@ -318,7 +318,7 @@ internal static class EventsLogic
 
         if (count == 1)
         {
-            logger.LogInfo("Deleted event type {EventTypeId}", id);
+            logger.LogDebug("Deleted event type {EventTypeId}", id);
             return TypedResults.NoContent();
         }
         else

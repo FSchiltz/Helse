@@ -89,7 +89,7 @@ internal static class FilesLogics
         ms.Position = 0;
 
         await files.SaveDataAsync(id, user, ms.ToArray());
-        logger.LogInfo("Added {FileLength} bytes of data to file {FileId}", file.Length, id);
+        logger.LogDebug("Added {FileLength} bytes of data to file {FileId}", file.Length, id);
         return TypedResults.NoContent();
     }
 
@@ -104,7 +104,7 @@ internal static class FilesLogics
         }
 
         await files.UnlinkEventAsync(eventId, fileId, user);
-        logger.LogInfo("Unlinked file {FileId} from event {EventId}", fileId, eventId);
+        logger.LogDebug("Unlinked file {FileId} from event {EventId}", fileId, eventId);
 
         return TypedResults.NoContent();
     }
@@ -120,7 +120,7 @@ internal static class FilesLogics
         }
 
         await files.LinkEventAsync(eventId, fileId, user);
-        logger.LogInfo("Linked file {FileId} to event {EventId}", fileId, eventId);
+        logger.LogDebug("Linked file {FileId} to event {EventId}", fileId, eventId);
 
         return TypedResults.NoContent();
     }
@@ -152,7 +152,7 @@ internal static class FilesLogics
         }
 
         await files.UnlinkMetricAsync(metricId, fileId, user);
-        logger.LogInfo("Unlinked file {FileId} from metric {MetricId}", fileId, metricId);
+        logger.LogDebug("Unlinked file {FileId} from metric {MetricId}", fileId, metricId);
 
         return TypedResults.NoContent();
     }
@@ -168,7 +168,7 @@ internal static class FilesLogics
         }
 
         await files.LinkMetricAsync(metricId, fileId, user);
-        logger.LogInfo("Linked file {FileId} to metric {MetricId}", fileId, metricId);
+        logger.LogDebug("Linked file {FileId} to metric {MetricId}", fileId, metricId);
 
         return TypedResults.NoContent();
     }
@@ -200,7 +200,7 @@ internal static class FilesLogics
         }
 
         await files.DeleteAsync(id, user);
-        logger.LogInfo("Deleted file {FileId}", id);
+        logger.LogDebug("Deleted file {FileId}", id);
 
         return TypedResults.NoContent();
     }
@@ -217,7 +217,7 @@ internal static class FilesLogics
 
         var id = await files.CreateAsync(file, user);
         logger.Set("FileId", id);
-        logger.LogInfo("Created file {FileId}", id);
+        logger.LogDebug("Created file {FileId}", id);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -233,7 +233,7 @@ internal static class FilesLogics
         }
 
         await files.UpdateAsync(file, user);
-        logger.LogInfo("Updated file {FileId}", file.Id);
+        logger.LogDebug("Updated file {FileId}", file.Id);
 
         return TypedResults.NoContent();
     }

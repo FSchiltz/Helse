@@ -202,7 +202,7 @@ internal static class MetricsLogic
         var targetPersonId = personId ?? user.PersonId;
         var id = await db.Insert(metric, targetPersonId, user.Id);
         logger.Set("MetricId", id).Set("TargetPersonId", targetPersonId);
-        logger.LogInfo("Created metric {MetricId} for person {PersonId}", id, targetPersonId);
+        logger.LogDebug("Created metric {MetricId} for person {PersonId}", id, targetPersonId);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -272,7 +272,7 @@ internal static class MetricsLogic
 
         await db.Update(metric);
         logger.Set("TargetPersonId", existing.PersonId);
-        logger.LogInfo("Updated metric {MetricId}", metric.Id);
+        logger.LogDebug("Updated metric {MetricId}", metric.Id);
 
         return TypedResults.NoContent();
     }
@@ -295,7 +295,7 @@ internal static class MetricsLogic
         var targetPersonId = personId ?? user.PersonId;
         await db.DeleteMetric(id, targetPersonId);
         logger.Set("TargetPersonId", targetPersonId);
-        logger.LogInfo("Deleted metric {MetricId} for person {PersonId}", id, targetPersonId);
+        logger.LogDebug("Deleted metric {MetricId} for person {PersonId}", id, targetPersonId);
 
         return TypedResults.NoContent();
     }
@@ -336,7 +336,7 @@ internal static class MetricsLogic
 
         var id = await db.Insert(metric);
         logger.Set("MetricTypeId", id);
-        logger.LogInfo("Created metric type {MetricTypeId}", id);
+        logger.LogDebug("Created metric type {MetricTypeId}", id);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -367,7 +367,7 @@ internal static class MetricsLogic
         Validate(metric);
 
         await db.Update(metric);
-        logger.LogInfo("Updated metric type {MetricTypeId}", metric.Id);
+        logger.LogDebug("Updated metric type {MetricTypeId}", metric.Id);
 
         return TypedResults.NoContent();
     }
@@ -387,7 +387,7 @@ internal static class MetricsLogic
 
         if (count == 1)
         {
-            logger.LogInfo("Deleted metric type {MetricTypeId}", id);
+            logger.LogDebug("Deleted metric type {MetricTypeId}", id);
             return TypedResults.NoContent();
         }
         else
@@ -429,7 +429,7 @@ internal static class MetricsLogic
         }
 
         await events.DeleteMetrics(ids, person.Value);
-        logger.LogInfo("Deleted {Count} metrics for person {PersonId}", ids.Length, person.Value);
+        logger.LogDebug("Deleted {Count} metrics for person {PersonId}", ids.Length, person.Value);
 
         return TypedResults.NoContent();
     }
@@ -455,7 +455,7 @@ internal static class MetricsLogic
         var type = await metrics.GetMetricType((int)metric.Type);
         Validate(metric, null, type);
         await metrics.UpdateBulk(metric, personId.Value);
-        logger.LogInfo("Updated metrics of type {MetricTypeId} for person {PersonId}", metric.Type, personId.Value);
+        logger.LogDebug("Updated metrics of type {MetricTypeId} for person {PersonId}", metric.Type, personId.Value);
 
         return TypedResults.NoContent();
     }
@@ -471,7 +471,7 @@ internal static class MetricsLogic
 
         var id = await db.Insert(metric);
         logger.Set("GroupId", id);
-        logger.LogInfo("Created metric group {GroupId}", id);
+        logger.LogDebug("Created metric group {GroupId}", id);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -506,7 +506,7 @@ internal static class MetricsLogic
 
         if (count == 1)
         {
-            logger.LogInfo("Deleted metric group {GroupId}", id);
+            logger.LogDebug("Deleted metric group {GroupId}", id);
             return TypedResults.NoContent();
         }
         else

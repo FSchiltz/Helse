@@ -200,6 +200,7 @@ internal static class PatientsLogic
         {
             return error;
         }
+        logger.Set("User", user.Identifier);
 
         // to update a patient, the user need to have write access to it
         if (!await users.ValidateCaregiverAsync(user, update.Id, RightType.Edit))
@@ -208,7 +209,7 @@ internal static class PatientsLogic
         }
 
         await users.UpdatePatient(update);
-        logger.LogInfo("Updated patient {PatientId}", update.Id);
+        logger.LogDebug("Updated patient {PatientId}", update.Id);
 
         return TypedResults.NoContent();
     }

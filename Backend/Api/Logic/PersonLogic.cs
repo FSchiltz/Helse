@@ -361,7 +361,7 @@ internal static class PersonLogic
             ProfilePicture = update.ProfilePicture,
         });
         await transaction.CommitAsync();
-        logger.LogInfo("Updated person for user {UserId}", update.Id);
+        logger.LogDebug("Updated person for user {UserId}", update.Id);
         return TypedResults.NoContent();
     }
 }
