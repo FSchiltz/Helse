@@ -10,6 +10,7 @@ internal class CommonContext(DataConnection db, WideRequest log) : BaseContext(d
 {
     public Task<Units?> GetUnitAsync(int unitsId)
     {
+        LogCall();
         IQueryable<Units> query = Db.GetTable<Units>()
         .LoadWith(x => x.BaseUnitObject);
 
@@ -18,6 +19,7 @@ internal class CommonContext(DataConnection db, WideRequest log) : BaseContext(d
 
     public Task<Units[]> GetUnitsAsync()
     {
+        LogCall();
         IQueryable<Units> query = Db.GetTable<Units>().LoadWith(x => x.BaseUnitObject);
 
         return query.ToArrayAsync();

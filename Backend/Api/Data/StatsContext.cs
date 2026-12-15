@@ -14,6 +14,7 @@ internal class StatsContext(DataConnection db, WideRequest log) : BaseContext(db
 {
     public Task<CountByDate[]> GetEventStats(DateTime start, DateTime end)
     {
+        LogCall();
         return Db.GetTable<Event>()
             .Where(x => x.Created <= end && x.Created >= start)
             .GroupBy(e => e.Created.Date)
@@ -24,6 +25,7 @@ internal class StatsContext(DataConnection db, WideRequest log) : BaseContext(db
 
     public Task<Dictionary<int, int>> CountEventsByType(DateTime start, DateTime end)
     {
+        LogCall();
         return Db.GetTable<Event>()
             .Where(x => x.Created <= end && x.Created >= start)
             .GroupBy(x => x.Type)
@@ -33,6 +35,7 @@ internal class StatsContext(DataConnection db, WideRequest log) : BaseContext(db
 
     public Task<CountByDate[]> GetMetricStats(DateTime start, DateTime end)
     {
+        LogCall();
         return Db.GetTable<Metric>()
             .Where(x => x.Created <= end && x.Created >= start)
             .GroupBy(e => e.Created.Date)
@@ -43,6 +46,7 @@ internal class StatsContext(DataConnection db, WideRequest log) : BaseContext(db
 
     public Task<Dictionary<long, int>> CountMetricsByType(DateTime start, DateTime end)
     {
+        LogCall();
         return Db.GetTable<Metric>()
             .Where(x => x.Created <= end && x.Created >= start)
             .GroupBy(x => x.Type)
@@ -52,6 +56,7 @@ internal class StatsContext(DataConnection db, WideRequest log) : BaseContext(db
 
     public async Task<CountRecord[]> GetUserSumary()
     {
+        LogCall();
         var query =
         from u in Db.GetTable<User>()
         from p in Db.GetTable<Person>().RightJoin(pr => pr.Id == u.PersonId)

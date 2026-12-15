@@ -19,6 +19,10 @@ internal class SlowQueryLogInterceptor(WideRequest logger) : ICommandInterceptor
         {
             logger.LogWarning("Slow database command ran in {ElapsedMs}ms ({CommandType})", time, command.CommandType);
         }
+        else
+        {
+            logger.LogTrace("Request ran in {ElapsedMs}ms ({CommandType})", time, command.CommandType);
+        }
     }
 
     public void BeforeReaderDispose(CommandEventData eventData, DbCommand? command, DbDataReader dataReader)
