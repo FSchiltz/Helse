@@ -81,7 +81,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.list";
         logger.Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -105,7 +105,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.summary";
         logger.Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -128,7 +128,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.create";
         logger.Set("Type", e.Type).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -161,7 +161,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.update";
         logger.Set("EventId", e.Id);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -185,7 +185,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.update-bulk";
         logger.Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -210,7 +210,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.delete";
         logger.Set("EventId", id);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -243,7 +243,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.delete-bulk";
         logger.Set("Count", ids.Length).Set("PersonId", person);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -274,7 +274,7 @@ internal static class EventsLogic
     public static async Task<IResult> CreateTypeAsync(CreateEventType type, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
     {
         logger.Scope = "events.types.create";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -291,7 +291,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.types.update";
         logger.Set("EventTypeId", type.Id);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -307,7 +307,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.types.delete";
         logger.Set("EventTypeId", id);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -331,7 +331,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.search";
         logger.Set("Type", search.Type).Set("PersonId", personId).Set("Page", pagination.Page).Set("PageSize", pagination.PageSize);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -353,7 +353,7 @@ internal static class EventsLogic
     {
         logger.Scope = "events.count";
         logger.Set("Type", search.Type).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;

@@ -72,7 +72,7 @@ internal static class AdminLogic
     public static async Task<IResult> GetOauthAsync(IUserContext users, ISettingsContext settings, HttpContext context, WideRequest logger)
     {
         logger.Scope = "admin.settings.oauth.get";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         return admin ?? TypedResults.Ok(await settings.GetSettings<Oauth>(Oauth.Name));
     }
 
@@ -85,7 +85,7 @@ internal static class AdminLogic
     public static async Task<IResult> GetProxyAsync(IUserContext users, ISettingsContext settings, HttpContext context, WideRequest logger)
     {
         logger.Scope = "admin.settings.proxy.get";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         return admin ?? TypedResults.Ok(await settings.GetSettings<Proxy>(Proxy.Name));
     }
 
@@ -99,7 +99,7 @@ internal static class AdminLogic
     public static async Task<IResult> PostOauthAsync(Oauth settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
         logger.Scope = "admin.settings.oauth.save";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         return admin ?? await db.Save(settings, logger);
     }
 
@@ -113,7 +113,7 @@ internal static class AdminLogic
     public static async Task<IResult> PostProxyAsync(Proxy settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
         logger.Scope = "admin.settings.proxy.save";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         return admin ?? await db.Save(settings, logger);
     }
 
@@ -126,7 +126,7 @@ internal static class AdminLogic
     public static async Task<IResult> GetSmtpAsync(IUserContext users, ISettingsContext settings, HttpContext context, WideRequest logger)
     {
         logger.Scope = "admin.settings.smtp.get";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         return admin ?? TypedResults.Ok(await settings.GetSettings<Smtp>(Smtp.Name));
     }
 
@@ -140,7 +140,7 @@ internal static class AdminLogic
     public static async Task<IResult> PostSmtpAsync(Smtp settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
     {
         logger.Scope = "admin.settings.smtp.save";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         return admin ?? await db.Save(settings, logger);
     }
 
@@ -153,7 +153,7 @@ internal static class AdminLogic
     public static async Task<IResult> GetGotifyAsync(IUserContext users, ISettingsContext settings, HttpContext context, WideRequest logger)
     {
         logger.Scope = "admin.settings.gotify.get";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         return admin ?? TypedResults.Ok(await settings.GetSettings<Gotify>(Gotify.Name));
     }
 
@@ -168,14 +168,14 @@ internal static class AdminLogic
     {
         logger.Scope = "admin.settings.gotify.save";
         logger.Set("User", context.User.Claims);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         return admin ?? await db.Save(settings, logger);
     }
 
     public static async Task<IResult> GetUserStatsAsync(IUserContext users, IStatsContext stats, HttpContext context, WideRequest logger)
     {
         logger.Scope = "admin.stats.users";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -192,7 +192,7 @@ internal static class AdminLogic
     {
         logger.Scope = "admin.stats.metrics";
         logger.Set("Start", start).Set("End", end);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -215,7 +215,7 @@ internal static class AdminLogic
     {
         logger.Scope = "admin.stats.events";
         logger.Set("Start", start).Set("End", end);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;

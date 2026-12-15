@@ -99,7 +99,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.list";
         logger.Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -121,7 +121,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.summary";
         logger.Set("Tile", tile).Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -177,7 +177,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.create";
         logger.Set("Type", metric.Type).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -248,7 +248,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.update";
         logger.Set("MetricId", metric.Id).Set("Type", metric.Type);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -281,7 +281,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.delete";
         logger.Set("MetricId", id).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -326,7 +326,7 @@ internal static class MetricsLogic
     public static async Task<IResult> CreateTypeAsync(CreateMetricType metric, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
     {
         logger.Scope = "metrics.types.create";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -358,7 +358,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.types.update";
         logger.Set("MetricTypeId", metric.Id);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -376,7 +376,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.types.delete";
         logger.Set("MetricTypeId", id);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -415,7 +415,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.delete-bulk";
         logger.Set("Count", ids.Length).Set("PersonId", person);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -438,7 +438,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.update-bulk";
         logger.Set("Type", metric.Type).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -463,7 +463,7 @@ internal static class MetricsLogic
     public static async Task<IResult> CreateGroupAsync(CreateGroup metric, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
     {
         logger.Scope = "metrics.groups.create";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -480,7 +480,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.groups.update";
         logger.Set("GroupId", metric.Id);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -495,7 +495,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.groups.delete";
         logger.Set("GroupId", id);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -553,7 +553,7 @@ internal static class MetricsLogic
     {
         logger.Scope = "metrics.count";
         logger.Set("Type", search.Type).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;

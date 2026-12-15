@@ -50,7 +50,7 @@ internal static class PatientsLogic
     public static async Task<IResult> GetPatientsSettings(IUserContext users, ISettingsContext settings, IMetricContext metrics, IEventContext events, HttpContext context, WideRequest logger)
     {
         logger.Scope = "patients.settings.get";
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         logger.Set("UserId", user.Id);
         var data = await settings.GetSettings<PatientsSettings>(PatientsSettings.Name, user.Id);
         await SettingsLogic.Upgrade(data, metrics, events);
@@ -68,7 +68,7 @@ internal static class PatientsLogic
     {
         logger.Scope = "patients.settings.save";
 
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         return error ?? await db.Save(settings, user.Id, logger);
     }
 
@@ -81,7 +81,7 @@ internal static class PatientsLogic
     public static async Task<IResult> GetPatientsAsync(IUserContext users, IHealthContext db, HttpContext context, WideRequest logger)
     {
         logger.Scope = "patients.list";
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -119,7 +119,7 @@ internal static class PatientsLogic
     {
         logger.Scope = "patients.profile-picture";
         logger.Set("PatientId", patient);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -141,7 +141,7 @@ internal static class PatientsLogic
     {
         logger.Scope = "patients.share";
         logger.Set("PatientId", patient).Set("CaregiverId", caregiver).Set("CanEdit", edit);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -167,7 +167,7 @@ internal static class PatientsLogic
     {
         logger.Scope = "patients.agenda";
         logger.Set("Start", start).Set("End", end);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -195,7 +195,7 @@ internal static class PatientsLogic
     {
         logger.Scope = "patients.update";
         logger.Set("PatientId", update.Id);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;

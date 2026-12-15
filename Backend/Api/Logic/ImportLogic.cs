@@ -65,7 +65,7 @@ internal static class ImportLogic
     {
         logger.Scope = "imports.jobs.result";
         logger.Set("TaskId", id);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -85,7 +85,7 @@ internal static class ImportLogic
     public static async Task<IResult> GetJobsAsync(IJobQueue queue, IUserContext users, HttpContext context, WideRequest logger)
     {
         logger.Scope = "imports.jobs.list";
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -100,7 +100,7 @@ internal static class ImportLogic
     public static async Task<IResult> GetAllJobsAsync(IJobQueue queue, IUserContext users, HttpContext context, WideRequest logger)
     {
         logger.Scope = "imports.jobs.list-all";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -116,7 +116,7 @@ internal static class ImportLogic
     {
         logger.Scope = "imports.file";
         logger.Set("ImportType", type).Set("PatientId", patient).Set("JobId", job.Id).Set("FileLength", file.Length);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -200,7 +200,7 @@ internal static class ImportLogic
             .Set("ImportType", file.Source)
             .Set("RecordCount", file.Metrics.Count + file.Events.Count);
 
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;

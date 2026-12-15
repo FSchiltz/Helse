@@ -82,6 +82,7 @@ internal static class FilesLogics
         {
             return error;
         }
+        logger.Set("TargetPersonId", user);
 
         await using var stream = file.OpenReadStream();
         await using MemoryStream ms = new();
@@ -134,8 +135,9 @@ internal static class FilesLogics
         {
             return error;
         }
+        logger.Set("TargetPersonId", user);
 
-        Models.Files.File[] result = await files.GetFilesByEventAsync(eventId, user);
+        var result = await files.GetFilesByEventAsync(eventId, user);
         logger.Set("ResultCount", result.Length);
 
         return TypedResults.Ok(result);
@@ -183,7 +185,7 @@ internal static class FilesLogics
             return error;
         }
 
-        Models.Files.File[] result = await files.GetFilesByMetricAsync(metricId, user);
+        var result = await files.GetFilesByMetricAsync(metricId, user);
         logger.Set("ResultCount", result.Length);
 
         return TypedResults.Ok(result);

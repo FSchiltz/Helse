@@ -63,9 +63,11 @@ internal static class AuthLogic
             var userSession = context.User.GetSession();
             if (user != null && userSession != null)
             {
+                log.Set("SessionId", userSession);
                 var fromDb = await users.Get(user);
                 if (fromDb is not null)
                 {
+                    log.Set("UserId", fromDb.Id).Set("PersonId", fromDb.PersonId);
                     await users.DeleteSession(fromDb.Id, userSession);
                     log.Set(StatusKey, "success");
                     return TypedResults.NoContent();
@@ -78,6 +80,7 @@ internal static class AuthLogic
             var fromDb = await users.Get(user);
             if (fromDb is not null)
             {
+                log.Set("UserId", fromDb.Id).Set("PersonId", fromDb.PersonId);
                 await users.DeleteSession(fromDb.Id);
                 log.Set(StatusKey, "success");
                 return TypedResults.NoContent();
@@ -97,6 +100,7 @@ internal static class AuthLogic
             var fromDb = await users.Get(user);
             if (fromDb is not null)
             {
+                log.Set("UserId", fromDb.Id).Set("PersonId", fromDb.PersonId);
                 var sessions = await users.GetSessions(fromDb.Id);
                 var result = sessions.Select(x => new Models.Persons.Session
                 {
@@ -170,10 +174,12 @@ internal static class AuthLogic
         var userSession = context.User.GetSession();
         if (user != null && userSession != null)
         {
+            log.Set("SessionId", userSession);
             // the refresh token is valid
             var fromDb = await users.Get(user);
             if (fromDb is not null)
             {
+                log.Set("UserId", fromDb.Id).Set("PersonId", fromDb.PersonId);
                 var session = await users.GetSession(fromDb.Id, userSession);
 
                 if (session != null && session.Stop >= DateTime.UtcNow)
@@ -238,6 +244,7 @@ internal static class AuthLogic
             return TypedResults.Unauthorized();
         }
 
+        log.Set("UserId", fromDb.Id).Set("PersonId", fromDb.PersonId);
         var roles = GetRoles(fromDb.Type);
 
         var (access, refresh) = await GetToken(token, users, context, fromDb, user.KeepConnected, null);

@@ -3,6 +3,7 @@ using Helse.Api.Data;
 using Helse.Api.Data.Models.Persons;
 using Helse.Api.Helpers.Auth;
 using Helse.Models.Persons;
+using WideLogs;
 
 namespace Helse.Api.Helpers;
 
@@ -24,9 +25,9 @@ internal static class RightsHelper
         return right is not null;
     }
 
-    public static async Task<IResult?> IsAdmin(this IUserContext db, ClaimsPrincipal context)
+    public static async Task<IResult?> IsAdmin(this IUserContext db, ClaimsPrincipal context, WideRequest logger)
     {
-        var (error, user) = await db.GetUser(context);
+        var (error, user) = await db.GetUser(context, logger);
         if (error is not null)
         {
             return error;
@@ -34,13 +35,15 @@ internal static class RightsHelper
 
         if (!user.HasRight(Data.Models.Persons.UserType.Admin))
         {
+            logger.Set("Auth.Admin", false);
             return TypedResults.Forbid();
         }
 
+        logger.Set("Auth.Admin", true);
         return null;
     }
 
-    public static async Task<(IResult?, User)> GetUser(this IUserContext db, ClaimsPrincipal context)
+    public static async Task<(IResult?, User)> GetUser(this IUserContext db, ClaimsPrincipal context, WideRequest logger)
     {
         // get the connected user
         var userName = context.GetUser();
@@ -48,8 +51,12 @@ internal static class RightsHelper
         var user = await db.Get(userName);
         if (user is null)
         {
+            logger.Set("Auth.Status", "Unauthorized");
             return (TypedResults.Unauthorized(), User.Empty);
         }
+        logger
+            .Set("Auth.User", user.Identifier)
+            .Set("Auth.Status", "Authorized");
 
         return (null, user);
     }

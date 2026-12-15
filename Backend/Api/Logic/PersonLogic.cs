@@ -59,7 +59,7 @@ internal static class PersonLogic
     public static async Task<IResult> GetUserSettings(IUserContext users, ISettingsContext settings, IMetricContext metrics, IEventContext events, HttpContext context, WideRequest logger)
     {
         logger.Scope = "person.settings.get";
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         logger.Set("UserId", user.Id);
         var data = await settings.GetSettings<UserSettings>(UserSettings.Name, user.Id);
         await SettingsLogic.Upgrade(data, events, metrics);
@@ -77,7 +77,7 @@ internal static class PersonLogic
     {
         logger.Scope = "person.settings.save";
 
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser(context.User, logger);
         return error ?? await db.Save(settings, user.Id, logger);
     }
 
@@ -91,7 +91,7 @@ internal static class PersonLogic
     public static async Task<IResult> GetAsync(IUserContext db, HttpContext context, WideRequest logger)
     {
         logger.Scope = "person.list";
-        var admin = await db.IsAdmin(context.User);
+        var admin = await db.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -150,7 +150,7 @@ internal static class PersonLogic
     public static async Task<IResult> GetCaregiverAsync(IUserContext db, HttpContext context, WideRequest logger)
     {
         logger.Scope = "person.caregivers.list";
-        var (error, user) = await db.GetUser(context.User);
+        var (error, user) = await db.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
@@ -191,7 +191,7 @@ internal static class PersonLogic
     {
         logger.Scope = "person.rights.set";
         logger.Set("PersonId", personId).Set("RightCount", rights.Count);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -271,6 +271,10 @@ internal static class PersonLogic
             var user = await db.Get(userName);
             // else check if user is admin
             userId = user?.Id ?? 0;
+            if (user is not null)
+            {
+                logger.Set("User", user.Identifier);
+            }
 
             userHasRole = user?.HasRight(Data.Models.Persons.UserType.Admin) == true;
 
@@ -295,7 +299,7 @@ internal static class PersonLogic
     {
         logger.Scope = "person.delete";
         logger.Set("UserId", userId);
-        var admin = await db.IsAdmin(context.User);
+        var admin = await db.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
@@ -329,13 +333,13 @@ internal static class PersonLogic
     {
         logger.Scope = "person.update";
         logger.Set("UserId", update.Id);
-        var admin = await db.IsAdmin(context.User);
+        var admin = await db.IsAdmin(context.User, logger);
         if (admin is not null)
         {
             return admin;
         }
 
-        var (error, user) = await db.GetUser(context.User);
+        var (error, user) = await db.GetUser(context.User, logger);
         if (error is not null)
         {
             return error;
