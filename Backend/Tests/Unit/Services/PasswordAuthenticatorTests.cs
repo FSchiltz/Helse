@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 using NSubstitute;
 using WideLogs;
 
-namespace Tests.Unit.Helpers.Auth;
+namespace Tests.Unit.Services;
 
 public class PasswordAuthenticatorTests
 {

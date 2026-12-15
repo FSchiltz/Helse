@@ -1,16 +1,15 @@
 using Helse.Api.Data;
 using Helse.Api.Logic;
+using Helse.Api.Services.Auth;
 using Helse.Models.Admin;
 using Helse.Models.Settings.Admin;
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Logging;
 using NSubstitute;
-using WideLogs;
 
 namespace Tests.Unit.Logic;
 
-public class AuthLogicTests
+public class AuthLogicTests : LogicTests
 {
+    private readonly IProxyAuthenticator proxyAuth = Substitute.For<IProxyAuthenticator>();
     [Fact]
     public async Task StatusAsync_ReturnsNotInit_WhenNoUsers()
     {
@@ -18,11 +17,9 @@ public class AuthLogicTests
         var settings = Substitute.For<ISettingsContext>();
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(0);
-        var context = new DefaultHttpContext();
-        var loggerFactory = new WideRequest();
 
         // Act
-        var result = await AuthLogic.StatusAsync(settings, users, context, loggerFactory);
+        var result = await AuthLogic.StatusAsync(settings, users, proxyAuth, log);
 
         // Assert
         var statusResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.Ok<Status>>(result);
@@ -38,9 +35,6 @@ public class AuthLogicTests
         var settings = Substitute.For<ISettingsContext>();
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(1);
-        var context = new DefaultHttpContext();
-        var loggerFactory = new WideRequest();
-
         var oauth = new Oauth
         {
             Enabled = true,
@@ -54,7 +48,7 @@ public class AuthLogicTests
         settings.GetSettings<Oauth>(Oauth.Name).Returns(oauth);
 
         // Act
-        var result = await AuthLogic.StatusAsync(settings, users, context, loggerFactory);
+        var result = await AuthLogic.StatusAsync(settings, users, proxyAuth, log);
 
         // Assert
         var statusResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.Ok<Status>>(result);
@@ -81,11 +75,9 @@ public class AuthLogicTests
         settings.GetSettings<Oauth>(Oauth.Name).Returns(oauth);
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(1);
-        var context = new DefaultHttpContext();
-        var loggerFactory = new WideRequest();
 
         // Act
-        var result = await AuthLogic.StatusAsync(settings, users, context, loggerFactory);
+        var result = await AuthLogic.StatusAsync(settings, users, proxyAuth, log);
 
         // Assert
         var statusResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.Ok<Status>>(result);
@@ -103,34 +95,10 @@ public class AuthLogicTests
         var settings = Substitute.For<ISettingsContext>();
         var users = Substitute.For<IUserContext>();
         users.Count().Returns(_ => Task.FromException<long>(exception));
-        var context = new DefaultHttpContext();
-        var log = new WideRequest();
 
         var thrown = await Assert.ThrowsAsync<InvalidOperationException>(
-            () => AuthLogic.StatusAsync(settings, users, context, log));
+            () => AuthLogic.StatusAsync(settings, users, proxyAuth, log));
 
         Assert.Equal("auth.status", log.Scope);
-    }
-
-    private sealed class CapturingLogger : ILogger
-    {
-        public LogLevel? Level { get; private set; }
-        public Exception? Exception { get; private set; }
-        public string? Message { get; private set; }
-
-        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
-        public bool IsEnabled(LogLevel logLevel) => true;
-
-        public void Log<TState>(
-            LogLevel logLevel,
-            EventId eventId,
-            TState state,
-            Exception? exception,
-            Func<TState, Exception?, string> formatter)
-        {
-            Level = logLevel;
-            Exception = exception;
-            Message = formatter(state, exception);
-        }
     }
 }

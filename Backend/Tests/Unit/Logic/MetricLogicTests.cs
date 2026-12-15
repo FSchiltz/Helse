@@ -3,7 +3,6 @@ using Helse.Api.Logic;
 using Helse.Models.Metrics;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NSubstitute;
-using WideLogs;
 
 namespace Tests.Unit.Logic;
 
@@ -24,9 +23,8 @@ public class MetricLogicTests : LogicTests
         };
 
         var users = SetupUser(Helse.Api.Data.Models.Persons.UserType.User);
-        var context = SetupContext();
 
-        var result = await MetricsLogic.CreateTypeAsync(type, users, _db, context, new WideRequest());
+        var result = await MetricsLogic.CreateTypeAsync(type, users, _db, log);
         Assert.IsType<ForbidHttpResult>(result);
     }
 
@@ -43,9 +41,8 @@ public class MetricLogicTests : LogicTests
         };
 
         var users = SetupUser(Helse.Api.Data.Models.Persons.UserType.Admin);
-        var context = SetupContext();
 
-        await Assert.ThrowsAsync<InvalidDataException>(() => MetricsLogic.CreateTypeAsync(type, users, _db, context, new WideRequest()));
+        await Assert.ThrowsAsync<InvalidDataException>(() => MetricsLogic.CreateTypeAsync(type, users, _db, log));
     }
 
     [Fact]
@@ -61,9 +58,8 @@ public class MetricLogicTests : LogicTests
         };
 
         var users = SetupUser(Helse.Api.Data.Models.Persons.UserType.Admin);
-        var context = SetupContext();
 
-        await Assert.ThrowsAsync<InvalidDataException>(() => MetricsLogic.CreateTypeAsync(type, users, _db, context, new WideRequest()));
+        await Assert.ThrowsAsync<InvalidDataException>(() => MetricsLogic.CreateTypeAsync(type, users, _db, log));
     }
 
     [Fact]
@@ -79,10 +75,9 @@ public class MetricLogicTests : LogicTests
         };
 
         var users = SetupUser(Helse.Api.Data.Models.Persons.UserType.Admin);
-        var context = SetupContext();
         _db.Insert(type).Returns(42L);
 
-        var result = await MetricsLogic.CreateTypeAsync(type, users, _db, context, new WideRequest());
+        var result = await MetricsLogic.CreateTypeAsync(type, users, _db, log);
         Assert.Equal(42L, Assert.IsType<Created<long>>(result).Value);
     }
 
@@ -99,10 +94,9 @@ public class MetricLogicTests : LogicTests
         };
 
         var users = SetupUser(Helse.Api.Data.Models.Persons.UserType.Admin);
-        var context = SetupContext();
         _db.Insert(type).Returns(43L);
 
-        var result = await MetricsLogic.CreateTypeAsync(type, users, _db, context, new WideRequest());
+        var result = await MetricsLogic.CreateTypeAsync(type, users, _db, log);
         Assert.Equal(43L, Assert.IsType<Created<long>>(result).Value);
     }
 }

@@ -6,7 +6,6 @@ using Helse.Models.Admin;
 using NSubstitute;
 using Helse.Api.Logic;
 using Helse.Models.Settings.Admin;
-using WideLogs;
 
 namespace Tests.Unit.Logic;
 
@@ -17,13 +16,11 @@ public class AdminLogicTests : LogicTests
     {
         // Arrange
         var users = SetupUser(UserType.Admin);
-        var context = SetupContext();
-        var settings = Substitute.For<ISettingsContext>();
         var oauth = new Oauth { Enabled = true };
         settings.GetSettings<Oauth>(Oauth.Name).Returns(oauth);
 
         // Act
-        var result = await AdminLogic.GetOauthAsync(users, settings, context, new WideRequest());
+        var result = await AdminLogic.GetOauthAsync(users, settings, log);
 
         // Assert
         var okResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.Ok<Oauth>>(result);
@@ -36,11 +33,10 @@ public class AdminLogicTests : LogicTests
     {
         // Arrange
         var users = SetupUser(UserType.User);
-        var context = SetupContext();
         var settings = Substitute.For<ISettingsContext>();
 
         // Act
-        var result = await AdminLogic.GetOauthAsync(users, settings, context, new WideRequest());
+        var result = await AdminLogic.GetOauthAsync(users, settings, log);
 
         // Assert
         Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.ForbidHttpResult>(result);
@@ -52,10 +48,9 @@ public class AdminLogicTests : LogicTests
         // Arrange
         var stats = Substitute.For<IStatsContext>();
         var users = SetupUser(UserType.User);
-        var context = SetupContext();
 
         // Act
-        var result = await AdminLogic.GetUserStatsAsync(users, stats, context, new WideRequest());
+        var result = await AdminLogic.GetUsersStatsAsync(users, stats, log);
 
         // Assert
         var forbidResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.ForbidHttpResult>(result);
@@ -68,7 +63,6 @@ public class AdminLogicTests : LogicTests
         // Arrange
         var stats = Substitute.For<IStatsContext>();
         var users = SetupUser(UserType.Admin);
-        var context = SetupContext();
         var userSummaries = new[]
         {
             new CountRecord("User", 5),
@@ -77,7 +71,7 @@ public class AdminLogicTests : LogicTests
         stats.GetUserSumary().Returns(userSummaries);
 
         // Act
-        var result = await AdminLogic.GetUserStatsAsync(users, stats, context, new WideRequest());
+        var result = await AdminLogic.GetUsersStatsAsync(users, stats, log);
 
         // Assert
         var okResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.Ok<UserCreationStats>>(result);
@@ -92,13 +86,12 @@ public class AdminLogicTests : LogicTests
         var metrics = Substitute.For<IMetricContext>();
         var stats = Substitute.For<IStatsContext>();
         var users = SetupUser(UserType.User);
-        var context = SetupContext();
 
         var start = DateTime.UtcNow.AddMonths(-1);
         var end = DateTime.UtcNow;
 
         // Act
-        var result = await AdminLogic.GetMetricStatsAsync(start, end, users, metrics, stats, context, new WideRequest());
+        var result = await AdminLogic.GetMetricStatsAsync(start, end, users, metrics, stats, log);
 
         // Assert
         var forbidResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.ForbidHttpResult>(result);
@@ -110,7 +103,6 @@ public class AdminLogicTests : LogicTests
     {
         // Arrange
         var users = SetupUser(UserType.Admin);
-        var context = SetupContext();
         var health = Substitute.For<IMetricContext>();
         var stats = Substitute.For<IStatsContext>();
 
@@ -137,7 +129,7 @@ public class AdminLogicTests : LogicTests
         health.GetMetricTypes(true, null).Returns(metricTypes);
 
         // Act
-        var result = await AdminLogic.GetMetricStatsAsync(start, end, users, health, stats, context, new WideRequest());
+        var result = await AdminLogic.GetMetricStatsAsync(start, end, users, health, stats, log);
 
         // Assert
         var okResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.Ok<MetricCreationStats>>(result);
@@ -155,13 +147,12 @@ public class AdminLogicTests : LogicTests
         var health = Substitute.For<IEventContext>();
         var stats = Substitute.For<IStatsContext>();
         var users = SetupUser(UserType.User);
-        var context = SetupContext();
 
         var start = DateTime.UtcNow.AddMonths(-1);
         var end = DateTime.UtcNow;
 
         // Act
-        var result = await AdminLogic.GetEventStatsAsync(start, end, users, health, stats, context, new WideRequest());
+        var result = await AdminLogic.GetEventStatsAsync(start, end, users, health, stats, log);
 
         // Assert
         var forbidResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.ForbidHttpResult>(result);
@@ -173,8 +164,6 @@ public class AdminLogicTests : LogicTests
     {
         // Arrange
         var users = SetupUser(UserType.Admin);
-        var context = SetupContext();
-        var health = Substitute.For<IEventContext>();
         var stats = Substitute.For<IStatsContext>();
 
         var start = DateTime.UtcNow.AddMonths(-1);
@@ -194,7 +183,7 @@ public class AdminLogicTests : LogicTests
         health.GetEventTypes(true).Returns(eventTypes);
 
         // Act
-        var result = await AdminLogic.GetEventStatsAsync(start, end, users, health, stats, context, new WideRequest());
+        var result = await AdminLogic.GetEventStatsAsync(start, end, users, health, stats, log);
 
         // Assert
         var okResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.Ok<EventCreationStats>>(result);

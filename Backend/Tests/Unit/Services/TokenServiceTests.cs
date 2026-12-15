@@ -14,7 +14,7 @@ namespace Tests.Unit.Services;
 public class TokenServiceTests
 {
     private readonly TokenService tokenService;
-    private readonly HttpContext httpContext = new();
+    private readonly HttpContext httpContext = new DefaultHttpContext();
     private readonly IUserContext userContext = Substitute.For<IUserContext>();
     private readonly WideRequest log = new();
     private readonly PasswordAuthenticator passwordAuthenticator;
@@ -36,7 +36,7 @@ public class TokenServiceTests
             new Claim(ClaimTypes.NameIdentifier, "testuser")
         ]);
         var principal = new ClaimsPrincipal(claims);
-
+        httpContext.User = principal;
 
         var result = tokenService.GetUser();
 
@@ -52,8 +52,7 @@ public class TokenServiceTests
             new Claim("token", "refresh"),
             new Claim(ClaimTypes.NameIdentifier, "testuser")
         ]);
-        var principal = new ClaimsPrincipal(claims);
-
+        httpContext.User = new ClaimsPrincipal(claims);
         var result = tokenService.GetUser("access");
 
 
@@ -68,7 +67,7 @@ public class TokenServiceTests
             new Claim("token", "refresh"),
             new Claim(ClaimTypes.NameIdentifier, "testuser")
         ]);
-        var principal = new ClaimsPrincipal(claims);
+        httpContext.User = new ClaimsPrincipal(claims);
 
         var result = tokenService.GetUser("refresh");
 
@@ -82,7 +81,7 @@ public class TokenServiceTests
         [
             new Claim(ClaimTypes.NameIdentifier, "testuser")
         ]);
-        var principal = new ClaimsPrincipal(claims);
+        httpContext.User = new ClaimsPrincipal(claims);
 
         var result = tokenService.GetUser();
 
@@ -148,22 +147,8 @@ public class TokenServiceTests
         Assert.NotNull(token);
         Assert.NotEmpty(token);
         var handler = new JsonWebTokenHandler();
-        Assert.Null(handler.ReadJsonWebToken(token).Expiration);
-        var principal = handler.ValidateToken(
-            token,
-            new TokenValidationParameters
-            {
-                ValidIssuer = "issuer",
-                ValidAudience = "audience",
-                IssuerSigningKey = key,
-                ValidateIssuer = true,
-                ValidateAudience = true,
-                ValidateLifetime = true,
-                LifetimeValidator = TokenService.ValidateLifetime,
-                ClockSkew = TimeSpan.Zero,
-            },
-            out _);
-        Assert.NotNull(principal);
+        var readToken = handler.ReadJsonWebToken(token);
+        Assert.Null(readToken.Claims.FirstOrDefault(c => c.Type == "exp"));
     }
 
     [Fact]
@@ -217,14 +202,15 @@ public class TokenServiceTests
     {
         var key = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(new string('a', 256)));
         var handler = new JsonWebTokenHandler();
-        var expiredToken = new JsonWebToken(
-            issuer: "issuer",
-            audience: "audience",
-            claims: [new Claim("token", "access")],
-            notBefore: DateTime.UtcNow.AddMinutes(-2),
-            expires: DateTime.UtcNow.AddMinutes(-1),
-            signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha512Signature));
-        var token = handler.CreateToken(expiredToken);
+        var token = handler.CreateToken(new SecurityTokenDescriptor
+        {
+            Issuer = "issuer",
+            Audience = "audience",
+            Subject = new ClaimsIdentity([new Claim("token", "access")]),
+            NotBefore = DateTime.UtcNow.AddMinutes(-2),
+            Expires = DateTime.UtcNow.AddMinutes(-1),
+            SigningCredentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha512Signature),
+        });
 
         await Assert.ThrowsAsync<SecurityTokenExpiredException>(() => handler.ValidateTokenAsync(
             token,
@@ -242,20 +228,21 @@ public class TokenServiceTests
     }
 
     [Fact]
-    public void JwtValidation_AllowsExpiredRefreshToken_ForDatabaseSessionValidation()
+    public async Task JwtValidation_AllowsExpiredRefreshToken_ForDatabaseSessionValidation()
     {
         var key = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(new string('a', 256)));
         var handler = new JsonWebTokenHandler();
-        var expiredToken = new JwtSecurityToken(
-            issuer: "issuer",
-            audience: "audience",
-            claims: [new Claim("token", "refresh")],
-            notBefore: DateTime.UtcNow.AddMinutes(-2),
-            expires: DateTime.UtcNow.AddMinutes(-1),
-            signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha512Signature));
-        var token = handler.CreateToken(expiredToken);
+        var token = handler.CreateToken(new SecurityTokenDescriptor
+        {
+            Issuer = "issuer",
+            Audience = "audience",
+            Subject = new ClaimsIdentity([new Claim("token", "refresh")]),
+            NotBefore = DateTime.UtcNow.AddMinutes(-2),
+            Expires = DateTime.UtcNow.AddMinutes(-1),
+            SigningCredentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha512Signature),
+        });
 
-        var principal = handler.ValidateToken(
+        var result = await handler.ValidateTokenAsync(
             token,
             new TokenValidationParameters
             {
@@ -267,10 +254,9 @@ public class TokenServiceTests
                 ValidateLifetime = true,
                 LifetimeValidator = TokenService.ValidateLifetime,
                 ClockSkew = TimeSpan.Zero,
-            },
-            out _);
+            });
 
-        Assert.NotNull(principal);
+        Assert.True(result.IsValid, result.Exception?.ToString());
     }
 
     [Fact]

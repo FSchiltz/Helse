@@ -48,7 +48,7 @@ internal static class AdminLogic
             .Produces((int)HttpStatusCode.Unauthorized);
 
         var stats = admin.MapGroup("/stats").RequireAuthorization();
-        stats.MapGet("/request", GetrequesttatsAsync)
+        stats.MapGet("/request", GetUsersStatsAsync)
             .Produces<UserCreationStats>((int)HttpStatusCode.OK)
             .Produces((int)HttpStatusCode.Unauthorized);
 
@@ -166,7 +166,7 @@ internal static class AdminLogic
         return admin ?? await db.Save(settings, logger);
     }
 
-    public static async Task<IResult> GetrequesttatsAsync(IRequestService request, IStatsContext stats, WideRequest logger)
+    public static async Task<IResult> GetUsersStatsAsync(IRequestService request, IStatsContext stats, WideRequest logger)
     {
         logger.Scope = "admin.stats.request";
         var admin = await request.IsAdmin();
@@ -182,7 +182,7 @@ internal static class AdminLogic
     }
 
 
-    public static async Task<IResult> GetMetricStatsAsync(DateTime start, DateTime end, IRequestService request, IMetricContext health, IStatsContext stats, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetMetricStatsAsync(DateTime start, DateTime end, IRequestService request, IMetricContext health, IStatsContext stats, WideRequest logger)
     {
         logger.Scope = "admin.stats.metrics";
         logger.Set("Start", start).Set("End", end);
@@ -205,7 +205,7 @@ internal static class AdminLogic
         return TypedResults.Ok(new MetricCreationStats(events, countWithDescription));
     }
 
-    public static async Task<IResult> GetEventStatsAsync(DateTime start, DateTime end, IRequestService request, IEventContext health, IStatsContext stats, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetEventStatsAsync(DateTime start, DateTime end, IRequestService request, IEventContext health, IStatsContext stats, WideRequest logger)
     {
         logger.Scope = "admin.stats.events";
         logger.Set("Start", start).Set("End", end);
