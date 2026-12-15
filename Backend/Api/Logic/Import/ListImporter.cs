@@ -3,7 +3,7 @@ using Helse.Models.Imports;
 
 namespace Helse.Api.Logic.Import;
 
-internal class ListImporter(ImportData file, IEventContext eventDb, IMetricContext metricDb, long user, long patient) : Importer(eventDb, metricDb, user, patient)
+internal class ListImporter(ImportData file, IEventRepo eventDb, IMetricRepo metricDb, long user, long patient) : Importer(eventDb, metricDb, user, patient)
 {
     public ImportData Data { get; } = file;
 

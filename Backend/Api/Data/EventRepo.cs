@@ -6,15 +6,16 @@ using Helse.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class EventContext(DataConnection db, SlowQueryLogInterceptor interceptor)
-: BaseContext(db, interceptor), IEventContext
+internal class EventRepo(DataConnection db, WideRequest log) : BaseRepo(db, log), IEventRepo
 {
     /// <inheritdoc/>
     public Task<long> Insert(Helse.Models.Events.CreateEvent e, long person, long user)
     {
+        LogCall();
         return Db.GetTable<Event>().InsertWithInt64IdentityAsync(() => new Event
         {
             PersonId = person,
@@ -34,16 +35,30 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
     }
 
     /// <inheritdoc/>
-    public Task DeleteEvent(long id) => Db.GetTable<Event>().DeleteAsync(x => x.Id == id);
+    public Task DeleteEvent(long id)
+    {
+        LogCall();
+        return Db.GetTable<Event>().DeleteAsync(x => x.Id == id);
+    }
 
     /// <inheritdoc/>
-    public Task<int> DeleteEventType(long id) => Db.GetTable<EventType>().DeleteAsync(x => x.Id == id && x.UserEditable);
+    public Task<int> DeleteEventType(long id)
+    {
+        LogCall();
+        return Db.GetTable<EventType>().DeleteAsync(x => x.Id == id && x.UserEditable);
+    }
+
     /// <inheritdoc/>
-    public Task<Event?> GetEvent(long id) => Db.GetTable<Event>().FirstOrDefaultAsync(x => x.Id == id);
+    public Task<Event?> GetEvent(long id)
+    {
+        LogCall();
+        return Db.GetTable<Event>().FirstOrDefaultAsync(x => x.Id == id);
+    }
 
     /// <inheritdoc/>
     public Task<Event[]> GetEvents(long id, int type, DateTime start, DateTime end)
     {
+        LogCall();
         return Db.GetTable<Event>()
             .Where(x => x.PersonId == id
                 && x.Type == type
@@ -54,6 +69,7 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
     /// <inheritdoc/>
     public Task<Event[]> GetEvents(long user, RightType right, DateTime start, DateTime end)
     {
+        LogCall();
         return (from e in Db.GetTable<Event>()
                 join r in Db.GetTable<Models.Persons.Right>() on e.PersonId equals r.PersonId
                 where e.Start <= end && start <= e.Stop
@@ -64,6 +80,7 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task<Event[]> GetEventToPublish(DateTime start, DateTime end)
     {
+        LogCall();
         return Db.GetTable<Event>()
             .Where(x => x.NotificationTime != null && x.NotificationTime > start && x.NotificationTime <= end && !x.NotificationSent)
             .ToArrayAsync();
@@ -71,6 +88,7 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task MarkEventNotificationSent(long id)
     {
+        LogCall();
         return Db.GetTable<Event>().Where(
                 x => x.Id == id)
             .Set(x => x.NotificationSent, true)
@@ -80,10 +98,13 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
     /// <inheritdoc/>
     public Task<EventType[]> GetEventTypes(bool? all, bool standalone = false)
     {
-        IQueryable<EventType> query = Db.GetTable<EventType>().Where(x => x.StandAlone);
+        LogCall();
+        var query = Db.GetTable<EventType>().Where(x => x.StandAlone);
 
         if (all == false)
+        {
             query = query.Where(x => x.Visible);
+        }
 
         return query.OrderBy(x => x.Id).ToArrayAsync();
     }
@@ -91,6 +112,7 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
     /// <inheritdoc/>
     public Task<long> Insert(Helse.Models.Events.CreateEventType eventType)
     {
+        LogCall();
         return Db.GetTable<EventType>().InsertWithInt64IdentityAsync(() => new EventType
         {
             Name = eventType.Name,
@@ -108,6 +130,7 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
     /// </summary>
     public Task Update(Helse.Models.Events.UpdateEventType type)
     {
+        LogCall();
         return Db.GetTable<EventType>()
             .Where(x => x.Id == type.Id)
             .Set(x => x.Name, type.Name)
@@ -120,6 +143,7 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task Update(Helse.Models.Events.UpdateEvent e)
     {
+        LogCall();
         return Db.GetTable<Event>()
         .Where(x => x.Id == e.Id)
         .Set(x => x.Start, e.Start)
@@ -136,9 +160,14 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
     /// <inheritdoc/>
     /// </summary>
     public Task<Event?> ExistingEvent(long person, int type, int source, string sourceId)
-    => Db.GetTable<Event>().FirstOrDefaultAsync(x => x.PersonId == person && x.Source == source && x.SourceId == sourceId && x.Type == type);
+    {
+        LogCall();
+        return Db.GetTable<Event>().FirstOrDefaultAsync(x => x.PersonId == person && x.Source == source && x.SourceId == sourceId && x.Type == type);
+    }
+
     public Task<Event[]> SearchEventsAsync(long person, Helse.Models.Events.SearchEvent search, Pagination pagination)
     {
+        LogCall();
         var query = Db.GetTable<Event>()
         .Where(x => x.Type == search.Type && x.PersonId == person)
         .ApplyFilter(search)
@@ -149,6 +178,7 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task<long> CountEventsAsync(long person, Helse.Models.Events.SearchEvent search)
     {
+        LogCall();
         var query = Db.GetTable<Event>()
         .Where(x => x.Type == search.Type && x.PersonId == person)
         .ApplyFilter(search);
@@ -158,11 +188,13 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task DeleteEvents(long[] ids, long person)
     {
+        LogCall();
         return Db.GetTable<Event>().DeleteAsync(x => ids.Contains(x.Id) && x.PersonId == person);
     }
 
     public Task UpdateBulk(Helse.Models.Events.PatchEvent e, long person)
     {
+        LogCall();
         var query = Db.GetTable<Event>()
         .Where(x => e.Ids.Contains(x.Id))
         .Where(x => x.PersonId == person).AsUpdatable();

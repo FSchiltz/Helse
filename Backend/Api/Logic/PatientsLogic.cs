@@ -47,7 +47,7 @@ internal static class PatientsLogic
     }
 
 
-    public static async Task<IResult> GetPatientsSettings(IRequestService request, ISettingsContext settings, IMetricContext metrics, IEventContext events, WideRequest logger)
+    public static async Task<IResult> GetPatientsSettings(IRequestService request, ISettingsRepo settings, IMetricRepo metrics, IEventRepo events, WideRequest logger)
     {
         logger.Scope = "patients.settings.get";
         var (error, user) = await request.GetUser();
@@ -63,7 +63,7 @@ internal static class PatientsLogic
     /// <param name="settings"></param>
     /// <param name="request"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostPatientsSettingsAsync(PatientsSettings settings, IRequestService request, ISettingsContext db, WideRequest logger)
+    public static async Task<IResult> PostPatientsSettingsAsync(PatientsSettings settings, IRequestService request, ISettingsRepo db, WideRequest logger)
     {
         logger.Scope = "patients.settings.save";
 
@@ -76,7 +76,7 @@ internal static class PatientsLogic
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
-    public static async Task<IResult> GetPatientsAsync(IRequestService request, IHealthContext db, WideRequest logger)
+    public static async Task<IResult> GetPatientsAsync(IRequestService request, IHealthRepo db, WideRequest logger)
     {
         logger.Scope = "patients.list";
         var (error, user) = await request.GetUser();
@@ -111,7 +111,7 @@ internal static class PatientsLogic
     public static async Task<IResult> GetPatientProfilePictureAsync(
         long patient,
         IRequestService request,
-        IHealthContext db,
+        IHealthRepo db,
         WideRequest logger)
     {
         logger.Scope = "patients.profile-picture";
@@ -134,7 +134,7 @@ internal static class PatientsLogic
     /// <summary>
     /// Share a patient between caregiver
     /// </summary>
-    public static async Task<IResult> SharePatient(int patient, int caregiver, bool edit, IRequestService request, IUserContext users, WideRequest logger)
+    public static async Task<IResult> SharePatient(int patient, int caregiver, bool edit, IRequestService request, IUserRepo users, WideRequest logger)
     {
         logger.Scope = "patients.share";
         logger.Set("PatientId", patient).Set("CaregiverId", caregiver).Set("CanEdit", edit);
@@ -160,7 +160,7 @@ internal static class PatientsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> GetAgendaAsync(DateTime start, DateTime end, IRequestService request, IEventContext db, WideRequest logger)
+    public static async Task<IResult> GetAgendaAsync(DateTime start, DateTime end, IRequestService request, IEventRepo db, WideRequest logger)
     {
         logger.Scope = "patients.agenda";
         logger.Set("Start", start).Set("End", end);
@@ -188,7 +188,7 @@ internal static class PatientsLogic
         }));
     }
 
-    public static async Task<IResult> UpdatePatient(UpdatePatient update, IUserContext users, IRequestService request, WideRequest logger)
+    public static async Task<IResult> UpdatePatient(UpdatePatient update, IUserRepo users, IRequestService request, WideRequest logger)
     {
         logger.Scope = "patients.update";
         logger.Set("PatientId", update.Id);

@@ -15,7 +15,7 @@ public class PasswordAuthenticatorTests
     private readonly PasswordAuthenticator auth;
 
     private readonly ITokenService tokenService = Substitute.For<ITokenService>();
-    private readonly IUserContext db = Substitute.For<IUserContext>();
+    private readonly IUserRepo db = Substitute.For<IUserRepo>();
     private readonly WideRequest authEvent = new()
     {
         Scope = "auth.login"

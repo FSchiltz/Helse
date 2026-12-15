@@ -15,7 +15,7 @@ public class TokenServiceTests
 {
     private readonly TokenService tokenService;
     private readonly IHttpContextAccessor httpContext = Substitute.For<IHttpContextAccessor>();
-    private readonly IUserContext userContext = Substitute.For<IUserContext>();
+    private readonly IUserRepo userContext = Substitute.For<IUserRepo>();
     private readonly WideRequest log = new();
     private readonly PasswordAuthenticator passwordAuthenticator;
     private readonly SymmetricSecurityKey key = new(System.Text.Encoding.UTF8.GetBytes(new string('a', 256)));

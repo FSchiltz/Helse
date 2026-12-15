@@ -7,7 +7,7 @@ using Helse.Models.Metrics;
 
 namespace Helse.Api.Logic.Import.BabyTracker;
 
-internal class BabyTrackerImporter(Stream file, IEventContext eventDb, IMetricContext metricDb, long user, long patient) : FileImporter(file, eventDb, metricDb, user, patient)
+internal class BabyTrackerImporter(Stream file, IEventRepo eventDb, IMetricRepo metricDb, long user, long patient) : FileImporter(file, eventDb, metricDb, user, patient)
 {
     private readonly JsonSerializerOptions _options = new()
     {

@@ -21,7 +21,7 @@ internal static class CommonLogic
         return api;
     }
 
-    public static async Task<IResult> GetUnitsAsync(ICommonContext db, WideRequest logger)
+    public static async Task<IResult> GetUnitsAsync(ICommonRepo db, WideRequest logger)
     {
         logger.Scope = "common.units";
         var units = await db.GetUnitsAsync();

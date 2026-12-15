@@ -16,7 +16,7 @@ internal interface IOauthAuthenticator
     Task<(bool logged, User? fromDb)> Connect(Oauth oauth, Connection user);
 }
 
-internal class OauthAuthenticator(IUserContext db, IUserService users, WideRequest log) : IOauthAuthenticator
+internal class OauthAuthenticator(IUserRepo db, IUserService users, WideRequest log) : IOauthAuthenticator
 {
     private static readonly JsonSerializerOptions _options = new()
     {

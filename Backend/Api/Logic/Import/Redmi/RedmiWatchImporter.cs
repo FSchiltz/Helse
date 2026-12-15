@@ -11,7 +11,7 @@ using Api.Logic.Import.Redmi;
 
 namespace Helse.Api.Logic.Import.Redmi;
 
-internal class RedmiWatchImporter(Stream file, IEventContext eventDb, IMetricContext metricDb, long user, long patient) : FileImporter(file, eventDb, metricDb, user, patient)
+internal class RedmiWatchImporter(Stream file, IEventRepo eventDb, IMetricRepo metricDb, long user, long patient) : FileImporter(file, eventDb, metricDb, user, patient)
 {
     private const string MaxSpo = "max_spo2";
     private const string MinSpo = "min_spo2";

@@ -1,18 +1,18 @@
-using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.File;
 using Helse.Models.Common;
 using Helse.Models.Files;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class FilesContext(DataConnection db, SlowQueryLogInterceptor interceptor)
-: BaseContext(db, interceptor), IFilesContext
+internal class FilesRepo(DataConnection db, WideRequest interceptor) : BaseRepo(db, interceptor), IFilesRepo
 {
     public Task<long> CreateAsync(CreateFile file, long personId)
     {
+        LogCall();
         return Db.GetTable<Files>().InsertWithInt64IdentityAsync(() => new Files
         {
             Data = Array.Empty<byte>(),
@@ -30,6 +30,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public async Task DeleteAsync(long id, long personId)
     {
+        LogCall();
         var result = await Db.GetTable<Files>()
             .DeleteAsync(x => x.Id == id && x.PersonId == personId);
 
@@ -41,6 +42,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public async Task<Paginated<Helse.Models.Files.File>> GetAsync(long personId, Pagination pagination)
     {
+        LogCall();
         var query = Db.GetTable<Files>()
             .Where(x => x.PersonId == personId);
 
@@ -70,6 +72,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task<Helse.Models.Files.File> GetAsync(long id, long personId)
     {
+        LogCall();
         return Db.GetTable<Files>()
             .Where(x => x.Id == id && x.PersonId == personId)
             .Select(x => new Helse.Models.Files.File
@@ -87,6 +90,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task<FileData> GetDataAsync(long id, long personId)
     {
+        LogCall();
         return Db.GetTable<Files>()
             .Where(x => x.Id == id && x.PersonId == personId && x.Valid)
             .Select(x => new FileData(x.DataType, x.Data))
@@ -95,6 +99,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task<Helse.Models.Files.File[]> GetFilesByEventAsync(long eventId, long personId)
     {
+        LogCall();
         return Db.GetTable<EventFiles>()
             .Where(x => x.EventId == eventId && x.File.PersonId == personId && x.File.Valid)
             .Select(x => new Helse.Models.Files.File
@@ -112,6 +117,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task<Helse.Models.Files.File[]> GetFilesByMetricAsync(long metricId, long personId)
     {
+        LogCall();
         return Db.GetTable<MetricFiles>()
             .Where(x => x.MetricId == metricId && x.File.PersonId == personId && x.File.Valid)
             .Select(x => new Helse.Models.Files.File
@@ -129,6 +135,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task LinkEventAsync(long eventId, long fileId, long personId)
     {
+        LogCall();
         return Db.GetTable<EventFiles>().InsertAsync(() => new EventFiles()
         {
             FileId = fileId,
@@ -139,6 +146,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task LinkMetricAsync(long metricId, long fileId, long personId)
     {
+        LogCall();
         return Db.GetTable<MetricFiles>().InsertAsync(() => new MetricFiles()
         {
             FileId = fileId,
@@ -149,6 +157,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public Task SaveDataAsync(long id, long personId, byte[] data)
     {
+        LogCall();
         return Db.GetTable<Files>()
             .Where(x => x.Id == id && x.PersonId == personId)
             .Set(x => x.Data, data)
@@ -158,6 +167,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public async Task UnlinkEventAsync(long eventId, long fileId, long personId)
     {
+        LogCall();
         var result = await Db.GetTable<EventFiles>()
         .DeleteAsync(x => x.EventId == eventId && x.FileId == fileId && x.File.PersonId == personId);
 
@@ -169,6 +179,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public async Task UnlinkMetricAsync(long metricId, long fileId, long personId)
     {
+        LogCall();
         var result = await Db.GetTable<MetricFiles>()
         .DeleteAsync(x => x.MetricId == metricId && x.FileId == fileId && x.File.PersonId == personId);
 
@@ -180,6 +191,7 @@ internal class FilesContext(DataConnection db, SlowQueryLogInterceptor intercept
 
     public async Task UpdateAsync(UpdateFile file, long personId)
     {
+        LogCall();
         var result = await Db.GetTable<Files>()
         .Where(x => x.Id == file.Id && x.PersonId == personId)
         .Set(x => x.Name, file.Name)

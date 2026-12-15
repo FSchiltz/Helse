@@ -1,6 +1,6 @@
 namespace Helse.Api.Data;
 
-internal interface ISettingsContext : IContext
+internal interface ISettingsRepo : IRepository
 {
     Task Delete(string name);
 

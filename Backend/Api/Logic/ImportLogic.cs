@@ -166,8 +166,8 @@ internal static class ImportLogic
 
     private static async Task<string> Process(IServiceScope scope, long userId, Action<double> progress, ImporterService.JobInput input, CancellationToken token)
     {
-        var eventDb = scope.ServiceProvider.GetRequiredService<IEventContext>();
-        var metricDb = scope.ServiceProvider.GetRequiredService<IMetricContext>();
+        var eventDb = scope.ServiceProvider.GetRequiredService<IEventRepo>();
+        var metricDb = scope.ServiceProvider.GetRequiredService<IMetricRepo>();
         using Importer importer = input.Type switch
         {
             ImportTypes.Clue => new ClueImporter(input.FromFile, eventDb, metricDb, userId, input.Person),

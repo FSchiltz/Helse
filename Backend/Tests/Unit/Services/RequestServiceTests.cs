@@ -9,7 +9,7 @@ namespace Tests.Unit.Services;
 
 public class RequestServiceTests
 {
-    private readonly IUserContext db = Substitute.For<IUserContext>();
+    private readonly IUserRepo db = Substitute.For<IUserRepo>();
     private readonly ITokenService tokenService = Substitute.For<ITokenService>();
     private readonly RequestService service;
     private readonly WideRequest log = new();
@@ -45,7 +45,7 @@ public class RequestServiceTests
     public async Task ValidateCaregiverAsync_ReturnsFalse_WhenUserHasNoRight()
     {
         // Arrange
-        var db = Substitute.For<IUserContext>();
+        var db = Substitute.For<IUserRepo>();
         var user = new User
         {
             Id = 1,

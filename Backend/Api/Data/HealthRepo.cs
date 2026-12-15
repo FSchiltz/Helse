@@ -1,18 +1,18 @@
 using System.Data;
-using Helse.Api.Data.Helpers;
 using Helse.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class HealthContext(DataConnection db, SlowQueryLogInterceptor interceptor)
-: BaseContext(db, interceptor), IHealthContext
+internal class HealthRepo(DataConnection db, WideRequest log) : BaseRepo(db, log), IHealthRepo
 {
     /// <inheritdoc/>
     public Task<Models.Persons.Person[]> GetPatients(long user, DateTime now, RightType right)
     {
+        LogCall();
         return (from u in Db.GetTable<Models.Persons.Person>()
                 join r in Db.GetTable<Models.Persons.Right>() on u.Id equals r.PersonId
                 where r.Stop == null || (r.Stop >= now && r.Start <= now)
@@ -33,6 +33,7 @@ internal class HealthContext(DataConnection db, SlowQueryLogInterceptor intercep
     /// <inheritdoc/>
     public Task<byte[]?> GetPatientProfilePicture(long patient)
     {
+        LogCall();
         return Db.GetTable<Models.Persons.Person>()
             .Where(x => x.Id == patient)
             .Select(x => x.ProfilePicture)
@@ -42,6 +43,7 @@ internal class HealthContext(DataConnection db, SlowQueryLogInterceptor intercep
     /// <inheritdoc/>
     public Task<Models.Persons.Person[]> GetAllPatients()
     {
+        LogCall();
         return Db.GetTable<Models.Persons.Person>().ToArrayAsync();
     }
 }

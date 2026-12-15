@@ -95,7 +95,7 @@ internal static class MetricsLogic
         return api;
     }
 
-    public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IMetricContext db, WideRequest logger)
+    public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.list";
         logger.Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
@@ -117,7 +117,7 @@ internal static class MetricsLogic
         return TypedResults.Ok(metrics.Select(MetricMapper.Map));
     }
 
-    public static async Task<IResult> GetSummaryAsync(int tile, int type, DateTime start, DateTime end, long? personId, IRequestService request, IMetricContext db, WideRequest logger)
+    public static async Task<IResult> GetSummaryAsync(int tile, int type, DateTime start, DateTime end, long? personId, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.summary";
         logger.Set("Tile", tile).Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
@@ -173,7 +173,7 @@ internal static class MetricsLogic
         });
     }
 
-    public static async Task<IResult> CreateAsync(CreateMetric metric, long? personId, IRequestService request, IMetricContext db, ICommonContext commonDb, WideRequest logger)
+    public static async Task<IResult> CreateAsync(CreateMetric metric, long? personId, IRequestService request, IMetricRepo db, ICommonRepo commonDb, WideRequest logger)
     {
         logger.Scope = "metrics.create";
         logger.Set("Type", metric.Type).Set("PersonId", personId);
@@ -244,7 +244,7 @@ internal static class MetricsLogic
         }
     }
 
-    public static async Task<IResult> UpdateAsync(UpdateMetric metric, IRequestService request, IMetricContext db, ICommonContext commonDb, WideRequest logger)
+    public static async Task<IResult> UpdateAsync(UpdateMetric metric, IRequestService request, IMetricRepo db, ICommonRepo commonDb, WideRequest logger)
     {
         logger.Scope = "metrics.update";
         logger.Set("MetricId", metric.Id).Set("Type", metric.Type);
@@ -277,7 +277,7 @@ internal static class MetricsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteAsync(long id, long? personId, IRequestService request, IMetricContext db, WideRequest logger)
+    public static async Task<IResult> DeleteAsync(long id, long? personId, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.delete";
         logger.Set("MetricId", id).Set("PersonId", personId);
@@ -300,7 +300,7 @@ internal static class MetricsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> GetTypeAsync(bool? all, long? group, IMetricContext db, WideRequest logger)
+    public static async Task<IResult> GetTypeAsync(bool? all, long? group, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.types.list";
         logger.Set("All", all).Set("GroupId", group);
@@ -323,7 +323,7 @@ internal static class MetricsLogic
         }));
     }
 
-    public static async Task<IResult> CreateTypeAsync(CreateMetricType metric, IRequestService request, IMetricContext db, WideRequest logger)
+    public static async Task<IResult> CreateTypeAsync(CreateMetricType metric, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.types.create";
         var admin = await request.IsAdmin();
@@ -354,7 +354,7 @@ internal static class MetricsLogic
         }
     }
 
-    public static async Task<IResult> UpdateTypeAsync(UpdateMetricType metric, IRequestService request, IMetricContext db, WideRequest logger)
+    public static async Task<IResult> UpdateTypeAsync(UpdateMetricType metric, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.types.update";
         logger.Set("MetricTypeId", metric.Id);
@@ -372,7 +372,7 @@ internal static class MetricsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteTypeAsync(long id, IRequestService request, IMetricContext db, WideRequest logger)
+    public static async Task<IResult> DeleteTypeAsync(long id, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.types.delete";
         logger.Set("MetricTypeId", id);
@@ -396,7 +396,7 @@ internal static class MetricsLogic
         }
     }
 
-    public static async Task<IResult> GetGroupsAsync(IMetricContext db, WideRequest logger)
+    public static async Task<IResult> GetGroupsAsync(IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.groups.list";
         var groups = await db.GetMetricGroups();
@@ -411,7 +411,7 @@ internal static class MetricsLogic
         }));
     }
 
-    public static async Task<IResult> DeleteBulkAsync([FromBody] long[] ids, long? person, IRequestService request, IMetricContext events, WideRequest logger)
+    public static async Task<IResult> DeleteBulkAsync([FromBody] long[] ids, long? person, IRequestService request, IMetricRepo events, WideRequest logger)
     {
         logger.Scope = "metrics.delete-bulk";
         logger.Set("Count", ids.Length).Set("PersonId", person);
@@ -434,7 +434,7 @@ internal static class MetricsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> UpdateBulkAsync(PatchMetric metric, long? personId, IRequestService request, IMetricContext metrics, WideRequest logger)
+    public static async Task<IResult> UpdateBulkAsync(PatchMetric metric, long? personId, IRequestService request, IMetricRepo metrics, WideRequest logger)
     {
         logger.Scope = "metrics.update-bulk";
         logger.Set("Type", metric.Type).Set("PersonId", personId);
@@ -460,7 +460,7 @@ internal static class MetricsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> CreateGroupAsync(CreateGroup metric, IRequestService request, IMetricContext db, WideRequest logger)
+    public static async Task<IResult> CreateGroupAsync(CreateGroup metric, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.groups.create";
         var admin = await request.IsAdmin();
@@ -476,7 +476,7 @@ internal static class MetricsLogic
         return TypedResults.Created(default(Uri), id);
     }
 
-    public static async Task<IResult> UpdateGroupAsync(UpdateGroup metric, IRequestService request, IMetricContext db, WideRequest logger)
+    public static async Task<IResult> UpdateGroupAsync(UpdateGroup metric, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.groups.update";
         logger.Set("GroupId", metric.Id);
@@ -491,7 +491,7 @@ internal static class MetricsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteGroupAsync(long id, IRequestService request, IMetricContext db, WideRequest logger)
+    public static async Task<IResult> DeleteGroupAsync(long id, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.groups.delete";
         logger.Set("GroupId", id);
@@ -515,7 +515,7 @@ internal static class MetricsLogic
         }
     }
 
-    internal static async Task<IResult> SearchAsync(SearchMetric search, long? personId, [AsParameters] Pagination pagination, IRequestService request, IMetricContext db, WideRequest logger)
+    internal static async Task<IResult> SearchAsync(SearchMetric search, long? personId, [AsParameters] Pagination pagination, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.search";
         logger.Set("Type", search.Type).Set("PersonId", personId).Set("Page", pagination.Page).Set("PageSize", pagination.PageSize);
@@ -549,7 +549,7 @@ internal static class MetricsLogic
         return TypedResults.Ok(results.Select(MetricMapper.Map));
     }
 
-    internal static async Task<IResult> CountAsync(SearchMetric search, long? personId, IRequestService request, IMetricContext db, WideRequest logger)
+    internal static async Task<IResult> CountAsync(SearchMetric search, long? personId, IRequestService request, IMetricRepo db, WideRequest logger)
     {
         logger.Scope = "metrics.count";
         logger.Set("Type", search.Type).Set("PersonId", personId);

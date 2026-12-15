@@ -9,7 +9,7 @@ namespace Tests.Unit.Services;
 
 public class UserServiceTests
 {
-    private readonly IUserContext users = Substitute.For<IUserContext>();
+    private readonly IUserRepo users = Substitute.For<IUserRepo>();
     private readonly WideRequest log = new();
     private readonly IPasswordAuthenticator authenticator = Substitute.For<IPasswordAuthenticator>();
     private readonly UserService service;

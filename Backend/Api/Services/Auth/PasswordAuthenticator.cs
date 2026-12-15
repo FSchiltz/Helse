@@ -15,7 +15,7 @@ internal interface IPasswordAuthenticator
     string Hash(string password);
 }
 
-internal class PasswordAuthenticator(ITokenService token, IUserContext db, WideRequest log) : IPasswordAuthenticator
+internal class PasswordAuthenticator(ITokenService token, IUserRepo db, WideRequest log) : IPasswordAuthenticator
 {
     public string Hash(string password)
     {

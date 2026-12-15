@@ -12,9 +12,9 @@ public abstract class LogicTests
 {
     protected readonly WideRequest log = new();
 
-    private protected readonly ISettingsContext settings = Substitute.For<ISettingsContext>();
+    private protected readonly ISettingsRepo settings = Substitute.For<ISettingsRepo>();
 
-    private protected IEventContext health = Substitute.For<IEventContext>();
+    private protected IEventRepo health = Substitute.For<IEventRepo>();
 
     protected static DefaultHttpContext SetupContext()
     {

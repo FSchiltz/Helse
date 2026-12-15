@@ -10,7 +10,7 @@ internal interface IUserService
     Task<UserId> CreateUserAsync(PersonCreation newUser, long userId);
 }
 
-internal class UserService(IUserContext users, IPasswordAuthenticator token, WideRequest log) : IUserService
+internal class UserService(IUserRepo users, IPasswordAuthenticator token, WideRequest log) : IUserService
 {
     public async Task<UserId> CreateUserAsync(PersonCreation newUser, long userId)
     {

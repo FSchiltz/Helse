@@ -14,7 +14,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
     {
         // Arrange
         await using var db = await GetDb();
-        var context = new MetricContext(db, _interceptor);
+        var context = new MetricRepo(db, _interceptor);
 
         // Act
         var result = await context.GetMetricTypes(false, null);
@@ -49,7 +49,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             GroupId = groupid,
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new MetricContext(db, _interceptor);
+        var context = new MetricRepo(db, _interceptor);
 
         // Act
         var result = await context.GetMetricTypes(false, null);
@@ -65,7 +65,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
     {
         // Arrange
         await using var db = await GetDb();
-        var context = new MetricContext(db, _interceptor);
+        var context = new MetricRepo(db, _interceptor);
 
         // Act
         var result = await context.GetMetricType(999);
@@ -99,7 +99,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             GroupId = groupid,
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new MetricContext(db, _interceptor);
+        var context = new MetricRepo(db, _interceptor);
 
         // Act
         var result = await context.GetMetricType(id);
@@ -136,7 +136,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             ValueCount = 1,
         };
 
-        var context = new MetricContext(db, _interceptor);
+        var context = new MetricRepo(db, _interceptor);
 
         // Act
         await context.Insert(model);
@@ -200,7 +200,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             SourceId = "source-id",
         };
 
-        var context = new MetricContext(db, _interceptor);
+        var context = new MetricRepo(db, _interceptor);
 
         // Act
         await context.Insert(model, person, user);
@@ -232,7 +232,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             ShowTitle = true,
         };
 
-        var context = new MetricContext(db, _interceptor);
+        var context = new MetricRepo(db, _interceptor);
 
         // Act
         await context.Insert(model);
@@ -276,7 +276,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
                 GroupId = groupId,
             }, token: TestContext.Current.CancellationToken);
 
-        var context = new MetricContext(db, _interceptor);
+        var context = new MetricRepo(db, _interceptor);
 
         var update = new Helse.Models.Metrics.UpdateMetricType
         {
@@ -345,7 +345,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
 
         }, token: TestContext.Current.CancellationToken);
 
-        var context = new MetricContext(db, _interceptor);
+        var context = new MetricRepo(db, _interceptor);
 
         var update = new Helse.Models.Metrics.UpdateMetric
         {

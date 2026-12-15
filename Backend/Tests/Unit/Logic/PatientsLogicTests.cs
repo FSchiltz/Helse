@@ -12,7 +12,7 @@ public class PatientsLogicTests : LogicTests
     {
         // Arrange
         var users = SetupUser(Helse.Api.Data.Models.Persons.UserType.Admin);
-        var db = Substitute.For<IHealthContext>();
+        var db = Substitute.For<IHealthRepo>();
         Helse.Api.Data.Models.Persons.Person[] persons =
         [
             new() { Id = 1, Name = "Test", Surname = "User",

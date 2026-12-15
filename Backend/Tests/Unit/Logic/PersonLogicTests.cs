@@ -7,7 +7,7 @@ namespace Tests.Unit.Logic;
 
 public class PersonLogicTests : LogicTests
 {
-    private readonly IUserContext _db = Substitute.For<IUserContext>();
+    private readonly IUserRepo _db = Substitute.For<IUserRepo>();
     [Fact]
     public async Task GetAsync_ReturnsUsers_WhenAdmin()
     {

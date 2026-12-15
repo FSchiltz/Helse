@@ -4,7 +4,7 @@ using Helse.Models.Persons;
 
 namespace Helse.Api.Data;
 
-internal interface IEventContext : IContext
+internal interface IEventRepo : IRepository
 {
     /// <summary>
     /// Insert a new event into the database

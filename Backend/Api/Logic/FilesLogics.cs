@@ -73,7 +73,7 @@ internal static class FilesLogics
         return api;
     }
 
-    private static async Task<IResult> AddFileDataAsync([FromForm] IFormFile file, [FromRoute] long id, [FromQuery] long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> AddFileDataAsync([FromForm] IFormFile file, [FromRoute] long id, [FromQuery] long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.data.add";
         logger.Set("FileId", id).Set("PersonId", personId).Set("FileLength", file.Length);
@@ -94,7 +94,7 @@ internal static class FilesLogics
         return TypedResults.NoContent();
     }
 
-    private static async Task<IResult> UnlinkEventAsync(long eventId, long fileId, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> UnlinkEventAsync(long eventId, long fileId, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.events.unlink";
         logger.Set("EventId", eventId).Set("FileId", fileId).Set("PersonId", personId);
@@ -110,7 +110,7 @@ internal static class FilesLogics
         return TypedResults.NoContent();
     }
 
-    private static async Task<IResult> LinkEventAsync(long eventId, long fileId, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> LinkEventAsync(long eventId, long fileId, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.events.link";
         logger.Set("EventId", eventId).Set("FileId", fileId).Set("PersonId", personId);
@@ -126,7 +126,7 @@ internal static class FilesLogics
         return TypedResults.NoContent();
     }
 
-    private static async Task<IResult> GetEventFilesAsync(long eventId, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> GetEventFilesAsync(long eventId, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.events.list";
         logger.Set("EventId", eventId).Set("PersonId", personId);
@@ -143,7 +143,7 @@ internal static class FilesLogics
         return TypedResults.Ok(result);
     }
 
-    private static async Task<IResult> UnlinkMetricAsync(long metricId, long fileId, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> UnlinkMetricAsync(long metricId, long fileId, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.metrics.unlink";
         logger.Set("MetricId", metricId).Set("FileId", fileId).Set("PersonId", personId);
@@ -159,7 +159,7 @@ internal static class FilesLogics
         return TypedResults.NoContent();
     }
 
-    private static async Task<IResult> LinkMetricAsync(long metricId, long fileId, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> LinkMetricAsync(long metricId, long fileId, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.metrics.link";
         logger.Set("MetricId", metricId).Set("FileId", fileId).Set("PersonId", personId);
@@ -175,7 +175,7 @@ internal static class FilesLogics
         return TypedResults.NoContent();
     }
 
-    private static async Task<IResult> GetMetricFilesAsync(long metricId, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> GetMetricFilesAsync(long metricId, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.metrics.list";
         logger.Set("MetricId", metricId).Set("PersonId", personId);
@@ -191,7 +191,7 @@ internal static class FilesLogics
         return TypedResults.Ok(result);
     }
 
-    private static async Task<IResult> DeleteAsync(long id, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> DeleteAsync(long id, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.delete";
         logger.Set("FileId", id).Set("PersonId", personId);
@@ -207,7 +207,7 @@ internal static class FilesLogics
         return TypedResults.NoContent();
     }
 
-    private static async Task<IResult> CreateAsync(CreateFile file, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> CreateAsync(CreateFile file, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.create";
         logger.Set("PersonId", personId);
@@ -224,7 +224,7 @@ internal static class FilesLogics
         return TypedResults.Created(default(Uri), id);
     }
 
-    private static async Task<IResult> UpdateAsync(UpdateFile file, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> UpdateAsync(UpdateFile file, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.update";
         logger.Set("FileId", file.Id).Set("PersonId", personId);
@@ -240,7 +240,7 @@ internal static class FilesLogics
         return TypedResults.NoContent();
     }
 
-    private static async Task<IResult> GetFilesAsync(long? personId, [AsParameters] Pagination pagination, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> GetFilesAsync(long? personId, [AsParameters] Pagination pagination, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.list";
         logger.Set("PersonId", personId).Set("Page", pagination.Page).Set("PageSize", pagination.PageSize);
@@ -256,7 +256,7 @@ internal static class FilesLogics
         return TypedResults.Ok(result);
     }
 
-    private static async Task<IResult> GetFileAsync(long id, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> GetFileAsync(long id, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.get";
         logger.Set("FileId", id).Set("PersonId", personId);
@@ -271,7 +271,7 @@ internal static class FilesLogics
         return TypedResults.Ok(result);
     }
 
-    private static async Task<IResult> GetDataAsync(long id, long? personId, IRequestService request, IFilesContext files, WideRequest logger)
+    private static async Task<IResult> GetDataAsync(long id, long? personId, IRequestService request, IFilesRepo files, WideRequest logger)
     {
         logger.Scope = "files.data.get";
         logger.Set("FileId", id).Set("PersonId", personId);

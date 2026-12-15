@@ -4,7 +4,7 @@ using Helse.Models.Persons;
 
 namespace Helse.Api.Data;
 
-internal interface IUserContext : IContext
+internal interface IUserRepo : IRepository
 {
     Task UpdatePerson(UpdatePerson update);
 

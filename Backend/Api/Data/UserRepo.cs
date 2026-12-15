@@ -1,4 +1,3 @@
-using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Persons;
 using Helse.Api.Mappers;
 using Helse.Models.Events;
@@ -7,12 +6,13 @@ using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
 using Microsoft.Extensions.Caching.Hybrid;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
 internal record PersonFromDb(User User, Models.Persons.Person Person);
 
-internal class UserContext(DataConnection db, SlowQueryLogInterceptor interceptor, HybridCache cache) : BaseContext(db, interceptor), IUserContext
+internal class UserRepo(DataConnection db, WideRequest interceptor, HybridCache cache) : BaseRepo(db, interceptor), IUserRepo
 {
     /// <summary>
     /// Check that a user has the given right over someone
@@ -23,7 +23,9 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
     /// <param name="time"></param>
     /// <returns></returns>
     public async Task<Helse.Models.Persons.Right?> HasRightAsync(long user, long person, RightType type, DateTime time)
-        => await cache.GetOrCreateAsync(
+    {
+        LogCall();
+        return await cache.GetOrCreateAsync(
             $"UserContext:Right:{user}:{person}:{type}:{time.Ticks / TimeSpan.TicksPerSecond}",
             async cancellationToken => (await Db.GetTable<Models.Persons.Right>()
                 .Where(x => x.UserId == user
@@ -33,9 +35,11 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
                     && (x.Stop == null || x.Stop >= time))
                 .FirstOrDefaultAsync(cancellationToken))?.FromDb(),
             new HybridCacheEntryOptions { Expiration = TimeSpan.FromSeconds(1) });
+    }
 
     public async Task UpdatePatient(UpdatePatient update)
     {
+        LogCall();
         var personQuery = Db.GetTable<Models.Persons.Person>()
             .Where(x => x.Id == update.Id)
             .AsUpdatable();
@@ -70,6 +74,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public async Task UpdatePerson(UpdatePerson update)
     {
+        LogCall();
         var userQuery = Db.GetTable<User>()
             .Where(x => x.Id == update.Id)
             .AsUpdatable();
@@ -98,10 +103,15 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
         await userQuery.UpdateAsync();
     }
 
-    public Task<long> Count() => Db.GetTable<User>().LongCountAsync();
+    public Task<long> Count()
+    {
+        LogCall();
+        return Db.GetTable<User>().LongCountAsync();
+    }
 
     public async Task<User?> Get(string? identifier)
     {
+        LogCall();
         if (identifier is null)
         {
             return null;
@@ -116,6 +126,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public async Task<User?> Get(string? identifier, string issuer)
     {
+        LogCall();
         if (identifier is null)
         {
             return null;
@@ -129,10 +140,14 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
     }
 
     public Task UpdatePassword(long user, string password)
-        => Db.GetTable<User>().Where(x => x.Id == user).Set(x => x.Password, password).UpdateAsync();
+    {
+        LogCall();
+        return Db.GetTable<User>().Where(x => x.Id == user).Set(x => x.Password, password).UpdateAsync();
+    }
 
     public Task<long> InsertPerson(PersonCreation newUser)
     {
+        LogCall();
         return Db.GetTable<Models.Persons.Person>().InsertWithInt64IdentityAsync(()
             => new Models.Persons.Person
             {
@@ -147,6 +162,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task<long> InsertUser(PersonCreation newUser, long id, string password)
     {
+        LogCall();
         return Db.GetTable<User>().InsertWithInt64IdentityAsync(()
                 => new User
                 {
@@ -162,6 +178,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task AddRight(long userId, long id, RightType right)
     {
+        LogCall();
         return Db.GetTable<Models.Persons.Right>().InsertAsync(() => new()
         {
             UserId = userId,
@@ -174,6 +191,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task<List<PersonFromDb>> GetUsers()
     {
+        LogCall();
         var query =
         from u in Db.GetTable<User>()
         from p in Db.GetTable<Models.Persons.Person>().RightJoin(pr => pr.Id == u.PersonId)
@@ -184,6 +202,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task<List<Models.Persons.Right>> GetRights(DateTime time)
     {
+        LogCall();
         return (from r in Db.GetTable<Models.Persons.Right>()
                 where r.Stop == null || (r.Stop >= time && r.Start <= time)
                 select r)
@@ -192,16 +211,22 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task SetExpiryRight(long personId, DateTime now)
     {
+        LogCall();
         return Db.GetTable<Models.Persons.Right>()
             .Where(x => x.UserId == personId)
             .Set(x => x.Stop, now)
             .UpdateAsync();
     }
 
-    public Task InsertRights(IEnumerable<Models.Persons.Right> dbRights) => Db.GetTable<Models.Persons.Right>().BulkCopyAsync(dbRights);
+    public Task InsertRights(IEnumerable<Models.Persons.Right> dbRights)
+    {
+        LogCall();
+        return Db.GetTable<Models.Persons.Right>().BulkCopyAsync(dbRights);
+    }
 
     public Task InsertEvent(CreateEvent e, long person, long user)
     {
+        LogCall();
         return Db.GetTable<Models.Health.Event>().InsertAsync(() => new()
         {
             PersonId = person,
@@ -216,6 +241,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public async Task DeletePersonAsync(long personId)
     {
+        LogCall();
         await Db.GetTable<Models.Persons.Person>()
             .Where(x => x.Id == personId)
             .DeleteAsync();
@@ -223,6 +249,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public async Task DeleteUserAsync(long userId)
     {
+        LogCall();
         await Db.GetTable<OauthUser>()
         .Where(x => x.UserId == userId)
         .DeleteAsync();
@@ -234,6 +261,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task<PersonFromDb?> Get(long id)
     {
+        LogCall();
         return (from u in Db.GetTable<User>()
                 join p in Db.GetTable<Models.Persons.Person>() on u.PersonId equals p.Id
                 where u.Id == id
@@ -243,6 +271,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task LinkOauth(OauthUser oauthUser)
     {
+        LogCall();
         return Db.GetTable<OauthUser>().InsertAsync(() => new()
         {
             UserId = oauthUser.UserId,
@@ -253,16 +282,19 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task<Sessions?> GetSession(long id, string userSession)
     {
+        LogCall();
         return Db.GetTable<Sessions>().Where(x => x.UserId == id && x.SessionId == userSession).SingleOrDefaultAsync();
     }
 
     public Task<Sessions[]> GetSessions(long id)
     {
+        LogCall();
         return Db.GetTable<Sessions>().Where(x => x.UserId == id && x.Stop >= DateTime.Now).ToArrayAsync();
     }
 
     public Task AddSession(Sessions session)
     {
+        LogCall();
         return Db.GetTable<Sessions>().InsertAsync(() => new()
         {
             Location = session.Location,
@@ -277,6 +309,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task DeleteSession(long userId, string session)
     {
+        LogCall();
         return Db.GetTable<Sessions>()
         .Where(x => x.UserId == userId && x.SessionId == session)
         .DeleteAsync();
@@ -284,6 +317,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task DeleteSession(long userId, DateTime dateTime)
     {
+        LogCall();
         return Db.GetTable<Sessions>()
         .Where(x => x.UserId == userId && x.Stop < dateTime)
         .DeleteAsync();
@@ -291,6 +325,7 @@ internal class UserContext(DataConnection db, SlowQueryLogInterceptor intercepto
 
     public Task DeleteSession(long userId)
     {
+        LogCall();
         return Db.GetTable<Sessions>()
         .Where(x => x.UserId == userId)
         .DeleteAsync();
