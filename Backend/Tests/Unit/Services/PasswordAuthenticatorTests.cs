@@ -3,6 +3,7 @@ using Helse.Api.Data.Models.Persons;
 using Helse.Api.Services;
 using Helse.Api.Services.Auth;
 using Helse.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using NSubstitute;
 using WideLogs;
@@ -23,13 +24,17 @@ public class PasswordAuthenticatorTests
     public PasswordAuthenticatorTests()
     {
         auth = new(tokenService, db, authEvent);
+        tokenService.Verify(Arg.Any<string>(), Arg.Any<string>())
+            .Returns(call =>
+                new PasswordHasher<User>().VerifyHashedPassword(
+                    User.Empty,
+                    call.ArgAt<string>(1),
+                    call.ArgAt<string>(0)));
     }
 
     [Fact]
     public async Task ConnectPassword_ReturnsTrue_WhenPasswordIsCorrect()
     {
-        // Arrange
-
         const string password = "TestPassword123!";
         var hash = auth.Hash(password);
 
@@ -44,10 +49,8 @@ public class PasswordAuthenticatorTests
 
         var user = new Connection("testuser", password, null, null);
 
-        // Act
         var (success, token) = await auth.Connect(user);
 
-        // Assert
         Assert.True(success);
         Assert.NotNull(token);
     }
@@ -55,12 +58,6 @@ public class PasswordAuthenticatorTests
     [Fact]
     public async Task ConnectPassword_ReturnsFalse_WhenPasswordIsIncorrect()
     {
-        // Arrange
-        var authEvent = new WideRequest()
-        {
-            Scope = "auth.login"
-        };
-        var db = Substitute.For<IUserContext>();
         const string correctPassword = "TestPassword123!";
         const string wrongPassword = "WrongPassword456!";
         var hash = auth.Hash(correctPassword);
@@ -76,10 +73,8 @@ public class PasswordAuthenticatorTests
 
         var user = new Connection("testuser", wrongPassword, null, null);
 
-        // Act
         var (success, token) = await auth.Connect(user);
 
-        // Assert
         Assert.False(success);
         Assert.Null(token);
         authEvent.LogInfo("status", "unauthorized");
@@ -91,14 +86,11 @@ public class PasswordAuthenticatorTests
     [Fact]
     public async Task ConnectPassword_ReturnsFalse_WhenUserNotFound()
     {
-        // Arrange
         db.Get("unknownuser").Returns(default(User?));
         var user = new Connection("unknownuser", "password", null, null);
 
-        // Act
         var (success, token) = await auth.Connect(user);
 
-        // Assert
         Assert.False(success);
         Assert.Null(token);
     }
@@ -106,13 +98,10 @@ public class PasswordAuthenticatorTests
     [Fact]
     public async Task UpdatePasswordAsync_UpdatesPasswordInDatabase()
     {
-        // Arrange
         const string password = "NewPassword456!";
 
-        // Act
         await auth.UpdatePasswordAsync(1, password);
 
-        // Assert
         await db.Received(1).UpdatePassword(1, Arg.Any<string>());
     }
 

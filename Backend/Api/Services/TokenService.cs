@@ -92,8 +92,7 @@ internal class TokenService(IHttpContextAccessor httpContext, TokenConfig config
         {
             SetDefaultTimesOnTokenCreation = expires is not null,
         };
-        var token = tokenHandler.CreateToken(tokenDescriptor);
-        return tokenHandler.CreateToken(token);
+        return tokenHandler.CreateToken(tokenDescriptor);
     }
 
     public static bool ValidateLifetime(

@@ -33,14 +33,17 @@ public abstract class LogicTests
     internal static IRequestService SetupUser(UserType user)
     {
         var users = Substitute.For<IRequestService>();
-        users.GetUser().Returns((null, new User()
+        var userRecord = new User()
         {
             Id = 1,
             Identifier = "",
             Password = "",
             Type = (int)user,
             Created = DateTime.Now,
-        }));
+        };
+
+        users.GetUser().Returns((null, userRecord));
+        users.IsAdmin().Returns(user == UserType.Admin ? null : TypedResults.Forbid());
 
         return users;
     }

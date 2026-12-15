@@ -211,7 +211,7 @@ public class TokenServiceTests
             SigningCredentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha512Signature),
         });
 
-        await Assert.ThrowsAsync<SecurityTokenExpiredException>(() => handler.ValidateTokenAsync(
+        var result = await handler.ValidateTokenAsync(
             token,
             new TokenValidationParameters
             {
@@ -223,7 +223,10 @@ public class TokenServiceTests
                 ValidateLifetime = true,
                 LifetimeValidator = TokenService.ValidateLifetime,
                 ClockSkew = TimeSpan.Zero,
-            }));
+            });
+
+        Assert.False(result.IsValid);
+        Assert.IsType<SecurityTokenExpiredException>(result.Exception);
     }
 
     [Fact]

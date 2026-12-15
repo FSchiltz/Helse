@@ -52,7 +52,7 @@ public class MetricLogicTests : LogicTests
         {
             Name = "",
             Type = MetricDataType.Text,
-            SummaryType = MetricSummary.Sum,
+            SummaryType = MetricSummary.Mean,
             GroupId = 1,
             Unit = 0,
         };
