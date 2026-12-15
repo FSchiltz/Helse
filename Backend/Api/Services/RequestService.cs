@@ -13,7 +13,7 @@ internal interface IRequestService
     Task<(IResult?, long person)> ValidateUserOrCaregiver(long? personId, RightType right);
 }
 
-internal class RequestService(IUserContext userContext, HttpContext httpContext, ITokenService tokenService, WideRequest logger) : IRequestService
+internal class RequestService(IUserContext userContext, ITokenService tokenService, WideRequest logger) : IRequestService
 {
     /// <summary>
     /// Validate that the user is a caregiver with the correct right

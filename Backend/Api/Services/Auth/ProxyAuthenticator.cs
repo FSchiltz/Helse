@@ -11,17 +11,17 @@ internal interface IProxyAuthenticator
     Task<(bool, Data.Models.Persons.User?)> Connect(Proxy settings);
 }
 
-internal class ProxyAuthenticator(IUserContext db, IUserService users, HttpContext context, WideRequest log) : IProxyAuthenticator
+internal class ProxyAuthenticator(IUserContext db, IUserService users, HttpContextAccessor context, WideRequest log) : IProxyAuthenticator
 {
     public async Task<(bool, Data.Models.Persons.User?)> Connect(Proxy settings)
     {
-        if (settings.Header is null)
+        if (context.HttpContext is null || settings.Header is null)
         {
             log.Set("ProxyAuthentication", "header_not_configured");
             return (false, null);
         }
 
-        context.Request.Headers.TryGetValue(settings.Header, out var headers);
+        context.HttpContext.Request.Headers.TryGetValue(settings.Header, out var headers);
         var header = headers.FirstOrDefault();
 
         if (header is null)

@@ -1,8 +1,6 @@
 using Helse.Api.Data;
 using Helse.Api.Data.Models.Persons;
-using Helse.Api.Helpers;
 using Helse.Api.Services;
-using Microsoft.AspNetCore.Http;
 using NSubstitute;
 using System.Security.Claims;
 using WideLogs;
@@ -14,12 +12,11 @@ public class RequestServiceTests
     private readonly IUserContext db = Substitute.For<IUserContext>();
     private readonly ITokenService tokenService = Substitute.For<ITokenService>();
     private readonly RequestService service;
-    private readonly HttpContext httpContext = new DefaultHttpContext();
     private readonly WideRequest log = new();
 
     public RequestServiceTests()
     {
-        service = new(db, httpContext, tokenService, log);
+        service = new(db, tokenService, log);
     }
 
     [Fact]
@@ -69,8 +66,6 @@ public class RequestServiceTests
     [Fact]
     public async Task IsAdmin_ReturnsForbid_WhenUserIsNotAdmin()
     {
-        // Arrange
-        var db = Substitute.For<IUserContext>();
         var user = new User
         {
             Id = 1,
@@ -81,16 +76,8 @@ public class RequestServiceTests
         };
         db.Get("testuser").Returns(user);
 
-        var claims = new ClaimsIdentity(
-        [
-            new Claim(ClaimTypes.NameIdentifier, "testuser")
-        ]);
-        httpContext.User = new ClaimsPrincipal(claims);
-
-        // Act
         var result = await service.IsAdmin();
 
-        // Assert
         var forbidResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.UnauthorizedHttpResult>(result);
         Assert.NotNull(forbidResult);
     }
@@ -98,20 +85,11 @@ public class RequestServiceTests
     [Fact]
     public async Task IsAdmin_ReturnsUnauthorized_WhenUserNotFound()
     {
-        // Arrange
-        var db = Substitute.For<IUserContext>();
         db.Get("unknownuser").Returns((User?)null);
+        tokenService.GetUser().Returns("test");
 
-        var claims = new ClaimsIdentity(
-        [
-            new Claim(ClaimTypes.NameIdentifier, "unknownuser")
-        ]);
-        httpContext.User = new ClaimsPrincipal(claims);
-
-        // Act
         var result = await service.IsAdmin();
 
-        // Assert
         var unauthorizedResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.UnauthorizedHttpResult>(result);
         Assert.NotNull(unauthorizedResult);
     }

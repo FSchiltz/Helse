@@ -97,6 +97,7 @@ builder.Services.AddHostedService<EventNotificationService>();
 builder.Services.AddHostedService<ImporterService>()
     .AddSingleton<IJobQueue, JobQueue>();
 
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddHttpClient();
 
 var app = builder.Build();

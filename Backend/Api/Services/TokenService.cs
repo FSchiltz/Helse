@@ -32,7 +32,7 @@ internal interface ITokenService
     TokenCreationInfo GenerateTokens(User fromDb, bool keepConnected);
 }
 
-internal class TokenService(HttpContext httpContext, TokenConfig config) : ITokenService
+internal class TokenService(HttpContextAccessor httpContext, TokenConfig config) : ITokenService
 {
     public PasswordVerificationResult Verify(string password, string hash)
     {
@@ -117,17 +117,17 @@ internal class TokenService(HttpContext httpContext, TokenConfig config) : IToke
 
     public bool IsRefresh()
     {
-        return httpContext.User.Claims.Any(x => x.Type == "token" && x.Value == ITokenService.Refresh);
+        return httpContext.HttpContext?.User.Claims.Any(x => x.Type == "token" && x.Value == ITokenService.Refresh) ?? false;
     }
 
     public string? GetSession()
     {
-        if (!httpContext.User.Claims.Any(x => x.Type == "token" && x.Value == ITokenService.Refresh))
+        if (httpContext.HttpContext is null || !httpContext.HttpContext.User.Claims.Any(x => x.Type == "token" && x.Value == ITokenService.Refresh))
         {
             // Wrong token type
             return null;
         }
-        var claim = httpContext.User.Claims.FirstOrDefault(x => x.Type.EndsWith("session", StringComparison.OrdinalIgnoreCase));
+        var claim = httpContext.HttpContext.User.Claims.FirstOrDefault(x => x.Type.EndsWith("session", StringComparison.OrdinalIgnoreCase));
         if (claim?.Value is null)
         {
             return null;
@@ -138,12 +138,12 @@ internal class TokenService(HttpContext httpContext, TokenConfig config) : IToke
 
     public string? GetUser(string tokenType = ITokenService.Access)
     {
-        if (!httpContext.User.Claims.Any(x => x.Type == "token" && x.Value == tokenType))
+        if (httpContext.HttpContext is null || !httpContext.HttpContext.User.Claims.Any(x => x.Type == "token" && x.Value == tokenType))
         {
             // Wrong token type
             return null;
         }
-        var claim = httpContext.User.Claims.FirstOrDefault(x => x.Type.EndsWith("nameidentifier", StringComparison.OrdinalIgnoreCase));
+        var claim = httpContext.HttpContext.User.Claims.FirstOrDefault(x => x.Type.EndsWith("nameidentifier", StringComparison.OrdinalIgnoreCase));
 
         return claim?.Value;
     }
@@ -154,14 +154,14 @@ internal class TokenService(HttpContext httpContext, TokenConfig config) : IToke
         var sessionId = Guid.NewGuid();
         var refreshValidity = TokenValidity(true, keepConnected);
         var refreshToken = CreateRefreshToken(fromDb, sessionId);
-        var userIp = httpContext.Connection.RemoteIpAddress?.ToString();
+        var userIp = httpContext.HttpContext?.Connection.RemoteIpAddress?.ToString();
         var userSession = new Sessions()
         {
             SessionId = sessionId.ToString(),
             Start = DateTime.UtcNow,
             Stop = refreshValidity,
             UserId = fromDb.Id,
-            UserAgent = httpContext.Request.Headers.UserAgent.ToString(),
+            UserAgent = httpContext.HttpContext?.Request.Headers.UserAgent.ToString(),
             Ip = userIp,
             Location = null,
         };

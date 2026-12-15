@@ -92,9 +92,8 @@ internal static class AdminLogic
     /// </summary>
     /// <param name="settings"></param>
     /// <param name="request"></param>
-    /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostOauthAsync(Oauth settings, IRequestService request, ISettingsContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> PostOauthAsync(Oauth settings, IRequestService request, ISettingsContext db, WideRequest logger)
     {
         logger.Scope = "admin.settings.oauth.save";
         var admin = await request.IsAdmin();
@@ -156,12 +155,10 @@ internal static class AdminLogic
     /// </summary>
     /// <param name="settings"></param>
     /// <param name="request"></param>
-    /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostGotifyAsync(Gotify settings, IRequestService request, ISettingsContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> PostGotifyAsync(Gotify settings, IRequestService request, ISettingsContext db, WideRequest logger)
     {
         logger.Scope = "admin.settings.gotify.save";
-        logger.Set("User", context.User.Claims);
         var admin = await request.IsAdmin();
         return admin ?? await db.Save(settings, logger);
     }
