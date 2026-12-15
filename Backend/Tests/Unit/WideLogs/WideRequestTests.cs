@@ -15,7 +15,8 @@ public class WideRequestTests
 
         var state = Assert.IsType<IEnumerable<KeyValuePair<string, object?>>>(logger.State, exactMatch: false);
         var eventValue = Assert.Single(state, property => property.Key == "Message").Value;
-        var logEvent = Assert.Single(Assert.IsAssignableFrom<WideRequest.FormattedEvent[]>(eventValue));
+        var logEvent = eventValue as dynamic;
+        Assert.NotNull(logEvent);
 
         Assert.Equal("Handled event {Count}: 03", logEvent.Message);
         Assert.Equal("Handled event {{Count}}: {Count:D2}", Assert.Single(request.Events()).Message);

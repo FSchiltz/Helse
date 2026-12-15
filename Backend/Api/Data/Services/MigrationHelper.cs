@@ -14,8 +14,9 @@ internal class MigrationService(IOptions<DatabaseConfig> settings, ILogger<Migra
     {
         var wideRequest = new WideRequest()
         {
-            Scope = "Database Migration",
+            Scope = "Database.Migration",
         };
+
         try
         {
             string scriptPrefix;
@@ -37,6 +38,8 @@ internal class MigrationService(IOptions<DatabaseConfig> settings, ILogger<Migra
                 default: throw new InvalidOperationException("Unsupported database provider.");
             }
 
+            wideRequest.Set("Database", database);
+            wideRequest.Set("Prefix", scriptPrefix);
 
             var result = upgrade
                 .WithScriptNameComparer(new AssemblyInvariantComparer())
