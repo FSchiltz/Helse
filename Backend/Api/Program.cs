@@ -4,9 +4,10 @@ using Helse.Api.Configuration;
 using Helse.Api.Data;
 using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Services;
-using Helse.Api.Helpers.Auth;
 using Helse.Api.Jobs;
 using Helse.Api.Logic;
+using Helse.Api.Services;
+using Helse.Api.Services.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
@@ -54,6 +55,15 @@ builder.Services.AddSingleton<TokenService>()
     .AddTransient<ICommonContext, CommonContext>()
     .AddTransient<IFilesContext, FilesContext>();
 
+builder.Services.AddTransient<IRequestService, RequestService>()
+    .AddTransient<ITokenService, TokenService>()
+    .AddTransient<IUserService, UserService>();
+
+builder.Services.AddTransient<IAuthenticator, Authenticator>()
+    .AddTransient<IProxyAuthenticator, ProxyAuthenticator>()
+    .AddTransient<IOauthAuthenticator, OauthAuthenticator>()
+    .AddTransient<IPasswordAuthenticator, PasswordAuthenticator>();
+
 builder.Services.AddAuthentication(options =>
   {
       options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -70,7 +80,7 @@ builder.Services.AddAuthentication(options =>
           ValidateIssuer = true,
           ValidateAudience = true,
           ValidateLifetime = true,
-          LifetimeValidator = TokenHelper.ValidateLifetime,
+          LifetimeValidator = TokenService.ValidateLifetime,
           ValidateIssuerSigningKey = false,
           ClockSkew = TimeSpan.Zero
       };

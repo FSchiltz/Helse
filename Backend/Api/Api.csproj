@@ -19,10 +19,10 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" Version="11.1.0" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.25.0" />
     <PackageReference Include="Npgsql" Version="11.0.0" />
     <PackageReference Include="roslynator.analyzers" Version="5.0.1" />
     <PackageReference Include="roslynator.codefixes" Version="5.0.1" />
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>

@@ -1,8 +1,6 @@
-using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Helse.Api.Configuration;
-using Helse.Api.Helpers.Auth;
 using Helse.Api.Logic;
 using Helse.Models;
 using Helse.Models.Persons;
@@ -13,6 +11,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Helse.Api.Services;
 
 namespace Tests.Integrations;
 

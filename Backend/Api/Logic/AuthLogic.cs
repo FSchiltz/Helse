@@ -2,7 +2,8 @@ using System.Net;
 using System.Text;
 using Helse.Api.Data;
 using Helse.Api.Data.Models.Persons;
-using Helse.Api.Helpers.Auth;
+using Helse.Api.Services;
+using Helse.Api.Services.Auth;
 using Helse.Models;
 using Helse.Models.Admin;
 using Helse.Models.Persons;
@@ -51,16 +52,15 @@ internal static class AuthLogic
         return api;
     }
 
-    public static async Task<IResult> LogoutAsync(IUserContext users, HttpContext context, WideRequest log)
+    public static async Task<IResult> LogoutAsync(IUserContext users, ITokenService token, WideRequest log)
     {
         log.Scope = "auth.logout";
-        var isRefresh = context.User.IsRefresh();
+        var isRefresh = token.IsRefresh();
         log.Set("IsRefreshToken", isRefresh);
-        log.Set("Trace", context.TraceIdentifier);
         if (isRefresh)
         {
-            var user = context.User.GetUser(TokenHelper.Refresh);
-            var userSession = context.User.GetSession();
+            var user = token.GetUser(ITokenService.Refresh);
+            var userSession = token.GetSession();
             if (user != null && userSession != null)
             {
                 log.Set("SessionId", userSession);
@@ -76,7 +76,7 @@ internal static class AuthLogic
         }
         else
         {
-            var user = context.User.GetUser(TokenHelper.Access);
+            var user = token.GetUser(ITokenService.Access);
             var fromDb = await users.Get(user);
             if (fromDb is not null)
             {
@@ -91,10 +91,10 @@ internal static class AuthLogic
         return TypedResults.Unauthorized();
     }
 
-    public static async Task<IResult> GetSessions(IUserContext users, HttpContext context, WideRequest log)
+    public static async Task<IResult> GetSessions(IUserContext users, ITokenService token, WideRequest log)
     {
         log.Scope = "auth.sessions";
-        var user = context.User.GetUser();
+        var user = token.GetUser();
         if (user != null)
         {
             var fromDb = await users.Get(user);
@@ -126,7 +126,7 @@ internal static class AuthLogic
     /// If false, some steps are missing:
     ///     - Missing first user
     /// </summary>
-    public static async Task<IResult> StatusAsync(ISettingsContext settings, IUserContext users, HttpContext context, WideRequest log)
+    public static async Task<IResult> StatusAsync(ISettingsContext settings, IUserContext users, IProxyAuthenticator proxyAuth, WideRequest log)
     {
         log.Scope = "auth.status";
         // check if the server is already init
@@ -155,7 +155,7 @@ internal static class AuthLogic
             var proxy = await settings.GetSettings<Proxy>(Proxy.Name);
             if (proxy?.ProxyAuth == true && proxy.Header is not null)
             {
-                (isAuth, _) = await ProxyAuthHelper.ConnectHeader(users, context, proxy, log);
+                (isAuth, _) = await proxyAuth.Connect(proxy);
             }
         }
 
@@ -165,13 +165,13 @@ internal static class AuthLogic
 
     }
 
-    public static async Task<IResult> RefreshAsync(bool keepConnected, IUserContext users, TokenService token, HttpContext context, WideRequest log)
+    public static async Task<IResult> RefreshAsync(bool keepConnected, IUserContext users, ITokenService token, WideRequest log)
     {
         log.Scope = "auth.refresh";
         log.Set("KeepConnected", keepConnected);
 
-        var user = context.User.GetUser(TokenHelper.Refresh);
-        var userSession = context.User.GetSession();
+        var user = token.GetUser(ITokenService.Refresh);
+        var userSession = token.GetSession();
         if (user != null && userSession != null)
         {
             log.Set("SessionId", userSession);
@@ -185,7 +185,7 @@ internal static class AuthLogic
                 if (session != null && session.Stop >= DateTime.UtcNow)
                 {
                     var roles = GetRoles(fromDb.Type);
-                    var (access, refresh) = await GetToken(token, users, context, fromDb, keepConnected, userSession);
+                    var (access, refresh) = await GetToken(token, users, fromDb, keepConnected, userSession);
 
                     log.Set(StatusKey, "success");
                     return TypedResults.Ok(new ConnectionResponse(fromDb.Identifier, access, refresh, roles));
@@ -201,42 +201,11 @@ internal static class AuthLogic
     /// Connect and get a token
     /// </summary>
     /// <returns></returns>
-    public static async Task<IResult> AuthAsync(Connection user, ISettingsContext settings, IUserContext users, TokenService token, HttpContext context, WideRequest log)
+    public static async Task<IResult> AuthAsync(Connection user, IAuthenticator connector, IUserContext users, ITokenService token, WideRequest log)
     {
         log.Scope = "auth.login";
-        log.Set("KeepConnected", user.KeepConnected);
 
-        var proxy = await settings.GetSettings<Proxy>(Proxy.Name);
-        var oauth = await settings.GetSettings<Oauth>(Oauth.Name);
-        var logged = false;
-        User? fromDb = null;
-        var authMethod = "password";
-
-        // Unauth call
-        if (proxy?.ProxyAuth == true && proxy.Header is not null)
-        {
-            (logged, fromDb) = await ProxyAuthHelper.ConnectHeader(users, context, proxy, log);
-            if (logged)
-            {
-                authMethod = "proxy";
-            }
-        }
-
-        if (!logged && oauth.Enabled && user.Issuer is not null)
-        {
-            (logged, fromDb) = await OauthHelper.ConnectOauth(users, oauth, user, log);
-            if (logged)
-            {
-                authMethod = "oauth";
-            }
-        }
-
-        // Custom auth didn't work, fall back on password
-        if (!logged)
-        {
-            (logged, fromDb) = await PasswordHelper.ConnectPassword(user, users, log);
-        }
-        log.Set("AuthenticationMethod", authMethod);
+        var (logged, fromDb) = await connector.Connect(user);
 
         if (!logged || fromDb is null)
         {
@@ -247,30 +216,16 @@ internal static class AuthLogic
         log.Set("UserId", fromDb.Id).Set("PersonId", fromDb.PersonId);
         var roles = GetRoles(fromDb.Type);
 
-        var (access, refresh) = await GetToken(token, users, context, fromDb, user.KeepConnected, null);
+        log.Set("KeepConnected", user.KeepConnected);
+        var (access, refresh) = await GetToken(token, users, fromDb, user.KeepConnected, null);
 
         log.Set(StatusKey, "success");
         return TypedResults.Ok(new ConnectionResponse(fromDb.Identifier, access, refresh, roles));
     }
 
-    private static async Task<(string Access, string Refresh)> GetToken(TokenService token, IUserContext users, HttpContext context, User fromDb, bool keepConnected, string? oldToken)
+    private static async Task<(string Access, string Refresh)> GetToken(ITokenService token, IUserContext users, User fromDb, bool keepConnected, string? oldToken)
     {
-        var accessToken = token.GetAccessToken(fromDb);
-        var sessionId = Guid.NewGuid();
-        var refreshValidity = token.TokenValidity(true, keepConnected);
-        var refreshToken = token.GetRefreshToken(fromDb, sessionId);
-
-        var userIp = context.Connection.RemoteIpAddress?.ToString();
-        var userSession = new Sessions()
-        {
-            SessionId = sessionId.ToString(),
-            Start = DateTime.UtcNow,
-            Stop = refreshValidity,
-            UserId = fromDb.Id,
-            UserAgent = context.Request.Headers.UserAgent.ToString(),
-            Ip = userIp,
-            Location = null,
-        };
+        var result = token.GenerateTokens(fromDb, keepConnected);
 
         // clean up old sessions
         // TODO, mark deleted if still valid so we can check for token reuse
@@ -278,9 +233,9 @@ internal static class AuthLogic
         {
             await users.DeleteSession(fromDb.Id, oldToken);
         }
-        await users.AddSession(userSession);
+        await users.AddSession(result.Session);
 
-        return (accessToken, refreshToken);
+        return (result.AccessToken, result.RefreshToken);
     }
 
     private static Helse.Models.Persons.UserType[] GetRoles(int type)

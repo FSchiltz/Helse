@@ -1,13 +1,28 @@
 using Helse.Api.Data;
+using Helse.Api.Data.Models.Persons;
 using Helse.Models;
 using Microsoft.AspNetCore.Identity;
 using WideLogs;
 
-namespace Helse.Api.Helpers.Auth;
+namespace Helse.Api.Services.Auth;
 
-internal static class PasswordHelper
+internal interface IPasswordAuthenticator
 {
-    public static async Task<(bool, Data.Models.Persons.User?)> ConnectPassword(Connection user, IUserContext db, WideRequest log)
+    Task<(bool, User?)> Connect(Connection user);
+
+    Task UpdatePasswordAsync(long user, string password);
+
+    string Hash(string password);
+}
+
+internal class PasswordAuthenticator(ITokenService token, IUserContext db, WideRequest log) : IPasswordAuthenticator
+{
+    public string Hash(string password)
+    {
+        return new PasswordHasher<User>().HashPassword(User.Empty, password);
+    }
+
+    public async Task<(bool, User?)> Connect(Connection user)
     {
         log.Set("PasswordAuthenticationAttempted", true);
 
@@ -21,7 +36,7 @@ internal static class PasswordHelper
         }
 
         // generate the token
-        switch (TokenService.Verify(user.Password, fromDb.Password))
+        switch (token.Verify(user.Password, fromDb.Password))
         {
             case PasswordVerificationResult.Success:
                 // Success, nothing to do
@@ -29,11 +44,10 @@ internal static class PasswordHelper
                 break;
             case PasswordVerificationResult.SuccessRehashNeeded:
                 // Success but the password needs an update
-                await UpdatePasswordAsync(fromDb.Id, user.Password, db);
+                await UpdatePasswordAsync(fromDb.Id, user.Password);
                 log.Set("PasswordAuthentication", "success");
                 log.Set("PasswordRehashed", true);
                 break;
-            case PasswordVerificationResult.Failed:
             default:
                 log.Set("PasswordAuthentication", "invalid_password");
                 return (false, null);
@@ -42,9 +56,9 @@ internal static class PasswordHelper
         return (true, fromDb);
     }
 
-    public static async Task UpdatePasswordAsync(long user, string password, IUserContext db)
+    public async Task UpdatePasswordAsync(long user, string password)
     {
-        var hash = TokenService.Hash(password);
+        var hash = Hash(password);
 
         await db.UpdatePassword(user, hash);
     }

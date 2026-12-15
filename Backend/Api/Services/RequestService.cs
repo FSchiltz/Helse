@@ -1,33 +1,38 @@
-using System.Security.Claims;
 using Helse.Api.Data;
 using Helse.Api.Data.Models.Persons;
-using Helse.Api.Helpers.Auth;
 using Helse.Models.Persons;
 using WideLogs;
 
-namespace Helse.Api.Helpers;
+namespace Helse.Api.Services;
 
-internal static class RightsHelper
+internal interface IRequestService
+{
+    Task<(IResult?, User)> GetUser();
+    Task<IResult?> IsAdmin();
+    Task<bool> ValidateCaregiverAsync(User user, long personId, RightType type);
+    Task<(IResult?, long person)> ValidateUserOrCaregiver(long? personId, RightType right);
+}
+
+internal class RequestService(IUserContext userContext, HttpContext httpContext, ITokenService tokenService, WideRequest logger) : IRequestService
 {
     /// <summary>
     /// Validate that the user is a caregiver with the correct right
     /// </summary>
-    /// <param name="db"></param>
     /// <param name="user"></param>
     /// <param name="personId"></param>
     /// <param name="type"></param>
     /// <returns></returns>
-    public static async Task<bool> ValidateCaregiverAsync(this IUserContext db, User user, long personId, RightType type)
+    public async Task<bool> ValidateCaregiverAsync(User user, long personId, RightType type)
     {
         var now = DateTime.UtcNow;
         // check if the user has the right 
-        var right = await db.HasRightAsync(user.Id, personId, type, now);
+        var right = await userContext.HasRightAsync(user.Id, personId, type, now);
         return right is not null;
     }
 
-    public static async Task<IResult?> IsAdmin(this IUserContext db, ClaimsPrincipal context, WideRequest logger)
+    public async Task<IResult?> IsAdmin()
     {
-        var (error, user) = await db.GetUser(context, logger);
+        var (error, user) = await GetUser();
         if (error is not null)
         {
             return error;
@@ -43,12 +48,12 @@ internal static class RightsHelper
         return null;
     }
 
-    public static async Task<(IResult?, User)> GetUser(this IUserContext db, ClaimsPrincipal context, WideRequest logger)
+    public async Task<(IResult?, User)> GetUser()
     {
         // get the connected user
-        var userName = context.GetUser();
+        var userName = tokenService.GetUser();
 
-        var user = await db.Get(userName);
+        var user = await userContext.Get(userName);
         if (user is null)
         {
             logger.Set("Auth.Status", "Unauthorized");
@@ -64,20 +69,18 @@ internal static class RightsHelper
     /// <summary>
     /// Validate that the user has the correct right
     /// </summary>
-    /// <param name="db"></param>
     /// <param name="personId"></param>
     /// <param name="right"></param>
-    /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<(IResult?, long person)> ValidateUserOrCaregiver(this IUserContext db, long? personId, RightType right, ClaimsPrincipal context)
+    public async Task<(IResult?, long person)> ValidateUserOrCaregiver(long? personId, RightType right)
     {
-        var (error, user) = await db.GetUser(context);
+        var (error, user) = await GetUser();
         if (error is not null)
         {
             return (error, 0);
         }
 
-        if (personId is not null && !await db.ValidateCaregiverAsync(user, personId.Value, right))
+        if (personId is not null && !await ValidateCaregiverAsync(user, personId.Value, right))
         {
             return (TypedResults.Forbid(), 0);
         }

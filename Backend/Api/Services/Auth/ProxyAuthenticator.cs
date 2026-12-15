@@ -4,11 +4,16 @@ using Helse.Models.Persons;
 using Helse.Models.Settings.Admin;
 using WideLogs;
 
-namespace Helse.Api.Helpers.Auth;
+namespace Helse.Api.Services.Auth;
 
-internal static class ProxyAuthHelper
+internal interface IProxyAuthenticator
 {
-    public static async Task<(bool, Data.Models.Persons.User?)> ConnectHeader(IUserContext db, HttpContext context, Proxy settings, WideRequest log)
+    Task<(bool, Data.Models.Persons.User?)> Connect(Proxy settings);
+}
+
+internal class ProxyAuthenticator(IUserContext db, IUserService users, HttpContext context, WideRequest log) : IProxyAuthenticator
+{
+    public async Task<(bool, Data.Models.Persons.User?)> Connect(Proxy settings)
     {
         if (settings.Header is null)
         {
@@ -33,7 +38,7 @@ internal static class ProxyAuthHelper
             if (settings.AutoRegister)
             {
                 // If auto register and not found, we create it
-                await db.CreateUserAsync(new PersonCreation
+                await users.CreateUserAsync(new PersonCreation
                 {
                     UserName = header,
                     Password = RandomNumberGenerator.GetInt32(100000000, int.MaxValue).ToString(),

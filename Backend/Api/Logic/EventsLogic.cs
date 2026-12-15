@@ -2,6 +2,7 @@ using System.Net;
 using Helse.Api.Data;
 using Helse.Api.Helpers;
 using Helse.Api.Mappers;
+using Helse.Api.Services;
 using Helse.Models.Common;
 using Helse.Models.Events;
 using Helse.Models.Persons;
@@ -77,17 +78,17 @@ internal static class EventsLogic
         return api;
     }
 
-    public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IEventContext events, WideRequest logger)
     {
         logger.Scope = "events.list";
         logger.Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User, logger);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.View))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.View))
         {
             return TypedResults.Forbid();
         }
@@ -101,17 +102,17 @@ internal static class EventsLogic
         return TypedResults.Ok(result);
     }
 
-    public static async Task<IResult> GetSummaryAsync(int type, DateTime start, DateTime end, long? personId, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetSummaryAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IEventContext events, WideRequest logger)
     {
         logger.Scope = "events.summary";
         logger.Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User, logger);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.View))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.View))
         {
             return TypedResults.Forbid();
         }
@@ -124,17 +125,17 @@ internal static class EventsLogic
         return TypedResults.Ok(data.Summarize(start, end));
     }
 
-    public static async Task<IResult> CreateAsync(CreateEvent e, long? personId, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> CreateAsync(CreateEvent e, long? personId, IRequestService request, IEventContext events, WideRequest logger)
     {
         logger.Scope = "events.create";
         logger.Set("Type", e.Type).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User, logger);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
@@ -157,11 +158,11 @@ internal static class EventsLogic
         }
     }
 
-    public static async Task<IResult> UpdateAsync(UpdateEvent e, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> UpdateAsync(UpdateEvent e, IRequestService request, IEventContext events, WideRequest logger)
     {
         logger.Scope = "events.update";
         logger.Set("EventId", e.Id);
-        var (error, user) = await users.GetUser(context.User, logger);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -169,7 +170,7 @@ internal static class EventsLogic
 
         var existing = await events.GetEvent(e.Id) ?? throw new InvalidDataException("Id not found");
 
-        if (existing.PersonId != user.PersonId && !await users.ValidateCaregiverAsync(user, existing.PersonId, RightType.Edit))
+        if (existing.PersonId != user.PersonId && !await request.ValidateCaregiverAsync(user, existing.PersonId, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
@@ -181,11 +182,11 @@ internal static class EventsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> UpdateBulkAsync(PatchEvent e, long? personId, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> UpdateBulkAsync(PatchEvent e, long? personId, IRequestService request, IEventContext events, WideRequest logger)
     {
         logger.Scope = "events.update-bulk";
         logger.Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User, logger);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -194,7 +195,7 @@ internal static class EventsLogic
         personId ??= user.PersonId;
         logger.Set("TargetPersonId", personId);
 
-        if (personId != user.PersonId && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
+        if (personId != user.PersonId && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
@@ -206,17 +207,17 @@ internal static class EventsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteAsync(long id, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> DeleteAsync(long id, IRequestService request, IEventContext events, WideRequest logger)
     {
         logger.Scope = "events.delete";
         logger.Set("EventId", id);
-        var (error, user) = await users.GetUser(context.User, logger);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        await using var transaction = await users.BeginTransactionAsync();
+        await using var transaction = await events.BeginTransactionAsync();
 
         var existing = await events.GetEvent(id);
 
@@ -226,7 +227,7 @@ internal static class EventsLogic
             return TypedResults.NoContent();
         }
 
-        if (user.PersonId != existing.PersonId && !await users.ValidateCaregiverAsync(user, existing.PersonId, RightType.Edit))
+        if (user.PersonId != existing.PersonId && !await request.ValidateCaregiverAsync(user, existing.PersonId, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
@@ -239,18 +240,18 @@ internal static class EventsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteBulkAsync([FromBody] long[] ids, long? person, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> DeleteBulkAsync([FromBody] long[] ids, long? person, IRequestService request, IEventContext events, WideRequest logger)
     {
         logger.Scope = "events.delete-bulk";
         logger.Set("Count", ids.Length).Set("PersonId", person);
-        var (error, user) = await users.GetUser(context.User, logger);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
         person ??= user.PersonId;
-        if (user.PersonId != person && !await users.ValidateCaregiverAsync(user, person.Value, RightType.Edit))
+        if (user.PersonId != person && !await request.ValidateCaregiverAsync(user, person.Value, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
@@ -271,10 +272,10 @@ internal static class EventsLogic
         return TypedResults.Ok(types.Select(EventMapper.Map));
     }
 
-    public static async Task<IResult> CreateTypeAsync(CreateEventType type, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> CreateTypeAsync(CreateEventType type, IRequestService request, IEventContext events, WideRequest logger)
     {
         logger.Scope = "events.types.create";
-        var admin = await users.IsAdmin(context.User, logger);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -287,11 +288,11 @@ internal static class EventsLogic
         return TypedResults.Created(default(Uri), id);
     }
 
-    public static async Task<IResult> UpdateTypeAsync(UpdateEventType type, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> UpdateTypeAsync(UpdateEventType type, IRequestService request, IEventContext events, WideRequest logger)
     {
         logger.Scope = "events.types.update";
         logger.Set("EventTypeId", type.Id);
-        var admin = await users.IsAdmin(context.User, logger);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -303,11 +304,11 @@ internal static class EventsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteTypeAsync(long id, IUserContext users, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> DeleteTypeAsync(long id, IRequestService request, IEventContext events, WideRequest logger)
     {
         logger.Scope = "events.types.delete";
         logger.Set("EventTypeId", id);
-        var admin = await users.IsAdmin(context.User, logger);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -327,17 +328,17 @@ internal static class EventsLogic
         }
     }
 
-    internal static async Task<IResult> SearchAsync(SearchEvent search, long? personId, [AsParameters] Pagination pagination, IUserContext users, IEventContext db, HttpContext context, WideRequest logger)
+    internal static async Task<IResult> SearchAsync(SearchEvent search, long? personId, [AsParameters] Pagination pagination, IRequestService request, IEventContext db, WideRequest logger)
     {
         logger.Scope = "events.search";
         logger.Set("Type", search.Type).Set("PersonId", personId).Set("Page", pagination.Page).Set("PageSize", pagination.PageSize);
-        var (error, user) = await users.GetUser(context.User, logger);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.View))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.View))
         {
             return TypedResults.Forbid();
         }
@@ -349,17 +350,17 @@ internal static class EventsLogic
         return TypedResults.Ok(results.Select(EventMapper.Map));
     }
 
-    internal static async Task<IResult> CountAsync(SearchEvent search, long? personId, IUserContext users, IEventContext db, HttpContext context, WideRequest logger)
+    internal static async Task<IResult> CountAsync(SearchEvent search, long? personId, IRequestService request, IEventContext db, WideRequest logger)
     {
         logger.Scope = "events.count";
         logger.Set("Type", search.Type).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User, logger);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.View))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.View))
         {
             return TypedResults.Forbid();
         }

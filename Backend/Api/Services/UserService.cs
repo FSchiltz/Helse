@@ -1,14 +1,21 @@
 using Helse.Api.Data;
-using Helse.Api.Helpers.Auth;
+using Helse.Api.Services.Auth;
 using Helse.Models.Persons;
+using WideLogs;
 
-namespace Helse.Api.Helpers;
+namespace Helse.Api.Services;
 
-internal static class UserHelper
+internal interface IUserService
 {
-    public static async Task<UserId> CreateUserAsync(this IUserContext users, PersonCreation newUser, long userId)
+    Task<UserId> CreateUserAsync(PersonCreation newUser, long userId);
+}
+
+internal class UserService(IUserContext users, IPasswordAuthenticator token, WideRequest log) : IUserService
+{
+    public async Task<UserId> CreateUserAsync(PersonCreation newUser, long userId)
     {
         // create the person
+        log.LogDebug("Creating the new person");
         var id = await users.InsertPerson(newUser);
         long? newUserId = null;
 
@@ -17,17 +24,23 @@ internal static class UserHelper
         // TODO add patient account creation
         if (newUser.Types.Any(x => x == UserType.User || x == UserType.Admin || x == UserType.Caregiver))
         {
+            log.LogDebug("Creating the new user");
             if (newUser.UserName is null)
+            {
                 throw new ArgumentException("Missing username", nameof(newUser));
+            }
 
             if (newUser.Password is null)
+            {
                 throw new ArgumentException("Missing password", nameof(newUser));
+            }
 
-            var password = TokenService.Hash(newUser.Password);
+            var password = token.Hash(newUser.Password);
             newUserId = await users.InsertUser(newUser, id, password);
         }
         else
         {
+            log.LogDebug("Adding the rigght to the current user");
             // we had an implicit right for the current user if needed
             await users.AddRight(userId, id, RightType.Edit);
             await users.AddRight(userId, id, RightType.View);
