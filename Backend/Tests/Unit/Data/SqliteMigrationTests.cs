@@ -105,7 +105,7 @@ public class SqliteMigrationTests
                 Created = DateTime.UtcNow,
             }, token: TestContext.Current.CancellationToken);
 
-            var context = new MetricContext(db, new SlowQueryLogInterceptor(new WideRequest()));
+            var context = new MetricContext(db, new WideRequest());
             var result = await context.GetSummaryMetrics(
                 1,
                 personId,
