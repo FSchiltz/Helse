@@ -14,7 +14,7 @@ namespace Tests.Unit.Services;
 public class TokenServiceTests
 {
     private readonly TokenService tokenService;
-    private readonly HttpContext httpContext = new DefaultHttpContext();
+    private readonly IHttpContextAccessor httpContext = Substitute.For<IHttpContextAccessor>();
     private readonly IUserContext userContext = Substitute.For<IUserContext>();
     private readonly WideRequest log = new();
     private readonly PasswordAuthenticator passwordAuthenticator;
@@ -35,8 +35,7 @@ public class TokenServiceTests
             new Claim("token", "access"),
             new Claim(ClaimTypes.NameIdentifier, "testuser")
         ]);
-        var principal = new ClaimsPrincipal(claims);
-        httpContext.User = principal;
+        httpContext.HttpContext.Returns(new DefaultHttpContext() { User = new ClaimsPrincipal(claims) });
 
         var result = tokenService.GetUser();
 
@@ -52,7 +51,7 @@ public class TokenServiceTests
             new Claim("token", "refresh"),
             new Claim(ClaimTypes.NameIdentifier, "testuser")
         ]);
-        httpContext.User = new ClaimsPrincipal(claims);
+        httpContext.HttpContext.Returns(new DefaultHttpContext() { User = new(claims) });
         var result = tokenService.GetUser("access");
 
 
@@ -67,7 +66,7 @@ public class TokenServiceTests
             new Claim("token", "refresh"),
             new Claim(ClaimTypes.NameIdentifier, "testuser")
         ]);
-        httpContext.User = new ClaimsPrincipal(claims);
+        httpContext.HttpContext.Returns(new DefaultHttpContext() { User = new(claims) });
 
         var result = tokenService.GetUser("refresh");
 
@@ -81,7 +80,7 @@ public class TokenServiceTests
         [
             new Claim(ClaimTypes.NameIdentifier, "testuser")
         ]);
-        httpContext.User = new ClaimsPrincipal(claims);
+        httpContext.HttpContext.Returns(new DefaultHttpContext() { User = new(claims) });
 
         var result = tokenService.GetUser();
 

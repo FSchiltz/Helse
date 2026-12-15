@@ -32,7 +32,7 @@ internal interface ITokenService
     TokenCreationInfo GenerateTokens(User fromDb, bool keepConnected);
 }
 
-internal class TokenService(HttpContextAccessor httpContext, TokenConfig config) : ITokenService
+internal class TokenService(IHttpContextAccessor httpContext, TokenConfig config) : ITokenService
 {
     public PasswordVerificationResult Verify(string password, string hash)
     {

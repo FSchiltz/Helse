@@ -11,7 +11,7 @@ internal interface IProxyAuthenticator
     Task<(bool, Data.Models.Persons.User?)> Connect(Proxy settings);
 }
 
-internal class ProxyAuthenticator(IUserContext db, IUserService users, HttpContextAccessor context, WideRequest log) : IProxyAuthenticator
+internal class ProxyAuthenticator(IUserContext db, IUserService users, IHttpContextAccessor context, WideRequest log) : IProxyAuthenticator
 {
     public async Task<(bool, Data.Models.Persons.User?)> Connect(Proxy settings)
     {
