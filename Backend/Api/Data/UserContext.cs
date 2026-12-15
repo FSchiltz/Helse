@@ -1,4 +1,3 @@
-using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Persons;
 using Helse.Api.Mappers;
 using Helse.Models.Events;
@@ -7,12 +6,13 @@ using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
 using Microsoft.Extensions.Caching.Hybrid;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
 internal record PersonFromDb(User User, Models.Persons.Person Person);
 
-internal class UserContext(DataConnection db, SlowQueryLogInterceptor interceptor, HybridCache cache) : BaseContext(db, interceptor), IUserContext
+internal class UserContext(DataConnection db, WideRequest interceptor, HybridCache cache) : BaseContext(db, interceptor), IUserContext
 {
     /// <summary>
     /// Check that a user has the given right over someone

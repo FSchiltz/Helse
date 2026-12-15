@@ -6,11 +6,11 @@ using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
 using LinqToDB.Mapping;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class MetricContext(DataConnection db, SlowQueryLogInterceptor interceptor)
-: BaseContext(db, interceptor), IMetricContext
+internal class MetricContext(DataConnection db, WideRequest log) : BaseContext(db, log), IMetricContext
 {
     /// <summary>
     /// Chunked metric for the summary
@@ -112,7 +112,7 @@ internal class MetricContext(DataConnection db, SlowQueryLogInterceptor intercep
             : Db.FromSql<ChunkedMetric>($"SELECT NTILE({tile}) OVER (ORDER BY date) as chunk,* FROM health.metric m WHERE m.PersonId = {id} AND m.Type = {type} AND m.Date <= {end} AND m.Date >= {start}"))
             .AsSubQuery()
             .GroupBy(x => x.Chunk);
-        IQueryable<Chunked> query = action switch
+        var query = action switch
         {
             Helse.Models.Metrics.MetricSummary.Mean => groups.Select(x => new Chunked
             {

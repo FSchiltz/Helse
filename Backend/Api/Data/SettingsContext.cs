@@ -1,15 +1,15 @@
 using System.Text.Json;
-using Helse.Api.Data.Helpers;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
 /// <summary>
 /// Class for calling the database for the settings
 /// </summary>
-internal class SettingsContext(DataConnection db, SlowQueryLogInterceptor interceptor) : BaseContext(db, interceptor), ISettingsContext
+internal class SettingsContext(DataConnection db, WideRequest log) : BaseContext(db, log), ISettingsContext
 {
     public Task Delete(string name) => Db.GetTable<Data.Models.Admin.Settings>().DeleteAsync(x => x.Name == name);
 

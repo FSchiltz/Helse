@@ -1,4 +1,3 @@
-using Helse.Api.Data.Models.Health;
 using Helse.Models.Persons;
 
 namespace Helse.Api.Data;

@@ -1,16 +1,16 @@
 using System.Data;
-using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.Persons;
 using Helse.Models.Common;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
 /// <inheritdoc/>
-internal class StatsContext(DataConnection db, SlowQueryLogInterceptor interceptor) : BaseContext(db, interceptor), IStatsContext
+internal class StatsContext(DataConnection db, WideRequest log) : BaseContext(db, log), IStatsContext
 {
     public Task<CountByDate[]> GetEventStats(DateTime start, DateTime end)
     {

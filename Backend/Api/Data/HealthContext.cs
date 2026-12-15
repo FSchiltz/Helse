@@ -1,14 +1,13 @@
 using System.Data;
-using Helse.Api.Data.Helpers;
 using Helse.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class HealthContext(DataConnection db, SlowQueryLogInterceptor interceptor)
-: BaseContext(db, interceptor), IHealthContext
+internal class HealthContext(DataConnection db, WideRequest log) : BaseContext(db, log), IHealthContext
 {
     /// <inheritdoc/>
     public Task<Models.Persons.Person[]> GetPatients(long user, DateTime now, RightType right)

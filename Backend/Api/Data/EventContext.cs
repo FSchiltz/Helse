@@ -6,11 +6,11 @@ using Helse.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class EventContext(DataConnection db, SlowQueryLogInterceptor interceptor)
-: BaseContext(db, interceptor), IEventContext
+internal class EventContext(DataConnection db, WideRequest log) : BaseContext(db, log), IEventContext
 {
     /// <inheritdoc/>
     public Task<long> Insert(Helse.Models.Events.CreateEvent e, long person, long user)
@@ -80,10 +80,12 @@ internal class EventContext(DataConnection db, SlowQueryLogInterceptor intercept
     /// <inheritdoc/>
     public Task<EventType[]> GetEventTypes(bool? all, bool standalone = false)
     {
-        IQueryable<EventType> query = Db.GetTable<EventType>().Where(x => x.StandAlone);
+        var query = Db.GetTable<EventType>().Where(x => x.StandAlone);
 
         if (all == false)
+        {
             query = query.Where(x => x.Visible);
+        }
 
         return query.OrderBy(x => x.Id).ToArrayAsync();
     }

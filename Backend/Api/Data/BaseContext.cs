@@ -1,17 +1,21 @@
 using Helse.Api.Data.Helpers;
 using LinqToDB.Data;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
 internal abstract class BaseContext : IContext
 {
-    protected BaseContext(DataConnection db, SlowQueryLogInterceptor interceptor)
+    protected BaseContext(DataConnection db, WideRequest log)
     {
         Db = db;
-        db.AddInterceptor(interceptor);
+        db.AddInterceptor(new SlowQueryLogInterceptor(log));
+        Log = log;
     }
 
     protected DataConnection Db { get; }
+
+    protected WideRequest Log { get; }
 
     /// <summary>
     /// <inheritdoc/>

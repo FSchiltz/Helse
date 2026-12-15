@@ -1,15 +1,14 @@
-using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.File;
 using Helse.Models.Common;
 using Helse.Models.Files;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class FilesContext(DataConnection db, SlowQueryLogInterceptor interceptor)
-: BaseContext(db, interceptor), IFilesContext
+internal class FilesContext(DataConnection db, WideRequest interceptor) : BaseContext(db, interceptor), IFilesContext
 {
     public Task<long> CreateAsync(CreateFile file, long personId)
     {
