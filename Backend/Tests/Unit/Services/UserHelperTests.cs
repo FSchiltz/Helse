@@ -1,19 +1,27 @@
 using Helse.Api.Data;
-using Helse.Api.Helpers;
+using Helse.Api.Services;
+using Helse.Api.Services.Auth;
 using Helse.Models.Persons;
 using NSubstitute;
+using WideLogs;
 
-namespace Tests.Unit.Helpers;
+namespace Tests.Unit.Services;
 
-public class UserHelperTests
+public class UserServiceTests
 {
+    private readonly IUserContext users = Substitute.For<IUserContext>();
+    private readonly WideRequest log = new();
+    private readonly IPasswordAuthenticator authenticator = Substitute.For<IPasswordAuthenticator>();
+    private readonly UserService service;
+
+    public UserServiceTests()
+    {
+        service = new(users, authenticator, log);
+    }
+
     [Fact]
     public async Task CreateUserAsync_CreatesUserWithTransaction_WhenTypeIsUser()
     {
-        // Arrange
-        var users = Substitute.For<IUserContext>();
-        var transaction = Substitute.For<ITransaction>();
-
         var newUser = new PersonCreation
         {
             Name = "John",
@@ -26,10 +34,8 @@ public class UserHelperTests
         users.InsertPerson(newUser).Returns(1L);
         users.InsertUser(newUser, 1L, Arg.Any<string>()).Returns(1L);
 
-        // Act
-        await users.CreateUserAsync(newUser, 1L);
+        await service.CreateUserAsync(newUser, 1L);
 
-        // Assert
         await users.Received(1).InsertPerson(newUser);
         await users.Received(1).InsertUser(newUser, 1L, Arg.Any<string>());
     }
@@ -37,26 +43,20 @@ public class UserHelperTests
     [Fact]
     public async Task CreateUserAsync_CreatesUserWithTransaction_WhenTypeIsAdmin()
     {
-        // Arrange
-        var users = Substitute.For<IUserContext>();
-        var transaction = Substitute.For<ITransaction>();
-
         var newUser = new PersonCreation
         {
             Name = "Admin",
             Surname = "User",
             UserName = "admin",
             Password = "adminpass",
-            Types = new HashSet<UserType> { UserType.Admin }
+            Types = [UserType.Admin]
         };
 
         users.InsertPerson(newUser).Returns(2L);
         users.InsertUser(newUser, 2L, Arg.Any<string>()).Returns(1L);
 
-        // Act
-        await users.CreateUserAsync(newUser, 1L);
+        await service.CreateUserAsync(newUser, 1L);
 
-        // Assert
         await users.Received(1).InsertPerson(newUser);
         await users.Received(1).InsertUser(newUser, 2L, Arg.Any<string>());
     }
@@ -64,10 +64,6 @@ public class UserHelperTests
     [Fact]
     public async Task CreateUserAsync_AddsRights_WhenTypeIsNotUserOrAdmin()
     {
-        // Arrange
-        var users = Substitute.For<IUserContext>();
-        var transaction = Substitute.For<ITransaction>();
-
         var newUser = new PersonCreation
         {
             Name = "Caregiver",
@@ -78,10 +74,8 @@ public class UserHelperTests
         users.InsertPerson(newUser).Returns(3L);
         users.AddRight(Arg.Any<long>(), Arg.Any<long>(), Arg.Any<RightType>()).Returns(Task.CompletedTask);
 
-        // Act
-        await users.CreateUserAsync(newUser, 1L);
+        await service.CreateUserAsync(newUser, 1L);
 
-        // Assert
         await users.Received(1).InsertPerson(newUser);
         await users.Received(1).AddRight(1L, 3L, RightType.Edit);
         await users.Received(1).AddRight(1L, 3L, RightType.View);
@@ -90,8 +84,6 @@ public class UserHelperTests
     [Fact]
     public async Task CreateUserAsync_ThrowsArgumentException_WhenUserNameIsNull()
     {
-        // Arrange
-        var users = Substitute.For<IUserContext>();
         var transaction = Substitute.For<ITransaction>();
         users.BeginTransactionAsync().Returns(transaction);
 
@@ -106,17 +98,12 @@ public class UserHelperTests
 
         users.InsertPerson(newUser).Returns(1L);
 
-        // Act & Assert
-        await Assert.ThrowsAsync<ArgumentException>(async () => await users.CreateUserAsync(newUser, 1L));
+        await Assert.ThrowsAsync<ArgumentException>(async () => await service.CreateUserAsync(newUser, 1L));
     }
 
     [Fact]
     public async Task CreateUserAsync_ThrowsArgumentException_WhenPasswordIsNull()
     {
-        // Arrange
-        var users = Substitute.For<IUserContext>();
-        var transaction = Substitute.For<ITransaction>();
-
         var newUser = new PersonCreation
         {
             Name = "John",
@@ -128,7 +115,6 @@ public class UserHelperTests
 
         users.InsertPerson(newUser).Returns(1L);
 
-        // Act & Assert
-        await Assert.ThrowsAsync<ArgumentException>(async () => await users.CreateUserAsync(newUser, 1L));
+        await Assert.ThrowsAsync<ArgumentException>(async () => await service.CreateUserAsync(newUser, 1L));
     }
 }

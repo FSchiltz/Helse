@@ -66,7 +66,7 @@ public class WideRequest
         }
         else if (Exception is AggregateException aggregate)
         {
-            Exception = new AggregateException(aggregate.InnerExceptions.Append(ex).ToArray());
+            Exception = new AggregateException([.. aggregate.InnerExceptions, ex]);
         }
         else
         {
@@ -78,9 +78,9 @@ public class WideRequest
 
     public void WriteTo(ILogger logger)
     {
-        const string message = "{Fields} - {Message}";
+        const string message = "[{Fields}] - [{Message}]";
         var events = Events()
-            .Select(l => new FormattedEvent(l.Time, l.Level, FormatMessage(l)))
+            .Select(l => new { l.Time, l.Level, Message = FormatMessage(l) })
             .ToArray();
 
         if (Exception is null)
@@ -121,6 +121,4 @@ public class WideRequest
     }
 
     public record Event(DateTime Time, LogLevel Level, string Message, object?[] Values);
-
-    public record FormattedEvent(DateTime Time, LogLevel Level, string Message);
 }

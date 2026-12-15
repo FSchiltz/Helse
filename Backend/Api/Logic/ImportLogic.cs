@@ -12,6 +12,7 @@ using Helse.Api.Logic.Import.Redmi;
 using Helse.Api.Logic.Import.Google;
 using Helse.Api.Logic.Import.BabyTracker;
 using WideLogs;
+using Helse.Api.Services;
 
 namespace Helse.Api.Logic;
 
@@ -61,11 +62,11 @@ internal static class ImportLogic
         return TypedResults.Ok(types.Select(x => new ImportType((int)x, x.DescriptionAttr())));
     }
 
-    public static async Task<IResult> GetJobResultAsync([FromRoute] Guid id, IJobQueue queue, IUserContext users, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetJobResultAsync([FromRoute] Guid id, IJobQueue queue, IRequestService request, WideRequest logger)
     {
         logger.Scope = "imports.jobs.result";
         logger.Set("TaskId", id);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -82,10 +83,10 @@ internal static class ImportLogic
         return TypedResults.Ok(result);
     }
 
-    public static async Task<IResult> GetJobsAsync(IJobQueue queue, IUserContext users, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetJobsAsync(IJobQueue queue, IRequestService request, WideRequest logger)
     {
         logger.Scope = "imports.jobs.list";
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -97,10 +98,10 @@ internal static class ImportLogic
         return TypedResults.Ok(results);
     }
 
-    public static async Task<IResult> GetAllJobsAsync(IJobQueue queue, IUserContext users, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetAllJobsAsync(IJobQueue queue, IRequestService request, WideRequest logger)
     {
         logger.Scope = "imports.jobs.list-all";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -112,11 +113,11 @@ internal static class ImportLogic
         return TypedResults.Ok(results);
     }
 
-    public static async Task<IResult> PostFileAsync([FromForm] IFormFile file, [FromRoute] int type, [FromQuery] long? patient, [AsParameters] JobInfo job, IUserContext users, IJobQueue queue, HttpContext context, WideRequest logger)
+    public static async Task<IResult> PostFileAsync([FromForm] IFormFile file, [FromRoute] int type, [FromQuery] long? patient, [AsParameters] JobInfo job, IRequestService request, IJobQueue queue, WideRequest logger)
     {
         logger.Scope = "imports.file";
         logger.Set("ImportType", type).Set("PatientId", patient).Set("JobId", job.Id).Set("FileLength", file.Length);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -125,7 +126,7 @@ internal static class ImportLogic
         long person;
         if (patient is not null)
         {
-            if (!await users.ValidateCaregiverAsync(user, patient.Value, RightType.Edit))
+            if (!await request.ValidateCaregiverAsync(user, patient.Value, RightType.Edit))
             {
                 return TypedResults.Forbid();
             }
@@ -192,7 +193,7 @@ internal static class ImportLogic
         return report;
     }
 
-    public static async Task<IResult> PostListAsync([FromBody] ImportData file, [FromQuery] long? patient, [AsParameters] JobInfo job, IUserContext users, IJobQueue queue, HttpContext context, WideRequest logger)
+    public static async Task<IResult> PostListAsync([FromBody] ImportData file, [FromQuery] long? patient, [AsParameters] JobInfo job, IRequestService request, IJobQueue queue, WideRequest logger)
     {
         logger.Scope = "imports.list";
         logger.Set("PatientId", patient)
@@ -200,7 +201,7 @@ internal static class ImportLogic
             .Set("ImportType", file.Source)
             .Set("RecordCount", file.Metrics.Count + file.Events.Count);
 
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -209,7 +210,7 @@ internal static class ImportLogic
         long person;
         if (patient is not null)
         {
-            if (!await users.ValidateCaregiverAsync(user, patient.Value, RightType.Edit))
+            if (!await request.ValidateCaregiverAsync(user, patient.Value, RightType.Edit))
             {
                 return TypedResults.Forbid();
             }

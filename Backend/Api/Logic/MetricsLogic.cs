@@ -1,8 +1,8 @@
 using System.Net;
 using Helse.Api.Data;
 using Helse.Api.Data.Models.Common;
-using Helse.Api.Helpers;
 using Helse.Api.Mappers;
+using Helse.Api.Services;
 using Helse.Models.Common;
 using Helse.Models.Imports;
 using Helse.Models.Metrics;
@@ -95,17 +95,17 @@ internal static class MetricsLogic
         return api;
     }
 
-    public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.list";
         logger.Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.View))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.View))
         {
             return TypedResults.Forbid();
         }
@@ -117,17 +117,17 @@ internal static class MetricsLogic
         return TypedResults.Ok(metrics.Select(MetricMapper.Map));
     }
 
-    public static async Task<IResult> GetSummaryAsync(int tile, int type, DateTime start, DateTime end, long? personId, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetSummaryAsync(int tile, int type, DateTime start, DateTime end, long? personId, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.summary";
         logger.Set("Tile", tile).Set("Type", type).Set("Start", start).Set("End", end).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.View))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.View))
         {
             return TypedResults.Forbid();
         }
@@ -173,17 +173,17 @@ internal static class MetricsLogic
         });
     }
 
-    public static async Task<IResult> CreateAsync(CreateMetric metric, long? personId, IUserContext users, IMetricContext db, ICommonContext commonDb, HttpContext context, WideRequest logger)
+    public static async Task<IResult> CreateAsync(CreateMetric metric, long? personId, IRequestService request, IMetricContext db, ICommonContext commonDb, WideRequest logger)
     {
         logger.Scope = "metrics.create";
         logger.Set("Type", metric.Type).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
@@ -202,7 +202,7 @@ internal static class MetricsLogic
         var targetPersonId = personId ?? user.PersonId;
         var id = await db.Insert(metric, targetPersonId, user.Id);
         logger.Set("MetricId", id).Set("TargetPersonId", targetPersonId);
-        logger.LogInfo("Created metric {MetricId} for person {PersonId}", id, targetPersonId);
+        logger.LogDebug("Created metric {MetricId} for person {PersonId}", id, targetPersonId);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -244,11 +244,11 @@ internal static class MetricsLogic
         }
     }
 
-    public static async Task<IResult> UpdateAsync(UpdateMetric metric, IUserContext users, IMetricContext db, ICommonContext commonDb, HttpContext context, WideRequest logger)
+    public static async Task<IResult> UpdateAsync(UpdateMetric metric, IRequestService request, IMetricContext db, ICommonContext commonDb, WideRequest logger)
     {
         logger.Scope = "metrics.update";
         logger.Set("MetricId", metric.Id).Set("Type", metric.Type);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -256,7 +256,7 @@ internal static class MetricsLogic
 
         var existing = await db.GetMetric(metric.Id) ?? throw new InvalidDataException("Id not found");
 
-        if (existing.PersonId != user.PersonId && !await users.ValidateCaregiverAsync(user, existing.PersonId, RightType.Edit))
+        if (existing.PersonId != user.PersonId && !await request.ValidateCaregiverAsync(user, existing.PersonId, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
@@ -272,22 +272,22 @@ internal static class MetricsLogic
 
         await db.Update(metric);
         logger.Set("TargetPersonId", existing.PersonId);
-        logger.LogInfo("Updated metric {MetricId}", metric.Id);
+        logger.LogDebug("Updated metric {MetricId}", metric.Id);
 
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteAsync(long id, long? personId, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> DeleteAsync(long id, long? personId, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.delete";
         logger.Set("MetricId", id).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
@@ -295,7 +295,7 @@ internal static class MetricsLogic
         var targetPersonId = personId ?? user.PersonId;
         await db.DeleteMetric(id, targetPersonId);
         logger.Set("TargetPersonId", targetPersonId);
-        logger.LogInfo("Deleted metric {MetricId} for person {PersonId}", id, targetPersonId);
+        logger.LogDebug("Deleted metric {MetricId} for person {PersonId}", id, targetPersonId);
 
         return TypedResults.NoContent();
     }
@@ -323,10 +323,10 @@ internal static class MetricsLogic
         }));
     }
 
-    public static async Task<IResult> CreateTypeAsync(CreateMetricType metric, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> CreateTypeAsync(CreateMetricType metric, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.types.create";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -336,7 +336,7 @@ internal static class MetricsLogic
 
         var id = await db.Insert(metric);
         logger.Set("MetricTypeId", id);
-        logger.LogInfo("Created metric type {MetricTypeId}", id);
+        logger.LogDebug("Created metric type {MetricTypeId}", id);
 
         return TypedResults.Created(default(Uri), id);
     }
@@ -354,11 +354,11 @@ internal static class MetricsLogic
         }
     }
 
-    public static async Task<IResult> UpdateTypeAsync(UpdateMetricType metric, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> UpdateTypeAsync(UpdateMetricType metric, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.types.update";
         logger.Set("MetricTypeId", metric.Id);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -367,16 +367,16 @@ internal static class MetricsLogic
         Validate(metric);
 
         await db.Update(metric);
-        logger.LogInfo("Updated metric type {MetricTypeId}", metric.Id);
+        logger.LogDebug("Updated metric type {MetricTypeId}", metric.Id);
 
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteTypeAsync(long id, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> DeleteTypeAsync(long id, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.types.delete";
         logger.Set("MetricTypeId", id);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -387,7 +387,7 @@ internal static class MetricsLogic
 
         if (count == 1)
         {
-            logger.LogInfo("Deleted metric type {MetricTypeId}", id);
+            logger.LogDebug("Deleted metric type {MetricTypeId}", id);
             return TypedResults.NoContent();
         }
         else
@@ -411,11 +411,11 @@ internal static class MetricsLogic
         }));
     }
 
-    public static async Task<IResult> DeleteBulkAsync([FromBody] long[] ids, long? person, IUserContext users, IMetricContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> DeleteBulkAsync([FromBody] long[] ids, long? person, IRequestService request, IMetricContext events, WideRequest logger)
     {
         logger.Scope = "metrics.delete-bulk";
         logger.Set("Count", ids.Length).Set("PersonId", person);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -423,22 +423,22 @@ internal static class MetricsLogic
 
         person ??= user.PersonId;
         logger.Set("TargetPersonId", person);
-        if (user.PersonId != person && !await users.ValidateCaregiverAsync(user, person.Value, RightType.Edit))
+        if (user.PersonId != person && !await request.ValidateCaregiverAsync(user, person.Value, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
 
         await events.DeleteMetrics(ids, person.Value);
-        logger.LogInfo("Deleted {Count} metrics for person {PersonId}", ids.Length, person.Value);
+        logger.LogDebug("Deleted {Count} metrics for person {PersonId}", ids.Length, person.Value);
 
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> UpdateBulkAsync(PatchMetric metric, long? personId, IUserContext users, IMetricContext metrics, HttpContext context, WideRequest logger)
+    public static async Task<IResult> UpdateBulkAsync(PatchMetric metric, long? personId, IRequestService request, IMetricContext metrics, WideRequest logger)
     {
         logger.Scope = "metrics.update-bulk";
         logger.Set("Type", metric.Type).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -447,7 +447,7 @@ internal static class MetricsLogic
         personId ??= user.PersonId;
         logger.Set("TargetPersonId", personId);
 
-        if (personId != user.PersonId && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
+        if (personId != user.PersonId && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
@@ -455,15 +455,15 @@ internal static class MetricsLogic
         var type = await metrics.GetMetricType((int)metric.Type);
         Validate(metric, null, type);
         await metrics.UpdateBulk(metric, personId.Value);
-        logger.LogInfo("Updated metrics of type {MetricTypeId} for person {PersonId}", metric.Type, personId.Value);
+        logger.LogDebug("Updated metrics of type {MetricTypeId} for person {PersonId}", metric.Type, personId.Value);
 
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> CreateGroupAsync(CreateGroup metric, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> CreateGroupAsync(CreateGroup metric, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.groups.create";
-        var admin = await users.IsAdmin(context.User);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -471,16 +471,16 @@ internal static class MetricsLogic
 
         var id = await db.Insert(metric);
         logger.Set("GroupId", id);
-        logger.LogInfo("Created metric group {GroupId}", id);
+        logger.LogDebug("Created metric group {GroupId}", id);
 
         return TypedResults.Created(default(Uri), id);
     }
 
-    public static async Task<IResult> UpdateGroupAsync(UpdateGroup metric, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> UpdateGroupAsync(UpdateGroup metric, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.groups.update";
         logger.Set("GroupId", metric.Id);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -491,11 +491,11 @@ internal static class MetricsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> DeleteGroupAsync(long id, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> DeleteGroupAsync(long id, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.groups.delete";
         logger.Set("GroupId", id);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -506,7 +506,7 @@ internal static class MetricsLogic
 
         if (count == 1)
         {
-            logger.LogInfo("Deleted metric group {GroupId}", id);
+            logger.LogDebug("Deleted metric group {GroupId}", id);
             return TypedResults.NoContent();
         }
         else
@@ -515,11 +515,11 @@ internal static class MetricsLogic
         }
     }
 
-    internal static async Task<IResult> SearchAsync(SearchMetric search, long? personId, [AsParameters] Pagination pagination, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    internal static async Task<IResult> SearchAsync(SearchMetric search, long? personId, [AsParameters] Pagination pagination, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.search";
         logger.Set("Type", search.Type).Set("PersonId", personId).Set("Page", pagination.Page).Set("PageSize", pagination.PageSize);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -537,7 +537,7 @@ internal static class MetricsLogic
             return validation;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.View))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.View))
         {
             return TypedResults.Forbid();
         }
@@ -549,11 +549,11 @@ internal static class MetricsLogic
         return TypedResults.Ok(results.Select(MetricMapper.Map));
     }
 
-    internal static async Task<IResult> CountAsync(SearchMetric search, long? personId, IUserContext users, IMetricContext db, HttpContext context, WideRequest logger)
+    internal static async Task<IResult> CountAsync(SearchMetric search, long? personId, IRequestService request, IMetricContext db, WideRequest logger)
     {
         logger.Scope = "metrics.count";
         logger.Set("Type", search.Type).Set("PersonId", personId);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -571,7 +571,7 @@ internal static class MetricsLogic
             return validation;
         }
 
-        if (personId is not null && !await users.ValidateCaregiverAsync(user, personId.Value, RightType.View))
+        if (personId is not null && !await request.ValidateCaregiverAsync(user, personId.Value, RightType.View))
         {
             return TypedResults.Forbid();
         }

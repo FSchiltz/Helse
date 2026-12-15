@@ -1,8 +1,7 @@
 using System.Net;
 using Helse.Api.Data;
-using Helse.Api.Helpers;
-using Helse.Api.Helpers.Auth;
 using Helse.Api.Mappers;
+using Helse.Api.Services;
 using Helse.Models.Persons;
 using Helse.Models.Settings;
 using LinqToDB;
@@ -56,10 +55,10 @@ internal static class PersonLogic
         return api;
     }
 
-    public static async Task<IResult> GetUserSettings(IUserContext users, ISettingsContext settings, IMetricContext metrics, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetUserSettings(IRequestService users, ISettingsContext settings, IMetricContext metrics, IEventContext events, WideRequest logger)
     {
         logger.Scope = "person.settings.get";
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser();
         logger.Set("UserId", user.Id);
         var data = await settings.GetSettings<UserSettings>(UserSettings.Name, user.Id);
         await SettingsLogic.Upgrade(data, events, metrics);
@@ -71,13 +70,12 @@ internal static class PersonLogic
     /// </summary>
     /// <param name="settings"></param>
     /// <param name="users"></param>
-    /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostUserSettingsAsync(UserSettings settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> PostUserSettingsAsync(UserSettings settings, IRequestService users, ISettingsContext db, WideRequest logger)
     {
         logger.Scope = "person.settings.save";
 
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await users.GetUser();
         return error ?? await db.Save(settings, user.Id, logger);
     }
 
@@ -86,12 +84,11 @@ internal static class PersonLogic
     /// The caller needs to be an adminInvalidType
     /// </summary>
     /// <param name="db"></param>
-    /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> GetAsync(IUserContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetAsync(IRequestService request, IUserContext db, WideRequest logger)
     {
         logger.Scope = "person.list";
-        var admin = await db.IsAdmin(context.User);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -144,13 +141,11 @@ internal static class PersonLogic
     /// Get the list of users/person that are caregiver
     /// The caller needs to be another caregiver
     /// </summary>
-    /// <param name="db"></param>
-    /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> GetCaregiverAsync(IUserContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetCaregiverAsync(IRequestService request, IUserContext db, WideRequest logger)
     {
         logger.Scope = "person.caregivers.list";
-        var (error, user) = await db.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -185,13 +180,12 @@ internal static class PersonLogic
     /// <param name="personId"></param>
     /// <param name="rights"></param>
     /// <param name="users"></param>
-    /// <param name="context"></param>
     /// <returns></returns>
-    public static async Task<IResult> SetRight(long personId, List<Right> rights, IUserContext users, HttpContext context, WideRequest logger)
+    public static async Task<IResult> SetRight(long personId, List<Right> rights, IUserContext db, IRequestService users, WideRequest logger)
     {
         logger.Scope = "person.rights.set";
         logger.Set("PersonId", personId).Set("RightCount", rights.Count);
-        var admin = await users.IsAdmin(context.User);
+        var admin = await users.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -211,13 +205,13 @@ internal static class PersonLogic
             Created = now,
         });
 
-        await using var transaction = await users.BeginTransactionAsync();
+        await using var transaction = await db.BeginTransactionAsync();
 
         // first we stop existing righs for the user by settings an end date
-        await users.SetExpiryRight(personId, now);
+        await db.SetExpiryRight(personId, now);
 
         // insert the new rights
-        await users.InsertRights(dbRights);
+        await db.InsertRights(dbRights);
 
         await transaction.CommitAsync();
         logger.LogInfo("Replaced rights for person {PersonId} with {RightCount} entries", personId, rights.Count);
@@ -246,11 +240,11 @@ internal static class PersonLogic
     }
 
     /// <summary>
-    /// Create a User 
-    /// Only admin role unless no user exists (App setup) or caregiver if the new person is only a patient(no connection)
+    /// Create a User.
+    /// Only admin role unless no user exists (App setup) or caregiver if the new person is only a patient(no connection).
     /// </summary>
     /// <returns></returns>
-    public static async Task<IResult> CreateAsync(PersonCreation newUser, IUserContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> CreateAsync(PersonCreation newUser, ITokenService token, IUserContext db, IUserService users, WideRequest logger)
     {
         logger.Scope = "person.create";
         logger.Set("Types", newUser.Types);
@@ -258,20 +252,22 @@ internal static class PersonLogic
         ValidateUser(newUser);
 
         // check if no user
-        var userName = context.User.GetUser();
+        var userName = token.GetUser();
         var userId = 0L;
 
         bool userHasRole;
         if (userName is null)
         {
-            userHasRole = (await db.Count()) == 0;
+            var exists = (await db.Count()) == 0;
+
+            logger.Set("Exisiting.Users", exists);
+            userHasRole = exists;
         }
         else
         {
             var user = await db.Get(userName);
             // else check if user is admin
             userId = user?.Id ?? 0;
-
             userHasRole = user?.HasRight(Data.Models.Persons.UserType.Admin) == true;
 
             // Care giver can add new patients without admin right
@@ -284,18 +280,18 @@ internal static class PersonLogic
             return TypedResults.Unauthorized();
         }
 
-        var result = await db.CreateUserAsync(newUser, userId);
+        var result = await users.CreateUserAsync(newUser, userId);
         logger.Set("CreatedUserId", result);
         logger.LogInfo("Created person record {PersonId}", result);
 
         return TypedResults.Created(default(string), result);
     }
 
-    public static async Task<IResult> DeleteAsync(long userId, IUserContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> DeleteAsync(long userId, IRequestService request, IUserContext db, WideRequest logger)
     {
         logger.Scope = "person.delete";
         logger.Set("UserId", userId);
-        var admin = await db.IsAdmin(context.User);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
@@ -325,17 +321,17 @@ internal static class PersonLogic
     /// <param name="update"></param>
     /// <param name="db"></param>
     /// <returns></returns>
-    public static async Task<IResult> UpdatePersonAsync(UpdatePerson update, IUserContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> UpdatePersonAsync(UpdatePerson update, IRequestService request, IUserContext db, WideRequest logger)
     {
         logger.Scope = "person.update";
         logger.Set("UserId", update.Id);
-        var admin = await db.IsAdmin(context.User);
+        var admin = await request.IsAdmin();
         if (admin is not null)
         {
             return admin;
         }
 
-        var (error, user) = await db.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -361,7 +357,7 @@ internal static class PersonLogic
             ProfilePicture = update.ProfilePicture,
         });
         await transaction.CommitAsync();
-        logger.LogInfo("Updated person for user {UserId}", update.Id);
+        logger.LogDebug("Updated person for user {UserId}", update.Id);
         return TypedResults.NoContent();
     }
 }

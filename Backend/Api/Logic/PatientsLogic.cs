@@ -1,6 +1,6 @@
 using System.Net;
 using Helse.Api.Data;
-using Helse.Api.Helpers;
+using Helse.Api.Services;
 using Helse.Models.Events;
 using Helse.Models.Persons;
 using Helse.Models.Settings;
@@ -47,10 +47,10 @@ internal static class PatientsLogic
     }
 
 
-    public static async Task<IResult> GetPatientsSettings(IUserContext users, ISettingsContext settings, IMetricContext metrics, IEventContext events, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetPatientsSettings(IRequestService request, ISettingsContext settings, IMetricContext metrics, IEventContext events, WideRequest logger)
     {
         logger.Scope = "patients.settings.get";
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         logger.Set("UserId", user.Id);
         var data = await settings.GetSettings<PatientsSettings>(PatientsSettings.Name, user.Id);
         await SettingsLogic.Upgrade(data, metrics, events);
@@ -61,27 +61,25 @@ internal static class PatientsLogic
     /// Update the patients settings
     /// </summary>
     /// <param name="settings"></param>
-    /// <param name="users"></param>
-    /// <param name="context"></param>
+    /// <param name="request"></param>
     /// <returns></returns>
-    public static async Task<IResult> PostPatientsSettingsAsync(PatientsSettings settings, IUserContext users, ISettingsContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> PostPatientsSettingsAsync(PatientsSettings settings, IRequestService request, ISettingsContext db, WideRequest logger)
     {
         logger.Scope = "patients.settings.save";
 
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         return error ?? await db.Save(settings, user.Id, logger);
     }
 
     /// <summary>
     /// Get the list of person the caller can manage
     /// </summary>
-    /// <param name="users"></param>
-    /// <param name="context"></param>
+    /// <param name="request"></param>
     /// <returns></returns>
-    public static async Task<IResult> GetPatientsAsync(IUserContext users, IHealthContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetPatientsAsync(IRequestService request, IHealthContext db, WideRequest logger)
     {
         logger.Scope = "patients.list";
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -112,20 +110,19 @@ internal static class PatientsLogic
     /// </summary>
     public static async Task<IResult> GetPatientProfilePictureAsync(
         long patient,
-        IUserContext users,
+        IRequestService request,
         IHealthContext db,
-        HttpContext context,
         WideRequest logger)
     {
         logger.Scope = "patients.profile-picture";
         logger.Set("PatientId", patient);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
-        if (!await users.ValidateCaregiverAsync(user, patient, RightType.View))
+        if (!await request.ValidateCaregiverAsync(user, patient, RightType.View))
         {
             return TypedResults.Forbid();
         }
@@ -137,18 +134,18 @@ internal static class PatientsLogic
     /// <summary>
     /// Share a patient between caregiver
     /// </summary>
-    public static async Task<IResult> SharePatient(int patient, int caregiver, bool edit, IUserContext users, IHealthContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> SharePatient(int patient, int caregiver, bool edit, IRequestService request, IUserContext users, WideRequest logger)
     {
         logger.Scope = "patients.share";
         logger.Set("PatientId", patient).Set("CaregiverId", caregiver).Set("CanEdit", edit);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
 
         // to share a patient, the user need to have write access to it
-        if (!await users.ValidateCaregiverAsync(user, patient, RightType.Edit))
+        if (!await request.ValidateCaregiverAsync(user, patient, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
@@ -163,11 +160,11 @@ internal static class PatientsLogic
         return TypedResults.NoContent();
     }
 
-    public static async Task<IResult> GetAgendaAsync(DateTime start, DateTime end, IUserContext users, IEventContext db, HttpContext context, WideRequest logger)
+    public static async Task<IResult> GetAgendaAsync(DateTime start, DateTime end, IRequestService request, IEventContext db, WideRequest logger)
     {
         logger.Scope = "patients.agenda";
         logger.Set("Start", start).Set("End", end);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
@@ -191,24 +188,25 @@ internal static class PatientsLogic
         }));
     }
 
-    public static async Task<IResult> UpdatePatient(UpdatePatient update, IUserContext users, HttpContext context, WideRequest logger)
+    public static async Task<IResult> UpdatePatient(UpdatePatient update, IUserContext users, IRequestService request, WideRequest logger)
     {
         logger.Scope = "patients.update";
         logger.Set("PatientId", update.Id);
-        var (error, user) = await users.GetUser(context.User);
+        var (error, user) = await request.GetUser();
         if (error is not null)
         {
             return error;
         }
+        logger.Set("User", user.Identifier);
 
         // to update a patient, the user need to have write access to it
-        if (!await users.ValidateCaregiverAsync(user, update.Id, RightType.Edit))
+        if (!await request.ValidateCaregiverAsync(user, update.Id, RightType.Edit))
         {
             return TypedResults.Forbid();
         }
 
         await users.UpdatePatient(update);
-        logger.LogInfo("Updated patient {PatientId}", update.Id);
+        logger.LogDebug("Updated patient {PatientId}", update.Id);
 
         return TypedResults.NoContent();
     }

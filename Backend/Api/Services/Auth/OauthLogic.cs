@@ -1,4 +1,3 @@
-using System.IdentityModel.Tokens.Jwt;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -7,11 +6,17 @@ using Helse.Api.Data.Models.Persons;
 using Helse.Models;
 using Helse.Models.Persons;
 using Helse.Models.Settings.Admin;
+using Microsoft.IdentityModel.JsonWebTokens;
 using WideLogs;
 
-namespace Helse.Api.Helpers.Auth;
+namespace Helse.Api.Services.Auth;
 
-internal static class OauthHelper
+internal interface IOauthAuthenticator
+{
+    Task<(bool logged, User? fromDb)> Connect(Oauth oauth, Connection user);
+}
+
+internal class OauthAuthenticator(IUserContext db, IUserService users, WideRequest log) : IOauthAuthenticator
 {
     private static readonly JsonSerializerOptions _options = new()
     {
@@ -42,11 +47,11 @@ internal static class OauthHelper
         public string? Token_type { get; set; }
     }
 
-    public static async Task<(bool logged, User? fromDb)> ConnectOauth(IUserContext db, Oauth oauth, Connection user, WideRequest log)
+    public async Task<(bool logged, User? fromDb)> Connect(Oauth oauth, Connection user)
     {
         log.Set("OauthAuthenticationAttempted", true);
         var provider = oauth.Providers.First(p => p.ClientId == user.Issuer);
-        var token = await provider.GetOauthTokenAsync(user);
+        var token = await GetOauthTokenAsync(provider, user);
 
         var fromDb = await db.Get(token.User, provider.ClientId);
 
@@ -68,7 +73,7 @@ internal static class OauthHelper
                 else
                 {
                     // If auto register and not found, we create it
-                    var newUser = await db.CreateUserAsync(new PersonCreation
+                    var newUser = await users.CreateUserAsync(new PersonCreation
                     {
                         UserName = claims.Preferred_username,
                         Password = RandomNumberGenerator.GetInt32(100000000, int.MaxValue).ToString(),
@@ -119,7 +124,7 @@ internal static class OauthHelper
         return JsonSerializer.Deserialize<UserInfo>(contentString, _options) ?? throw new InvalidOperationException("Incorrect claims");
     }
 
-    private static async Task<Token> GetOauthTokenAsync(this OauthProvider oauth, Connection user)
+    private static async Task<Token> GetOauthTokenAsync(OauthProvider oauth, Connection user)
     {
         // get the jwt token from the oauth server
         using var client = new HttpClient();
@@ -144,9 +149,9 @@ internal static class OauthHelper
         var access = auth?.Access_token ?? throw new InvalidOperationException("Incorrect token");
         var id = auth.Id_token ?? throw new InvalidOperationException("Incorrect token");
 
-        var token = new JwtSecurityTokenHandler().ReadJwtToken(id);
+        var token = new JsonWebTokenHandler().ReadJsonWebToken(id);
 
-        var claim = token.Payload.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub);
+        var claim = token.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub);
         var issuer = token.Issuer;
 
         return new Token(issuer, claim.Value, id, access);

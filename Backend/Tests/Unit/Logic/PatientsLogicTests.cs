@@ -2,7 +2,6 @@ using Helse.Api.Data;
 using Helse.Api.Logic;
 using Helse.Models.Persons;
 using NSubstitute;
-using WideLogs;
 
 namespace Tests.Unit.Logic;
 
@@ -13,7 +12,6 @@ public class PatientsLogicTests : LogicTests
     {
         // Arrange
         var users = SetupUser(Helse.Api.Data.Models.Persons.UserType.Admin);
-        var context = SetupContext();
         var db = Substitute.For<IHealthContext>();
         Helse.Api.Data.Models.Persons.Person[] persons =
         [
@@ -23,7 +21,7 @@ public class PatientsLogicTests : LogicTests
         db.GetPatients(1, Arg.Any<DateTime>(), RightType.View).Returns(persons);
 
         // Act
-        var result = await PatientsLogic.GetPatientsAsync(users, db, context, new WideRequest());
+        var result = await PatientsLogic.GetPatientsAsync(users, db,  log);
 
         // Assert
         var okResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.Ok<IEnumerable<Person>>>(result);

@@ -1,7 +1,6 @@
 using Helse.Api.Data.Models.Persons;
 using Helse.Models.Events;
 using Helse.Models.Persons;
-using Helse.Models.Treatments;
 
 namespace Helse.Api.Data;
 

@@ -1,18 +1,28 @@
 using Helse.Api.Data;
 using Helse.Api.Data.Models.Persons;
-using Helse.Api.Helpers;
+using Helse.Api.Services;
 using NSubstitute;
 using System.Security.Claims;
+using WideLogs;
 
-namespace Tests.Unit.Helpers;
+namespace Tests.Unit.Services;
 
-public class RightsHelperTests
+public class RequestServiceTests
 {
+    private readonly IUserContext db = Substitute.For<IUserContext>();
+    private readonly ITokenService tokenService = Substitute.For<ITokenService>();
+    private readonly RequestService service;
+    private readonly WideRequest log = new();
+
+    public RequestServiceTests()
+    {
+        service = new(db, tokenService, log);
+    }
+
     [Fact]
     public async Task ValidateCaregiverAsync_ReturnsTrue_WhenUserHasRight()
     {
         // Arrange
-        var db = Substitute.For<IUserContext>();
         var user = new User
         {
             Id = 1,
@@ -25,7 +35,7 @@ public class RightsHelperTests
         db.HasRightAsync(1, 2, Helse.Models.Persons.RightType.View, Arg.Any<DateTime>()).Returns(right);
 
         // Act
-        var result = await db.ValidateCaregiverAsync(user, 2, Helse.Models.Persons.RightType.View);
+        var result = await service.ValidateCaregiverAsync(user, 2, Helse.Models.Persons.RightType.View);
 
         // Assert
         Assert.True(result);
@@ -47,7 +57,7 @@ public class RightsHelperTests
         db.HasRightAsync(1, 2, Helse.Models.Persons.RightType.View, Arg.Any<DateTime>()).Returns((Helse.Models.Persons.Right?)null);
 
         // Act
-        var result = await db.ValidateCaregiverAsync(user, 2, Helse.Models.Persons.RightType.View);
+        var result = await service.ValidateCaregiverAsync(user, 2, Helse.Models.Persons.RightType.View);
 
         // Assert
         Assert.False(result);
@@ -56,8 +66,6 @@ public class RightsHelperTests
     [Fact]
     public async Task IsAdmin_ReturnsForbid_WhenUserIsNotAdmin()
     {
-        // Arrange
-        var db = Substitute.For<IUserContext>();
         var user = new User
         {
             Id = 1,
@@ -68,16 +76,8 @@ public class RightsHelperTests
         };
         db.Get("testuser").Returns(user);
 
-        var claims = new ClaimsIdentity(
-        [
-            new Claim(ClaimTypes.NameIdentifier, "testuser")
-        ]);
-        var claimsPrincipal = new ClaimsPrincipal(claims);
+        var result = await service.IsAdmin();
 
-        // Act
-        var result = await db.IsAdmin(claimsPrincipal);
-
-        // Assert
         var forbidResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.UnauthorizedHttpResult>(result);
         Assert.NotNull(forbidResult);
     }
@@ -85,20 +85,11 @@ public class RightsHelperTests
     [Fact]
     public async Task IsAdmin_ReturnsUnauthorized_WhenUserNotFound()
     {
-        // Arrange
-        var db = Substitute.For<IUserContext>();
         db.Get("unknownuser").Returns((User?)null);
+        tokenService.GetUser().Returns("test");
 
-        var claims = new ClaimsIdentity(
-        [
-            new Claim(ClaimTypes.NameIdentifier, "unknownuser")
-        ]);
-        var claimsPrincipal = new ClaimsPrincipal(claims);
+        var result = await service.IsAdmin();
 
-        // Act
-        var result = await db.IsAdmin(claimsPrincipal);
-
-        // Assert
         var unauthorizedResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.UnauthorizedHttpResult>(result);
         Assert.NotNull(unauthorizedResult);
     }
