@@ -11,6 +11,7 @@ internal abstract class BaseContext : IContext
         Db = db;
         db.AddInterceptor(new SlowQueryLogInterceptor(log));
         Log = log;
+        Log.LogDebug("Using database context {Context}", GetType().Name);
     }
 
     protected DataConnection Db { get; }

@@ -2,14 +2,15 @@ using Helse.Api.Data.Models.Common;
 using LinqToDB;
 using LinqToDB.Async;
 using LinqToDB.Data;
+using WideLogs;
 
 namespace Helse.Api.Data;
 
-internal class CommonContext(DataConnection db) : ICommonContext
+internal class CommonContext(DataConnection db, WideRequest log) : BaseContext(db, log), ICommonContext
 {
     public Task<Units?> GetUnitAsync(int unitsId)
     {
-        IQueryable<Units> query = db.GetTable<Units>()
+        IQueryable<Units> query = Db.GetTable<Units>()
         .LoadWith(x => x.BaseUnitObject);
 
         return query.FirstOrDefaultAsync(x => x.Id == unitsId);
@@ -17,7 +18,7 @@ internal class CommonContext(DataConnection db) : ICommonContext
 
     public Task<Units[]> GetUnitsAsync()
     {
-        IQueryable<Units> query = db.GetTable<Units>().LoadWith(x => x.BaseUnitObject);
+        IQueryable<Units> query = Db.GetTable<Units>().LoadWith(x => x.BaseUnitObject);
 
         return query.ToArrayAsync();
     }
