@@ -1,7 +1,7 @@
 import 'package:helse/di/app_logger.dart';
 import 'package:helse/helpers/tracing/trace_base.dart';
 
-
+/// Tracing class for multisteps process, allows a single line to be output to help debugging heavy methods
 class DataProfiler extends TraceBase {
   final String operation;
   final Stopwatch? _total = TraceBase.enabled ? (Stopwatch()..start()) : null;

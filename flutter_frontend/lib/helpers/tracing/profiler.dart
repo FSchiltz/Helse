@@ -1,6 +1,7 @@
 import 'package:helse/di/app_logger.dart';
 import 'package:helse/helpers/tracing/trace_base.dart';
 
+/// Base class for basic tracing of calls
 class Profiler extends TraceBase {
   Profiler._();
 
