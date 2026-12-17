@@ -188,12 +188,18 @@ void main() {
     );
     await Dependencies.init(account: account);
 
+    final authStates = <AuthenticationStatus>[];
+    final authSubscription = Dependencies.blocs.auth.stream.listen(authStates.add);
+    addTearDown(authSubscription.cancel);
+
     await Dependencies.logics.authentication.checkUrl(url);
+    await Future<void>.delayed(Duration.zero);
 
     expect(refreshCount, 1);
     expect(rejectedAccessRequests, 0);
     expect(account.getToken()?.accessToken, _jwt({'exp': 4102444800}));
     expect(account.getToken()?.refreshToken, _jwt({'session': 'refreshed-session'}));
+    expect(authStates, [AuthenticationStatus.authenticated]);
     expect(Dependencies.blocs.auth.state, AuthenticationStatus.authenticated);
   });
 

@@ -255,7 +255,6 @@ class AuthenticationLogic {
     var isInit = await TraceBase.measure('auth.server_status', () => Dependencies.services.login.isInit(uri));
     Dependencies.blocs.server.setStatus(isInit);
 
-    setNoAuth();
     var isConnected = false;
     try {
       isConnected = await TraceBase.measure('auth.session_restore', checkLogin);
@@ -265,6 +264,10 @@ class AuthenticationLogic {
         error: error,
         stackTrace: stackTrace,
       );
+    }
+
+    if (!isConnected) {
+      setNoAuth();
     }
     if (isInit != null && isInit.init == true && !isConnected) {
       var keepConnected = account.isEnabled(Account.keepConnected);
