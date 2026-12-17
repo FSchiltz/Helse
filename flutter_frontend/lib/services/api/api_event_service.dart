@@ -14,7 +14,7 @@ class ApiEventService extends CachedApiService implements EventService {
       final result = await profile.measure('request', () => call(() => api.apiEventsTypeGet(all: all)));
       profile.itemCount = result?.length;
       if (result != null) {
-        await profile.measure('cache', () => cache.saveEventTypes(result));
+        cacheInBackground('event types', () => cache.saveEventTypes(result));
       }
       return result;
     });
@@ -49,7 +49,7 @@ class ApiEventService extends CachedApiService implements EventService {
       );
       profile.itemCount = result?.length;
       if (result != null) {
-        await profile.measure('cache', () => cache.saveEvents(result));
+        cacheInBackground('events', () => cache.saveEvents(result));
       }
       return result;
     });
@@ -66,7 +66,7 @@ class ApiEventService extends CachedApiService implements EventService {
       final events = result?.events;
       profile.itemCount = events?.length;
       if (events != null) {
-        await profile.measure('cache', () => cache.saveEvents(events));
+        cacheInBackground('events', () => cache.saveEvents(events));
       }
       return result;
     });
@@ -82,7 +82,7 @@ class ApiEventService extends CachedApiService implements EventService {
       );
       profile.itemCount = result?.length;
       if (result != null) {
-        await profile.measure('cache', () => cache.saveEvents(result));
+        cacheInBackground('events', () => cache.saveEvents(result));
       }
       return result;
     });
@@ -133,7 +133,7 @@ class ApiEventService extends CachedApiService implements EventService {
       );
       profile.itemCount = result?.length;
       if (result != null) {
-        await profile.measure('cache', () => cache.saveEvents(result));
+        cacheInBackground('events', () => cache.saveEvents(result));
       }
       return result;
     });

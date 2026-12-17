@@ -17,6 +17,23 @@ class _TestCacheService extends LocalCacheService {
 }
 
 void main() {
+  test('batch caches and refreshes groups and event types', () async {
+    final database = Database(NativeDatabase.memory());
+    addTearDown(database.close);
+    final cache = _TestCacheService(Account(), database);
+
+    await cache.saveGroups([const api.Group(id: 90, name: 'Group', description: '')]);
+    await cache.saveEventTypes([const api.EventType(id: 90, userEditable: false, name: 'Event', groupId: 90)]);
+    await cache.saveGroups([const api.Group(id: 90, name: 'Updated group', description: '')]);
+    await cache.saveEventTypes([const api.EventType(id: 90, userEditable: false, name: 'Updated event', groupId: 90)]);
+
+    final group = await (database.select(database.group)..where((row) => row.serverId.equals(90))).getSingle();
+    final eventType = await (database.select(database.eventType)..where((row) => row.serverId.equals(90))).getSingle();
+
+    expect(group.name, 'Updated group');
+    expect(eventType.name, 'Updated event');
+  });
+
   test('saves metric types with their group and unit dependencies', () async {
     final database = Database(NativeDatabase.memory());
     addTearDown(database.close);

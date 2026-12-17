@@ -15,7 +15,7 @@ class ApiMetricService extends CachedApiService implements MetricService {
       final result = await profile.measure('request', () => call(() => api.apiMetricsTypeGet(all: all, group: group)));
       profile.itemCount = result?.length;
       if (result != null) {
-        await profile.measure('cache', () => cache.saveMetricTypes(result));
+        cacheInBackground('metric types', () => cache.saveMetricTypes(result));
       }
       return result;
     });
@@ -68,7 +68,7 @@ class ApiMetricService extends CachedApiService implements MetricService {
       );
       profile.itemCount = result?.length;
       if (result != null) {
-        await profile.measure('cache', () => cache.saveMetrics(result));
+        cacheInBackground('metrics', () => cache.saveMetrics(result));
       }
       return result;
     });
@@ -97,7 +97,7 @@ class ApiMetricService extends CachedApiService implements MetricService {
       );
       final result = metrics ?? [];
       profile.itemCount = result.length;
-      await profile.measure('cache', () => cache.saveMetrics(result));
+      cacheInBackground('metrics', () => cache.saveMetrics(result));
       return result;
     });
   }
@@ -120,7 +120,7 @@ class ApiMetricService extends CachedApiService implements MetricService {
       );
       final summaries = result ?? MetricSummaries(metrics: []);
       profile.itemCount = summaries.metrics.length;
-      await profile.measure('cache', () => cache.saveMetrics(summaries.metrics));
+      cacheInBackground('metrics', () => cache.saveMetrics(summaries.metrics));
       return summaries;
     });
   }
@@ -185,7 +185,7 @@ class ApiMetricService extends CachedApiService implements MetricService {
       final result = await profile.measure('request', () => call(api.apiMetricsGroupsGet));
       profile.itemCount = result?.length;
       if (result != null) {
-        await profile.measure('cache', () => cache.saveGroups(result));
+        cacheInBackground('groups', () => cache.saveGroups(result));
       }
       return result;
     });

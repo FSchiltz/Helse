@@ -11,7 +11,7 @@ class ApiUserService extends CachedApiService implements UserService {
     final api = await getService();
     final result = await call(api.apiPersonGet);
     if (result != null) {
-      await cache.savePersons(result);
+      cacheInBackground('persons', () => cache.savePersons(result));
     }
     return result;
   }
@@ -28,7 +28,7 @@ class ApiUserService extends CachedApiService implements UserService {
     final api = await getService();
     final result = await call(api.apiPatientsGet);
     if (result != null) {
-      await cache.savePersons(result, addPatientType: true);
+      cacheInBackground('patients', () => cache.savePersons(result, addPatientType: true));
     }
     return result;
   }
@@ -37,7 +37,7 @@ class ApiUserService extends CachedApiService implements UserService {
   Future<String?> patientProfilePicture(int patient) async {
     final api = await getService();
     final picture = await call(() => api.apiPatientsPatientProfilePictureGet(patient: patient));
-    await cache.saveProfilePicture(patient, picture?.data);
+    cacheInBackground('profile picture', () => cache.saveProfilePicture(patient, picture?.data));
     return picture?.data;
   }
 
@@ -57,7 +57,7 @@ class ApiUserService extends CachedApiService implements UserService {
   Future<List<Person>> caregiver() async {
     final api = await getService();
     final result = await call<List<Person>>(api.apiPersonCaregiverGet) ?? [];
-    await cache.savePersons(result);
+    cacheInBackground('persons', () => cache.savePersons(result));
     return result;
   }
 

@@ -9,7 +9,7 @@ class ApiCommonService extends CachedApiService implements CommonService {
   Future<List<Unit>> getUnits() async {
     var api = await getService();
     final result = await call(api.apiUnitsGet) ?? [];
-    await cache.saveUnits(result);
+    cacheInBackground('units', () => cache.saveUnits(result));
     return result;
   }
 }

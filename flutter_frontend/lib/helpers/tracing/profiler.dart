@@ -38,14 +38,12 @@ class Profiler extends TraceBase {
 
   static void mark(String step) {
     if (!TraceBase.enabled) return;
-    _log(step, null, false);
+
+    appLogger.i('[PerfTrace] $step since_start=${_milliseconds(_sinceStart.elapsed)}ms');
   }
 
-  static void _log(String step, Duration? duration, bool failed) {
-    final elapsed = _milliseconds(_sinceStart.elapsed);
-    final operation = duration == null ? '' : ' duration=${_milliseconds(duration)}ms';
-    final status = failed ? ' status=failed' : '';
-    appLogger.i('[PerfTrace] $step since_start=${elapsed}ms$operation$status');
+  static void _log(String step, Duration duration, bool failed) {
+    appLogger.i('[PerfTrace] $step duration=${_milliseconds(duration)}ms ${failed ? 'status=failed' : ''}');
   }
 
   static String _milliseconds(Duration duration) => (duration.inMicroseconds / 1000).toStringAsFixed(2);
