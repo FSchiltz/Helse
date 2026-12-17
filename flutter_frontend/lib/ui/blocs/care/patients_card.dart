@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show compute;
+import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:helse/di/app_logger.dart';
 import 'package:helse/di/dependencies.dart';
@@ -61,10 +62,13 @@ class _PatientsCardState extends State<PatientsCard> {
         children: [
           Expanded(
             child: InkWell(
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(builder: (context) => PatientsDashboard(widget.person, 0)),
-              ),
+              onTap: () {
+                Profiler.mark('patient.selected');
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (context) => PatientsDashboard(widget.person, 0)),
+                );
+              },
               child: Row(
                 children: [
                   Container(

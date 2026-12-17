@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:helse/helpers/date_helper.dart';
 import 'package:helse/di/dependencies.dart';
@@ -44,6 +45,7 @@ class _PatientDashboardState extends State<PatientDashboard> with AutomaticKeepA
   @override
   void initState() {
     super.initState();
+    Profiler.mark('patient.dashboard.opened');
     _completedImportSubscription = Dependencies.logics.import.completedImportRanges.listen((importRange) {
       if (mounted && !importRange.start.isAfter(date.end) && !importRange.end.isBefore(date.start)) {
         setState(() {

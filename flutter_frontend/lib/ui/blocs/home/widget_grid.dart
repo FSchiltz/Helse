@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helse/di/app_logger.dart';
@@ -36,9 +37,20 @@ class _WidgetGridState extends State<WidgetGrid> {
     final locale = Translation.of(context);
 
     try {
-      final model = await Dependencies.services.metric.metricsGroup();
-      final metrics = await Dependencies.services.metric.metricsType(true, null) ?? [];
-      final events = await Dependencies.services.event.eventsType(true) ?? [];
+      final results = await Future.wait<Object?>([
+        Profiler.measure('patient_dashboard.metric_groups', Dependencies.services.metric.metricsGroup),
+        Profiler.measure<List<MetricType>>(
+          'patient_dashboard.metric_types',
+          () async => await Dependencies.services.metric.metricsType(true, null) ?? [],
+        ),
+        Profiler.measure<List<EventType>>(
+          'patient_dashboard.event_types',
+          () async => await Dependencies.services.event.eventsType(true) ?? [],
+        ),
+      ]);
+      final model = results[0] as List<Group>?;
+      final metrics = results[1] as List<MetricType>;
+      final events = results[2] as List<EventType>;
 
       MetricSettings metricSettings;
       EventSettings eventSettings;
@@ -55,46 +67,56 @@ class _WidgetGridState extends State<WidgetGrid> {
         groupSettings = settings.groups ?? MetricGroupSettings(displaySettings: []);
       }
 
-      List<Group> filtered = [];
-      if (model == null) {
-        filtered = [];
-      } else {
-        // filter the group to only show what the user wants
-        for (var item in model) {
-          OrderedItem setting =
-              groupSettings.displaySettings.firstWhereOrNull((element) => element.id == item.id) ??
-              Dependencies.logics.settings.getDefaultGroupType(item);
+      final filtered = Profiler.measureSync('patient_dashboard.filter_groups', () {
+        final filteredGroups = <Group>[];
+        if (model != null) {
+          for (var item in model) {
+            OrderedItem setting =
+                groupSettings.displaySettings.firstWhereOrNull((element) => element.id == item.id) ??
+                Dependencies.logics.settings.getDefaultGroupType(item);
 
-          if (setting.visible == true) filtered.add(item);
+            if (setting.visible == true) filteredGroups.add(item);
+          }
         }
-      }
-
-      final Map<int, List<(EventType, OrderedItem)>> orderedEvent = events.groupFoldBy((e) => e.groupId, (e, type) {
-        // find the settings
-        e ??= [];
-
-        OrderedItem setting =
-            eventSettings.displaySettings.firstWhereOrNull((element) => element.id == type.id) ??
-            Dependencies.logics.settings.getDefaultEventType(type);
-
-        e.add((type, setting));
-        return e;
+        return filteredGroups;
       });
 
-      final Map<int, List<(MetricType, OrderedItem)>> orderedMetric = metrics.groupFoldBy((e) => e.groupId, (e, type) {
-        e ??= [];
-        // find the settings
-        if (type.showOnDashboard != true) {
-          return e;
-        }
+      final Map<int, List<(EventType, OrderedItem)>> orderedEvent = Profiler.measureSync(
+        'patient_dashboard.order_events',
+        () {
+          return events.groupFoldBy((e) => e.groupId, (e, type) {
+            // find the settings
+            e ??= [];
 
-        OrderedItem setting =
-            metricSettings.displaySettings.firstWhereOrNull((element) => element.id == type.id) ??
-            Dependencies.logics.settings.getDefaultMetricType(type);
+            OrderedItem setting =
+                eventSettings.displaySettings.firstWhereOrNull((element) => element.id == type.id) ??
+                Dependencies.logics.settings.getDefaultEventType(type);
 
-        e.add((type, setting));
-        return e;
-      });
+            e.add((type, setting));
+            return e;
+          });
+        },
+      );
+
+      final Map<int, List<(MetricType, OrderedItem)>> orderedMetric = Profiler.measureSync(
+        'patient_dashboard.order_metrics',
+        () {
+          return metrics.groupFoldBy((e) => e.groupId, (e, type) {
+            e ??= [];
+            // find the settings
+            if (type.showOnDashboard != true) {
+              return e;
+            }
+
+            OrderedItem setting =
+                metricSettings.displaySettings.firstWhereOrNull((element) => element.id == type.id) ??
+                Dependencies.logics.settings.getDefaultMetricType(type);
+
+            e.add((type, setting));
+            return e;
+          });
+        },
+      );
 
       setState(() {
         _groups = filtered;

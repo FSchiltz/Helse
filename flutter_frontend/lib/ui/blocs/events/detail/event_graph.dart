@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:material_ui/material_ui.dart' hide Interval;
 import 'package:helse/helpers/date_helper.dart';
 import 'package:helse/di/app_logger.dart';
@@ -8,7 +9,6 @@ import 'package:helse/helpers/event_helper.dart';
 import 'package:helse/helpers/selection_controller.dart';
 import 'package:helse/logic/theme_helper.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
-import 'package:helse/services/data_read_profiler.dart';
 import 'package:helse/ui/blocs/events/detail/stats_widgets/selection_widget.dart';
 import 'package:helse/ui/blocs/events/detail/stats_widgets/session_chart.dart';
 import 'package:helse/ui/blocs/events/detail/stats_widgets/session_list.dart';
@@ -60,7 +60,7 @@ class _EventsGraphState extends State<EventsGraph> {
   void _setSubDate(DateTimeRange value) {
     var filter = _events.where((x) => x.stop.isAfter(value.start) && x.start.isBefore(value.end)).toList();
 
-    final stats = _group(filter, value);
+    final stats = Profiler.measureSync<GroupStats>("metric.graph.group", () => _group(filter, value));
     final sessions = EventHelper.getSessions(filter);
 
     setState(() {
@@ -89,6 +89,8 @@ class _EventsGraphState extends State<EventsGraph> {
       _stats = GroupStats([], {}, 0);
     } else {
       _withStats = true;
+
+    _stats = Profiler.measureSync<GroupStats>("metric.graph.group", () => _group(events, _selectedDate));
       _stats = _group(events, _selectedDate);
       _sessions = EventHelper.getSessions(events);
     }
@@ -170,8 +172,6 @@ class _EventsGraphState extends State<EventsGraph> {
   }
 
   GroupStats _group(List<Event> events, DateTimeRange range) {
-    final stopwatch = Stopwatch()..start();
-
     // we take between 120 and 1000 buckets
     final buckets = min(max(events.length, 120), 1000);
 
@@ -214,14 +214,6 @@ class _EventsGraphState extends State<EventsGraph> {
       counts[event.description ?? ''] = seconds;
     }
 
-    if (DataReadProfile.enabled) {
-      appLogger.i(
-        '[ReadProfile] event.ui.aggregation=${(stopwatch.elapsedMicroseconds / 1000).toStringAsFixed(2)}ms '
-        'items=${events.length}',
-      );
-    } else {
-      appLogger.d('[Events] _group() executed in ${stopwatch.elapsed}');
-    }
     return GroupStats(groups.toList(), counts, total);
   }
 }

@@ -93,4 +93,27 @@ public class RequestServiceTests
         var unauthorizedResult = Assert.IsType<Microsoft.AspNetCore.Http.HttpResults.UnauthorizedHttpResult>(result);
         Assert.NotNull(unauthorizedResult);
     }
+
+    [Fact]
+    public async Task GetUser_CanBeCalledAfterIsAdmin()
+    {
+        var user = new User
+        {
+            Id = 1,
+            Identifier = "admin",
+            Password = "pass",
+            Type = (int)UserType.Admin,
+            Created = DateTime.Now,
+        };
+        tokenService.GetUser().Returns("admin");
+        db.Get("admin").Returns(user);
+
+        var adminResult = await service.IsAdmin();
+        var (userResult, retrievedUser) = await service.GetUser();
+
+        Assert.Null(adminResult);
+        Assert.Null(userResult);
+        Assert.Same(user, retrievedUser);
+        Assert.Equal("admin", log.Fields["Auth.User"]);
+    }
 }

@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helse/di/dependencies.dart';
@@ -15,13 +18,15 @@ final snackbarKey = GlobalKey<ScaffoldMessengerState>();
 final navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Dependencies.init();
-  await Notify.init();
-  WorkHelper.init();
-  Dependencies.logics.authentication.init();
+  Profiler.mark('startup.dart_main');
+  Profiler.measureSync('startup.flutter_binding', WidgetsFlutterBinding.ensureInitialized);
+  await Profiler.measure('startup.dependencies', () => Dependencies.init());
+  await Profiler.measure('startup.notifications', () => Notify.init());
+  Profiler.measureSync('startup.worker', WorkHelper.init);
+  unawaited(Profiler.measure('auth.initialization', () => Dependencies.logics.authentication.init()));
 
-  runApp(const App());
+  WidgetsBinding.instance.addPostFrameCallback((_) => Profiler.mark('startup.first_frame'));
+  Profiler.measureSync('startup.run_app', () => runApp(const App()));
 }
 
 class App extends StatelessWidget {

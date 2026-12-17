@@ -1,0 +1,51 @@
+import 'package:helse/di/app_logger.dart';
+import 'package:helse/helpers/tracing/trace_base.dart';
+
+/// Base class for basic tracing of calls
+class Profiler extends TraceBase {
+  Profiler._();
+
+  static final Stopwatch _sinceStart = Stopwatch()..start();
+
+  static Future<T> measure<T>(String step, Future<T> Function() action) async {
+    if (!TraceBase.enabled) return action();
+
+    final stopwatch = Stopwatch()..start();
+    var failed = false;
+    try {
+      return await action();
+    } catch (_) {
+      failed = true;
+      rethrow;
+    } finally {
+      _log(step, stopwatch.elapsed, failed);
+    }
+  }
+
+  static T measureSync<T>(String step, T Function() action) {
+    if (!TraceBase.enabled) return action();
+
+    final stopwatch = Stopwatch()..start();
+    var failed = false;
+    try {
+      return action();
+    } catch (_) {
+      failed = true;
+      rethrow;
+    } finally {
+      _log(step, stopwatch.elapsed, failed);
+    }
+  }
+
+  static void mark(String step) {
+    if (!TraceBase.enabled) return;
+
+    appLogger.i('[PerfTrace] $step since_start=${_milliseconds(_sinceStart.elapsed)}ms');
+  }
+
+  static void _log(String step, Duration duration, bool failed) {
+    appLogger.i('[PerfTrace] $step duration=${_milliseconds(duration)}ms ${failed ? 'status=failed' : ''}');
+  }
+
+  static String _milliseconds(Duration duration) => (duration.inMicroseconds / 1000).toStringAsFixed(2);
+}

@@ -22,7 +22,12 @@ Linux release bundles are attached to GitHub releases as
 `README.md` to launch the app and register the `com.helse://` callback scheme
 for the current user.
 
-## Profiling metric and event reads
+## Profiling the frontend
 
-Run the app with `--dart-define=PROFILE_READS=true` to log metric and event
-read timings.
+Run the app with `--dart-define=TRACE_APP=true` to log startup, patient
+dashboard, and metric submission timings. Add `--dart-define=PROFILE_READS=true`
+for service, request, and cache phases for metric/event data and dashboard
+metadata. Filter the device log for `[PerfTrace]`.
+
+Trace elapsed times start at Dart `main`; they do not include native Android
+startup. Both profilers are disabled by default.

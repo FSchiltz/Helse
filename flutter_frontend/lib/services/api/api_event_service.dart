@@ -1,5 +1,5 @@
 import 'package:helse/services/api/cached_api_service.dart';
-import 'package:helse/services/data_read_profiler.dart';
+import 'package:helse/helpers/tracing/data_profiler.dart';
 import 'package:helse/services/event_service.dart';
 
 import '../swagger/generated_code/helseapi.swagger.dart';
@@ -9,12 +9,15 @@ class ApiEventService extends CachedApiService implements EventService {
 
   @override
   Future<List<EventType>?> eventsType(bool all) async {
-    final api = await getService();
-    final result = await call(() => api.apiEventsTypeGet(all: all));
-    if (result != null) {
-      await cache.saveEventTypes(result);
-    }
-    return result;
+    return profileDataRead('event.api.types', (profile) async {
+      final api = await profile.measure('service', getService);
+      final result = await profile.measure('request', () => call(() => api.apiEventsTypeGet(all: all)));
+      profile.itemCount = result?.length;
+      if (result != null) {
+        cacheInBackground('event types', () => cache.saveEventTypes(result));
+      }
+      return result;
+    });
   }
 
   @override
@@ -46,7 +49,7 @@ class ApiEventService extends CachedApiService implements EventService {
       );
       profile.itemCount = result?.length;
       if (result != null) {
-        await profile.measure('cache', () => cache.saveEvents(result));
+        cacheInBackground('events', () => cache.saveEvents(result));
       }
       return result;
     });
@@ -63,7 +66,7 @@ class ApiEventService extends CachedApiService implements EventService {
       final events = result?.events;
       profile.itemCount = events?.length;
       if (events != null) {
-        await profile.measure('cache', () => cache.saveEvents(events));
+        cacheInBackground('events', () => cache.saveEvents(events));
       }
       return result;
     });
@@ -79,7 +82,7 @@ class ApiEventService extends CachedApiService implements EventService {
       );
       profile.itemCount = result?.length;
       if (result != null) {
-        await profile.measure('cache', () => cache.saveEvents(result));
+        cacheInBackground('events', () => cache.saveEvents(result));
       }
       return result;
     });
@@ -130,7 +133,7 @@ class ApiEventService extends CachedApiService implements EventService {
       );
       profile.itemCount = result?.length;
       if (result != null) {
-        await profile.measure('cache', () => cache.saveEvents(result));
+        cacheInBackground('events', () => cache.saveEvents(result));
       }
       return result;
     });

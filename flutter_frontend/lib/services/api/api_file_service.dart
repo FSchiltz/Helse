@@ -12,7 +12,7 @@ class ApiFileService extends CachedApiService implements FileService {
   Future<List<File>> getMetricFiles(int id, int? person) async {
     final api = await getService();
     final result = await call(() => api.apiFilesMetricsMetricidGet(metricid: id, personId: person)) ?? [];
-    await cache.saveFiles(result, person, metricId: id);
+    cacheInBackground('metric files', () => cache.saveFiles(result, person, metricId: id));
     return result;
   }
 
@@ -20,7 +20,7 @@ class ApiFileService extends CachedApiService implements FileService {
   Future<List<File>> getEventFiles(int id, int? person) async {
     final api = await getService();
     final result = await call(() => api.apiFilesEventsEventidGet(eventid: id, personId: person)) ?? [];
-    await cache.saveFiles(result, person, eventId: id);
+    cacheInBackground('event files', () => cache.saveFiles(result, person, eventId: id));
     return result;
   }
 
@@ -70,7 +70,7 @@ class ApiFileService extends CachedApiService implements FileService {
   Future<FileData?> getData(int id, int? person) async {
     final api = await getService();
     final result = await call(() => api.apiFilesDataIdGet(id: id, personId: person));
-    await cache.saveFileData(id, result?.data);
+    cacheInBackground('file data', () => cache.saveFileData(id, result?.data));
     return result;
   }
 
@@ -79,7 +79,7 @@ class ApiFileService extends CachedApiService implements FileService {
     final api = await getService();
     final result = await call(() => api.apiFilesGet(personId: person, page: 0, pageSize: 100));
     if (result != null) {
-      await cache.saveFiles(result.items, person);
+      cacheInBackground('files', () => cache.saveFiles(result.items, person));
     }
     return result;
   }

@@ -3,7 +3,7 @@ import 'package:helse/services/event_service.dart';
 import 'package:helse/services/local/database/database.dart';
 import 'package:helse/services/local/local_service.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
-import 'package:helse/services/data_read_profiler.dart';
+import 'package:helse/helpers/tracing/data_profiler.dart';
 
 class LocalEventService extends LocalService implements EventService {
   LocalEventService(super.account);
