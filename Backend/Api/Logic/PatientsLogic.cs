@@ -25,6 +25,7 @@ internal static class PatientsLogic
 
         patients.MapPut("/", UpdatePatient)
         .Produces((int)HttpStatusCode.NoContent)
+        .Produces((int)HttpStatusCode.BadRequest)
         .Produces((int)HttpStatusCode.Unauthorized);
 
         patients.MapGet("/agenda", GetAgendaAsync)
@@ -204,6 +205,12 @@ internal static class PatientsLogic
         {
             return TypedResults.Forbid();
         }
+
+        if (!ProfilePictureLogic.TryResize(update.ProfilePicture, out var resizedPicture))
+        {
+            return TypedResults.BadRequest("Profile picture must be a valid image.");
+        }
+        update.ProfilePicture = resizedPicture;
 
         await users.UpdatePatient(update);
         logger.LogDebug("Updated patient {PatientId}", update.Id);
