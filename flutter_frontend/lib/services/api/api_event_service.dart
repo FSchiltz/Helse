@@ -9,12 +9,15 @@ class ApiEventService extends CachedApiService implements EventService {
 
   @override
   Future<List<EventType>?> eventsType(bool all) async {
-    final api = await getService();
-    final result = await call(() => api.apiEventsTypeGet(all: all));
-    if (result != null) {
-      await cache.saveEventTypes(result);
-    }
-    return result;
+    return profileDataRead('event.api.types', (profile) async {
+      final api = await profile.measure('service', getService);
+      final result = await profile.measure('request', () => call(() => api.apiEventsTypeGet(all: all)));
+      profile.itemCount = result?.length;
+      if (result != null) {
+        await profile.measure('cache', () => cache.saveEventTypes(result));
+      }
+      return result;
+    });
   }
 
   @override

@@ -24,10 +24,10 @@ for the current user.
 
 ## Profiling the frontend
 
-Run the app with `--dart-define=TRACE_APP=true` to log metric and event
-read timings.
-Filter the device log for
-`[Trace]` to see startup phases, the first Flutter frame, patient dashboard
-loads, and metric submission timings. Each entry includes elapsed time since
-Dart `main` started; this does not include native Android startup before Dart
-begins. Tracing is disabled by default.
+Run the app with `--dart-define=TRACE_APP=true` to log startup, patient
+dashboard, and metric submission timings. Add `--dart-define=PROFILE_READS=true`
+for service, request, and cache phases for metric/event data and dashboard
+metadata. Filter the device log for `[Trace]` and `[ReadProfile]`.
+
+Trace elapsed times start at Dart `main`; they do not include native Android
+startup. Both profilers are disabled by default.

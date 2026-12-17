@@ -10,12 +10,15 @@ class ApiMetricService extends CachedApiService implements MetricService {
 
   @override
   Future<List<MetricType>?> metricsType(bool all, int? group) async {
-    final api = await getService();
-    final result = await call(() => api.apiMetricsTypeGet(all: all, group: group));
-    if (result != null) {
-      await cache.saveMetricTypes(result);
-    }
-    return result;
+    return profileDataRead('metric.api.types', (profile) async {
+      final api = await profile.measure('service', getService);
+      final result = await profile.measure('request', () => call(() => api.apiMetricsTypeGet(all: all, group: group)));
+      profile.itemCount = result?.length;
+      if (result != null) {
+        await profile.measure('cache', () => cache.saveMetricTypes(result));
+      }
+      return result;
+    });
   }
 
   @override
@@ -177,11 +180,14 @@ class ApiMetricService extends CachedApiService implements MetricService {
 
   @override
   Future<List<Group>?> metricsGroup() async {
-    final api = await getService();
-    final result = await call(() => api.apiMetricsGroupsGet());
-    if (result != null) {
-      await cache.saveGroups(result);
-    }
-    return result;
+    return profileDataRead('metric.api.groups', (profile) async {
+      final api = await profile.measure('service', getService);
+      final result = await profile.measure('request', () => call(api.apiMetricsGroupsGet));
+      profile.itemCount = result?.length;
+      if (result != null) {
+        await profile.measure('cache', () => cache.saveGroups(result));
+      }
+      return result;
+    });
   }
 }
