@@ -18,7 +18,7 @@ public class WideRequest
 
     public WideRequest Set(string key, object? value)
     {
-        _fields.Add(key, value);
+        _fields[key] = value;
         return this;
     }
 
