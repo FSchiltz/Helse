@@ -24,7 +24,7 @@ for the current user.
 
 ## Profiling the frontend
 
-Run the app with `--dart-define=PROFILE_READS=true` to log metric and event
+Run the app with `--dart-define=TRACE_APP=true` to log metric and event
 read timings.
 Filter the device log for
 `[Trace]` to see startup phases, the first Flutter frame, patient dashboard

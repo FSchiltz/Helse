@@ -1,6 +1,6 @@
 import 'package:helse/di/app_logger.dart';
 
-const _profileDataReads = bool.fromEnvironment('PROFILE_READS');
+const _profileDataReads = bool.fromEnvironment('TRACE_APP');
 
 class DataReadProfile {
   static const bool enabled = _profileDataReads;
