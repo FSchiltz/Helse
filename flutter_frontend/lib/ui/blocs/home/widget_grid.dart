@@ -8,6 +8,7 @@ import 'package:helse/ui/blocs/groups/widget_group.dart';
 import '../../../di/dependencies.dart';
 import '../../../logic/settings/settings_logic.dart';
 import '../../../services/swagger/generated_code/helseapi.swagger.dart';
+import '../../../services/trace_base.dart';
 import '../../common/loader.dart';
 import '../../common/notification.dart';
 
@@ -36,9 +37,18 @@ class _WidgetGridState extends State<WidgetGrid> {
     final locale = Translation.of(context);
 
     try {
-      final model = await Dependencies.services.metric.metricsGroup();
-      final metrics = await Dependencies.services.metric.metricsType(true, null) ?? [];
-      final events = await Dependencies.services.event.eventsType(true) ?? [];
+      final model = await TraceBase.measure(
+        'patient_dashboard.metric_groups',
+        Dependencies.services.metric.metricsGroup,
+      );
+      final metrics = await TraceBase.measure<List<MetricType>>(
+        'patient_dashboard.metric_types',
+        () async => await Dependencies.services.metric.metricsType(true, null) ?? [],
+      );
+      final events = await TraceBase.measure<List<EventType>>(
+        'patient_dashboard.event_types',
+        () async => await Dependencies.services.event.eventsType(true) ?? [],
+      );
 
       MetricSettings metricSettings;
       EventSettings eventSettings;

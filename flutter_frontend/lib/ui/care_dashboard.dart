@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:helse/di/dependencies.dart';
 import 'package:helse/helpers/translation.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
+import 'package:helse/services/trace_base.dart';
 import 'package:helse/ui/blocs/care/patient_add.dart';
 import 'package:helse/ui/blocs/care/patients_card.dart';
 import 'package:helse/ui/common/hamburger_menu.dart';
@@ -12,7 +13,8 @@ import 'package:helse/ui/patient_settings.dart';
 class CareDashBoard extends StatelessWidget {
   const CareDashBoard({super.key});
 
-  Future<List<Person>> _getData(bool refresh) async => await Dependencies.services.user.patients() ?? [];
+  Future<List<Person>> _getData(bool refresh) =>
+      TraceBase.measure('patient_list.load', () async => await Dependencies.services.user.patients() ?? []);
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,7 @@
 import 'package:helse/services/api/cached_api_service.dart';
 import 'package:helse/services/metric_service.dart';
 import 'package:helse/services/data_read_profiler.dart';
+import 'package:helse/services/trace_base.dart';
 
 import '../swagger/generated_code/helseapi.swagger.dart';
 
@@ -123,8 +124,10 @@ class ApiMetricService extends CachedApiService implements MetricService {
 
   @override
   Future<int?> addMetrics(CreateMetric metric, {int? person}) async {
-    final api = await getService();
-    return await call(() => api.apiMetricsPost(body: metric, personId: person));
+    return TraceBase.measure('metric.create.api', () async {
+      final api = await getService();
+      return await call(() => api.apiMetricsPost(body: metric, personId: person));
+    });
   }
 
   @override

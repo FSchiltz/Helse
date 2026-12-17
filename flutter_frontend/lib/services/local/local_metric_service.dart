@@ -4,6 +4,7 @@ import 'package:helse/services/local/database/database.dart';
 import 'package:helse/services/local/local_service.dart';
 import 'package:helse/services/metric_service.dart';
 import 'package:helse/services/data_read_profiler.dart';
+import 'package:helse/services/trace_base.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 
 class LocalMetricService extends LocalService implements MetricService {
@@ -27,21 +28,24 @@ class LocalMetricService extends LocalService implements MetricService {
 
   @override
   Future<int?> addMetrics(CreateMetric metric, {int? person}) async {
-    final newRow = await database
-        .into(database.metric)
-        .insertReturning(
-          MetricCompanion.insert(
-            date: metric.date,
-            type: metric.type,
-            value: metric.value,
-            person: person ?? 0,
-            created: DateTime.now().toUtc(),
-            source: metric.source!.name,
-            sourceId: metric.sourceId,
+    final newRow = await TraceBase.measure(
+      'metric.create.local.insert',
+      () => database
+          .into(database.metric)
+          .insertReturning(
+            MetricCompanion.insert(
+              date: metric.date,
+              type: metric.type,
+              value: metric.value,
+              person: person ?? 0,
+              created: DateTime.now().toUtc(),
+              source: metric.source!.name,
+              sourceId: metric.sourceId,
+            ),
           ),
-        );
+    );
 
-    await markChanged();
+    await TraceBase.measure('metric.create.local.mark_changed', markChanged);
     return newRow.id;
   }
 

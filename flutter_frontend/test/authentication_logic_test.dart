@@ -248,8 +248,8 @@ void main() {
 
     expect(await Dependencies.logics.authentication.checkLogin(), isTrue);
     expect(refreshCount, 1);
-    expect(settingsRequests, 3);
-    expect(rejectedAccessRequests, 1);
+    expect(settingsRequests, 4);
+    expect(rejectedAccessRequests, 2);
     expect(account.getToken()?.refreshToken, _jwt({'session': 'rotated-session'}));
     expect(Dependencies.blocs.auth.state, AuthenticationStatus.authenticated);
   });

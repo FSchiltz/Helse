@@ -8,6 +8,7 @@ import 'package:helse/ui/common/inputs/files/file_list_widget.dart';
 import 'package:helse/ui/common/popup_submit_state.dart';
 import 'package:helse/helpers/translation.dart';
 import 'package:helse/ui/common/ui_constants.dart';
+import 'package:helse/services/trace_base.dart';
 
 import '../../../di/dependencies.dart';
 import '../../../services/swagger/generated_code/helseapi.swagger.dart';
@@ -38,6 +39,7 @@ class _MetricAddState extends PopupSubmitState<MetricAdd> {
   @override
   void initState() {
     super.initState();
+    TraceBase.mark('metric.form.opened');
     final edit = widget.edit;
     if (edit != null) {
       _date = edit.date.toLocal();
@@ -116,7 +118,9 @@ class _MetricAddState extends PopupSubmitState<MetricAdd> {
     );
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit() => TraceBase.measure('metric.submit', _submitMetric);
+
+  Future<void> _submitMetric() async {
     final value = MetricHelper().joinValue(_values.map((e) => e.text));
 
     int? metricId;
@@ -148,6 +152,9 @@ class _MetricAddState extends PopupSubmitState<MetricAdd> {
       );
 
       metricId = await Dependencies.services.metric.addMetrics(metric, person: widget.person);
+      if (metricId != null) {
+        TraceBase.mark('metric.persisted');
+      }
     }
 
     if (metricId != null && !widget.localRepair) {
@@ -169,19 +176,23 @@ class _MetricAddState extends PopupSubmitState<MetricAdd> {
         fileToDelete = _oldFiles?.where((e) => !newId.contains(e.id)).toList() ?? [];
       }
 
-      await Dependencies.logics.files.syncFiles(
-        fileToAdd,
-        fileToDelete.map((e) => e.id ?? 0),
-        widget.person,
-        (int fileId) => Dependencies.services.files.linkMetric(fileId, metricId!, widget.person),
-        (int fileId) => Dependencies.services.files.unlinkMetric(fileId, metricId!, widget.person),
-        (double progress, String status) => setState(() {
-          progress = progress;
-          stateInfo = status;
-        }),
+      await TraceBase.measure(
+        'metric.files.sync',
+        () => Dependencies.logics.files.syncFiles(
+          fileToAdd,
+          fileToDelete.map((e) => e.id ?? 0),
+          widget.person,
+          (int fileId) => Dependencies.services.files.linkMetric(fileId, metricId!, widget.person),
+          (int fileId) => Dependencies.services.files.unlinkMetric(fileId, metricId!, widget.person),
+          (double progress, String status) => setState(() {
+            progress = progress;
+            stateInfo = status;
+          }),
+        ),
       );
     }
 
+    TraceBase.mark('metric.submit.completed');
     widget.callback();
   }
 

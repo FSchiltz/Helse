@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:helse/helpers/date_helper.dart';
 import 'package:helse/di/dependencies.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.enums.swagger.dart';
+import 'package:helse/services/trace_base.dart';
 import 'package:helse/ui/common/inputs/date_range_picker.dart';
 
 import 'blocs/home/widget_grid.dart';
@@ -44,6 +45,7 @@ class _PatientDashboardState extends State<PatientDashboard> with AutomaticKeepA
   @override
   void initState() {
     super.initState();
+    TraceBase.mark('patient.dashboard.opened');
     _completedImportSubscription = Dependencies.logics.import.completedImportRanges.listen((importRange) {
       if (mounted && !importRange.start.isAfter(date.end) && !importRange.end.isBefore(date.start)) {
         setState(() {

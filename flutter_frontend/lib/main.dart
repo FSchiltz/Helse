@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helse/di/dependencies.dart';
 import 'package:helse/l10n/app_localizations.dart';
 import 'package:helse/logic/settings/settings_logic.dart';
+import 'package:helse/services/trace_base.dart';
 import 'package:helse/ui/common/notification.dart';
 import 'package:helse/worker.dart';
 
@@ -15,13 +18,15 @@ final snackbarKey = GlobalKey<ScaffoldMessengerState>();
 final navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Dependencies.init();
-  await Notify.init();
-  WorkHelper.init();
-  Dependencies.logics.authentication.init();
+  TraceBase.mark('startup.dart_main');
+  TraceBase.measureSync('startup.flutter_binding', WidgetsFlutterBinding.ensureInitialized);
+  await TraceBase.measure('startup.dependencies', () => Dependencies.init());
+  await TraceBase.measure('startup.notifications', () => Notify.init());
+  TraceBase.measureSync('startup.worker', WorkHelper.init);
+  unawaited(TraceBase.measure('auth.initialization', () => Dependencies.logics.authentication.init()));
 
-  runApp(const App());
+  WidgetsBinding.instance.addPostFrameCallback((_) => TraceBase.mark('startup.first_frame'));
+  TraceBase.measureSync('startup.run_app', () => runApp(const App()));
 }
 
 class App extends StatelessWidget {

@@ -12,6 +12,7 @@ import 'package:helse/logic/account/settings_migration.dart';
 import 'package:helse/services/api/api_login_service.dart';
 import 'package:helse/services/local/local_cache_service.dart';
 import 'package:helse/services/local/offline_sync_service.dart';
+import 'package:helse/services/trace_base.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 import 'package:helse/helpers/translation.dart';
 import 'package:helse/helpers/url_dummy.dart' if (dart.library.html) 'package:helse/helpers/url.dart';
@@ -223,8 +224,12 @@ class AuthenticationLogic {
 
   Future<void> _load() async {
     // do here any loading that needs to occur when a user loads but before rendering
-    await Dependencies.logics.settings.loadSettings();
-    await Dependencies.logics.patientsSettings.loadSettings();
+    await TraceBase.measure('auth.settings_load', () {
+      return Future.wait<void>([
+        TraceBase.measure('auth.user_settings', () => Dependencies.logics.settings.loadSettings()),
+        TraceBase.measure('auth.patient_settings', () => Dependencies.logics.patientsSettings.loadSettings()),
+      ]);
+    });
   }
 
   String normalizeServerUrl(String value) {
@@ -247,13 +252,13 @@ class AuthenticationLogic {
     }
 
     Dependencies.blocs.server.setStatus(null);
-    var isInit = await Dependencies.services.login.isInit(uri);
+    var isInit = await TraceBase.measure('auth.server_status', () => Dependencies.services.login.isInit(uri));
     Dependencies.blocs.server.setStatus(isInit);
 
     setNoAuth();
     var isConnected = false;
     try {
-      isConnected = await checkLogin();
+      isConnected = await TraceBase.measure('auth.session_restore', checkLogin);
     } catch (error, stackTrace) {
       appLogger.e(
         '[Authentication] Failed to restore session: $error\n$stackTrace',
@@ -295,9 +300,9 @@ class AuthenticationLogic {
     final handledStartupUri = startupUri != null && await _handleOAuthLink(startupUri);
     if (!handledStartupUri) {
       if (await isOffline()) {
-        await useOffline();
+        await TraceBase.measure('auth.offline_startup', useOffline);
       } else {
-        await _checkInitialConnection();
+        await TraceBase.measure('auth.initial_connection', _checkInitialConnection);
       }
     }
 
@@ -318,7 +323,7 @@ class AuthenticationLogic {
 
   Future<void> _checkInitialConnection() async {
     try {
-      final results = await Connectivity().checkConnectivity();
+      final results = await TraceBase.measure('auth.connectivity_check', Connectivity().checkConnectivity);
       if (results.every((result) => result == ConnectivityResult.none)) {
         await _setOffline();
         return;
@@ -331,14 +336,14 @@ class AuthenticationLogic {
         return;
       }
 
-      final status = await checkUrl(url);
+      final status = await TraceBase.measure('auth.server_and_session_check', () => checkUrl(url));
       if (status == null) {
         await _setOffline();
         return;
       }
 
       if (Dependencies.blocs.auth.state == AuthenticationStatus.authenticated) {
-        await OfflineSyncService(account).syncPendingChanges();
+        await TraceBase.measure('auth.pending_offline_sync', () => OfflineSyncService(account).syncPendingChanges());
       }
     } catch (error, stackTrace) {
       appLogger.e('[Authentication] Failed to check saved server URL', error: error, stackTrace: stackTrace);
