@@ -1,10 +1,10 @@
 import 'package:drift/drift.dart';
+import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:helse/helpers/translation.dart';
 import 'package:helse/services/local/database/database.dart';
 import 'package:helse/services/local/local_service.dart';
 import 'package:helse/services/metric_service.dart';
-import 'package:helse/services/data_read_profiler.dart';
-import 'package:helse/services/trace_base.dart';
+import 'package:helse/helpers/tracing/data_profiler.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 
 class LocalMetricService extends LocalService implements MetricService {
@@ -28,7 +28,7 @@ class LocalMetricService extends LocalService implements MetricService {
 
   @override
   Future<int?> addMetrics(CreateMetric metric, {int? person}) async {
-    final newRow = await TraceBase.measure(
+    final newRow = await Profiler.measure(
       'metric.create.local.insert',
       () => database
           .into(database.metric)
@@ -45,7 +45,7 @@ class LocalMetricService extends LocalService implements MetricService {
           ),
     );
 
-    await TraceBase.measure('metric.create.local.mark_changed', markChanged);
+    await Profiler.measure('metric.create.local.mark_changed', markChanged);
     return newRow.id;
   }
 

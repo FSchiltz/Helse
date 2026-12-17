@@ -1,13 +1,13 @@
 import 'package:helse/di/app_logger.dart';
+import 'package:helse/helpers/tracing/trace_base.dart';
 
-class TraceBase {
-  TraceBase._();
+class Profiler extends TraceBase {
+  Profiler._();
 
-  static const bool enabled = bool.fromEnvironment('TRACE_APP');
   static final Stopwatch _sinceStart = Stopwatch()..start();
 
   static Future<T> measure<T>(String step, Future<T> Function() action) async {
-    if (!enabled) return action();
+    if (!TraceBase.enabled) return action();
 
     final stopwatch = Stopwatch()..start();
     var failed = false;
@@ -22,7 +22,7 @@ class TraceBase {
   }
 
   static T measureSync<T>(String step, T Function() action) {
-    if (!enabled) return action();
+    if (!TraceBase.enabled) return action();
 
     final stopwatch = Stopwatch()..start();
     var failed = false;
@@ -37,7 +37,7 @@ class TraceBase {
   }
 
   static void mark(String step) {
-    if (!enabled) return;
+    if (!TraceBase.enabled) return;
     _log(step, null, false);
   }
 
@@ -45,7 +45,7 @@ class TraceBase {
     final elapsed = _milliseconds(_sinceStart.elapsed);
     final operation = duration == null ? '' : ' duration=${_milliseconds(duration)}ms';
     final status = failed ? ' status=failed' : '';
-    appLogger.i('[Trace] $step since_start=${elapsed}ms$operation$status');
+    appLogger.i('[PerfTrace] $step since_start=${elapsed}ms$operation$status');
   }
 
   static String _milliseconds(Duration duration) => (duration.inMicroseconds / 1000).toStringAsFixed(2);

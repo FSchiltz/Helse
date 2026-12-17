@@ -6,7 +6,7 @@ import 'package:helse/helpers/metrics/metric_helper.dart';
 import 'package:helse/helpers/metrics/range_list.dart';
 import 'package:helse/helpers/selection_controller.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
-import 'package:helse/services/data_read_profiler.dart';
+import 'package:helse/helpers/tracing/data_profiler.dart';
 import 'package:helse/ui/blocs/metrics/widget/widget_graph.dart';
 import 'package:helse/ui/common/inputs/date_range_picker.dart';
 import 'package:helse/ui/common/loading_builder.dart';

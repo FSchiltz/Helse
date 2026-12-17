@@ -27,7 +27,7 @@ for the current user.
 Run the app with `--dart-define=TRACE_APP=true` to log startup, patient
 dashboard, and metric submission timings. Add `--dart-define=PROFILE_READS=true`
 for service, request, and cache phases for metric/event data and dashboard
-metadata. Filter the device log for `[Trace]` and `[ReadProfile]`.
+metadata. Filter the device log for `[PerfTrace]`.
 
 Trace elapsed times start at Dart `main`; they do not include native Android
 startup. Both profilers are disabled by default.

@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helse/di/app_logger.dart';
@@ -8,7 +9,6 @@ import 'package:helse/ui/blocs/groups/widget_group.dart';
 import '../../../di/dependencies.dart';
 import '../../../logic/settings/settings_logic.dart';
 import '../../../services/swagger/generated_code/helseapi.swagger.dart';
-import '../../../services/trace_base.dart';
 import '../../common/loader.dart';
 import '../../common/notification.dart';
 
@@ -38,12 +38,12 @@ class _WidgetGridState extends State<WidgetGrid> {
 
     try {
       final results = await Future.wait<Object?>([
-        TraceBase.measure('patient_dashboard.metric_groups', Dependencies.services.metric.metricsGroup),
-        TraceBase.measure<List<MetricType>>(
+        Profiler.measure('patient_dashboard.metric_groups', Dependencies.services.metric.metricsGroup),
+        Profiler.measure<List<MetricType>>(
           'patient_dashboard.metric_types',
           () async => await Dependencies.services.metric.metricsType(true, null) ?? [],
         ),
-        TraceBase.measure<List<EventType>>(
+        Profiler.measure<List<EventType>>(
           'patient_dashboard.event_types',
           () async => await Dependencies.services.event.eventsType(true) ?? [],
         ),
@@ -67,7 +67,7 @@ class _WidgetGridState extends State<WidgetGrid> {
         groupSettings = settings.groups ?? MetricGroupSettings(displaySettings: []);
       }
 
-      final filtered = TraceBase.measureSync('patient_dashboard.filter_groups', () {
+      final filtered = Profiler.measureSync('patient_dashboard.filter_groups', () {
         final filteredGroups = <Group>[];
         if (model != null) {
           for (var item in model) {
@@ -81,7 +81,7 @@ class _WidgetGridState extends State<WidgetGrid> {
         return filteredGroups;
       });
 
-      final Map<int, List<(EventType, OrderedItem)>> orderedEvent = TraceBase.measureSync(
+      final Map<int, List<(EventType, OrderedItem)>> orderedEvent = Profiler.measureSync(
         'patient_dashboard.order_events',
         () {
           return events.groupFoldBy((e) => e.groupId, (e, type) {
@@ -98,7 +98,7 @@ class _WidgetGridState extends State<WidgetGrid> {
         },
       );
 
-      final Map<int, List<(MetricType, OrderedItem)>> orderedMetric = TraceBase.measureSync(
+      final Map<int, List<(MetricType, OrderedItem)>> orderedMetric = Profiler.measureSync(
         'patient_dashboard.order_metrics',
         () {
           return metrics.groupFoldBy((e) => e.groupId, (e, type) {

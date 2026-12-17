@@ -1,5 +1,5 @@
 import 'package:helse/services/api/cached_api_service.dart';
-import 'package:helse/services/data_read_profiler.dart';
+import 'package:helse/helpers/tracing/data_profiler.dart';
 import 'package:helse/services/event_service.dart';
 
 import '../swagger/generated_code/helseapi.swagger.dart';

@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show compute;
+import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:helse/di/app_logger.dart';
 import 'package:helse/di/dependencies.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
-import 'package:helse/services/trace_base.dart';
 import 'package:helse/ui/blocs/care/patient_menu.dart';
 import 'package:helse/ui/blocs/care/patients_dashboard.dart';
 import 'package:helse/ui/common/layout/common_card.dart';
@@ -63,7 +63,7 @@ class _PatientsCardState extends State<PatientsCard> {
           Expanded(
             child: InkWell(
               onTap: () {
-                TraceBase.mark('patient.selected');
+                Profiler.mark('patient.selected');
                 Navigator.push(
                   context,
                   MaterialPageRoute<void>(builder: (context) => PatientsDashboard(widget.person, 0)),
