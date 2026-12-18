@@ -11,14 +11,16 @@ import 'package:helse/ui/common/timeline/event_layout.dart';
 import 'package:helse/ui/common/timeline/event_transition_painter.dart';
 import 'package:helse/ui/common/timeline/timeline_filler.dart';
 
-final class _ChartsWidget {
+final class _ChartsWidget<T> {
   final List<Widget> bars;
-  final List<EventLayout<Object?>> layouts;
+  final List<EventLayout<T>> layouts;
   new(this.bars, this.layouts);
 }
 
 class TimelineSubgraph<T> extends StatelessWidget {
   static const double headerHeight = 50;
+  static const double touchDetectionRadius = 20.0;
+
   final TimelineItems<T> events;
   final void Function(List<T> event)? onselect;
   final Color Function(String label) getColor;
@@ -44,11 +46,6 @@ class TimelineSubgraph<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final labels = events.items.map((e) => e.label).toSet().toList();
     final rowCount = labels.length;
-
-    return _buildChart(events, rowCount, rowHeight, context);
-  }
-
-  Widget _buildChart(TimelineItems<T> events, int rowCount, double rowHeight, BuildContext context) {
     final List<Widget> headerDay = [];
     final List<Widget> header = [];
     final List<Widget> grid = [];
@@ -108,11 +105,43 @@ class TimelineSubgraph<T> extends StatelessWidget {
           child: SizedBox(
             width: totalWidth,
             height: rowCount * rowHeight + headerHeight,
-            child: Stack(clipBehavior: Clip.none, children: bars.bars),
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTapDown: (details) {
+                _handleTouch(details.localPosition, bars.layouts);
+              },
+              child: Stack(clipBehavior: Clip.none, children: bars.bars),
+            ),
           ),
         ),
       ],
     );
+  }
+
+  void _handleTouch(Offset position, List<EventLayout<T>> layouts) {
+    final callback = onselect;
+    if (callback == null) return;
+
+    final selectedEvents = <T>[];
+
+    for (final layout in layouts) {
+      final event = layout.event;
+
+      // Account for the chart's top margin.
+      final center = Offset((layout.left + layout.right) / 2, layout.centerY);
+
+      final distance = (position - center).distance;
+
+      if (distance <= touchDetectionRadius ||
+          (position.dx >= layout.left - touchDetectionRadius &&
+              position.dx <= layout.right + touchDetectionRadius &&
+              position.dy >= layout.centerY - rowHeight / 2 - touchDetectionRadius &&
+              position.dy <= layout.centerY + rowHeight / 2 + touchDetectionRadius)) {
+        selectedEvents.addAll(event.items);
+      }
+    }
+
+    callback(selectedEvents);
   }
 
   double _distance(DateTime start, DateTime end) {
@@ -121,7 +150,7 @@ class TimelineSubgraph<T> extends StatelessWidget {
     return bucket.getWidth(clippedStart, clippedEnd);
   }
 
-  _ChartsWidget _buildChartBars(TimelineItems<T> events, double rowHeight) {
+  _ChartsWidget<T> _buildChartBars(TimelineItems<T> events, double rowHeight) {
     final List<EventLayout<T>> layouts = [];
     final List<Widget> bars = [];
     final Map<String, List<TimelineNode<T>>> orderedData = {};
@@ -161,25 +190,6 @@ class TimelineSubgraph<T> extends StatelessWidget {
             ),
           ),
         );
-
-        final callback = onselect;
-        if (callback != null) {
-          final double touchWidth = max(30, widgetWidth);
-
-          bars.add(
-            Positioned(
-              left: left + (widgetWidth / 2) - (touchWidth / 2),
-              top: rowTop,
-              child: Tooltip(
-                message: '${item.label}: ${item.start.toLocal()} => ${item.stop.toLocal()}',
-                child: InkWell(
-                  onTap: () => callback(item.items),
-                  child: SizedBox(width: touchWidth, height: rowHeight - 8),
-                ),
-              ),
-            ),
-          );
-        }
       }
 
       rowIndex++;
