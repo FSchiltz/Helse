@@ -5,7 +5,7 @@ import 'package:helse/logic/theme_helper.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 import 'package:helse/ui/blocs/metrics/metric_grouped.dart';
 import 'package:helse/ui/common/timeline/timeline_graph.dart';
-import 'package:helse/ui/common/timeline/timeline_node.dart';
+import 'package:helse/ui/common/timeline/models/timeline_node.dart';
 
 class MetricTimelineGraph extends StatelessWidget {
   final List<MetricGrouped> metrics;

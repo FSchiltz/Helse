@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 class TimelineSkip extends StatelessWidget {
-  const TimelineSkip(this.skippedWidth, this.widthCoef, {super.key});
+  static const int skippedWidth = 32;
+  const TimelineSkip(this.widthCoef, {super.key});
 
-  final int skippedWidth;
   final double widthCoef;
 
   @override

@@ -32,7 +32,7 @@ class _MetricTextDisplayState extends MetricDetailsState<MetricTextDisplay> {
         if (withStats)
           SizedBox(
             height: 120,
-            child: MetricTimelineGraph(filteredMetrics.values, widget.initialDate, widget.type, selection: selection),
+            child: MetricTimelineGraph(filteredMetrics.values, subDate, widget.type, selection: selection),
           ),
         Flexible(
           child: SingleChildScrollView(

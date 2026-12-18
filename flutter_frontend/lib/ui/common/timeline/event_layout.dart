@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:helse/ui/common/timeline/timeline_node.dart';
+import 'package:helse/ui/common/timeline/models/timeline_node.dart';
 
 class EventLayout<T> {
   final TimelineNode<T> event;
