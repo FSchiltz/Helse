@@ -8,7 +8,7 @@ final class BucketInfo {
 
   factory build(Duration duration, double widthCoef) {
     final bucketDuration = _getBucketDuration(duration);
-    final pixelsPerMinute = _pixelsPerMinute(duration, widthCoef);
+    final pixelsPerMinute = _pixelsPerMinute(bucketDuration, widthCoef);
     return BucketInfo(bucketDuration, pixelsPerMinute, widthCoef);
   }
 

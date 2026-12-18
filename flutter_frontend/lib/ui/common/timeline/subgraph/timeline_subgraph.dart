@@ -55,16 +55,22 @@ class TimelineSubgraph<T> extends StatelessWidget {
     DateTime currentDate = events.date.start;
     final totalWidth = bucket.getWidth(events.date.start, events.date.end);
     final boxWidth = 60.0 * bucket.widthCoef;
+    DateTime? previous;
 
     while (currentDate.isBefore(events.date.end)) {
       final nextDate = currentDate.add(bucket.duration);
       final bucketEnd = nextDate.isAfter(events.date.end) ? events.date.end : nextDate;
 
-      if (currentDate.hour < 1) {
-        headerDay.add(TimelineDayHeader(boxWidth, bucketEnd));
+      if (previous == null ||
+          (currentDate.day != previous.day &&
+              currentDate.month != previous.month &&
+              currentDate.year != currentDate.year)) {
+        headerDay.add(TimelineDayHeader(boxWidth, currentDate));
       } else {
         headerDay.add(TimelineFiller(boxWidth));
       }
+
+      previous = bucketEnd;
 
       header.add(TimelineHeader(boxWidth: boxWidth, utc: currentDate));
       grid.add(TimelineGrid(boxWidth: boxWidth));
@@ -109,20 +115,10 @@ class TimelineSubgraph<T> extends StatelessWidget {
     );
   }
 
-  double _distanceToLeftBorder(DateTime projectStartedAt) {
-    if (!projectStartedAt.isAfter(events.date.start)) {
-      return 0;
-    }
-
-    final fullMinutes = projectStartedAt.difference(events.date.start).inMicroseconds / Duration.microsecondsPerMinute;
-
-    return fullMinutes * bucket.pixelsPerMinute;
-  }
-
-  double _distanceInMinutes(DateTime start, DateTime end) {
+  double _distance(DateTime start, DateTime end) {
     final clippedStart = start.isBefore(events.date.start) ? events.date.start : start;
     final clippedEnd = end.isAfter(events.date.end) ? events.date.end : end;
-    return clippedEnd.difference(clippedStart).inMicroseconds / Duration.microsecondsPerMinute;
+    return bucket.getWidth(clippedStart, clippedEnd);
   }
 
   _ChartsWidget _buildChartBars(TimelineItems<T> events, double rowHeight) {
@@ -141,8 +137,8 @@ class TimelineSubgraph<T> extends StatelessWidget {
       final color = getColor.call(group.key);
 
       for (final item in group.value) {
-        final left = _distanceToLeftBorder(item.start);
-        final widgetWidth = max(4.0, _distanceInMinutes(item.start, item.stop) * bucket.pixelsPerMinute);
+        final left = _distance(events.date.start, item.start);
+        final widgetWidth = max(1.0, _distance(item.start, item.stop));
 
         layouts.add(
           EventLayout(
