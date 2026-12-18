@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:collection/collection.dart';
 import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:helse/helpers/translation.dart';
@@ -24,10 +23,6 @@ class TimelineGraph<T> extends StatefulWidget {
   final double widthCoef;
   final double rowHeight;
 
-  /// Duration represented by each timeline bucket.
-  /// Defaults to one hour.
-  final Duration bucketDuration;
-
   const TimelineGraph(
     this.events,
     this.date, {
@@ -37,8 +32,7 @@ class TimelineGraph<T> extends StatefulWidget {
     required this.getColor,
     this.link = true,
     this.rowHeight = 18,
-    this.bucketDuration = const Duration(hours: 1),
-  }) : assert(bucketDuration > Duration.zero);
+  });
 
   @override
   State<TimelineGraph<T>> createState() => _EventsTimelineGraphState<T>();
@@ -46,12 +40,12 @@ class TimelineGraph<T> extends StatefulWidget {
 
 class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
   static const int skippedWidth = 32;
+  static const int targetBucketCount = 40;
 
   double boxWidth = 0;
   double _timelineWidth = 0;
 
   final double headerHeight = 50;
-
   final ScrollController _scrollController = ScrollController();
 
   @override
@@ -108,10 +102,27 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
           );
   }
 
+  Duration _getBucketDuration() {
+    final totalMicroseconds = widget.date.duration.inMicroseconds;
+    if (totalMicroseconds <= 0) {
+      return const Duration(hours: 1);
+    }
+
+    final requiredMicroseconds = (totalMicroseconds / targetBucketCount).ceil();
+    return Duration(microseconds: requiredMicroseconds);
+  }
+
+  /// Number of pixels used to represent one minute of elapsed time.
+  /// Each selected bucket is therefore rendered at a consistent width,
+  /// regardless of the total date range.
+  double get _pixelsPerMinute {
+    final bucketMinutes = _getBucketDuration().inMicroseconds / Duration.microsecondsPerMinute;
+    return (60.0 * widget.widthCoef) / bucketMinutes;
+  }
+
   double _bucketWidth(DateTime start, DateTime end) {
     final minutes = end.difference(start).inMicroseconds / Duration.microsecondsPerMinute;
-
-    return minutes * widget.widthCoef;
+    return minutes * _pixelsPerMinute;
   }
 
   TimelineItems _group(List<TimelineNode<T>> events, double rowHeight) {
@@ -124,7 +135,7 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
 
     _timelineWidth = 0;
 
-    final bucketDuration = widget.bucketDuration;
+    final bucketDuration = _getBucketDuration();
 
     if (bucketDuration <= Duration.zero) {
       throw ArgumentError.value(bucketDuration, 'bucketDuration', 'Must be greater than zero');
@@ -157,18 +168,16 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
 
           timeline.skipped.add(DateTimeRange(start: startSkipping, end: currentDate));
         }
-      } else {
-        if (!skipping) {
-          final compressedWidth = skippedWidth * widget.widthCoef;
+      } else if (!skipping) {
+        final compressedWidth = skippedWidth * widget.widthCoef;
 
-          timeline.header.add(TimelineSkip(skippedWidth, widget.widthCoef));
-          timeline.grid.add(TimelineSkip(skippedWidth, widget.widthCoef));
-          timeline.headerDay.add(TimelineSkip(skippedWidth, widget.widthCoef));
+        timeline.header.add(TimelineSkip(skippedWidth, widget.widthCoef));
+        timeline.grid.add(TimelineSkip(skippedWidth, widget.widthCoef));
+        timeline.headerDay.add(TimelineSkip(skippedWidth, widget.widthCoef));
 
-          _timelineWidth += compressedWidth;
-          skipping = true;
-          startSkipping = currentDate;
-        }
+        _timelineWidth += compressedWidth;
+        skipping = true;
+        startSkipping = currentDate;
       }
 
       currentDate = bucketEnd;
@@ -182,7 +191,7 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
   }
 
   Widget _buildChart(List<TimelineNode<T>> events, int rowCount, double rowHeight, BuildContext context) {
-    final timeline = Profiler.measureSync("events.group", () => _group(events, rowHeight));
+    final timeline = Profiler.measureSync('events.group', () => _group(events, rowHeight));
     final layouts = _buildChartBars(events, timeline, rowHeight);
     final chartWidth = max(_timelineWidth, 500.0); // TODO use the screen width here
 
@@ -224,38 +233,35 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
     );
   }
 
-  /// Original compressed-timeline positioning.
   double _distanceToLeftBorder(DateTime projectStartedAt, List<DateTimeRange<DateTime>> skipped) {
-    if (projectStartedAt.compareTo(widget.date.start) <= 0) {
+    if (!projectStartedAt.isAfter(widget.date.start)) {
       return 0;
     }
 
-    final skipping = skipped
-        .where((x) => x.end.isBefore(projectStartedAt) || x.end.isAtSameMomentAs(projectStartedAt))
-        .toList();
+    final skipping = skipped.where((range) => !range.end.isAfter(projectStartedAt)).toList();
 
-    final widthToSkip = skipping.map((a) => a.duration.inMinutes).sum - (skipping.length * skippedWidth);
+    final skippedMinutes = skipping.fold<double>(
+      0,
+      (total, range) => total + range.duration.inMicroseconds / Duration.microsecondsPerMinute,
+    );
 
-    final fullDistance = projectStartedAt.difference(widget.date.start).inMinutes;
+    final fullMinutes = projectStartedAt.difference(widget.date.start).inMicroseconds / Duration.microsecondsPerMinute;
+    final compressedWidth = skippedWidth * widget.widthCoef;
 
-    return (fullDistance - widthToSkip).toDouble() * widget.widthCoef;
+    return (fullMinutes - skippedMinutes) * _pixelsPerMinute + (skipping.length * compressedWidth);
   }
 
-  int _distanceInMinutes(DateTime start, DateTime end) {
-    if (start.isBefore(widget.date.start)) {
-      start = widget.date.start;
-    }
+  double _distanceInMinutes(DateTime start, DateTime end) {
+    final clippedStart = start.isBefore(widget.date.start) ? widget.date.start : start;
+    final clippedEnd = end.isAfter(widget.date.end) ? widget.date.end : end;
+    final minutes = clippedEnd.difference(clippedStart).inMicroseconds / Duration.microsecondsPerMinute;
 
-    if (end.isAfter(widget.date.end)) {
-      end = widget.date.end;
-    }
-
-    return max(1, end.difference(start).inMinutes);
+    // Keep zero-duration events visible and tappable.
+    return max(10.0, minutes);
   }
 
   List<EventLayout<T>> _buildChartBars(List<TimelineNode<T>> events, TimelineItems timeline, double rowHeight) {
     final List<EventLayout<T>> layouts = [];
-
     final Map<String, List<TimelineNode<T>>> orderedData = {};
 
     for (final node in events) {
@@ -269,23 +275,19 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
       final color = widget.getColor.call(group.key);
 
       for (final item in group.value) {
-        final start = item.start;
-        final end = item.stop;
-
-        final width = _distanceInMinutes(start, end);
-        final left = _distanceToLeftBorder(start, timeline.skipped);
+        final width = _distanceInMinutes(item.start, item.stop);
+        final left = _distanceToLeftBorder(item.start, timeline.skipped);
+        final widgetWidth = width * _pixelsPerMinute;
 
         layouts.add(
           EventLayout(
             event: item,
             left: left,
-            right: left + (width * widget.widthCoef),
+            right: left + widgetWidth,
             centerY: rowTop + (rowHeight / 2),
             color: color,
           ),
         );
-
-        final widgetWidth = width.toDouble() * widget.widthCoef;
 
         timeline.bars.add(
           Positioned(
