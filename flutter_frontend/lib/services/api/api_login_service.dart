@@ -8,7 +8,7 @@ import 'package:helse/services/api/api_service.dart';
 import 'package:helse/services/login_service.dart';
 import 'package:helse/services/swagger/generated_code/helseapi.swagger.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:universal_html/html.dart';
+import 'package:web/web.dart';
 
 class ApiLoginService extends ApiService implements LoginService {
   ApiLoginService(super.account);
@@ -58,13 +58,9 @@ class ApiLoginService extends ApiService implements LoginService {
       await account.set(Account.redirect, redirect);
       await account.set(Account.clientid, oauth.clientId);
 
-      if (kIsWeb) {
-        window.location.assign(authUrl);
-        return null;
-      } else {
-        await _redirect(authUrl);
-        return null;
-      }
+      // Navigate to the url
+      await _redirect(authUrl);
+      return null;
     } else {
       return grant;
     }
@@ -78,10 +74,14 @@ class ApiLoginService extends ApiService implements LoginService {
   }
 
   Future<void> _redirect(String authUrl) async {
-    Dependencies.logics.authentication.resetAuth();
-    final uri = Uri.parse(authUrl);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
+    if (kIsWeb) {
+      window.location.assign(authUrl);
+    } else {
+      Dependencies.logics.authentication.resetAuth();
+      final uri = Uri.parse(authUrl);
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+      }
     }
   }
 
