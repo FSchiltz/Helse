@@ -3,21 +3,24 @@
     "short_name": "helse",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#00C262",
+    "theme_color": "#00C262",
+    "description": "A Health monitoring application",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
         {
-            "src": "icons/Icon-192.png",
-            "sizes": "192x192",
+            "src": "icons/icon.png",
+            "sizes": "756x756",
             "type": "image/png"
+            
         },
         {
-            "src": "icons/Icon-310.png",
-            "sizes": "310x310",
-            "type": "image/png"
+            "src": "icons/icon.png",
+            "sizes": "756x756",
+            "type": "image/png",
+            "purpose": "maskable"
+            
         }
     ]
 }
