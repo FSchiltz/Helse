@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
+import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:helse/helpers/translation.dart';
-import 'package:helse/di/app_logger.dart';
 import 'package:helse/ui/common/timeline/event_layout.dart';
 import 'package:helse/ui/common/timeline/event_transition_painter.dart';
 import 'package:helse/ui/common/timeline/time_line_labels.dart';
@@ -22,8 +22,11 @@ class TimelineGraph<T> extends StatefulWidget {
   final Color Function(String label) getColor;
   final bool link;
   final double widthCoef;
-
   final double rowHeight;
+
+  /// Duration represented by each timeline bucket.
+  /// Defaults to one hour.
+  final Duration bucketDuration;
 
   const TimelineGraph(
     this.events,
@@ -34,15 +37,19 @@ class TimelineGraph<T> extends StatefulWidget {
     required this.getColor,
     this.link = true,
     this.rowHeight = 18,
-  });
+    this.bucketDuration = const Duration(hours: 1),
+  }) : assert(bucketDuration > Duration.zero);
 
   @override
-  State<TimelineGraph<T>> createState() => _EventsTimelineGraphState();
+  State<TimelineGraph<T>> createState() => _EventsTimelineGraphState<T>();
 }
 
 class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
   static const int skippedWidth = 32;
+
   double boxWidth = 0;
+  double _timelineWidth = 0;
+
   final double headerHeight = 50;
 
   final ScrollController _scrollController = ScrollController();
@@ -51,6 +58,21 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
   void initState() {
     super.initState();
     boxWidth = 60.0 * widget.widthCoef;
+  }
+
+  @override
+  void didUpdateWidget(covariant TimelineGraph<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.widthCoef != widget.widthCoef) {
+      boxWidth = 60.0 * widget.widthCoef;
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -86,97 +108,129 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
           );
   }
 
+  double _bucketWidth(DateTime start, DateTime end) {
+    final minutes = end.difference(start).inMicroseconds / Duration.microsecondsPerMinute;
+
+    return minutes * widget.widthCoef;
+  }
+
   TimelineItems _group(List<TimelineNode<T>> events, double rowHeight) {
-    final stopwatch = Stopwatch()..start();
     final timeline = TimelineItems();
-    DateTime tempDate = widget.date.start;
+
+    DateTime currentDate = widget.date.start;
+
     bool skipping = false;
     DateTime startSkipping = widget.date.start;
 
-    final viewRange = (widget.date.end.difference(widget.date.start).inMinutes / 60).toInt();
+    _timelineWidth = 0;
 
-    for (int i = 0; i < viewRange; i++) {
-      var currentDate = tempDate;
-      tempDate = tempDate.add(const Duration(hours: 1));
+    final bucketDuration = widget.bucketDuration;
 
-      var existing = events.any((x) => x.start.isBefore(tempDate) && x.stop.isAfter(currentDate));
+    if (bucketDuration <= Duration.zero) {
+      throw ArgumentError.value(bucketDuration, 'bucketDuration', 'Must be greater than zero');
+    }
+
+    while (currentDate.isBefore(widget.date.end)) {
+      final nextDate = currentDate.add(bucketDuration);
+
+      final bucketEnd = nextDate.isAfter(widget.date.end) ? widget.date.end : nextDate;
+
+      final existing = events.any((x) => x.start.isBefore(bucketEnd) && x.stop.isAfter(currentDate));
+
+      final width = _bucketWidth(currentDate, bucketEnd);
 
       if (existing) {
         if (skipping || currentDate.hour < 1) {
-          timeline.headerDay.add(TimelineDayHeader(boxWidth, tempDate));
+          timeline.headerDay.add(TimelineDayHeader(width, bucketEnd));
         } else {
-          timeline.headerDay.add(TimelineFiller(boxWidth));
+          timeline.headerDay.add(TimelineFiller(width));
         }
 
-        timeline.header.add(TimelineHeader(boxWidth: boxWidth, utc: currentDate));
-        timeline.grid.add(TimelineGrid(boxWidth: boxWidth));
+        timeline.header.add(TimelineHeader(boxWidth: width, utc: currentDate));
+
+        timeline.grid.add(TimelineGrid(boxWidth: width));
+
+        _timelineWidth += width;
 
         if (skipping) {
           skipping = false;
+
           timeline.skipped.add(DateTimeRange(start: startSkipping, end: currentDate));
         }
       } else {
         if (!skipping) {
+          final compressedWidth = skippedWidth * widget.widthCoef;
+
           timeline.header.add(TimelineSkip(skippedWidth, widget.widthCoef));
           timeline.grid.add(TimelineSkip(skippedWidth, widget.widthCoef));
           timeline.headerDay.add(TimelineSkip(skippedWidth, widget.widthCoef));
+
+          _timelineWidth += compressedWidth;
           skipping = true;
           startSkipping = currentDate;
         }
       }
+
+      currentDate = bucketEnd;
     }
 
     if (skipping) {
-      timeline.skipped.add(DateTimeRange(start: startSkipping, end: tempDate));
+      timeline.skipped.add(DateTimeRange(start: startSkipping, end: widget.date.end));
     }
 
-    appLogger.d('grouped in ${stopwatch.elapsed} with $viewRange bucket');
     return timeline;
   }
 
   Widget _buildChart(List<TimelineNode<T>> events, int rowCount, double rowHeight, BuildContext context) {
-    final timeline = _group(events, rowHeight);
+    final timeline = Profiler.measureSync("events.group", () => _group(events, rowHeight));
     final layouts = _buildChartBars(events, timeline, rowHeight);
+    final chartWidth = max(_timelineWidth, 500.0); // TODO use the screen width here
 
-    return Stack(
-      fit: StackFit.loose,
-      children: [
-        Row(children: timeline.grid),
-        SizedBox(
-          height: headerHeight / 2,
-          child: Row(children: timeline.headerDay),
-        ),
-        Container(
-          margin: EdgeInsets.only(top: headerHeight / 2),
-          child: SizedBox(
+    return SizedBox(
+      width: chartWidth,
+      child: Stack(
+        fit: StackFit.loose,
+        children: [
+          Row(children: timeline.grid),
+          SizedBox(
             height: headerHeight / 2,
-            child: Row(children: timeline.header),
+            child: Row(children: timeline.headerDay),
           ),
-        ),
-        if (widget.link)
-          Positioned(
-            top: headerHeight,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: IgnorePointer(child: CustomPaint(painter: EventTransitionPainter(layouts))),
+          Container(
+            margin: EdgeInsets.only(top: headerHeight / 2),
+            child: SizedBox(
+              height: headerHeight / 2,
+              child: Row(children: timeline.header),
+            ),
           ),
-        Container(
-          margin: const EdgeInsets.only(top: 52.0),
-          child: SizedBox(
-            width: max(timeline.grid.length * boxWidth, 500),
-            height: rowCount * rowHeight + headerHeight,
-            child: Stack(clipBehavior: Clip.none, children: timeline.bars),
+          if (widget.link)
+            Positioned(
+              top: headerHeight,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: IgnorePointer(child: CustomPaint(painter: EventTransitionPainter(layouts))),
+            ),
+          Container(
+            margin: const EdgeInsets.only(top: 52.0),
+            child: SizedBox(
+              width: chartWidth,
+              height: rowCount * rowHeight + headerHeight,
+              child: Stack(clipBehavior: Clip.none, children: timeline.bars),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
+  /// Original compressed-timeline positioning.
   double _distanceToLeftBorder(DateTime projectStartedAt, List<DateTimeRange<DateTime>> skipped) {
-    if (projectStartedAt.compareTo(widget.date.start) <= 0) return 0;
+    if (projectStartedAt.compareTo(widget.date.start) <= 0) {
+      return 0;
+    }
 
-    var skipping = skipped
+    final skipping = skipped
         .where((x) => x.end.isBefore(projectStartedAt) || x.end.isAtSameMomentAs(projectStartedAt))
         .toList();
 
@@ -191,19 +245,21 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
     if (start.isBefore(widget.date.start)) {
       start = widget.date.start;
     }
+
     if (end.isAfter(widget.date.end)) {
       end = widget.date.end;
     }
+
     return max(1, end.difference(start).inMinutes);
   }
 
   List<EventLayout<T>> _buildChartBars(List<TimelineNode<T>> events, TimelineItems timeline, double rowHeight) {
-    List<EventLayout<T>> layouts = [];
+    final List<EventLayout<T>> layouts = [];
 
     final Map<String, List<TimelineNode<T>>> orderedData = {};
 
-    for (final n in events) {
-      orderedData.putIfAbsent(n.label, () => []).add(n);
+    for (final node in events) {
+      orderedData.putIfAbsent(node.label, () => []).add(node);
     }
 
     int rowIndex = 0;
@@ -229,8 +285,8 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
           ),
         );
 
-        final callback = widget.onselect;
         final widgetWidth = width.toDouble() * widget.widthCoef;
+
         timeline.bars.add(
           Positioned(
             left: left,
@@ -243,14 +299,16 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
           ),
         );
 
+        final callback = widget.onselect;
         if (callback != null) {
           final double touchWidth = max(30, widgetWidth);
+
           timeline.bars.add(
             Positioned(
               left: left + (widgetWidth / 2) - (touchWidth / 2),
               top: rowTop,
               child: Tooltip(
-                message: "${item.label}: ${item.start.toLocal()} => ${item.stop.toLocal()}",
+                message: '${item.label}: ${item.start.toLocal()} => ${item.stop.toLocal()}',
                 child: InkWell(
                   onTap: () => callback(item.items),
                   child: SizedBox(width: touchWidth, height: rowHeight - 8),
