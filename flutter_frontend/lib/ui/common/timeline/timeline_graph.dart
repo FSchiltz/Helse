@@ -123,13 +123,21 @@ class _EventsTimelineGraphState<T> extends State<TimelineGraph<T>> {
           );
         }
 
-        timeline.add(
-          TimelineItems(
-            items: existing.toList(),
-            date: DateTimeRange(start: currentDate, end: bucketEnd),
-            skipped: false,
-          ),
-        );
+        final lastItem = timeline.isNotEmpty ? timeline.last : null;
+
+        if (lastItem != null && !lastItem.skipped && lastItem.date.end == currentDate) {
+          // Extend the existing bucket and append its events.
+          lastItem.date = DateTimeRange(start: lastItem.date.start, end: bucketEnd);
+          lastItem.items.addAll(existing);
+        } else {
+          timeline.add(
+            TimelineItems(
+              items: existing.toList(),
+              date: DateTimeRange(start: currentDate, end: bucketEnd),
+              skipped: false,
+            ),
+          );
+        }
       } else if (!skipping) {
         _timelineWidth += TimelineSkip.skippedWidth * widget.widthCoef;
         skipping = true;
