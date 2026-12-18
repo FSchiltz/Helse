@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:helse/ui/common/mouse_overlay.dart';
 import 'package:helse/ui/common/timeline/models/timeline_items.dart';
 import 'package:helse/ui/common/timeline/models/timeline_node.dart';
 import 'package:helse/ui/common/timeline/subgraph/bucket_info.dart';
@@ -105,12 +106,14 @@ class TimelineSubgraph<T> extends StatelessWidget {
           child: SizedBox(
             width: totalWidth,
             height: rowCount * rowHeight + headerHeight,
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTapDown: (details) {
-                _handleTouch(details.localPosition, bars.layouts);
-              },
-              child: Stack(clipBehavior: Clip.none, children: bars.bars),
+            child: TouchAreaOverlay(              
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onTapDown: (details) {
+                  _handleTouch(details.localPosition, bars.layouts);
+                },
+                child: Stack(clipBehavior: Clip.none, children: bars.bars),
+              ),
             ),
           ),
         ),
