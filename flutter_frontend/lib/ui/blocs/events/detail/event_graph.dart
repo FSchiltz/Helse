@@ -90,7 +90,7 @@ class _EventsGraphState extends State<EventsGraph> {
     } else {
       _withStats = true;
 
-    _stats = Profiler.measureSync<GroupStats>("metric.graph.group", () => _group(events, _selectedDate));
+      _stats = Profiler.measureSync<GroupStats>("metric.graph.group", () => _group(events, _selectedDate));
       _stats = _group(events, _selectedDate);
       _sessions = EventHelper.getSessions(events);
     }
@@ -141,16 +141,15 @@ class _EventsGraphState extends State<EventsGraph> {
               child: SingleChildScrollView(
                 child: Wrap(
                   children: [
-                    if (_selection.selected.isNotEmpty)
-                      SelectionWidget(
-                        selection: _selection,
-                        reset: () {
-                          reset();
-                          _selection.clear();
-                        },
-                        person: widget.person,
-                        type: widget.type,
-                      ),
+                    SelectionWidget(
+                      selection: _selection,
+                      reset: () {
+                        reset();
+                        _selection.clear();
+                      },
+                      person: widget.person,
+                      type: widget.type,
+                    ),
                     if (_withStats)
                       SessionChart(
                         sessions: _sessions,
