@@ -1,3 +1,4 @@
+
 using System.Data;
 using System.Data.Common;
 using System.Diagnostics;
@@ -9,20 +10,13 @@ namespace Helse.Api.Data.Helpers;
 
 internal class SlowQueryLogInterceptor(WideRequest logger) : ICommandInterceptor
 {
-    private Stopwatch? stopwatch;
+    private const long SlowQueryThresholdMs = 300;
+
+    private readonly Dictionary<DbCommand, Stopwatch> stopwatches = [];
 
     public void AfterExecuteReader(CommandEventData eventData, DbCommand command, CommandBehavior commandBehavior, DbDataReader dataReader)
     {
-        stopwatch?.Stop();
-        var time = stopwatch?.ElapsedMilliseconds ?? 0;
-        if (time > 300)
-        {
-            logger.LogWarning("Slow database command ran in {ElapsedMs}ms ({CommandType})", time, command.CommandType);
-        }
-        else
-        {
-            logger.LogTrace("Request ran in {ElapsedMs}ms ({CommandType})", time, command.CommandType);
-        }
+        LogCommand(command);
     }
 
     public void BeforeReaderDispose(CommandEventData eventData, DbCommand? command, DbDataReader dataReader)
@@ -36,24 +30,25 @@ internal class SlowQueryLogInterceptor(WideRequest logger) : ICommandInterceptor
 
     public DbCommand CommandInitialized(CommandEventData eventData, DbCommand command)
     {
-        stopwatch = new();
-        stopwatch.Start();
+        stopwatches[command] = Stopwatch.StartNew();
         return command;
     }
 
     public Option<int> ExecuteNonQuery(CommandEventData eventData, DbCommand command, Option<int> result)
     {
+        LogCommand(command);
         return result;
     }
 
     public Task<Option<int>> ExecuteNonQueryAsync(CommandEventData eventData, DbCommand command, Option<int> result, CancellationToken cancellationToken)
     {
+        LogCommand(command);
         return Task.FromResult(result);
     }
 
     public Option<DbDataReader> ExecuteReader(CommandEventData eventData, DbCommand command, CommandBehavior commandBehavior, Option<DbDataReader> result)
     {
-        throw new NotImplementedException();
+        return result;
     }
 
     public Task<Option<DbDataReader>> ExecuteReaderAsync(CommandEventData eventData, DbCommand command, CommandBehavior commandBehavior, Option<DbDataReader> result, CancellationToken cancellationToken)
@@ -63,11 +58,32 @@ internal class SlowQueryLogInterceptor(WideRequest logger) : ICommandInterceptor
 
     public Option<object?> ExecuteScalar(CommandEventData eventData, DbCommand command, Option<object?> result)
     {
+        LogCommand(command);
         return result;
     }
 
     public Task<Option<object?>> ExecuteScalarAsync(CommandEventData eventData, DbCommand command, Option<object?> result, CancellationToken cancellationToken)
     {
+        LogCommand(command);
         return Task.FromResult(result);
+    }
+
+    private void LogCommand(DbCommand command)
+    {
+        if (stopwatches.Remove(command, out var stopwatch))
+        {
+            stopwatch.Stop();
+            var elapsedMs = stopwatch.ElapsedMilliseconds;
+            const string message = "Database command executed in {ElapsedMs}ms: {Sql}";
+
+            if (elapsedMs > SlowQueryThresholdMs)
+            {
+                logger.LogWarning(message, elapsedMs, command.CommandText);
+            }
+            else
+            {
+                logger.LogTrace(message, elapsedMs, command.CommandText);
+            }
+        }
     }
 }
