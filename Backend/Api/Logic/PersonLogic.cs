@@ -21,7 +21,6 @@ internal static class PersonLogic
         person.MapPost("/", CreateAsync)
         .AllowAnonymous()
         .Produces<UserId>((int)HttpStatusCode.Created)
-        .Produces((int)HttpStatusCode.BadRequest)
         .Produces((int)HttpStatusCode.Unauthorized);
 
         person.MapGet("/", GetAsync)
@@ -38,7 +37,6 @@ internal static class PersonLogic
 
         person.MapPut("/", UpdatePersonAsync)
             .Produces((int)HttpStatusCode.Unauthorized)
-            .Produces((int)HttpStatusCode.BadRequest)
             .Produces((int)HttpStatusCode.NoContent);
 
         person.MapGet("/settings", GetUserSettings)
@@ -282,12 +280,6 @@ internal static class PersonLogic
             return TypedResults.Unauthorized();
         }
 
-        if (!ProfilePictureLogic.TryResize(newUser.ProfilePicture, out var resizedPicture))
-        {
-            return TypedResults.BadRequest("Profile picture must be a valid image.");
-        }
-        newUser.ProfilePicture = resizedPicture;
-
         var result = await users.CreateUserAsync(newUser, userId);
         logger.Set("CreatedUserId", result);
         logger.LogInfo("Created person record {PersonId}", result);
@@ -351,12 +343,6 @@ internal static class PersonLogic
         }
 
         var userToUpdate = await db.Get(update.Id) ?? throw new InvalidDataException();
-
-        if (!ProfilePictureLogic.TryResize(update.ProfilePicture, out var resizedPicture))
-        {
-            return TypedResults.BadRequest("Profile picture must be a valid image.");
-        }
-        update.ProfilePicture = resizedPicture;
 
         await using var transaction = await db.BeginTransactionAsync();
         await db.UpdatePerson(update);
