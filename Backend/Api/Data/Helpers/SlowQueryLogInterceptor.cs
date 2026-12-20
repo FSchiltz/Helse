@@ -74,15 +74,14 @@ internal class SlowQueryLogInterceptor(WideRequest logger) : ICommandInterceptor
         {
             stopwatch.Stop();
             var elapsedMs = stopwatch.ElapsedMilliseconds;
-            const string message = "Database command executed in {ElapsedMs}ms: {Sql}";
 
             if (elapsedMs > SlowQueryThresholdMs)
             {
-                logger.LogWarning(message, elapsedMs, command.CommandText);
+                logger.LogWarning("Slow database command executed in {ElapsedMs}ms: {Sql}", elapsedMs, command.CommandText);
             }
             else
             {
-                logger.LogTrace(message, elapsedMs, command.CommandText);
+                logger.LogTrace("Database command executed in {ElapsedMs}ms: {Sql}", elapsedMs, command.CommandText);
             }
         }
     }
