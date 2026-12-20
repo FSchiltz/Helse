@@ -134,6 +134,7 @@ services:
       Jwt__Issuer: "health.example.com"
       Jwt__Audience: "health.example.com"
       Jwt__Key: "replace-with-a-long-random-secret"
+      WideLogs__MinimumEventsLevel: "Debug"
     restart: unless-stopped
     depends_on:
       database:
