@@ -8,7 +8,7 @@ using WideLogs;
 
 namespace Helse.Api.Data.Services;
 
-internal class MigrationService(IOptions<DatabaseConfig> settings, ILogger<MigrationService> logger) : IHostedService
+internal class MigrationService(IOptions<DatabaseConfig> settings, ILogger<MigrationService> logger, IOptions<WideLogsSettings> logsSettings) : IHostedService
 {
     public Task StartAsync(CancellationToken cancellationToken)
     {
@@ -67,7 +67,7 @@ internal class MigrationService(IOptions<DatabaseConfig> settings, ILogger<Migra
         }
         finally
         {
-            wideRequest.WriteTo(logger);
+            wideRequest.WriteTo(logger, logsSettings.Value);
         }
 
         return Task.CompletedTask;

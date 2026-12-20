@@ -59,7 +59,7 @@ public class SqliteMigrationTests
             var settings = config;
             Assert.Equal(DatabaseProvider.Sqlite, settings.DatabaseType);
 
-            var migration = new MigrationService(Options.Create(config), NullLogger<MigrationService>.Instance);
+            var migration = new MigrationService(Options.Create(config), NullLogger<MigrationService>.Instance, Options.Create(new WideLogsSettings()));
             await migration.StartAsync(TestContext.Current.CancellationToken);
 
             var mapper = new MappingSchema();

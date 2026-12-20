@@ -10,8 +10,9 @@ public class WideRequestTests
     {
         var request = new WideRequest().LogInfo("Handled event {{Count}}: {Count:D2}", 3);
         var logger = new CapturingLogger();
+        var settings = new WideLogsSettings();
 
-        request.WriteTo(logger);
+        request.WriteTo(logger, settings);
 
         var state = Assert.IsType<IEnumerable<KeyValuePair<string, object?>>>(logger.State, exactMatch: false);
         var eventValue = Assert.Single(state, property => property.Key == "Message").Value;

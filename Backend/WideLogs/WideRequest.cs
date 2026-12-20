@@ -76,10 +76,11 @@ public class WideRequest
         return this;
     }
 
-    public void WriteTo(ILogger logger)
+    public void WriteTo(ILogger logger, WideLogsSettings settings)
     {
         const string message = "[{Fields}] - [{Message}]";
         var events = Events()
+            .Where(x => x.Level > settings.MinimumEventsLevel)
             .Select(l => new { l.Time, l.Level, Message = FormatMessage(l) })
             .ToArray();
 

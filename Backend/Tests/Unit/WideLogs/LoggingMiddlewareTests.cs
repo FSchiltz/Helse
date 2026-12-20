@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using WideLogs;
 
 namespace Tests.Unit.WideLogs;
@@ -12,6 +13,7 @@ public class LoggingMiddlewareTests
     {
         var logger = new CapturingLogger();
         var services = new ServiceCollection()
+            .AddSingleton(Options.Create(new WideLogsSettings()))
             .AddScoped<WideRequest>()
             .AddSingleton<ILoggerFactory>(new CapturingLoggerFactory(logger))
             .BuildServiceProvider();
@@ -44,6 +46,7 @@ public class LoggingMiddlewareTests
     {
         var logger = new CapturingLogger();
         var services = new ServiceCollection()
+            .AddSingleton(Options.Create(new WideLogsSettings()))
             .AddScoped<WideRequest>()
             .AddSingleton<ILoggerFactory>(new CapturingLoggerFactory(logger))
             .BuildServiceProvider();
@@ -70,6 +73,7 @@ public class LoggingMiddlewareTests
     {
         var logger = new CapturingLogger();
         var services = new ServiceCollection()
+            .AddSingleton(Options.Create(new WideLogsSettings()))
             .AddScoped<WideRequest>()
             .AddSingleton<ILoggerFactory>(new CapturingLoggerFactory(logger))
             .BuildServiceProvider();

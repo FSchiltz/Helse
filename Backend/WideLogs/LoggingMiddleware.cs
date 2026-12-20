@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace WideLogs;
 
@@ -11,6 +12,7 @@ public static class LoggingMiddleware
         {
             var wideRequest = context.RequestServices.GetRequiredService<WideRequest>();
             var logFactory = context.RequestServices.GetRequiredService<ILoggerFactory>();
+            var settings = context.RequestServices.GetRequiredService<IOptions<WideLogsSettings>>();
 
             try
             {
@@ -32,7 +34,7 @@ public static class LoggingMiddleware
                     wideRequest.Set("Path", context.Request.Path);
                     wideRequest.Set("StatusCode", context.Response.StatusCode);
                     var logger = logFactory.CreateLogger(wideRequest.Scope);
-                    wideRequest.WriteTo(logger);
+                    wideRequest.WriteTo(logger, settings.Value);
                 }
             }
         };
