@@ -23,8 +23,6 @@
     <PackageReference Include="Npgsql" Version="11.0.0" />
     <PackageReference Include="roslynator.analyzers" Version="5.0.1" />
     <PackageReference Include="roslynator.codefixes" Version="5.0.1" />
-    <PackageReference Include="SkiaSharp" Version="4.159.0" />
-    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
