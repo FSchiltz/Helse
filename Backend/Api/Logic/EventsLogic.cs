@@ -118,7 +118,7 @@ internal static class EventsLogic
 
         var history = await db.GetHistory(eventId);
 
-        return TypedResults.Ok(history);
+        return TypedResults.Ok(history.Select(EventMapper.Map));
     }
 
     public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IEventRepo events, WideRequest logger)

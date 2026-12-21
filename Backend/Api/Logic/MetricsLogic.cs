@@ -23,6 +23,7 @@ internal static class MetricsLogic
     {
         /* Metrics endpoints*/
         var metrics = api.MapGroup("/metrics").RequireAuthorization();
+
         metrics.MapPut("/{metricId:long}/history/{historyId:long}/revert", RevertHistoryAsync)
         .Produces((int)HttpStatusCode.NoContent)
         .Produces((int)HttpStatusCode.Forbidden)
@@ -135,7 +136,7 @@ internal static class MetricsLogic
 
         var history = await db.GetHistories(metricId);
 
-        return TypedResults.Ok(history);
+        return TypedResults.Ok(history.Select(MetricMapper.Map));
     }
 
     public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IMetricRepo db, WideRequest logger)

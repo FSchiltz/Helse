@@ -1,13 +1,30 @@
+using System.Text.Json;
 using Helse.Api.Data.Models.Health;
+using Helse.Api.Data.Models.History;
 using Helse.Models.Imports;
 
 namespace Helse.Api.Mappers;
 
 internal static class EventMapper
 {
+    internal static Helse.Models.Events.EventHistory Map(EventHistory x)
+    {
+        var m = x.NewData is not null ? JsonSerializer.Deserialize<Event>(x.NewData) : null;
+        return new()
+        {
+            Id = x.Id,
+            ChangedAt = x.ChangedAt,
+            Operation = x.Operation,
+            PersonId = x.PersonId,
+            RecordId = x.RecordId,
+            UserId = x.UserId,
+            NewData = m is not null ? Map(m) : null,
+        };
+    }
+
     internal static Helse.Models.Events.EventType Map(EventType x)
     {
-        return new Helse.Models.Events.EventType
+        return new()
         {
             Name = x.Name,
             Description = x.Description,
@@ -22,7 +39,7 @@ internal static class EventMapper
 
     internal static Models.Events.Event Map(Event x)
     {
-        return new Models.Events.Event
+        return new()
         {
             Id = x.Id,
             Type = x.Type,
