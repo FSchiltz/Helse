@@ -1,5 +1,7 @@
 import 'package:helse/helpers/translation.dart';
 import 'package:helse/l10n/app_localizations.dart';
+import 'package:helse/ui/common/layout/square_dialog.dart';
+import 'package:helse/ui/common/square_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AuditRecord<T>(
@@ -43,12 +45,12 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
   Future<void> _confirmRevert(AuditRecord<T> entry, AppLocalizations locale) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => SquareDialog(
         title: Text(locale.resetAsk),
         content: Text(locale.resetConfirm),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(locale.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Restore version')),
+          SquareButton(locale.cancel, () => Navigator.pop(dialogContext, false)),
+          SquareButton('Restore version', () => Navigator.pop(dialogContext, true)),
         ],
       ),
     );
@@ -89,7 +91,7 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
             final entry = entries[index];
             final operation = entry.operation.toString().toUpperCase();
             final oldData = index + 1 < entries.length ? entries[index + 1].newData : null;
-            final historyId = int.tryParse((entry.id).toString());
+            final isLast = index == 0;
             return ExpansionTile(
               leading: Icon(switch (operation) {
                 'REVERT' => Icons.history,
@@ -101,7 +103,7 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
               trailing: IconButton(
                 tooltip: 'Restore version before this change',
                 icon: const Icon(Icons.restore),
-                onPressed: historyId == null || oldData == null ? null : () => _confirmRevert(entry, locale),
+                onPressed: isLast ? null : () => _confirmRevert(entry, locale),
               ),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               children: [
