@@ -1,5 +1,6 @@
 using System.Net;
 using Helse.Api.Data;
+using Helse.Api.Data.Models.History;
 using Helse.Api.Helpers;
 using Helse.Api.Mappers;
 using Helse.Api.Services;
@@ -21,6 +22,15 @@ internal static class EventsLogic
     {
         /* Events endpoints*/
         var events = api.MapGroup("/events").RequireAuthorization();
+
+        events.MapPost("/{id:long}/history/{historyId:long}/revert", RevertHistoryAsync)
+        .Produces((int)HttpStatusCode.NoContent)
+        .Produces((int)HttpStatusCode.Forbidden)
+        .Produces((int)HttpStatusCode.NotFound);
+
+        events.MapGet("/{id:long}/history", GetHistoryAsync)
+        .Produces<AuditHistory[]>((int)HttpStatusCode.OK)
+        .Produces((int)HttpStatusCode.Unauthorized);
 
         events.MapGet("/summary", GetSummaryAsync)
         .Produces<EventStats>((int)HttpStatusCode.OK)
@@ -76,6 +86,39 @@ internal static class EventsLogic
         .Produces((int)HttpStatusCode.Unauthorized);
 
         return api;
+    }
+
+    public static async Task<IResult> RevertHistoryAsync(long eventId, long historyId, long? personId, IRequestService request, IEventService db, WideRequest logger)
+    {
+        logger.Scope = "events.history.revert";
+        var (error, user) = await request.GetUser();
+        return error ?? await db.Revert(eventId, historyId, user);
+    }
+
+    public static async Task<IResult> GetHistoryAsync(long eventId, IRequestService request, IEventRepo db, WideRequest logger)
+    {
+        logger.Scope = "events.history";
+        logger.Set("EventId", eventId);
+        var (error, user) = await request.GetUser();
+        if (error is not null)
+        {
+            return error;
+        }
+
+        var current = await db.GetEvent(eventId);
+        if (current is null)
+        {
+            return TypedResults.NotFound();
+        }
+
+        if (current.PersonId != user.PersonId && !await request.ValidateCaregiverAsync(user, current.PersonId, RightType.View))
+        {
+            return TypedResults.Forbid();
+        }
+
+        var history = await db.GetHistory(eventId);
+
+        return TypedResults.Ok(history);
     }
 
     public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IEventRepo events, WideRequest logger)

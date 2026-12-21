@@ -369,4 +369,47 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
         Assert.Equal(update.Tag, result.Tag);
         Assert.Equal(update.SourceId, result.SourceId);
     }
+
+    [Fact]
+    public async Task MetricAuditHistory_DoesNotRecordCreationOrNoOp_AndHasBoundedPerformanceAndGrowth()
+    {
+        await using var db = await GetDb();
+        await ApplyAuditHistoryMigration(db);
+
+        var personId = (long)await db.GetTable<Person>().InsertWithIdentityAsync(() => new Person
+        {
+            Identifier = $"audit-person-{Guid.NewGuid():N}",
+            Name = "Audit performance test",
+            Created = DateTime.UtcNow,
+        }, token: TestContext.Current.CancellationToken);
+
+        var userId = (long)await db.GetTable<User>().InsertWithIdentityAsync(() => new User
+        {
+            Identifier = $"audit-user-{Guid.NewGuid():N}",
+            Password = "test",
+            PersonId = personId,
+            Created = DateTime.UtcNow,
+            Type = 1,
+        }, token: TestContext.Current.CancellationToken);
+
+        var metricId = (long)await db.GetTable<Metric>().InsertWithIdentityAsync(() => new Metric
+        {
+            PersonId = personId,
+            UserId = userId,
+            Type = 1,
+            Value = "initial",
+            Date = DateTime.UtcNow,
+            Source = 0,
+            SourceId = "audit-performance-test",
+            Created = DateTime.UtcNow,
+        }, token: TestContext.Current.CancellationToken);
+
+        await AssertAuditWritePerformanceAsync(
+            db,
+            "health.metric_history",
+            "health.metric",
+            "metric_history_trigger",
+            async i => { await db.ExecuteAsync($"UPDATE health.metric SET value = 'metric-{i}' WHERE id = {metricId}"); },
+            async () => { await db.ExecuteAsync($"UPDATE health.metric SET value = value WHERE id = {metricId}"); });
+    }
 }

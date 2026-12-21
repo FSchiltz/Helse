@@ -1,6 +1,7 @@
 using System.Net;
 using Helse.Api.Data;
 using Helse.Api.Data.Models.Common;
+using Helse.Api.Data.Models.History;
 using Helse.Api.Mappers;
 using Helse.Api.Services;
 using Helse.Models.Common;
@@ -22,6 +23,15 @@ internal static class MetricsLogic
     {
         /* Metrics endpoints*/
         var metrics = api.MapGroup("/metrics").RequireAuthorization();
+        metrics.MapPost("/{id:long}/history/{historyId:long}/revert", RevertHistoryAsync)
+        .Produces((int)HttpStatusCode.NoContent)
+        .Produces((int)HttpStatusCode.Forbidden)
+        .Produces((int)HttpStatusCode.NotFound);
+
+        metrics.MapGet("/{id:long}/history", GetHistoryAsync)
+        .Produces<AuditHistory[]>((int)HttpStatusCode.OK)
+        .Produces((int)HttpStatusCode.Unauthorized);
+
         metrics.MapGet("/summary", GetSummaryAsync)
         .Produces<MetricSummaries>((int)HttpStatusCode.OK)
         .Produces((int)HttpStatusCode.Unauthorized);
@@ -93,6 +103,39 @@ internal static class MetricsLogic
         .Produces((int)HttpStatusCode.Unauthorized);
 
         return api;
+    }
+
+    public static async Task<IResult> RevertHistoryAsync(long metricId, long historyId, IRequestService request, IMetricService service, WideRequest logger)
+    {
+        logger.Scope = "metrics.history.revert";
+        var (error, user) = await request.GetUser();
+        return error ?? await service.Revert(metricId, historyId, user);
+    }
+
+    public static async Task<IResult> GetHistoryAsync(long metricId, IRequestService request, IMetricRepo db, WideRequest logger)
+    {
+        logger.Scope = "metrics.history";
+        logger.Set("MetricId", metricId);
+        var (error, user) = await request.GetUser();
+        if (error is not null)
+        {
+            return error;
+        }
+
+        var current = await db.GetMetric(metricId);
+        if (current is null)
+        {
+            return TypedResults.NotFound();
+        }
+
+        if (current.PersonId != user.PersonId && !await request.ValidateCaregiverAsync(user, current.PersonId, RightType.View))
+        {
+            return TypedResults.Forbid();
+        }
+
+        var history = await db.GetHistories(metricId);
+
+        return TypedResults.Ok(history);
     }
 
     public static async Task<IResult> GetAsync(int type, DateTime start, DateTime end, long? personId, IRequestService request, IMetricRepo db, WideRequest logger)
@@ -255,7 +298,6 @@ internal static class MetricsLogic
         }
 
         var existing = await db.GetMetric(metric.Id) ?? throw new InvalidDataException("Id not found");
-
         if (existing.PersonId != user.PersonId && !await request.ValidateCaregiverAsync(user, existing.PersonId, RightType.Edit))
         {
             return TypedResults.Forbid();

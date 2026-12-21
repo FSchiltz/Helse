@@ -1,6 +1,7 @@
 using System.Data;
 using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Health;
+using Helse.Api.Data.Models.History;
 using Helse.Models.Common;
 using Helse.Models.Persons;
 using LinqToDB;
@@ -219,4 +220,28 @@ internal class EventRepo(DataConnection db, WideRequest log) : BaseRepo(db, log)
         return query.UpdateAsync();
     }
 
+    public Task<EventHistory[]> GetHistory(long eventId)
+    {
+        LogCall();
+        return Db.GetTable<EventHistory>().Where(x => x.RecordId == eventId).ToArrayAsync();
+    }
+
+    Task<EventHistory[]> IEventRepo.GetHistory(long eventId)
+    {
+        LogCall();
+        return Db.GetTable<EventHistory>().Where(x => x.RecordId == eventId).ToArrayAsync();
+    }
+
+    public Task<EventHistory?> GetHistory(long historyId, long eventId)
+    {
+        LogCall();
+        return Db.GetTable<EventHistory>().Where(x => x.RecordId == eventId && x.Id == historyId).FirstOrDefaultAsync();
+    }
+
+    public Task<EventHistory?> GetPreviousHistory(long historyId, long eventId)
+    {
+        LogCall();
+        return Db.GetTable<EventHistory>().Where(x => x.RecordId == eventId && x.Id < historyId).OrderByDescending(x => x.Id).FirstOrDefaultAsync();
+
+    }
 }

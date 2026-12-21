@@ -2,7 +2,13 @@ using LinqToDB.Mapping;
 
 namespace Helse.Api.Data.Models.History;
 
-internal sealed class AuditHistoryRecord
+[Table(Schema = "health")]
+internal class EventHistory : AuditHistory;
+
+[Table(Schema = "health")]
+internal class MetricHistory : AuditHistory;
+
+internal abstract class AuditHistory
 {
     [Column]
     public long Id { get; set; }
