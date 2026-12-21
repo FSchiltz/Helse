@@ -1,5 +1,6 @@
 using Helse.Api.Data;
 using LinqToDB;
+using LinqToDB.Async;
 using LinqToDB.Data;
 using LinqToDB.Mapping;
 using System.Diagnostics;
@@ -80,8 +81,7 @@ public abstract class ContextTests(DatabaseFixture fixture)
 
     private static async Task<long> GetScalarAsync(DataConnection db, string sql)
     {
-        var result = await db.FromSql<AuditHistoryScalar>(sql)
-            .FirstAsync(token: TestContext.Current.CancellationToken);
+        var result = await db.FromSql<AuditHistoryScalar>(sql).FirstAsync();
         return result.Value;
     }
 

@@ -3,6 +3,7 @@ using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;
+using LinqToDB.Data;
 
 namespace Tests.Unit.Data;
 
@@ -409,7 +410,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             "health.metric_history",
             "health.metric",
             "metric_history_trigger",
-            async i => { await db.ExecuteAsync($"UPDATE health.metric SET value = 'metric-{i}' WHERE id = {metricId}"); },
-            async () => { await db.ExecuteAsync($"UPDATE health.metric SET value = value WHERE id = {metricId}"); });
+            async i => await db.ExecuteAsync($"UPDATE health.metric SET value = 'metric-{i}' WHERE id = {metricId}"),
+            async () => await db.ExecuteAsync($"UPDATE health.metric SET value = value WHERE id = {metricId}"));
     }
 }

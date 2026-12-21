@@ -3,6 +3,7 @@ using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;
+using LinqToDB.Data;
 
 namespace Tests.Unit.Data;
 
@@ -362,7 +363,7 @@ public class EventContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             "health.event_history",
             "health.event",
             "event_history_trigger",
-            async i => { await db.ExecuteAsync($"UPDATE health.event SET description = 'event-{i}' WHERE id = {eventId}"); },
-            async () => { await db.ExecuteAsync($"UPDATE health.event SET description = description WHERE id = {eventId}"); });
+            async i => await db.ExecuteAsync($"UPDATE health.event SET description = 'event-{i}' WHERE id = {eventId}"),
+            async () => await db.ExecuteAsync($"UPDATE health.event SET description = description WHERE id = {eventId}"));
     }
 }
