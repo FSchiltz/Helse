@@ -23,12 +23,12 @@ internal static class MetricsLogic
     {
         /* Metrics endpoints*/
         var metrics = api.MapGroup("/metrics").RequireAuthorization();
-        metrics.MapPost("/{id:long}/history/{historyId:long}/revert", RevertHistoryAsync)
+        metrics.MapPut("/{metricId:long}/history/{historyId:long}/revert", RevertHistoryAsync)
         .Produces((int)HttpStatusCode.NoContent)
         .Produces((int)HttpStatusCode.Forbidden)
         .Produces((int)HttpStatusCode.NotFound);
 
-        metrics.MapGet("/{id:long}/history", GetHistoryAsync)
+        metrics.MapGet("/{metricId:long}/history", GetHistoryAsync)
         .Produces<AuditHistory[]>((int)HttpStatusCode.OK)
         .Produces((int)HttpStatusCode.Unauthorized);
 

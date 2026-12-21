@@ -23,12 +23,12 @@ internal static class EventsLogic
         /* Events endpoints*/
         var events = api.MapGroup("/events").RequireAuthorization();
 
-        events.MapPost("/{id:long}/history/{historyId:long}/revert", RevertHistoryAsync)
+        events.MapPut("/{eventId:long}/history/{historyId:long}/revert", RevertHistoryAsync)
         .Produces((int)HttpStatusCode.NoContent)
         .Produces((int)HttpStatusCode.Forbidden)
         .Produces((int)HttpStatusCode.NotFound);
 
-        events.MapGet("/{id:long}/history", GetHistoryAsync)
+        events.MapGet("/{eventId:long}/history", GetHistoryAsync)
         .Produces<AuditHistory[]>((int)HttpStatusCode.OK)
         .Produces((int)HttpStatusCode.Unauthorized);
 
