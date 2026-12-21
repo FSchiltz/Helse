@@ -57,8 +57,13 @@ abstract class Helseapi extends ChopperService {
   }
 
   ///
-  Future<chopper.Response<ConnectionResponse>> apiAuthPost({required Connection? body}) {
-    generatedMapping.putIfAbsent(ConnectionResponse, () => ConnectionResponse.fromJsonFactory);
+  Future<chopper.Response<ConnectionResponse>> apiAuthPost({
+    required Connection? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      ConnectionResponse,
+      () => ConnectionResponse.fromJsonFactory,
+    );
 
     return _apiAuthPost(body: body);
   }
@@ -82,8 +87,13 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param keepConnected
-  Future<chopper.Response<ConnectionResponse>> apiRefreshGet({required bool? keepConnected}) {
-    generatedMapping.putIfAbsent(ConnectionResponse, () => ConnectionResponse.fromJsonFactory);
+  Future<chopper.Response<ConnectionResponse>> apiRefreshGet({
+    required bool? keepConnected,
+  }) {
+    generatedMapping.putIfAbsent(
+      ConnectionResponse,
+      () => ConnectionResponse.fromJsonFactory,
+    );
 
     return _apiRefreshGet(keepConnected: keepConnected);
   }
@@ -197,7 +207,9 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
-  Future<chopper.Response<UserId>> apiPersonPost({required PersonCreation? body}) {
+  Future<chopper.Response<UserId>> apiPersonPost({
+    required PersonCreation? body,
+  }) {
     generatedMapping.putIfAbsent(UserId, () => UserId.fromJsonFactory);
 
     return _apiPersonPost(body: body);
@@ -314,7 +326,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   Future<chopper.Response<UserSettings>> apiPersonSettingsGet() {
-    generatedMapping.putIfAbsent(UserSettings, () => UserSettings.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      UserSettings,
+      () => UserSettings.fromJsonFactory,
+    );
 
     return _apiPersonSettingsGet();
   }
@@ -336,7 +351,9 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
-  Future<chopper.Response> apiPersonSettingsPost({required UserSettings? body}) {
+  Future<chopper.Response> apiPersonSettingsPost({
+    required UserSettings? body,
+  }) {
     return _apiPersonSettingsPost(body: body);
   }
 
@@ -359,7 +376,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param personId
-  Future<chopper.Response> apiPersonRightsPersonIdPost({required int? personId, required List<Right>? body}) {
+  Future<chopper.Response> apiPersonRightsPersonIdPost({
+    required int? personId,
+    required List<Right>? body,
+  }) {
     return _apiPersonRightsPersonIdPost(personId: personId, body: body);
   }
 
@@ -429,8 +449,13 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param patient
-  Future<chopper.Response<ProfilePicture>> apiPatientsPatientProfilePictureGet({required int? patient}) {
-    generatedMapping.putIfAbsent(ProfilePicture, () => ProfilePicture.fromJsonFactory);
+  Future<chopper.Response<ProfilePicture>> apiPatientsPatientProfilePictureGet({
+    required int? patient,
+  }) {
+    generatedMapping.putIfAbsent(
+      ProfilePicture,
+      () => ProfilePicture.fromJsonFactory,
+    );
 
     return _apiPatientsPatientProfilePictureGet(patient: patient);
   }
@@ -438,7 +463,8 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param patient
   @GET(path: '/api/patients/{patient}/profile-picture')
-  Future<chopper.Response<ProfilePicture>> _apiPatientsPatientProfilePictureGet({
+  Future<chopper.Response<ProfilePicture>>
+  _apiPatientsPatientProfilePictureGet({
     @Path('patient') required int? patient,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -456,7 +482,10 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param start
   ///@param end
-  Future<chopper.Response<List<Event>>> apiPatientsAgendaGet({required DateTime? start, required DateTime? end}) {
+  Future<chopper.Response<List<Event>>> apiPatientsAgendaGet({
+    required DateTime? start,
+    required DateTime? end,
+  }) {
     generatedMapping.putIfAbsent(Event, () => Event.fromJsonFactory);
 
     return _apiPatientsAgendaGet(start: start, end: end);
@@ -486,8 +515,16 @@ abstract class Helseapi extends ChopperService {
   ///@param patient
   ///@param caregiver
   ///@param edit
-  Future<chopper.Response> apiPatientsShareGet({required int? patient, required int? caregiver, required bool? edit}) {
-    return _apiPatientsShareGet(patient: patient, caregiver: caregiver, edit: edit);
+  Future<chopper.Response> apiPatientsShareGet({
+    required int? patient,
+    required int? caregiver,
+    required bool? edit,
+  }) {
+    return _apiPatientsShareGet(
+      patient: patient,
+      caregiver: caregiver,
+      edit: edit,
+    );
   }
 
   ///
@@ -514,7 +551,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   Future<chopper.Response<PatientsSettings>> apiPatientsSettingsGet() {
-    generatedMapping.putIfAbsent(PatientsSettings, () => PatientsSettings.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      PatientsSettings,
+      () => PatientsSettings.fromJsonFactory,
+    );
 
     return _apiPatientsSettingsGet();
   }
@@ -536,7 +576,9 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
-  Future<chopper.Response> apiPatientsSettingsPost({required PatientsSettings? body}) {
+  Future<chopper.Response> apiPatientsSettingsPost({
+    required PatientsSettings? body,
+  }) {
     return _apiPatientsSettingsPost(body: body);
   }
 
@@ -560,7 +602,10 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param id
   ///@param personId
-  Future<chopper.Response<File>> apiFilesIdGet({required int? id, int? personId}) {
+  Future<chopper.Response<File>> apiFilesIdGet({
+    required int? id,
+    int? personId,
+  }) {
     generatedMapping.putIfAbsent(File, () => File.fromJsonFactory);
 
     return _apiFilesIdGet(id: id, personId: personId);
@@ -616,7 +661,10 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param id
   ///@param personId
-  Future<chopper.Response<FileData>> apiFilesDataIdGet({required int? id, int? personId}) {
+  Future<chopper.Response<FileData>> apiFilesDataIdGet({
+    required int? id,
+    int? personId,
+  }) {
     generatedMapping.putIfAbsent(FileData, () => FileData.fromJsonFactory);
 
     return _apiFilesDataIdGet(id: id, personId: personId);
@@ -645,7 +693,11 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param id
   ///@param personId
-  Future<chopper.Response> apiFilesDataIdPost({required int? id, int? personId, required dynamic file}) {
+  Future<chopper.Response> apiFilesDataIdPost({
+    required int? id,
+    int? personId,
+    required dynamic file,
+  }) {
     return _apiFilesDataIdPost(id: id, personId: personId, file: file);
   }
 
@@ -675,8 +727,15 @@ abstract class Helseapi extends ChopperService {
   ///@param personId
   ///@param Page
   ///@param PageSize
-  Future<chopper.Response<PaginatedOfFile>> apiFilesGet({int? personId, required int? page, required int? pageSize}) {
-    generatedMapping.putIfAbsent(PaginatedOfFile, () => PaginatedOfFile.fromJsonFactory);
+  Future<chopper.Response<PaginatedOfFile>> apiFilesGet({
+    int? personId,
+    required int? page,
+    required int? pageSize,
+  }) {
+    generatedMapping.putIfAbsent(
+      PaginatedOfFile,
+      () => PaginatedOfFile.fromJsonFactory,
+    );
 
     return _apiFilesGet(personId: personId, page: page, pageSize: pageSize);
   }
@@ -705,7 +764,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param personId
-  Future<chopper.Response> apiFilesPut({int? personId, required UpdateFile? body}) {
+  Future<chopper.Response> apiFilesPut({
+    int? personId,
+    required UpdateFile? body,
+  }) {
     return _apiFilesPut(personId: personId, body: body);
   }
 
@@ -730,7 +792,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param personId
-  Future<chopper.Response<int>> apiFilesPost({int? personId, required CreateFile? body}) {
+  Future<chopper.Response<int>> apiFilesPost({
+    int? personId,
+    required CreateFile? body,
+  }) {
     return _apiFilesPost(personId: personId, body: body);
   }
 
@@ -756,7 +821,10 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param metricid
   ///@param personId
-  Future<chopper.Response<List<File>>> apiFilesMetricsMetricidGet({required int? metricid, int? personId}) {
+  Future<chopper.Response<List<File>>> apiFilesMetricsMetricidGet({
+    required int? metricid,
+    int? personId,
+  }) {
     generatedMapping.putIfAbsent(File, () => File.fromJsonFactory);
 
     return _apiFilesMetricsMetricidGet(metricid: metricid, personId: personId);
@@ -791,7 +859,11 @@ abstract class Helseapi extends ChopperService {
     required int? fileid,
     int? personId,
   }) {
-    return _apiFilesMetricsMetricidFileidPost(metricid: metricid, fileid: fileid, personId: personId);
+    return _apiFilesMetricsMetricidFileidPost(
+      metricid: metricid,
+      fileid: fileid,
+      personId: personId,
+    );
   }
 
   ///
@@ -825,7 +897,11 @@ abstract class Helseapi extends ChopperService {
     required int? fileid,
     int? personId,
   }) {
-    return _apiFilesMetricsMetricidFileidDelete(metricid: metricid, fileid: fileid, personId: personId);
+    return _apiFilesMetricsMetricidFileidDelete(
+      metricid: metricid,
+      fileid: fileid,
+      personId: personId,
+    );
   }
 
   ///
@@ -853,7 +929,10 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param eventid
   ///@param personId
-  Future<chopper.Response<List<File>>> apiFilesEventsEventidGet({required int? eventid, int? personId}) {
+  Future<chopper.Response<List<File>>> apiFilesEventsEventidGet({
+    required int? eventid,
+    int? personId,
+  }) {
     generatedMapping.putIfAbsent(File, () => File.fromJsonFactory);
 
     return _apiFilesEventsEventidGet(eventid: eventid, personId: personId);
@@ -888,7 +967,11 @@ abstract class Helseapi extends ChopperService {
     required int? fileid,
     int? personId,
   }) {
-    return _apiFilesEventsEventidFileidPost(eventid: eventid, fileid: fileid, personId: personId);
+    return _apiFilesEventsEventidFileidPost(
+      eventid: eventid,
+      fileid: fileid,
+      personId: personId,
+    );
   }
 
   ///
@@ -922,7 +1005,11 @@ abstract class Helseapi extends ChopperService {
     required int? fileid,
     int? personId,
   }) {
-    return _apiFilesEventsEventidFileidDelete(eventid: eventid, fileid: fileid, personId: personId);
+    return _apiFilesEventsEventidFileidDelete(
+      eventid: eventid,
+      fileid: fileid,
+      personId: personId,
+    );
   }
 
   ///
@@ -948,6 +1035,76 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
+  ///@param metricId
+  ///@param historyId
+  Future<chopper.Response> apiMetricsIdHistoryHistoryIdRevertPost({
+    required int? metricId,
+    required int? historyId,
+    required IMetricService? body,
+  }) {
+    return _apiMetricsIdHistoryHistoryIdRevertPost(
+      metricId: metricId,
+      historyId: historyId,
+      body: body,
+    );
+  }
+
+  ///
+  ///@param metricId
+  ///@param historyId
+  @POST(
+    path: '/api/metrics/{id}/history/{historyId}/revert',
+    optionalBody: true,
+  )
+  Future<chopper.Response> _apiMetricsIdHistoryHistoryIdRevertPost({
+    @Query('metricId') required int? metricId,
+    @Path('historyId') required int? historyId,
+    @Body() required IMetricService? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["MetricsLogic"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param metricId
+  Future<chopper.Response<List<AuditHistory>>> apiMetricsIdHistoryGet({
+    required int? metricId,
+  }) {
+    generatedMapping.putIfAbsent(
+      AuditHistory,
+      () => AuditHistory.fromJsonFactory,
+    );
+
+    return _apiMetricsIdHistoryGet(metricId: metricId);
+  }
+
+  ///
+  ///@param metricId
+  @GET(path: '/api/metrics/{id}/history')
+  Future<chopper.Response<List<AuditHistory>>> _apiMetricsIdHistoryGet({
+    @Query('metricId') required int? metricId,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["MetricsLogic"],
+      deprecated: false,
+    ),
+  });
+
+  ///
   ///@param tile
   ///@param type
   ///@param start
@@ -960,9 +1117,18 @@ abstract class Helseapi extends ChopperService {
     required DateTime? end,
     int? personId,
   }) {
-    generatedMapping.putIfAbsent(MetricSummaries, () => MetricSummaries.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      MetricSummaries,
+      () => MetricSummaries.fromJsonFactory,
+    );
 
-    return _apiMetricsSummaryGet(tile: tile, type: type, start: start, end: end, personId: personId);
+    return _apiMetricsSummaryGet(
+      tile: tile,
+      type: type,
+      start: start,
+      end: end,
+      personId: personId,
+    );
   }
 
   ///
@@ -1004,7 +1170,12 @@ abstract class Helseapi extends ChopperService {
   }) {
     generatedMapping.putIfAbsent(Metric, () => Metric.fromJsonFactory);
 
-    return _apiMetricsGet(type: type, start: start, end: end, personId: personId);
+    return _apiMetricsGet(
+      type: type,
+      start: start,
+      end: end,
+      personId: personId,
+    );
   }
 
   ///
@@ -1033,7 +1204,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param personId
-  Future<chopper.Response<int>> apiMetricsPost({int? personId, required CreateMetric? body}) {
+  Future<chopper.Response<int>> apiMetricsPost({
+    int? personId,
+    required CreateMetric? body,
+  }) {
     return _apiMetricsPost(personId: personId, body: body);
   }
 
@@ -1081,7 +1255,10 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param id
   ///@param personId
-  Future<chopper.Response> apiMetricsIdDelete({required int? id, int? personId}) {
+  Future<chopper.Response> apiMetricsIdDelete({
+    required int? id,
+    int? personId,
+  }) {
     return _apiMetricsIdDelete(id: id, personId: personId);
   }
 
@@ -1107,7 +1284,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param personId
-  Future<chopper.Response> apiMetricsUpdatePut({int? personId, required PatchMetric? body}) {
+  Future<chopper.Response> apiMetricsUpdatePut({
+    int? personId,
+    required PatchMetric? body,
+  }) {
     return _apiMetricsUpdatePut(personId: personId, body: body);
   }
 
@@ -1132,7 +1312,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param person
-  Future<chopper.Response> apiMetricsDeletePost({int? person, required List<int>? body}) {
+  Future<chopper.Response> apiMetricsDeletePost({
+    int? person,
+    required List<int>? body,
+  }) {
     return _apiMetricsDeletePost(person: person, body: body);
   }
 
@@ -1167,7 +1350,12 @@ abstract class Helseapi extends ChopperService {
   }) {
     generatedMapping.putIfAbsent(Metric, () => Metric.fromJsonFactory);
 
-    return _apiMetricsSearchPost(personId: personId, page: page, pageSize: pageSize, body: body);
+    return _apiMetricsSearchPost(
+      personId: personId,
+      page: page,
+      pageSize: pageSize,
+      body: body,
+    );
   }
 
   ///
@@ -1195,7 +1383,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param personId
-  Future<chopper.Response<int>> apiMetricsCountPost({int? personId, required SearchMetric? body}) {
+  Future<chopper.Response<int>> apiMetricsCountPost({
+    int? personId,
+    required SearchMetric? body,
+  }) {
     return _apiMetricsCountPost(personId: personId, body: body);
   }
 
@@ -1219,7 +1410,9 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
-  Future<chopper.Response<int>> apiMetricsTypePost({required CreateMetricType? body}) {
+  Future<chopper.Response<int>> apiMetricsTypePost({
+    required CreateMetricType? body,
+  }) {
     return _apiMetricsTypePost(body: body);
   }
 
@@ -1241,7 +1434,9 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
-  Future<chopper.Response> apiMetricsTypePut({required UpdateMetricType? body}) {
+  Future<chopper.Response> apiMetricsTypePut({
+    required UpdateMetricType? body,
+  }) {
     return _apiMetricsTypePut(body: body);
   }
 
@@ -1265,7 +1460,10 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param all
   ///@param group
-  Future<chopper.Response<List<MetricType>>> apiMetricsTypeGet({bool? all, int? group}) {
+  Future<chopper.Response<List<MetricType>>> apiMetricsTypeGet({
+    bool? all,
+    int? group,
+  }) {
     generatedMapping.putIfAbsent(MetricType, () => MetricType.fromJsonFactory);
 
     return _apiMetricsTypeGet(all: all, group: group);
@@ -1316,7 +1514,9 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
-  Future<chopper.Response<int>> apiMetricsGroupsPost({required CreateGroup? body}) {
+  Future<chopper.Response<int>> apiMetricsGroupsPost({
+    required CreateGroup? body,
+  }) {
     return _apiMetricsGroupsPost(body: body);
   }
 
@@ -1407,6 +1607,78 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
+  ///@param eventId
+  ///@param historyId
+  ///@param personId
+  Future<chopper.Response> apiEventsIdHistoryHistoryIdRevertPost({
+    required int? eventId,
+    required int? historyId,
+    int? personId,
+    required IEventService? body,
+  }) {
+    return _apiEventsIdHistoryHistoryIdRevertPost(
+      eventId: eventId,
+      historyId: historyId,
+      personId: personId,
+      body: body,
+    );
+  }
+
+  ///
+  ///@param eventId
+  ///@param historyId
+  ///@param personId
+  @POST(path: '/api/events/{id}/history/{historyId}/revert', optionalBody: true)
+  Future<chopper.Response> _apiEventsIdHistoryHistoryIdRevertPost({
+    @Query('eventId') required int? eventId,
+    @Path('historyId') required int? historyId,
+    @Query('personId') int? personId,
+    @Body() required IEventService? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["EventsLogic"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param eventId
+  Future<chopper.Response<List<AuditHistory>>> apiEventsIdHistoryGet({
+    required int? eventId,
+  }) {
+    generatedMapping.putIfAbsent(
+      AuditHistory,
+      () => AuditHistory.fromJsonFactory,
+    );
+
+    return _apiEventsIdHistoryGet(eventId: eventId);
+  }
+
+  ///
+  ///@param eventId
+  @GET(path: '/api/events/{id}/history')
+  Future<chopper.Response<List<AuditHistory>>> _apiEventsIdHistoryGet({
+    @Query('eventId') required int? eventId,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["EventsLogic"],
+      deprecated: false,
+    ),
+  });
+
+  ///
   ///@param type
   ///@param start
   ///@param end
@@ -1419,7 +1691,12 @@ abstract class Helseapi extends ChopperService {
   }) {
     generatedMapping.putIfAbsent(EventStats, () => EventStats.fromJsonFactory);
 
-    return _apiEventsSummaryGet(type: type, start: start, end: end, personId: personId);
+    return _apiEventsSummaryGet(
+      type: type,
+      start: start,
+      end: end,
+      personId: personId,
+    );
   }
 
   ///
@@ -1459,7 +1736,12 @@ abstract class Helseapi extends ChopperService {
   }) {
     generatedMapping.putIfAbsent(Event, () => Event.fromJsonFactory);
 
-    return _apiEventsGet(type: type, start: start, end: end, personId: personId);
+    return _apiEventsGet(
+      type: type,
+      start: start,
+      end: end,
+      personId: personId,
+    );
   }
 
   ///
@@ -1488,7 +1770,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param personId
-  Future<chopper.Response<int>> apiEventsPost({int? personId, required CreateEvent? body}) {
+  Future<chopper.Response<int>> apiEventsPost({
+    int? personId,
+    required CreateEvent? body,
+  }) {
     return _apiEventsPost(personId: personId, body: body);
   }
 
@@ -1559,7 +1844,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param personId
-  Future<chopper.Response> apiEventsUpdatePut({int? personId, required PatchEvent? body}) {
+  Future<chopper.Response> apiEventsUpdatePut({
+    int? personId,
+    required PatchEvent? body,
+  }) {
     return _apiEventsUpdatePut(personId: personId, body: body);
   }
 
@@ -1584,7 +1872,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param person
-  Future<chopper.Response> apiEventsDeletePost({int? person, required List<int>? body}) {
+  Future<chopper.Response> apiEventsDeletePost({
+    int? person,
+    required List<int>? body,
+  }) {
     return _apiEventsDeletePost(person: person, body: body);
   }
 
@@ -1619,7 +1910,12 @@ abstract class Helseapi extends ChopperService {
   }) {
     generatedMapping.putIfAbsent(Event, () => Event.fromJsonFactory);
 
-    return _apiEventsSearchPost(personId: personId, page: page, pageSize: pageSize, body: body);
+    return _apiEventsSearchPost(
+      personId: personId,
+      page: page,
+      pageSize: pageSize,
+      body: body,
+    );
   }
 
   ///
@@ -1647,7 +1943,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param personId
-  Future<chopper.Response<int>> apiEventsCountPost({int? personId, required SearchEvent? body}) {
+  Future<chopper.Response<int>> apiEventsCountPost({
+    int? personId,
+    required SearchEvent? body,
+  }) {
     return _apiEventsCountPost(personId: personId, body: body);
   }
 
@@ -1671,7 +1970,9 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
-  Future<chopper.Response<int>> apiEventsTypePost({required CreateEventType? body}) {
+  Future<chopper.Response<int>> apiEventsTypePost({
+    required CreateEventType? body,
+  }) {
     return _apiEventsTypePost(body: body);
   }
 
@@ -1945,15 +2246,18 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
-  Future<chopper.Response<UserCreationStats>> apiAdminStatsUsersGet() {
-    generatedMapping.putIfAbsent(UserCreationStats, () => UserCreationStats.fromJsonFactory);
+  Future<chopper.Response<UserCreationStats>> apiAdminStatsRequestGet() {
+    generatedMapping.putIfAbsent(
+      UserCreationStats,
+      () => UserCreationStats.fromJsonFactory,
+    );
 
-    return _apiAdminStatsUsersGet();
+    return _apiAdminStatsRequestGet();
   }
 
   ///
-  @GET(path: '/api/admin/stats/users')
-  Future<chopper.Response<UserCreationStats>> _apiAdminStatsUsersGet({
+  @GET(path: '/api/admin/stats/request')
+  Future<chopper.Response<UserCreationStats>> _apiAdminStatsRequestGet({
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -1974,7 +2278,10 @@ abstract class Helseapi extends ChopperService {
     required DateTime? start,
     required DateTime? end,
   }) {
-    generatedMapping.putIfAbsent(EventCreationStats, () => EventCreationStats.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      EventCreationStats,
+      () => EventCreationStats.fromJsonFactory,
+    );
 
     return _apiAdminStatsEventsGet(start: start, end: end);
   }
@@ -2006,7 +2313,10 @@ abstract class Helseapi extends ChopperService {
     required DateTime? start,
     required DateTime? end,
   }) {
-    generatedMapping.putIfAbsent(MetricCreationStats, () => MetricCreationStats.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      MetricCreationStats,
+      () => MetricCreationStats.fromJsonFactory,
+    );
 
     return _apiAdminStatsMetricsGet(start: start, end: end);
   }
@@ -2070,7 +2380,14 @@ abstract class Helseapi extends ChopperService {
   }) {
     generatedMapping.putIfAbsent(TaskId, () => TaskId.fromJsonFactory);
 
-    return _apiImportTypePost(type: type, patient: patient, name: name, id: id, taskName: taskName, file: file);
+    return _apiImportTypePost(
+      type: type,
+      patient: patient,
+      name: name,
+      id: id,
+      taskName: taskName,
+      file: file,
+    );
   }
 
   ///
@@ -2103,7 +2420,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   Future<chopper.Response<List<JobResultInfo>>> apiImportJobsAllGet() {
-    generatedMapping.putIfAbsent(JobResultInfo, () => JobResultInfo.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      JobResultInfo,
+      () => JobResultInfo.fromJsonFactory,
+    );
 
     return _apiImportJobsAllGet();
   }
@@ -2126,7 +2446,10 @@ abstract class Helseapi extends ChopperService {
 
   ///
   Future<chopper.Response<List<JobResultInfo>>> apiImportJobsGet() {
-    generatedMapping.putIfAbsent(JobResultInfo, () => JobResultInfo.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      JobResultInfo,
+      () => JobResultInfo.fromJsonFactory,
+    );
 
     return _apiImportJobsGet();
   }
@@ -2187,7 +2510,13 @@ abstract class Helseapi extends ChopperService {
   }) {
     generatedMapping.putIfAbsent(TaskId, () => TaskId.fromJsonFactory);
 
-    return _apiImportListPost(patient: patient, name: name, id: id, taskName: taskName, body: body);
+    return _apiImportListPost(
+      patient: patient,
+      name: name,
+      id: id,
+      taskName: taskName,
+      body: body,
+    );
   }
 
   ///
@@ -2217,10 +2546,140 @@ abstract class Helseapi extends ChopperService {
 }
 
 @JsonSerializable(explicitToJson: true)
-class Connection {
-  const Connection({required this.user, required this.password, this.issuer, this.redirect, this.keepConnected});
+class AuditHistory {
+  const AuditHistory({
+    this.id,
+    this.recordId,
+    this.personId,
+    this.userId,
+    required this.operation,
+    this.changedAt,
+    this.newData,
+  });
 
-  factory Connection.fromJson(Map<String, dynamic> json) => _$ConnectionFromJson(json);
+  factory AuditHistory.fromJson(Map<String, dynamic> json) =>
+      _$AuditHistoryFromJson(json);
+
+  static const toJsonFactory = _$AuditHistoryToJson;
+  Map<String, dynamic> toJson() => _$AuditHistoryToJson(this);
+
+  @JsonKey(name: 'id')
+  final int? id;
+  @JsonKey(name: 'recordId')
+  final int? recordId;
+  @JsonKey(name: 'personId')
+  final int? personId;
+  @JsonKey(name: 'userId')
+  final int? userId;
+  @JsonKey(name: 'operation')
+  final String operation;
+  @JsonKey(name: 'changedAt')
+  final DateTime? changedAt;
+  @JsonKey(name: 'newData')
+  final String? newData;
+  static const fromJsonFactory = _$AuditHistoryFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is AuditHistory &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.recordId, recordId) ||
+                const DeepCollectionEquality().equals(
+                  other.recordId,
+                  recordId,
+                )) &&
+            (identical(other.personId, personId) ||
+                const DeepCollectionEquality().equals(
+                  other.personId,
+                  personId,
+                )) &&
+            (identical(other.userId, userId) ||
+                const DeepCollectionEquality().equals(other.userId, userId)) &&
+            (identical(other.operation, operation) ||
+                const DeepCollectionEquality().equals(
+                  other.operation,
+                  operation,
+                )) &&
+            (identical(other.changedAt, changedAt) ||
+                const DeepCollectionEquality().equals(
+                  other.changedAt,
+                  changedAt,
+                )) &&
+            (identical(other.newData, newData) ||
+                const DeepCollectionEquality().equals(other.newData, newData)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(recordId) ^
+      const DeepCollectionEquality().hash(personId) ^
+      const DeepCollectionEquality().hash(userId) ^
+      const DeepCollectionEquality().hash(operation) ^
+      const DeepCollectionEquality().hash(changedAt) ^
+      const DeepCollectionEquality().hash(newData) ^
+      runtimeType.hashCode;
+}
+
+extension $AuditHistoryExtension on AuditHistory {
+  AuditHistory copyWith({
+    int? id,
+    int? recordId,
+    int? personId,
+    int? userId,
+    String? operation,
+    DateTime? changedAt,
+    String? newData,
+  }) {
+    return AuditHistory(
+      id: id ?? this.id,
+      recordId: recordId ?? this.recordId,
+      personId: personId ?? this.personId,
+      userId: userId ?? this.userId,
+      operation: operation ?? this.operation,
+      changedAt: changedAt ?? this.changedAt,
+      newData: newData ?? this.newData,
+    );
+  }
+
+  AuditHistory copyWithWrapped({
+    Wrapped<int?>? id,
+    Wrapped<int?>? recordId,
+    Wrapped<int?>? personId,
+    Wrapped<int?>? userId,
+    Wrapped<String>? operation,
+    Wrapped<DateTime?>? changedAt,
+    Wrapped<String?>? newData,
+  }) {
+    return AuditHistory(
+      id: (id != null ? id.value : this.id),
+      recordId: (recordId != null ? recordId.value : this.recordId),
+      personId: (personId != null ? personId.value : this.personId),
+      userId: (userId != null ? userId.value : this.userId),
+      operation: (operation != null ? operation.value : this.operation),
+      changedAt: (changedAt != null ? changedAt.value : this.changedAt),
+      newData: (newData != null ? newData.value : this.newData),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class Connection {
+  const Connection({
+    required this.user,
+    required this.password,
+    this.issuer,
+    this.redirect,
+    this.keepConnected,
+  });
+
+  factory Connection.fromJson(Map<String, dynamic> json) =>
+      _$ConnectionFromJson(json);
 
   static const toJsonFactory = _$ConnectionToJson;
   Map<String, dynamic> toJson() => _$ConnectionToJson(this);
@@ -2241,12 +2700,25 @@ class Connection {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Connection &&
-            (identical(other.user, user) || const DeepCollectionEquality().equals(other.user, user)) &&
-            (identical(other.password, password) || const DeepCollectionEquality().equals(other.password, password)) &&
-            (identical(other.issuer, issuer) || const DeepCollectionEquality().equals(other.issuer, issuer)) &&
-            (identical(other.redirect, redirect) || const DeepCollectionEquality().equals(other.redirect, redirect)) &&
+            (identical(other.user, user) ||
+                const DeepCollectionEquality().equals(other.user, user)) &&
+            (identical(other.password, password) ||
+                const DeepCollectionEquality().equals(
+                  other.password,
+                  password,
+                )) &&
+            (identical(other.issuer, issuer) ||
+                const DeepCollectionEquality().equals(other.issuer, issuer)) &&
+            (identical(other.redirect, redirect) ||
+                const DeepCollectionEquality().equals(
+                  other.redirect,
+                  redirect,
+                )) &&
             (identical(other.keepConnected, keepConnected) ||
-                const DeepCollectionEquality().equals(other.keepConnected, keepConnected)));
+                const DeepCollectionEquality().equals(
+                  other.keepConnected,
+                  keepConnected,
+                )));
   }
 
   @override
@@ -2263,7 +2735,13 @@ class Connection {
 }
 
 extension $ConnectionExtension on Connection {
-  Connection copyWith({String? user, String? password, String? issuer, String? redirect, bool? keepConnected}) {
+  Connection copyWith({
+    String? user,
+    String? password,
+    String? issuer,
+    String? redirect,
+    bool? keepConnected,
+  }) {
     return Connection(
       user: user ?? this.user,
       password: password ?? this.password,
@@ -2285,16 +2763,24 @@ extension $ConnectionExtension on Connection {
       password: (password != null ? password.value : this.password),
       issuer: (issuer != null ? issuer.value : this.issuer),
       redirect: (redirect != null ? redirect.value : this.redirect),
-      keepConnected: (keepConnected != null ? keepConnected.value : this.keepConnected),
+      keepConnected: (keepConnected != null
+          ? keepConnected.value
+          : this.keepConnected),
     );
   }
 }
 
 @JsonSerializable(explicitToJson: true)
 class ConnectionResponse {
-  const ConnectionResponse({this.id, required this.accessToken, required this.refreshToken, required this.roles});
+  const ConnectionResponse({
+    this.id,
+    required this.accessToken,
+    required this.refreshToken,
+    required this.roles,
+  });
 
-  factory ConnectionResponse.fromJson(Map<String, dynamic> json) => _$ConnectionResponseFromJson(json);
+  factory ConnectionResponse.fromJson(Map<String, dynamic> json) =>
+      _$ConnectionResponseFromJson(json);
 
   static const toJsonFactory = _$ConnectionResponseToJson;
   Map<String, dynamic> toJson() => _$ConnectionResponseToJson(this);
@@ -2305,7 +2791,11 @@ class ConnectionResponse {
   final String accessToken;
   @JsonKey(name: 'refreshToken')
   final String refreshToken;
-  @JsonKey(name: 'roles', toJson: userTypeListToJson, fromJson: userTypeListFromJson)
+  @JsonKey(
+    name: 'roles',
+    toJson: userTypeListToJson,
+    fromJson: userTypeListFromJson,
+  )
   final List<enums.UserType> roles;
   static const fromJsonFactory = _$ConnectionResponseFromJson;
 
@@ -2313,12 +2803,20 @@ class ConnectionResponse {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is ConnectionResponse &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
             (identical(other.accessToken, accessToken) ||
-                const DeepCollectionEquality().equals(other.accessToken, accessToken)) &&
+                const DeepCollectionEquality().equals(
+                  other.accessToken,
+                  accessToken,
+                )) &&
             (identical(other.refreshToken, refreshToken) ||
-                const DeepCollectionEquality().equals(other.refreshToken, refreshToken)) &&
-            (identical(other.roles, roles) || const DeepCollectionEquality().equals(other.roles, roles)));
+                const DeepCollectionEquality().equals(
+                  other.refreshToken,
+                  refreshToken,
+                )) &&
+            (identical(other.roles, roles) ||
+                const DeepCollectionEquality().equals(other.roles, roles)));
   }
 
   @override
@@ -2334,7 +2832,12 @@ class ConnectionResponse {
 }
 
 extension $ConnectionResponseExtension on ConnectionResponse {
-  ConnectionResponse copyWith({String? id, String? accessToken, String? refreshToken, List<enums.UserType>? roles}) {
+  ConnectionResponse copyWith({
+    String? id,
+    String? accessToken,
+    String? refreshToken,
+    List<enums.UserType>? roles,
+  }) {
     return ConnectionResponse(
       id: id ?? this.id,
       accessToken: accessToken ?? this.accessToken,
@@ -2352,7 +2855,9 @@ extension $ConnectionResponseExtension on ConnectionResponse {
     return ConnectionResponse(
       id: (id != null ? id.value : this.id),
       accessToken: (accessToken != null ? accessToken.value : this.accessToken),
-      refreshToken: (refreshToken != null ? refreshToken.value : this.refreshToken),
+      refreshToken: (refreshToken != null
+          ? refreshToken.value
+          : this.refreshToken),
       roles: (roles != null ? roles.value : this.roles),
     );
   }
@@ -2362,7 +2867,8 @@ extension $ConnectionResponseExtension on ConnectionResponse {
 class CountByDate {
   const CountByDate({required this.date, required this.count});
 
-  factory CountByDate.fromJson(Map<String, dynamic> json) => _$CountByDateFromJson(json);
+  factory CountByDate.fromJson(Map<String, dynamic> json) =>
+      _$CountByDateFromJson(json);
 
   static const toJsonFactory = _$CountByDateToJson;
   Map<String, dynamic> toJson() => _$CountByDateToJson(this);
@@ -2377,8 +2883,10 @@ class CountByDate {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is CountByDate &&
-            (identical(other.date, date) || const DeepCollectionEquality().equals(other.date, date)) &&
-            (identical(other.count, count) || const DeepCollectionEquality().equals(other.count, count)));
+            (identical(other.date, date) ||
+                const DeepCollectionEquality().equals(other.date, date)) &&
+            (identical(other.count, count) ||
+                const DeepCollectionEquality().equals(other.count, count)));
   }
 
   @override
@@ -2386,7 +2894,9 @@ class CountByDate {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(date) ^ const DeepCollectionEquality().hash(count) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(date) ^
+      const DeepCollectionEquality().hash(count) ^
+      runtimeType.hashCode;
 }
 
 extension $CountByDateExtension on CountByDate {
@@ -2406,7 +2916,8 @@ extension $CountByDateExtension on CountByDate {
 class CountRecord {
   const CountRecord({required this.id, required this.count});
 
-  factory CountRecord.fromJson(Map<String, dynamic> json) => _$CountRecordFromJson(json);
+  factory CountRecord.fromJson(Map<String, dynamic> json) =>
+      _$CountRecordFromJson(json);
 
   static const toJsonFactory = _$CountRecordToJson;
   Map<String, dynamic> toJson() => _$CountRecordToJson(this);
@@ -2421,8 +2932,10 @@ class CountRecord {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is CountRecord &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.count, count) || const DeepCollectionEquality().equals(other.count, count)));
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.count, count) ||
+                const DeepCollectionEquality().equals(other.count, count)));
   }
 
   @override
@@ -2430,7 +2943,9 @@ class CountRecord {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(id) ^ const DeepCollectionEquality().hash(count) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(count) ^
+      runtimeType.hashCode;
 }
 
 extension $CountRecordExtension on CountRecord {
@@ -2439,7 +2954,10 @@ extension $CountRecordExtension on CountRecord {
   }
 
   CountRecord copyWithWrapped({Wrapped<String>? id, Wrapped<int>? count}) {
-    return CountRecord(id: (id != null ? id.value : this.id), count: (count != null ? count.value : this.count));
+    return CountRecord(
+      id: (id != null ? id.value : this.id),
+      count: (count != null ? count.value : this.count),
+    );
   }
 }
 
@@ -2456,7 +2974,8 @@ class CreateEvent {
     required this.sourceId,
   });
 
-  factory CreateEvent.fromJson(Map<String, dynamic> json) => _$CreateEventFromJson(json);
+  factory CreateEvent.fromJson(Map<String, dynamic> json) =>
+      _$CreateEventFromJson(json);
 
   static const toJsonFactory = _$CreateEventToJson;
   Map<String, dynamic> toJson() => _$CreateEventToJson(this);
@@ -2473,7 +2992,11 @@ class CreateEvent {
   final String? tag;
   @JsonKey(name: 'notificationTime')
   final DateTime? notificationTime;
-  @JsonKey(name: 'source', toJson: importTypesNullableToJson, fromJson: importTypesNullableFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesNullableToJson,
+    fromJson: importTypesNullableFromJson,
+  )
   final enums.ImportTypes? source;
   @JsonKey(name: 'sourceId')
   final String sourceId;
@@ -2483,16 +3006,31 @@ class CreateEvent {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is CreateEvent &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)) &&
-            (identical(other.tag, tag) || const DeepCollectionEquality().equals(other.tag, tag)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
             (identical(other.notificationTime, notificationTime) ||
-                const DeepCollectionEquality().equals(other.notificationTime, notificationTime)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)) &&
-            (identical(other.sourceId, sourceId) || const DeepCollectionEquality().equals(other.sourceId, sourceId)));
+                const DeepCollectionEquality().equals(
+                  other.notificationTime,
+                  notificationTime,
+                )) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)) &&
+            (identical(other.sourceId, sourceId) ||
+                const DeepCollectionEquality().equals(
+                  other.sourceId,
+                  sourceId,
+                )));
   }
 
   @override
@@ -2550,7 +3088,9 @@ extension $CreateEventExtension on CreateEvent {
       start: (start != null ? start.value : this.start),
       stop: (stop != null ? stop.value : this.stop),
       tag: (tag != null ? tag.value : this.tag),
-      notificationTime: (notificationTime != null ? notificationTime.value : this.notificationTime),
+      notificationTime: (notificationTime != null
+          ? notificationTime.value
+          : this.notificationTime),
       source: (source != null ? source.value : this.source),
       sourceId: (sourceId != null ? sourceId.value : this.sourceId),
     );
@@ -2568,7 +3108,8 @@ class CreateEventType {
     required this.groupId,
   });
 
-  factory CreateEventType.fromJson(Map<String, dynamic> json) => _$CreateEventTypeFromJson(json);
+  factory CreateEventType.fromJson(Map<String, dynamic> json) =>
+      _$CreateEventTypeFromJson(json);
 
   static const toJsonFactory = _$CreateEventTypeToJson;
   Map<String, dynamic> toJson() => _$CreateEventTypeToJson(this);
@@ -2591,15 +3132,30 @@ class CreateEventType {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is CreateEventType &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
             (identical(other.standAlone, standAlone) ||
-                const DeepCollectionEquality().equals(other.standAlone, standAlone)) &&
-            (identical(other.visible, visible) || const DeepCollectionEquality().equals(other.visible, visible)) &&
+                const DeepCollectionEquality().equals(
+                  other.standAlone,
+                  standAlone,
+                )) &&
+            (identical(other.visible, visible) ||
+                const DeepCollectionEquality().equals(
+                  other.visible,
+                  visible,
+                )) &&
             (identical(other.timeDifference, timeDifference) ||
-                const DeepCollectionEquality().equals(other.timeDifference, timeDifference)) &&
-            (identical(other.groupId, groupId) || const DeepCollectionEquality().equals(other.groupId, groupId)));
+                const DeepCollectionEquality().equals(
+                  other.timeDifference,
+                  timeDifference,
+                )) &&
+            (identical(other.groupId, groupId) ||
+                const DeepCollectionEquality().equals(other.groupId, groupId)));
   }
 
   @override
@@ -2648,7 +3204,9 @@ extension $CreateEventTypeExtension on CreateEventType {
       description: (description != null ? description.value : this.description),
       standAlone: (standAlone != null ? standAlone.value : this.standAlone),
       visible: (visible != null ? visible.value : this.visible),
-      timeDifference: (timeDifference != null ? timeDifference.value : this.timeDifference),
+      timeDifference: (timeDifference != null
+          ? timeDifference.value
+          : this.timeDifference),
       groupId: (groupId != null ? groupId.value : this.groupId),
     );
   }
@@ -2665,14 +3223,19 @@ class CreateFile {
     required this.description,
   });
 
-  factory CreateFile.fromJson(Map<String, dynamic> json) => _$CreateFileFromJson(json);
+  factory CreateFile.fromJson(Map<String, dynamic> json) =>
+      _$CreateFileFromJson(json);
 
   static const toJsonFactory = _$CreateFileToJson;
   Map<String, dynamic> toJson() => _$CreateFileToJson(this);
 
   @JsonKey(name: 'dataType')
   final String dataType;
-  @JsonKey(name: 'type', toJson: fileTypeNullableToJson, fromJson: fileTypeNullableFromJson)
+  @JsonKey(
+    name: 'type',
+    toJson: fileTypeNullableToJson,
+    fromJson: fileTypeNullableFromJson,
+  )
   final enums.FileType? type;
   @JsonKey(name: 'start')
   final DateTime? start;
@@ -2688,13 +3251,24 @@ class CreateFile {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is CreateFile &&
-            (identical(other.dataType, dataType) || const DeepCollectionEquality().equals(other.dataType, dataType)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.dataType, dataType) ||
+                const DeepCollectionEquality().equals(
+                  other.dataType,
+                  dataType,
+                )) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)));
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )));
   }
 
   @override
@@ -2751,9 +3325,15 @@ extension $CreateFileExtension on CreateFile {
 
 @JsonSerializable(explicitToJson: true)
 class CreateGroup {
-  const CreateGroup({required this.name, required this.description, this.showOnDashboard, this.showTitle});
+  const CreateGroup({
+    required this.name,
+    required this.description,
+    this.showOnDashboard,
+    this.showTitle,
+  });
 
-  factory CreateGroup.fromJson(Map<String, dynamic> json) => _$CreateGroupFromJson(json);
+  factory CreateGroup.fromJson(Map<String, dynamic> json) =>
+      _$CreateGroupFromJson(json);
 
   static const toJsonFactory = _$CreateGroupToJson;
   Map<String, dynamic> toJson() => _$CreateGroupToJson(this);
@@ -2772,13 +3352,23 @@ class CreateGroup {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is CreateGroup &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
             (identical(other.showOnDashboard, showOnDashboard) ||
-                const DeepCollectionEquality().equals(other.showOnDashboard, showOnDashboard)) &&
+                const DeepCollectionEquality().equals(
+                  other.showOnDashboard,
+                  showOnDashboard,
+                )) &&
             (identical(other.showTitle, showTitle) ||
-                const DeepCollectionEquality().equals(other.showTitle, showTitle)));
+                const DeepCollectionEquality().equals(
+                  other.showTitle,
+                  showTitle,
+                )));
   }
 
   @override
@@ -2794,7 +3384,12 @@ class CreateGroup {
 }
 
 extension $CreateGroupExtension on CreateGroup {
-  CreateGroup copyWith({String? name, String? description, bool? showOnDashboard, bool? showTitle}) {
+  CreateGroup copyWith({
+    String? name,
+    String? description,
+    bool? showOnDashboard,
+    bool? showTitle,
+  }) {
     return CreateGroup(
       name: name ?? this.name,
       description: description ?? this.description,
@@ -2812,7 +3407,9 @@ extension $CreateGroupExtension on CreateGroup {
     return CreateGroup(
       name: (name != null ? name.value : this.name),
       description: (description != null ? description.value : this.description),
-      showOnDashboard: (showOnDashboard != null ? showOnDashboard.value : this.showOnDashboard),
+      showOnDashboard: (showOnDashboard != null
+          ? showOnDashboard.value
+          : this.showOnDashboard),
       showTitle: (showTitle != null ? showTitle.value : this.showTitle),
     );
   }
@@ -2830,7 +3427,8 @@ class CreateMetric {
     required this.sourceId,
   });
 
-  factory CreateMetric.fromJson(Map<String, dynamic> json) => _$CreateMetricFromJson(json);
+  factory CreateMetric.fromJson(Map<String, dynamic> json) =>
+      _$CreateMetricFromJson(json);
 
   static const toJsonFactory = _$CreateMetricToJson;
   Map<String, dynamic> toJson() => _$CreateMetricToJson(this);
@@ -2845,7 +3443,11 @@ class CreateMetric {
   final String? tag;
   @JsonKey(name: 'type')
   final int type;
-  @JsonKey(name: 'source', toJson: importTypesNullableToJson, fromJson: importTypesNullableFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesNullableToJson,
+    fromJson: importTypesNullableFromJson,
+  )
   final enums.ImportTypes? source;
   @JsonKey(name: 'sourceId')
   final String sourceId;
@@ -2855,13 +3457,23 @@ class CreateMetric {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is CreateMetric &&
-            (identical(other.unit, unit) || const DeepCollectionEquality().equals(other.unit, unit)) &&
-            (identical(other.date, date) || const DeepCollectionEquality().equals(other.date, date)) &&
-            (identical(other.value, value) || const DeepCollectionEquality().equals(other.value, value)) &&
-            (identical(other.tag, tag) || const DeepCollectionEquality().equals(other.tag, tag)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)) &&
-            (identical(other.sourceId, sourceId) || const DeepCollectionEquality().equals(other.sourceId, sourceId)));
+            (identical(other.unit, unit) ||
+                const DeepCollectionEquality().equals(other.unit, unit)) &&
+            (identical(other.date, date) ||
+                const DeepCollectionEquality().equals(other.date, date)) &&
+            (identical(other.value, value) ||
+                const DeepCollectionEquality().equals(other.value, value)) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)) &&
+            (identical(other.sourceId, sourceId) ||
+                const DeepCollectionEquality().equals(
+                  other.sourceId,
+                  sourceId,
+                )));
   }
 
   @override
@@ -2936,7 +3548,8 @@ class CreateMetricType {
     this.timeDifference,
   });
 
-  factory CreateMetricType.fromJson(Map<String, dynamic> json) => _$CreateMetricTypeFromJson(json);
+  factory CreateMetricType.fromJson(Map<String, dynamic> json) =>
+      _$CreateMetricTypeFromJson(json);
 
   static const toJsonFactory = _$CreateMetricTypeToJson;
   Map<String, dynamic> toJson() => _$CreateMetricTypeToJson(this);
@@ -2945,11 +3558,19 @@ class CreateMetricType {
   final int unit;
   @JsonKey(name: 'name')
   final String name;
-  @JsonKey(name: 'summaryType', toJson: metricSummaryNullableToJson, fromJson: metricSummaryNullableFromJson)
+  @JsonKey(
+    name: 'summaryType',
+    toJson: metricSummaryNullableToJson,
+    fromJson: metricSummaryNullableFromJson,
+  )
   final enums.MetricSummary? summaryType;
   @JsonKey(name: 'description')
   final String? description;
-  @JsonKey(name: 'type', toJson: metricDataTypeNullableToJson, fromJson: metricDataTypeNullableFromJson)
+  @JsonKey(
+    name: 'type',
+    toJson: metricDataTypeNullableToJson,
+    fromJson: metricDataTypeNullableFromJson,
+  )
   final enums.MetricDataType? type;
   @JsonKey(name: 'visible')
   final bool? visible;
@@ -2967,21 +3588,47 @@ class CreateMetricType {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is CreateMetricType &&
-            (identical(other.unit, unit) || const DeepCollectionEquality().equals(other.unit, unit)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.unit, unit) ||
+                const DeepCollectionEquality().equals(other.unit, unit)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.summaryType, summaryType) ||
-                const DeepCollectionEquality().equals(other.summaryType, summaryType)) &&
+                const DeepCollectionEquality().equals(
+                  other.summaryType,
+                  summaryType,
+                )) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.visible, visible) || const DeepCollectionEquality().equals(other.visible, visible)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.visible, visible) ||
+                const DeepCollectionEquality().equals(
+                  other.visible,
+                  visible,
+                )) &&
             (identical(other.showOnDashboard, showOnDashboard) ||
-                const DeepCollectionEquality().equals(other.showOnDashboard, showOnDashboard)) &&
-            (identical(other.groupId, groupId) || const DeepCollectionEquality().equals(other.groupId, groupId)) &&
+                const DeepCollectionEquality().equals(
+                  other.showOnDashboard,
+                  showOnDashboard,
+                )) &&
+            (identical(other.groupId, groupId) ||
+                const DeepCollectionEquality().equals(
+                  other.groupId,
+                  groupId,
+                )) &&
             (identical(other.valueCount, valueCount) ||
-                const DeepCollectionEquality().equals(other.valueCount, valueCount)) &&
+                const DeepCollectionEquality().equals(
+                  other.valueCount,
+                  valueCount,
+                )) &&
             (identical(other.timeDifference, timeDifference) ||
-                const DeepCollectionEquality().equals(other.timeDifference, timeDifference)));
+                const DeepCollectionEquality().equals(
+                  other.timeDifference,
+                  timeDifference,
+                )));
   }
 
   @override
@@ -3048,10 +3695,14 @@ extension $CreateMetricTypeExtension on CreateMetricType {
       description: (description != null ? description.value : this.description),
       type: (type != null ? type.value : this.type),
       visible: (visible != null ? visible.value : this.visible),
-      showOnDashboard: (showOnDashboard != null ? showOnDashboard.value : this.showOnDashboard),
+      showOnDashboard: (showOnDashboard != null
+          ? showOnDashboard.value
+          : this.showOnDashboard),
       groupId: (groupId != null ? groupId.value : this.groupId),
       valueCount: (valueCount != null ? valueCount.value : this.valueCount),
-      timeDifference: (timeDifference != null ? timeDifference.value : this.timeDifference),
+      timeDifference: (timeDifference != null
+          ? timeDifference.value
+          : this.timeDifference),
     );
   }
 }
@@ -3104,7 +3755,11 @@ class Event {
   final String? tag;
   @JsonKey(name: 'notificationTime')
   final DateTime? notificationTime;
-  @JsonKey(name: 'source', toJson: importTypesNullableToJson, fromJson: importTypesNullableFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesNullableToJson,
+    fromJson: importTypesNullableFromJson,
+  )
   final enums.ImportTypes? source;
   @JsonKey(name: 'sourceId')
   final String sourceId;
@@ -3114,23 +3769,49 @@ class Event {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Event &&
-            (identical(other.user, user) || const DeepCollectionEquality().equals(other.user, user)) &&
+            (identical(other.user, user) ||
+                const DeepCollectionEquality().equals(other.user, user)) &&
             (identical(other.treatment, treatment) ||
-                const DeepCollectionEquality().equals(other.treatment, treatment)) &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.person, person) || const DeepCollectionEquality().equals(other.person, person)) &&
-            (identical(other.valid, valid) || const DeepCollectionEquality().equals(other.valid, valid)) &&
-            (identical(other.address, address) || const DeepCollectionEquality().equals(other.address, address)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
+                const DeepCollectionEquality().equals(
+                  other.treatment,
+                  treatment,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.person, person) ||
+                const DeepCollectionEquality().equals(other.person, person)) &&
+            (identical(other.valid, valid) ||
+                const DeepCollectionEquality().equals(other.valid, valid)) &&
+            (identical(other.address, address) ||
+                const DeepCollectionEquality().equals(
+                  other.address,
+                  address,
+                )) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)) &&
-            (identical(other.tag, tag) || const DeepCollectionEquality().equals(other.tag, tag)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
             (identical(other.notificationTime, notificationTime) ||
-                const DeepCollectionEquality().equals(other.notificationTime, notificationTime)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)) &&
-            (identical(other.sourceId, sourceId) || const DeepCollectionEquality().equals(other.sourceId, sourceId)));
+                const DeepCollectionEquality().equals(
+                  other.notificationTime,
+                  notificationTime,
+                )) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)) &&
+            (identical(other.sourceId, sourceId) ||
+                const DeepCollectionEquality().equals(
+                  other.sourceId,
+                  sourceId,
+                )));
   }
 
   @override
@@ -3218,7 +3899,9 @@ extension $EventExtension on Event {
       start: (start != null ? start.value : this.start),
       stop: (stop != null ? stop.value : this.stop),
       tag: (tag != null ? tag.value : this.tag),
-      notificationTime: (notificationTime != null ? notificationTime.value : this.notificationTime),
+      notificationTime: (notificationTime != null
+          ? notificationTime.value
+          : this.notificationTime),
       source: (source != null ? source.value : this.source),
       sourceId: (sourceId != null ? sourceId.value : this.sourceId),
     );
@@ -3229,7 +3912,8 @@ extension $EventExtension on Event {
 class EventCreationStats {
   const EventCreationStats({required this.events, required this.eventCounts});
 
-  factory EventCreationStats.fromJson(Map<String, dynamic> json) => _$EventCreationStatsFromJson(json);
+  factory EventCreationStats.fromJson(Map<String, dynamic> json) =>
+      _$EventCreationStatsFromJson(json);
 
   static const toJsonFactory = _$EventCreationStatsToJson;
   Map<String, dynamic> toJson() => _$EventCreationStatsToJson(this);
@@ -3244,9 +3928,13 @@ class EventCreationStats {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is EventCreationStats &&
-            (identical(other.events, events) || const DeepCollectionEquality().equals(other.events, events)) &&
+            (identical(other.events, events) ||
+                const DeepCollectionEquality().equals(other.events, events)) &&
             (identical(other.eventCounts, eventCounts) ||
-                const DeepCollectionEquality().equals(other.eventCounts, eventCounts)));
+                const DeepCollectionEquality().equals(
+                  other.eventCounts,
+                  eventCounts,
+                )));
   }
 
   @override
@@ -3260,11 +3948,20 @@ class EventCreationStats {
 }
 
 extension $EventCreationStatsExtension on EventCreationStats {
-  EventCreationStats copyWith({List<CountByDate>? events, List<CountRecord>? eventCounts}) {
-    return EventCreationStats(events: events ?? this.events, eventCounts: eventCounts ?? this.eventCounts);
+  EventCreationStats copyWith({
+    List<CountByDate>? events,
+    List<CountRecord>? eventCounts,
+  }) {
+    return EventCreationStats(
+      events: events ?? this.events,
+      eventCounts: eventCounts ?? this.eventCounts,
+    );
   }
 
-  EventCreationStats copyWithWrapped({Wrapped<List<CountByDate>>? events, Wrapped<List<CountRecord>>? eventCounts}) {
+  EventCreationStats copyWithWrapped({
+    Wrapped<List<CountByDate>>? events,
+    Wrapped<List<CountRecord>>? eventCounts,
+  }) {
     return EventCreationStats(
       events: (events != null ? events.value : this.events),
       eventCounts: (eventCounts != null ? eventCounts.value : this.eventCounts),
@@ -3274,9 +3971,13 @@ extension $EventCreationStatsExtension on EventCreationStats {
 
 @JsonSerializable(explicitToJson: true)
 class EventSettings {
-  const EventSettings({required this.displaySettings, required this.displayValueSettings});
+  const EventSettings({
+    required this.displaySettings,
+    required this.displayValueSettings,
+  });
 
-  factory EventSettings.fromJson(Map<String, dynamic> json) => _$EventSettingsFromJson(json);
+  factory EventSettings.fromJson(Map<String, dynamic> json) =>
+      _$EventSettingsFromJson(json);
 
   static const toJsonFactory = _$EventSettingsToJson;
   Map<String, dynamic> toJson() => _$EventSettingsToJson(this);
@@ -3292,9 +3993,15 @@ class EventSettings {
     return identical(this, other) ||
         (other is EventSettings &&
             (identical(other.displaySettings, displaySettings) ||
-                const DeepCollectionEquality().equals(other.displaySettings, displaySettings)) &&
+                const DeepCollectionEquality().equals(
+                  other.displaySettings,
+                  displaySettings,
+                )) &&
             (identical(other.displayValueSettings, displayValueSettings) ||
-                const DeepCollectionEquality().equals(other.displayValueSettings, displayValueSettings)));
+                const DeepCollectionEquality().equals(
+                  other.displayValueSettings,
+                  displayValueSettings,
+                )));
   }
 
   @override
@@ -3308,7 +4015,10 @@ class EventSettings {
 }
 
 extension $EventSettingsExtension on EventSettings {
-  EventSettings copyWith({List<OrderedItem>? displaySettings, List<OrderedItem>? displayValueSettings}) {
+  EventSettings copyWith({
+    List<OrderedItem>? displaySettings,
+    List<OrderedItem>? displayValueSettings,
+  }) {
     return EventSettings(
       displaySettings: displaySettings ?? this.displaySettings,
       displayValueSettings: displayValueSettings ?? this.displayValueSettings,
@@ -3320,17 +4030,26 @@ extension $EventSettingsExtension on EventSettings {
     Wrapped<List<OrderedItem>>? displayValueSettings,
   }) {
     return EventSettings(
-      displaySettings: (displaySettings != null ? displaySettings.value : this.displaySettings),
-      displayValueSettings: (displayValueSettings != null ? displayValueSettings.value : this.displayValueSettings),
+      displaySettings: (displaySettings != null
+          ? displaySettings.value
+          : this.displaySettings),
+      displayValueSettings: (displayValueSettings != null
+          ? displayValueSettings.value
+          : this.displayValueSettings),
     );
   }
 }
 
 @JsonSerializable(explicitToJson: true)
 class EventStats {
-  const EventStats({required this.summaries, required this.durations, required this.events});
+  const EventStats({
+    required this.summaries,
+    required this.durations,
+    required this.events,
+  });
 
-  factory EventStats.fromJson(Map<String, dynamic> json) => _$EventStatsFromJson(json);
+  factory EventStats.fromJson(Map<String, dynamic> json) =>
+      _$EventStatsFromJson(json);
 
   static const toJsonFactory = _$EventStatsToJson;
   Map<String, dynamic> toJson() => _$EventStatsToJson(this);
@@ -3348,10 +4067,17 @@ class EventStats {
     return identical(this, other) ||
         (other is EventStats &&
             (identical(other.summaries, summaries) ||
-                const DeepCollectionEquality().equals(other.summaries, summaries)) &&
+                const DeepCollectionEquality().equals(
+                  other.summaries,
+                  summaries,
+                )) &&
             (identical(other.durations, durations) ||
-                const DeepCollectionEquality().equals(other.durations, durations)) &&
-            (identical(other.events, events) || const DeepCollectionEquality().equals(other.events, events)));
+                const DeepCollectionEquality().equals(
+                  other.durations,
+                  durations,
+                )) &&
+            (identical(other.events, events) ||
+                const DeepCollectionEquality().equals(other.events, events)));
   }
 
   @override
@@ -3366,7 +4092,11 @@ class EventStats {
 }
 
 extension $EventStatsExtension on EventStats {
-  EventStats copyWith({List<EventSummary>? summaries, List<Interval>? durations, List<Event>? events}) {
+  EventStats copyWith({
+    List<EventSummary>? summaries,
+    List<Interval>? durations,
+    List<Event>? events,
+  }) {
     return EventStats(
       summaries: summaries ?? this.summaries,
       durations: durations ?? this.durations,
@@ -3391,7 +4121,8 @@ extension $EventStatsExtension on EventStats {
 class EventSummary {
   const EventSummary({required this.data});
 
-  factory EventSummary.fromJson(Map<String, dynamic> json) => _$EventSummaryFromJson(json);
+  factory EventSummary.fromJson(Map<String, dynamic> json) =>
+      _$EventSummaryFromJson(json);
 
   static const toJsonFactory = _$EventSummaryToJson;
   Map<String, dynamic> toJson() => _$EventSummaryToJson(this);
@@ -3404,14 +4135,16 @@ class EventSummary {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is EventSummary &&
-            (identical(other.data, data) || const DeepCollectionEquality().equals(other.data, data)));
+            (identical(other.data, data) ||
+                const DeepCollectionEquality().equals(other.data, data)));
   }
 
   @override
   String toString() => jsonEncode(this);
 
   @override
-  int get hashCode => const DeepCollectionEquality().hash(data) ^ runtimeType.hashCode;
+  int get hashCode =>
+      const DeepCollectionEquality().hash(data) ^ runtimeType.hashCode;
 }
 
 extension $EventSummaryExtension on EventSummary {
@@ -3437,7 +4170,8 @@ class EventType {
     required this.groupId,
   });
 
-  factory EventType.fromJson(Map<String, dynamic> json) => _$EventTypeFromJson(json);
+  factory EventType.fromJson(Map<String, dynamic> json) =>
+      _$EventTypeFromJson(json);
 
   static const toJsonFactory = _$EventTypeToJson;
   Map<String, dynamic> toJson() => _$EventTypeToJson(this);
@@ -3464,18 +4198,37 @@ class EventType {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is EventType &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
             (identical(other.userEditable, userEditable) ||
-                const DeepCollectionEquality().equals(other.userEditable, userEditable)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+                const DeepCollectionEquality().equals(
+                  other.userEditable,
+                  userEditable,
+                )) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
             (identical(other.standAlone, standAlone) ||
-                const DeepCollectionEquality().equals(other.standAlone, standAlone)) &&
-            (identical(other.visible, visible) || const DeepCollectionEquality().equals(other.visible, visible)) &&
+                const DeepCollectionEquality().equals(
+                  other.standAlone,
+                  standAlone,
+                )) &&
+            (identical(other.visible, visible) ||
+                const DeepCollectionEquality().equals(
+                  other.visible,
+                  visible,
+                )) &&
             (identical(other.timeDifference, timeDifference) ||
-                const DeepCollectionEquality().equals(other.timeDifference, timeDifference)) &&
-            (identical(other.groupId, groupId) || const DeepCollectionEquality().equals(other.groupId, groupId)));
+                const DeepCollectionEquality().equals(
+                  other.timeDifference,
+                  timeDifference,
+                )) &&
+            (identical(other.groupId, groupId) ||
+                const DeepCollectionEquality().equals(other.groupId, groupId)));
   }
 
   @override
@@ -3529,12 +4282,16 @@ extension $EventTypeExtension on EventType {
   }) {
     return EventType(
       id: (id != null ? id.value : this.id),
-      userEditable: (userEditable != null ? userEditable.value : this.userEditable),
+      userEditable: (userEditable != null
+          ? userEditable.value
+          : this.userEditable),
       name: (name != null ? name.value : this.name),
       description: (description != null ? description.value : this.description),
       standAlone: (standAlone != null ? standAlone.value : this.standAlone),
       visible: (visible != null ? visible.value : this.visible),
-      timeDifference: (timeDifference != null ? timeDifference.value : this.timeDifference),
+      timeDifference: (timeDifference != null
+          ? timeDifference.value
+          : this.timeDifference),
       groupId: (groupId != null ? groupId.value : this.groupId),
     );
   }
@@ -3542,7 +4299,15 @@ extension $EventTypeExtension on EventType {
 
 @JsonSerializable(explicitToJson: true)
 class File {
-  const File({this.id, this.created, this.type, this.start, this.stop, required this.name, required this.description});
+  const File({
+    this.id,
+    this.created,
+    this.type,
+    this.start,
+    this.stop,
+    required this.name,
+    required this.description,
+  });
 
   factory File.fromJson(Map<String, dynamic> json) => _$FileFromJson(json);
 
@@ -3553,7 +4318,11 @@ class File {
   final int? id;
   @JsonKey(name: 'created')
   final DateTime? created;
-  @JsonKey(name: 'type', toJson: fileTypeNullableToJson, fromJson: fileTypeNullableFromJson)
+  @JsonKey(
+    name: 'type',
+    toJson: fileTypeNullableToJson,
+    fromJson: fileTypeNullableFromJson,
+  )
   final enums.FileType? type;
   @JsonKey(name: 'start')
   final DateTime? start;
@@ -3569,14 +4338,26 @@ class File {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is File &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.created, created) || const DeepCollectionEquality().equals(other.created, created)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.created, created) ||
+                const DeepCollectionEquality().equals(
+                  other.created,
+                  created,
+                )) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)));
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )));
   }
 
   @override
@@ -3640,7 +4421,8 @@ extension $FileExtension on File {
 class FileData {
   const FileData({required this.type, required this.data});
 
-  factory FileData.fromJson(Map<String, dynamic> json) => _$FileDataFromJson(json);
+  factory FileData.fromJson(Map<String, dynamic> json) =>
+      _$FileDataFromJson(json);
 
   static const toJsonFactory = _$FileDataToJson;
   Map<String, dynamic> toJson() => _$FileDataToJson(this);
@@ -3655,8 +4437,10 @@ class FileData {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is FileData &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.data, data) || const DeepCollectionEquality().equals(other.data, data)));
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.data, data) ||
+                const DeepCollectionEquality().equals(other.data, data)));
   }
 
   @override
@@ -3664,7 +4448,9 @@ class FileData {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(type) ^ const DeepCollectionEquality().hash(data) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(type) ^
+      const DeepCollectionEquality().hash(data) ^
+      runtimeType.hashCode;
 }
 
 extension $FileDataExtension on FileData {
@@ -3673,7 +4459,10 @@ extension $FileDataExtension on FileData {
   }
 
   FileData copyWithWrapped({Wrapped<String>? type, Wrapped<String>? data}) {
-    return FileData(type: (type != null ? type.value : this.type), data: (data != null ? data.value : this.data));
+    return FileData(
+      type: (type != null ? type.value : this.type),
+      data: (data != null ? data.value : this.data),
+    );
   }
 }
 
@@ -3698,9 +4487,15 @@ class Gotify {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Gotify &&
-            (identical(other.enabled, enabled) || const DeepCollectionEquality().equals(other.enabled, enabled)) &&
-            (identical(other.url, url) || const DeepCollectionEquality().equals(other.url, url)) &&
-            (identical(other.token, token) || const DeepCollectionEquality().equals(other.token, token)));
+            (identical(other.enabled, enabled) ||
+                const DeepCollectionEquality().equals(
+                  other.enabled,
+                  enabled,
+                )) &&
+            (identical(other.url, url) ||
+                const DeepCollectionEquality().equals(other.url, url)) &&
+            (identical(other.token, token) ||
+                const DeepCollectionEquality().equals(other.token, token)));
   }
 
   @override
@@ -3716,10 +4511,18 @@ class Gotify {
 
 extension $GotifyExtension on Gotify {
   Gotify copyWith({bool? enabled, String? url, String? token}) {
-    return Gotify(enabled: enabled ?? this.enabled, url: url ?? this.url, token: token ?? this.token);
+    return Gotify(
+      enabled: enabled ?? this.enabled,
+      url: url ?? this.url,
+      token: token ?? this.token,
+    );
   }
 
-  Gotify copyWithWrapped({Wrapped<bool?>? enabled, Wrapped<String?>? url, Wrapped<String?>? token}) {
+  Gotify copyWithWrapped({
+    Wrapped<bool?>? enabled,
+    Wrapped<String?>? url,
+    Wrapped<String?>? token,
+  }) {
     return Gotify(
       enabled: (enabled != null ? enabled.value : this.enabled),
       url: (url != null ? url.value : this.url),
@@ -3730,7 +4533,13 @@ extension $GotifyExtension on Gotify {
 
 @JsonSerializable(explicitToJson: true)
 class Group {
-  const Group({this.id, required this.name, required this.description, this.showOnDashboard, this.showTitle});
+  const Group({
+    this.id,
+    required this.name,
+    required this.description,
+    this.showOnDashboard,
+    this.showTitle,
+  });
 
   factory Group.fromJson(Map<String, dynamic> json) => _$GroupFromJson(json);
 
@@ -3753,14 +4562,25 @@ class Group {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Group &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
             (identical(other.showOnDashboard, showOnDashboard) ||
-                const DeepCollectionEquality().equals(other.showOnDashboard, showOnDashboard)) &&
+                const DeepCollectionEquality().equals(
+                  other.showOnDashboard,
+                  showOnDashboard,
+                )) &&
             (identical(other.showTitle, showTitle) ||
-                const DeepCollectionEquality().equals(other.showTitle, showTitle)));
+                const DeepCollectionEquality().equals(
+                  other.showTitle,
+                  showTitle,
+                )));
   }
 
   @override
@@ -3777,7 +4597,13 @@ class Group {
 }
 
 extension $GroupExtension on Group {
-  Group copyWith({int? id, String? name, String? description, bool? showOnDashboard, bool? showTitle}) {
+  Group copyWith({
+    int? id,
+    String? name,
+    String? description,
+    bool? showOnDashboard,
+    bool? showTitle,
+  }) {
     return Group(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -3798,17 +4624,58 @@ extension $GroupExtension on Group {
       id: (id != null ? id.value : this.id),
       name: (name != null ? name.value : this.name),
       description: (description != null ? description.value : this.description),
-      showOnDashboard: (showOnDashboard != null ? showOnDashboard.value : this.showOnDashboard),
+      showOnDashboard: (showOnDashboard != null
+          ? showOnDashboard.value
+          : this.showOnDashboard),
       showTitle: (showTitle != null ? showTitle.value : this.showTitle),
     );
   }
 }
 
 @JsonSerializable(explicitToJson: true)
+class IEventService {
+  const IEventService();
+
+  factory IEventService.fromJson(Map<String, dynamic> json) =>
+      _$IEventServiceFromJson(json);
+
+  static const toJsonFactory = _$IEventServiceToJson;
+  Map<String, dynamic> toJson() => _$IEventServiceToJson(this);
+
+  static const fromJsonFactory = _$IEventServiceFromJson;
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+}
+
+@JsonSerializable(explicitToJson: true)
+class IMetricService {
+  const IMetricService();
+
+  factory IMetricService.fromJson(Map<String, dynamic> json) =>
+      _$IMetricServiceFromJson(json);
+
+  static const toJsonFactory = _$IMetricServiceToJson;
+  Map<String, dynamic> toJson() => _$IMetricServiceToJson(this);
+
+  static const fromJsonFactory = _$IMetricServiceFromJson;
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+}
+
+@JsonSerializable(explicitToJson: true)
 class ImportData {
   const ImportData({this.metrics, this.events, required this.source});
 
-  factory ImportData.fromJson(Map<String, dynamic> json) => _$ImportDataFromJson(json);
+  factory ImportData.fromJson(Map<String, dynamic> json) =>
+      _$ImportDataFromJson(json);
 
   static const toJsonFactory = _$ImportDataToJson;
   Map<String, dynamic> toJson() => _$ImportDataToJson(this);
@@ -3817,7 +4684,11 @@ class ImportData {
   final List<CreateMetric>? metrics;
   @JsonKey(name: 'events', defaultValue: <CreateEvent>[])
   final List<CreateEvent>? events;
-  @JsonKey(name: 'source', toJson: importTypesToJson, fromJson: importTypesFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesToJson,
+    fromJson: importTypesFromJson,
+  )
   final enums.ImportTypes source;
   static const fromJsonFactory = _$ImportDataFromJson;
 
@@ -3825,9 +4696,15 @@ class ImportData {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is ImportData &&
-            (identical(other.metrics, metrics) || const DeepCollectionEquality().equals(other.metrics, metrics)) &&
-            (identical(other.events, events) || const DeepCollectionEquality().equals(other.events, events)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)));
+            (identical(other.metrics, metrics) ||
+                const DeepCollectionEquality().equals(
+                  other.metrics,
+                  metrics,
+                )) &&
+            (identical(other.events, events) ||
+                const DeepCollectionEquality().equals(other.events, events)) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)));
   }
 
   @override
@@ -3842,8 +4719,16 @@ class ImportData {
 }
 
 extension $ImportDataExtension on ImportData {
-  ImportData copyWith({List<CreateMetric>? metrics, List<CreateEvent>? events, enums.ImportTypes? source}) {
-    return ImportData(metrics: metrics ?? this.metrics, events: events ?? this.events, source: source ?? this.source);
+  ImportData copyWith({
+    List<CreateMetric>? metrics,
+    List<CreateEvent>? events,
+    enums.ImportTypes? source,
+  }) {
+    return ImportData(
+      metrics: metrics ?? this.metrics,
+      events: events ?? this.events,
+      source: source ?? this.source,
+    );
   }
 
   ImportData copyWithWrapped({
@@ -3863,7 +4748,8 @@ extension $ImportDataExtension on ImportData {
 class ImportType {
   const ImportType({required this.type, this.name});
 
-  factory ImportType.fromJson(Map<String, dynamic> json) => _$ImportTypeFromJson(json);
+  factory ImportType.fromJson(Map<String, dynamic> json) =>
+      _$ImportTypeFromJson(json);
 
   static const toJsonFactory = _$ImportTypeToJson;
   Map<String, dynamic> toJson() => _$ImportTypeToJson(this);
@@ -3878,8 +4764,10 @@ class ImportType {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is ImportType &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)));
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)));
   }
 
   @override
@@ -3887,7 +4775,9 @@ class ImportType {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(type) ^ const DeepCollectionEquality().hash(name) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(type) ^
+      const DeepCollectionEquality().hash(name) ^
+      runtimeType.hashCode;
 }
 
 extension $ImportTypeExtension on ImportType {
@@ -3896,7 +4786,10 @@ extension $ImportTypeExtension on ImportType {
   }
 
   ImportType copyWithWrapped({Wrapped<int>? type, Wrapped<String?>? name}) {
-    return ImportType(type: (type != null ? type.value : this.type), name: (name != null ? name.value : this.name));
+    return ImportType(
+      type: (type != null ? type.value : this.type),
+      name: (name != null ? name.value : this.name),
+    );
   }
 }
 
@@ -3904,7 +4797,8 @@ extension $ImportTypeExtension on ImportType {
 class Interval {
   const Interval({required this.start, required this.stop});
 
-  factory Interval.fromJson(Map<String, dynamic> json) => _$IntervalFromJson(json);
+  factory Interval.fromJson(Map<String, dynamic> json) =>
+      _$IntervalFromJson(json);
 
   static const toJsonFactory = _$IntervalToJson;
   Map<String, dynamic> toJson() => _$IntervalToJson(this);
@@ -3919,8 +4813,10 @@ class Interval {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Interval &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)));
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)));
   }
 
   @override
@@ -3928,7 +4824,9 @@ class Interval {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(start) ^ const DeepCollectionEquality().hash(stop) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(start) ^
+      const DeepCollectionEquality().hash(stop) ^
+      runtimeType.hashCode;
 }
 
 extension $IntervalExtension on Interval {
@@ -3936,8 +4834,14 @@ extension $IntervalExtension on Interval {
     return Interval(start: start ?? this.start, stop: stop ?? this.stop);
   }
 
-  Interval copyWithWrapped({Wrapped<DateTime>? start, Wrapped<DateTime>? stop}) {
-    return Interval(start: (start != null ? start.value : this.start), stop: (stop != null ? stop.value : this.stop));
+  Interval copyWithWrapped({
+    Wrapped<DateTime>? start,
+    Wrapped<DateTime>? stop,
+  }) {
+    return Interval(
+      start: (start != null ? start.value : this.start),
+      stop: (stop != null ? stop.value : this.stop),
+    );
   }
 }
 
@@ -3951,7 +4855,8 @@ class JobResult {
     required this.tasks,
   });
 
-  factory JobResult.fromJson(Map<String, dynamic> json) => _$JobResultFromJson(json);
+  factory JobResult.fromJson(Map<String, dynamic> json) =>
+      _$JobResultFromJson(json);
 
   static const toJsonFactory = _$JobResultToJson;
   Map<String, dynamic> toJson() => _$JobResultToJson(this);
@@ -3960,7 +4865,11 @@ class JobResult {
   final String description;
   @JsonKey(name: 'userId')
   final int userId;
-  @JsonKey(name: 'status', toJson: jobStatusNullableToJson, fromJson: jobStatusNullableFromJson)
+  @JsonKey(
+    name: 'status',
+    toJson: jobStatusNullableToJson,
+    fromJson: jobStatusNullableFromJson,
+  )
   final enums.JobStatus? status;
   @JsonKey(name: 'enque')
   final DateTime enque;
@@ -3973,11 +4882,18 @@ class JobResult {
     return identical(this, other) ||
         (other is JobResult &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
-            (identical(other.userId, userId) || const DeepCollectionEquality().equals(other.userId, userId)) &&
-            (identical(other.status, status) || const DeepCollectionEquality().equals(other.status, status)) &&
-            (identical(other.enque, enque) || const DeepCollectionEquality().equals(other.enque, enque)) &&
-            (identical(other.tasks, tasks) || const DeepCollectionEquality().equals(other.tasks, tasks)));
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.userId, userId) ||
+                const DeepCollectionEquality().equals(other.userId, userId)) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.enque, enque) ||
+                const DeepCollectionEquality().equals(other.enque, enque)) &&
+            (identical(other.tasks, tasks) ||
+                const DeepCollectionEquality().equals(other.tasks, tasks)));
   }
 
   @override
@@ -4031,7 +4947,8 @@ extension $JobResultExtension on JobResult {
 class JobResultInfo {
   const JobResultInfo({required this.id, required this.result});
 
-  factory JobResultInfo.fromJson(Map<String, dynamic> json) => _$JobResultInfoFromJson(json);
+  factory JobResultInfo.fromJson(Map<String, dynamic> json) =>
+      _$JobResultInfoFromJson(json);
 
   static const toJsonFactory = _$JobResultInfoToJson;
   Map<String, dynamic> toJson() => _$JobResultInfoToJson(this);
@@ -4046,8 +4963,10 @@ class JobResultInfo {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is JobResultInfo &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.result, result) || const DeepCollectionEquality().equals(other.result, result)));
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.result, result) ||
+                const DeepCollectionEquality().equals(other.result, result)));
   }
 
   @override
@@ -4055,7 +4974,9 @@ class JobResultInfo {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(id) ^ const DeepCollectionEquality().hash(result) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(result) ^
+      runtimeType.hashCode;
 }
 
 extension $JobResultInfoExtension on JobResultInfo {
@@ -4063,8 +4984,14 @@ extension $JobResultInfoExtension on JobResultInfo {
     return JobResultInfo(id: id ?? this.id, result: result ?? this.result);
   }
 
-  JobResultInfo copyWithWrapped({Wrapped<String>? id, Wrapped<JobResult>? result}) {
-    return JobResultInfo(id: (id != null ? id.value : this.id), result: (result != null ? result.value : this.result));
+  JobResultInfo copyWithWrapped({
+    Wrapped<String>? id,
+    Wrapped<JobResult>? result,
+  }) {
+    return JobResultInfo(
+      id: (id != null ? id.value : this.id),
+      result: (result != null ? result.value : this.result),
+    );
   }
 }
 
@@ -4104,7 +5031,11 @@ class Metric {
   final String? tag;
   @JsonKey(name: 'type')
   final int type;
-  @JsonKey(name: 'source', toJson: importTypesNullableToJson, fromJson: importTypesNullableFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesNullableToJson,
+    fromJson: importTypesNullableFromJson,
+  )
   final enums.ImportTypes? source;
   @JsonKey(name: 'sourceId')
   final String sourceId;
@@ -4114,16 +5045,29 @@ class Metric {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Metric &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.person, person) || const DeepCollectionEquality().equals(other.person, person)) &&
-            (identical(other.user, user) || const DeepCollectionEquality().equals(other.user, user)) &&
-            (identical(other.unit, unit) || const DeepCollectionEquality().equals(other.unit, unit)) &&
-            (identical(other.date, date) || const DeepCollectionEquality().equals(other.date, date)) &&
-            (identical(other.value, value) || const DeepCollectionEquality().equals(other.value, value)) &&
-            (identical(other.tag, tag) || const DeepCollectionEquality().equals(other.tag, tag)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)) &&
-            (identical(other.sourceId, sourceId) || const DeepCollectionEquality().equals(other.sourceId, sourceId)));
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.person, person) ||
+                const DeepCollectionEquality().equals(other.person, person)) &&
+            (identical(other.user, user) ||
+                const DeepCollectionEquality().equals(other.user, user)) &&
+            (identical(other.unit, unit) ||
+                const DeepCollectionEquality().equals(other.unit, unit)) &&
+            (identical(other.date, date) ||
+                const DeepCollectionEquality().equals(other.date, date)) &&
+            (identical(other.value, value) ||
+                const DeepCollectionEquality().equals(other.value, value)) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)) &&
+            (identical(other.sourceId, sourceId) ||
+                const DeepCollectionEquality().equals(
+                  other.sourceId,
+                  sourceId,
+                )));
   }
 
   @override
@@ -4202,7 +5146,8 @@ extension $MetricExtension on Metric {
 class MetricCreationStats {
   const MetricCreationStats({required this.events, required this.eventCounts});
 
-  factory MetricCreationStats.fromJson(Map<String, dynamic> json) => _$MetricCreationStatsFromJson(json);
+  factory MetricCreationStats.fromJson(Map<String, dynamic> json) =>
+      _$MetricCreationStatsFromJson(json);
 
   static const toJsonFactory = _$MetricCreationStatsToJson;
   Map<String, dynamic> toJson() => _$MetricCreationStatsToJson(this);
@@ -4217,9 +5162,13 @@ class MetricCreationStats {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is MetricCreationStats &&
-            (identical(other.events, events) || const DeepCollectionEquality().equals(other.events, events)) &&
+            (identical(other.events, events) ||
+                const DeepCollectionEquality().equals(other.events, events)) &&
             (identical(other.eventCounts, eventCounts) ||
-                const DeepCollectionEquality().equals(other.eventCounts, eventCounts)));
+                const DeepCollectionEquality().equals(
+                  other.eventCounts,
+                  eventCounts,
+                )));
   }
 
   @override
@@ -4233,11 +5182,20 @@ class MetricCreationStats {
 }
 
 extension $MetricCreationStatsExtension on MetricCreationStats {
-  MetricCreationStats copyWith({List<CountByDate>? events, List<CountRecord>? eventCounts}) {
-    return MetricCreationStats(events: events ?? this.events, eventCounts: eventCounts ?? this.eventCounts);
+  MetricCreationStats copyWith({
+    List<CountByDate>? events,
+    List<CountRecord>? eventCounts,
+  }) {
+    return MetricCreationStats(
+      events: events ?? this.events,
+      eventCounts: eventCounts ?? this.eventCounts,
+    );
   }
 
-  MetricCreationStats copyWithWrapped({Wrapped<List<CountByDate>>? events, Wrapped<List<CountRecord>>? eventCounts}) {
+  MetricCreationStats copyWithWrapped({
+    Wrapped<List<CountByDate>>? events,
+    Wrapped<List<CountRecord>>? eventCounts,
+  }) {
     return MetricCreationStats(
       events: (events != null ? events.value : this.events),
       eventCounts: (eventCounts != null ? eventCounts.value : this.eventCounts),
@@ -4249,7 +5207,8 @@ extension $MetricCreationStatsExtension on MetricCreationStats {
 class MetricGroupSettings {
   const MetricGroupSettings({required this.displaySettings});
 
-  factory MetricGroupSettings.fromJson(Map<String, dynamic> json) => _$MetricGroupSettingsFromJson(json);
+  factory MetricGroupSettings.fromJson(Map<String, dynamic> json) =>
+      _$MetricGroupSettingsFromJson(json);
 
   static const toJsonFactory = _$MetricGroupSettingsToJson;
   Map<String, dynamic> toJson() => _$MetricGroupSettingsToJson(this);
@@ -4263,24 +5222,35 @@ class MetricGroupSettings {
     return identical(this, other) ||
         (other is MetricGroupSettings &&
             (identical(other.displaySettings, displaySettings) ||
-                const DeepCollectionEquality().equals(other.displaySettings, displaySettings)));
+                const DeepCollectionEquality().equals(
+                  other.displaySettings,
+                  displaySettings,
+                )));
   }
 
   @override
   String toString() => jsonEncode(this);
 
   @override
-  int get hashCode => const DeepCollectionEquality().hash(displaySettings) ^ runtimeType.hashCode;
+  int get hashCode =>
+      const DeepCollectionEquality().hash(displaySettings) ^
+      runtimeType.hashCode;
 }
 
 extension $MetricGroupSettingsExtension on MetricGroupSettings {
   MetricGroupSettings copyWith({List<OrderedItem>? displaySettings}) {
-    return MetricGroupSettings(displaySettings: displaySettings ?? this.displaySettings);
+    return MetricGroupSettings(
+      displaySettings: displaySettings ?? this.displaySettings,
+    );
   }
 
-  MetricGroupSettings copyWithWrapped({Wrapped<List<OrderedItem>>? displaySettings}) {
+  MetricGroupSettings copyWithWrapped({
+    Wrapped<List<OrderedItem>>? displaySettings,
+  }) {
     return MetricGroupSettings(
-      displaySettings: (displaySettings != null ? displaySettings.value : this.displaySettings),
+      displaySettings: (displaySettings != null
+          ? displaySettings.value
+          : this.displaySettings),
     );
   }
 }
@@ -4289,7 +5259,8 @@ extension $MetricGroupSettingsExtension on MetricGroupSettings {
 class MetricSettings {
   const MetricSettings({required this.displaySettings, this.groups});
 
-  factory MetricSettings.fromJson(Map<String, dynamic> json) => _$MetricSettingsFromJson(json);
+  factory MetricSettings.fromJson(Map<String, dynamic> json) =>
+      _$MetricSettingsFromJson(json);
 
   static const toJsonFactory = _$MetricSettingsToJson;
   Map<String, dynamic> toJson() => _$MetricSettingsToJson(this);
@@ -4305,8 +5276,12 @@ class MetricSettings {
     return identical(this, other) ||
         (other is MetricSettings &&
             (identical(other.displaySettings, displaySettings) ||
-                const DeepCollectionEquality().equals(other.displaySettings, displaySettings)) &&
-            (identical(other.groups, groups) || const DeepCollectionEquality().equals(other.groups, groups)));
+                const DeepCollectionEquality().equals(
+                  other.displaySettings,
+                  displaySettings,
+                )) &&
+            (identical(other.groups, groups) ||
+                const DeepCollectionEquality().equals(other.groups, groups)));
   }
 
   @override
@@ -4320,13 +5295,24 @@ class MetricSettings {
 }
 
 extension $MetricSettingsExtension on MetricSettings {
-  MetricSettings copyWith({List<OrderedItem>? displaySettings, dynamic groups}) {
-    return MetricSettings(displaySettings: displaySettings ?? this.displaySettings, groups: groups ?? this.groups);
+  MetricSettings copyWith({
+    List<OrderedItem>? displaySettings,
+    dynamic groups,
+  }) {
+    return MetricSettings(
+      displaySettings: displaySettings ?? this.displaySettings,
+      groups: groups ?? this.groups,
+    );
   }
 
-  MetricSettings copyWithWrapped({Wrapped<List<OrderedItem>>? displaySettings, Wrapped<dynamic>? groups}) {
+  MetricSettings copyWithWrapped({
+    Wrapped<List<OrderedItem>>? displaySettings,
+    Wrapped<dynamic>? groups,
+  }) {
     return MetricSettings(
-      displaySettings: (displaySettings != null ? displaySettings.value : this.displaySettings),
+      displaySettings: (displaySettings != null
+          ? displaySettings.value
+          : this.displaySettings),
       groups: (groups != null ? groups.value : this.groups),
     );
   }
@@ -4336,7 +5322,8 @@ extension $MetricSettingsExtension on MetricSettings {
 class MetricSummaries {
   const MetricSummaries({required this.metrics, this.count});
 
-  factory MetricSummaries.fromJson(Map<String, dynamic> json) => _$MetricSummariesFromJson(json);
+  factory MetricSummaries.fromJson(Map<String, dynamic> json) =>
+      _$MetricSummariesFromJson(json);
 
   static const toJsonFactory = _$MetricSummariesToJson;
   Map<String, dynamic> toJson() => _$MetricSummariesToJson(this);
@@ -4351,8 +5338,13 @@ class MetricSummaries {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is MetricSummaries &&
-            (identical(other.metrics, metrics) || const DeepCollectionEquality().equals(other.metrics, metrics)) &&
-            (identical(other.count, count) || const DeepCollectionEquality().equals(other.count, count)));
+            (identical(other.metrics, metrics) ||
+                const DeepCollectionEquality().equals(
+                  other.metrics,
+                  metrics,
+                )) &&
+            (identical(other.count, count) ||
+                const DeepCollectionEquality().equals(other.count, count)));
   }
 
   @override
@@ -4360,15 +5352,23 @@ class MetricSummaries {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(metrics) ^ const DeepCollectionEquality().hash(count) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(metrics) ^
+      const DeepCollectionEquality().hash(count) ^
+      runtimeType.hashCode;
 }
 
 extension $MetricSummariesExtension on MetricSummaries {
   MetricSummaries copyWith({List<Metric>? metrics, int? count}) {
-    return MetricSummaries(metrics: metrics ?? this.metrics, count: count ?? this.count);
+    return MetricSummaries(
+      metrics: metrics ?? this.metrics,
+      count: count ?? this.count,
+    );
   }
 
-  MetricSummaries copyWithWrapped({Wrapped<List<Metric>>? metrics, Wrapped<int?>? count}) {
+  MetricSummaries copyWithWrapped({
+    Wrapped<List<Metric>>? metrics,
+    Wrapped<int?>? count,
+  }) {
     return MetricSummaries(
       metrics: (metrics != null ? metrics.value : this.metrics),
       count: (count != null ? count.value : this.count),
@@ -4393,7 +5393,8 @@ class MetricType {
     this.timeDifference,
   });
 
-  factory MetricType.fromJson(Map<String, dynamic> json) => _$MetricTypeFromJson(json);
+  factory MetricType.fromJson(Map<String, dynamic> json) =>
+      _$MetricTypeFromJson(json);
 
   static const toJsonFactory = _$MetricTypeToJson;
   Map<String, dynamic> toJson() => _$MetricTypeToJson(this);
@@ -4406,11 +5407,19 @@ class MetricType {
   final bool userEditable;
   @JsonKey(name: 'name')
   final String name;
-  @JsonKey(name: 'summaryType', toJson: metricSummaryNullableToJson, fromJson: metricSummaryNullableFromJson)
+  @JsonKey(
+    name: 'summaryType',
+    toJson: metricSummaryNullableToJson,
+    fromJson: metricSummaryNullableFromJson,
+  )
   final enums.MetricSummary? summaryType;
   @JsonKey(name: 'description')
   final String? description;
-  @JsonKey(name: 'type', toJson: metricDataTypeNullableToJson, fromJson: metricDataTypeNullableFromJson)
+  @JsonKey(
+    name: 'type',
+    toJson: metricDataTypeNullableToJson,
+    fromJson: metricDataTypeNullableFromJson,
+  )
   final enums.MetricDataType? type;
   @JsonKey(name: 'visible')
   final bool? visible;
@@ -4428,24 +5437,54 @@ class MetricType {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is MetricType &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.unit, unit) || const DeepCollectionEquality().equals(other.unit, unit)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.unit, unit) ||
+                const DeepCollectionEquality().equals(other.unit, unit)) &&
             (identical(other.userEditable, userEditable) ||
-                const DeepCollectionEquality().equals(other.userEditable, userEditable)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+                const DeepCollectionEquality().equals(
+                  other.userEditable,
+                  userEditable,
+                )) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.summaryType, summaryType) ||
-                const DeepCollectionEquality().equals(other.summaryType, summaryType)) &&
+                const DeepCollectionEquality().equals(
+                  other.summaryType,
+                  summaryType,
+                )) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.visible, visible) || const DeepCollectionEquality().equals(other.visible, visible)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.visible, visible) ||
+                const DeepCollectionEquality().equals(
+                  other.visible,
+                  visible,
+                )) &&
             (identical(other.showOnDashboard, showOnDashboard) ||
-                const DeepCollectionEquality().equals(other.showOnDashboard, showOnDashboard)) &&
-            (identical(other.groupId, groupId) || const DeepCollectionEquality().equals(other.groupId, groupId)) &&
+                const DeepCollectionEquality().equals(
+                  other.showOnDashboard,
+                  showOnDashboard,
+                )) &&
+            (identical(other.groupId, groupId) ||
+                const DeepCollectionEquality().equals(
+                  other.groupId,
+                  groupId,
+                )) &&
             (identical(other.valueCount, valueCount) ||
-                const DeepCollectionEquality().equals(other.valueCount, valueCount)) &&
+                const DeepCollectionEquality().equals(
+                  other.valueCount,
+                  valueCount,
+                )) &&
             (identical(other.timeDifference, timeDifference) ||
-                const DeepCollectionEquality().equals(other.timeDifference, timeDifference)));
+                const DeepCollectionEquality().equals(
+                  other.timeDifference,
+                  timeDifference,
+                )));
   }
 
   @override
@@ -4516,16 +5555,22 @@ extension $MetricTypeExtension on MetricType {
     return MetricType(
       id: (id != null ? id.value : this.id),
       unit: (unit != null ? unit.value : this.unit),
-      userEditable: (userEditable != null ? userEditable.value : this.userEditable),
+      userEditable: (userEditable != null
+          ? userEditable.value
+          : this.userEditable),
       name: (name != null ? name.value : this.name),
       summaryType: (summaryType != null ? summaryType.value : this.summaryType),
       description: (description != null ? description.value : this.description),
       type: (type != null ? type.value : this.type),
       visible: (visible != null ? visible.value : this.visible),
-      showOnDashboard: (showOnDashboard != null ? showOnDashboard.value : this.showOnDashboard),
+      showOnDashboard: (showOnDashboard != null
+          ? showOnDashboard.value
+          : this.showOnDashboard),
       groupId: (groupId != null ? groupId.value : this.groupId),
       valueCount: (valueCount != null ? valueCount.value : this.valueCount),
-      timeDifference: (timeDifference != null ? timeDifference.value : this.timeDifference),
+      timeDifference: (timeDifference != null
+          ? timeDifference.value
+          : this.timeDifference),
     );
   }
 }
@@ -4549,9 +5594,16 @@ class Oauth {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Oauth &&
-            (identical(other.enabled, enabled) || const DeepCollectionEquality().equals(other.enabled, enabled)) &&
+            (identical(other.enabled, enabled) ||
+                const DeepCollectionEquality().equals(
+                  other.enabled,
+                  enabled,
+                )) &&
             (identical(other.providers, providers) ||
-                const DeepCollectionEquality().equals(other.providers, providers)));
+                const DeepCollectionEquality().equals(
+                  other.providers,
+                  providers,
+                )));
   }
 
   @override
@@ -4566,10 +5618,16 @@ class Oauth {
 
 extension $OauthExtension on Oauth {
   Oauth copyWith({bool? enabled, List<OauthProvider>? providers}) {
-    return Oauth(enabled: enabled ?? this.enabled, providers: providers ?? this.providers);
+    return Oauth(
+      enabled: enabled ?? this.enabled,
+      providers: providers ?? this.providers,
+    );
   }
 
-  Oauth copyWithWrapped({Wrapped<bool?>? enabled, Wrapped<List<OauthProvider>?>? providers}) {
+  Oauth copyWithWrapped({
+    Wrapped<bool?>? enabled,
+    Wrapped<List<OauthProvider>?>? providers,
+  }) {
     return Oauth(
       enabled: (enabled != null ? enabled.value : this.enabled),
       providers: (providers != null ? providers.value : this.providers),
@@ -4579,9 +5637,15 @@ extension $OauthExtension on Oauth {
 
 @JsonSerializable(explicitToJson: true)
 class OauthConnection {
-  const OauthConnection({required this.name, required this.url, required this.clientId, required this.autoLogin});
+  const OauthConnection({
+    required this.name,
+    required this.url,
+    required this.clientId,
+    required this.autoLogin,
+  });
 
-  factory OauthConnection.fromJson(Map<String, dynamic> json) => _$OauthConnectionFromJson(json);
+  factory OauthConnection.fromJson(Map<String, dynamic> json) =>
+      _$OauthConnectionFromJson(json);
 
   static const toJsonFactory = _$OauthConnectionToJson;
   Map<String, dynamic> toJson() => _$OauthConnectionToJson(this);
@@ -4600,11 +5664,20 @@ class OauthConnection {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is OauthConnection &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.url, url) || const DeepCollectionEquality().equals(other.url, url)) &&
-            (identical(other.clientId, clientId) || const DeepCollectionEquality().equals(other.clientId, clientId)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.url, url) ||
+                const DeepCollectionEquality().equals(other.url, url)) &&
+            (identical(other.clientId, clientId) ||
+                const DeepCollectionEquality().equals(
+                  other.clientId,
+                  clientId,
+                )) &&
             (identical(other.autoLogin, autoLogin) ||
-                const DeepCollectionEquality().equals(other.autoLogin, autoLogin)));
+                const DeepCollectionEquality().equals(
+                  other.autoLogin,
+                  autoLogin,
+                )));
   }
 
   @override
@@ -4620,7 +5693,12 @@ class OauthConnection {
 }
 
 extension $OauthConnectionExtension on OauthConnection {
-  OauthConnection copyWith({String? name, String? url, String? clientId, bool? autoLogin}) {
+  OauthConnection copyWith({
+    String? name,
+    String? url,
+    String? clientId,
+    bool? autoLogin,
+  }) {
     return OauthConnection(
       name: name ?? this.name,
       url: url ?? this.url,
@@ -4657,7 +5735,8 @@ class OauthProvider {
     required this.claimsUrl,
   });
 
-  factory OauthProvider.fromJson(Map<String, dynamic> json) => _$OauthProviderFromJson(json);
+  factory OauthProvider.fromJson(Map<String, dynamic> json) =>
+      _$OauthProviderFromJson(json);
 
   static const toJsonFactory = _$OauthProviderToJson;
   Map<String, dynamic> toJson() => _$OauthProviderToJson(this);
@@ -4684,18 +5763,40 @@ class OauthProvider {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is OauthProvider &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.autoRegister, autoRegister) ||
-                const DeepCollectionEquality().equals(other.autoRegister, autoRegister)) &&
+                const DeepCollectionEquality().equals(
+                  other.autoRegister,
+                  autoRegister,
+                )) &&
             (identical(other.autoLogin, autoLogin) ||
-                const DeepCollectionEquality().equals(other.autoLogin, autoLogin)) &&
-            (identical(other.clientId, clientId) || const DeepCollectionEquality().equals(other.clientId, clientId)) &&
+                const DeepCollectionEquality().equals(
+                  other.autoLogin,
+                  autoLogin,
+                )) &&
+            (identical(other.clientId, clientId) ||
+                const DeepCollectionEquality().equals(
+                  other.clientId,
+                  clientId,
+                )) &&
             (identical(other.clientSecret, clientSecret) ||
-                const DeepCollectionEquality().equals(other.clientSecret, clientSecret)) &&
-            (identical(other.url, url) || const DeepCollectionEquality().equals(other.url, url)) &&
-            (identical(other.tokenurl, tokenurl) || const DeepCollectionEquality().equals(other.tokenurl, tokenurl)) &&
+                const DeepCollectionEquality().equals(
+                  other.clientSecret,
+                  clientSecret,
+                )) &&
+            (identical(other.url, url) ||
+                const DeepCollectionEquality().equals(other.url, url)) &&
+            (identical(other.tokenurl, tokenurl) ||
+                const DeepCollectionEquality().equals(
+                  other.tokenurl,
+                  tokenurl,
+                )) &&
             (identical(other.claimsUrl, claimsUrl) ||
-                const DeepCollectionEquality().equals(other.claimsUrl, claimsUrl)));
+                const DeepCollectionEquality().equals(
+                  other.claimsUrl,
+                  claimsUrl,
+                )));
   }
 
   @override
@@ -4749,10 +5850,14 @@ extension $OauthProviderExtension on OauthProvider {
   }) {
     return OauthProvider(
       name: (name != null ? name.value : this.name),
-      autoRegister: (autoRegister != null ? autoRegister.value : this.autoRegister),
+      autoRegister: (autoRegister != null
+          ? autoRegister.value
+          : this.autoRegister),
       autoLogin: (autoLogin != null ? autoLogin.value : this.autoLogin),
       clientId: (clientId != null ? clientId.value : this.clientId),
-      clientSecret: (clientSecret != null ? clientSecret.value : this.clientSecret),
+      clientSecret: (clientSecret != null
+          ? clientSecret.value
+          : this.clientSecret),
       url: (url != null ? url.value : this.url),
       tokenurl: (tokenurl != null ? tokenurl.value : this.tokenurl),
       claimsUrl: (claimsUrl != null ? claimsUrl.value : this.claimsUrl),
@@ -4775,7 +5880,8 @@ class OrderedItem {
     this.color,
   });
 
-  factory OrderedItem.fromJson(Map<String, dynamic> json) => _$OrderedItemFromJson(json);
+  factory OrderedItem.fromJson(Map<String, dynamic> json) =>
+      _$OrderedItemFromJson(json);
 
   static const toJsonFactory = _$OrderedItemToJson;
   Map<String, dynamic> toJson() => _$OrderedItemToJson(this);
@@ -4792,9 +5898,17 @@ class OrderedItem {
   final int id;
   @JsonKey(name: 'key')
   final String? key;
-  @JsonKey(name: 'graph', toJson: graphKindNullableToJson, fromJson: graphKindNullableFromJson)
+  @JsonKey(
+    name: 'graph',
+    toJson: graphKindNullableToJson,
+    fromJson: graphKindNullableFromJson,
+  )
   final enums.GraphKind? graph;
-  @JsonKey(name: 'detailGraph', toJson: graphKindNullableToJson, fromJson: graphKindNullableFromJson)
+  @JsonKey(
+    name: 'detailGraph',
+    toJson: graphKindNullableToJson,
+    fromJson: graphKindNullableFromJson,
+  )
   final enums.GraphKind? detailGraph;
   @JsonKey(name: 'parent')
   final int? parent;
@@ -4806,18 +5920,35 @@ class OrderedItem {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is OrderedItem &&
-            (identical(other.visible, visible) || const DeepCollectionEquality().equals(other.visible, visible)) &&
+            (identical(other.visible, visible) ||
+                const DeepCollectionEquality().equals(
+                  other.visible,
+                  visible,
+                )) &&
             (identical(other.showOnDashboard, showOnDashboard) ||
-                const DeepCollectionEquality().equals(other.showOnDashboard, showOnDashboard)) &&
-            (identical(other.order, order) || const DeepCollectionEquality().equals(other.order, order)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.key, key) || const DeepCollectionEquality().equals(other.key, key)) &&
-            (identical(other.graph, graph) || const DeepCollectionEquality().equals(other.graph, graph)) &&
+                const DeepCollectionEquality().equals(
+                  other.showOnDashboard,
+                  showOnDashboard,
+                )) &&
+            (identical(other.order, order) ||
+                const DeepCollectionEquality().equals(other.order, order)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.key, key) ||
+                const DeepCollectionEquality().equals(other.key, key)) &&
+            (identical(other.graph, graph) ||
+                const DeepCollectionEquality().equals(other.graph, graph)) &&
             (identical(other.detailGraph, detailGraph) ||
-                const DeepCollectionEquality().equals(other.detailGraph, detailGraph)) &&
-            (identical(other.parent, parent) || const DeepCollectionEquality().equals(other.parent, parent)) &&
-            (identical(other.color, color) || const DeepCollectionEquality().equals(other.color, color)));
+                const DeepCollectionEquality().equals(
+                  other.detailGraph,
+                  detailGraph,
+                )) &&
+            (identical(other.parent, parent) ||
+                const DeepCollectionEquality().equals(other.parent, parent)) &&
+            (identical(other.color, color) ||
+                const DeepCollectionEquality().equals(other.color, color)));
   }
 
   @override
@@ -4879,7 +6010,9 @@ extension $OrderedItemExtension on OrderedItem {
   }) {
     return OrderedItem(
       visible: (visible != null ? visible.value : this.visible),
-      showOnDashboard: (showOnDashboard != null ? showOnDashboard.value : this.showOnDashboard),
+      showOnDashboard: (showOnDashboard != null
+          ? showOnDashboard.value
+          : this.showOnDashboard),
       order: (order != null ? order.value : this.order),
       name: (name != null ? name.value : this.name),
       id: (id != null ? id.value : this.id),
@@ -4896,7 +6029,8 @@ extension $OrderedItemExtension on OrderedItem {
 class PaginatedOfFile {
   const PaginatedOfFile({this.count, required this.items});
 
-  factory PaginatedOfFile.fromJson(Map<String, dynamic> json) => _$PaginatedOfFileFromJson(json);
+  factory PaginatedOfFile.fromJson(Map<String, dynamic> json) =>
+      _$PaginatedOfFileFromJson(json);
 
   static const toJsonFactory = _$PaginatedOfFileToJson;
   Map<String, dynamic> toJson() => _$PaginatedOfFileToJson(this);
@@ -4911,8 +6045,10 @@ class PaginatedOfFile {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is PaginatedOfFile &&
-            (identical(other.count, count) || const DeepCollectionEquality().equals(other.count, count)) &&
-            (identical(other.items, items) || const DeepCollectionEquality().equals(other.items, items)));
+            (identical(other.count, count) ||
+                const DeepCollectionEquality().equals(other.count, count)) &&
+            (identical(other.items, items) ||
+                const DeepCollectionEquality().equals(other.items, items)));
   }
 
   @override
@@ -4920,15 +6056,23 @@ class PaginatedOfFile {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(count) ^ const DeepCollectionEquality().hash(items) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(count) ^
+      const DeepCollectionEquality().hash(items) ^
+      runtimeType.hashCode;
 }
 
 extension $PaginatedOfFileExtension on PaginatedOfFile {
   PaginatedOfFile copyWith({int? count, List<File>? items}) {
-    return PaginatedOfFile(count: count ?? this.count, items: items ?? this.items);
+    return PaginatedOfFile(
+      count: count ?? this.count,
+      items: items ?? this.items,
+    );
   }
 
-  PaginatedOfFile copyWithWrapped({Wrapped<int?>? count, Wrapped<List<File>>? items}) {
+  PaginatedOfFile copyWithWrapped({
+    Wrapped<int?>? count,
+    Wrapped<List<File>>? items,
+  }) {
     return PaginatedOfFile(
       count: (count != null ? count.value : this.count),
       items: (items != null ? items.value : this.items),
@@ -4954,7 +6098,8 @@ class PatchEvent {
     required this.sourceId,
   });
 
-  factory PatchEvent.fromJson(Map<String, dynamic> json) => _$PatchEventFromJson(json);
+  factory PatchEvent.fromJson(Map<String, dynamic> json) =>
+      _$PatchEventFromJson(json);
 
   static const toJsonFactory = _$PatchEventToJson;
   Map<String, dynamic> toJson() => _$PatchEventToJson(this);
@@ -4981,7 +6126,11 @@ class PatchEvent {
   final String? tag;
   @JsonKey(name: 'notificationTime')
   final DateTime? notificationTime;
-  @JsonKey(name: 'source', toJson: importTypesNullableToJson, fromJson: importTypesNullableFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesNullableToJson,
+    fromJson: importTypesNullableFromJson,
+  )
   final enums.ImportTypes? source;
   @JsonKey(name: 'sourceId')
   final String sourceId;
@@ -4992,24 +6141,52 @@ class PatchEvent {
     return identical(this, other) ||
         (other is PatchEvent &&
             (identical(other.updateDescription, updateDescription) ||
-                const DeepCollectionEquality().equals(other.updateDescription, updateDescription)) &&
+                const DeepCollectionEquality().equals(
+                  other.updateDescription,
+                  updateDescription,
+                )) &&
             (identical(other.updateStop, updateStop) ||
-                const DeepCollectionEquality().equals(other.updateStop, updateStop)) &&
+                const DeepCollectionEquality().equals(
+                  other.updateStop,
+                  updateStop,
+                )) &&
             (identical(other.updateStart, updateStart) ||
-                const DeepCollectionEquality().equals(other.updateStart, updateStart)) &&
+                const DeepCollectionEquality().equals(
+                  other.updateStart,
+                  updateStart,
+                )) &&
             (identical(other.updateTag, updateTag) ||
-                const DeepCollectionEquality().equals(other.updateTag, updateTag)) &&
-            (identical(other.ids, ids) || const DeepCollectionEquality().equals(other.ids, ids)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
+                const DeepCollectionEquality().equals(
+                  other.updateTag,
+                  updateTag,
+                )) &&
+            (identical(other.ids, ids) ||
+                const DeepCollectionEquality().equals(other.ids, ids)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)) &&
-            (identical(other.tag, tag) || const DeepCollectionEquality().equals(other.tag, tag)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
             (identical(other.notificationTime, notificationTime) ||
-                const DeepCollectionEquality().equals(other.notificationTime, notificationTime)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)) &&
-            (identical(other.sourceId, sourceId) || const DeepCollectionEquality().equals(other.sourceId, sourceId)));
+                const DeepCollectionEquality().equals(
+                  other.notificationTime,
+                  notificationTime,
+                )) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)) &&
+            (identical(other.sourceId, sourceId) ||
+                const DeepCollectionEquality().equals(
+                  other.sourceId,
+                  sourceId,
+                )));
   }
 
   @override
@@ -5082,7 +6259,9 @@ extension $PatchEventExtension on PatchEvent {
     Wrapped<String>? sourceId,
   }) {
     return PatchEvent(
-      updateDescription: (updateDescription != null ? updateDescription.value : this.updateDescription),
+      updateDescription: (updateDescription != null
+          ? updateDescription.value
+          : this.updateDescription),
       updateStop: (updateStop != null ? updateStop.value : this.updateStop),
       updateStart: (updateStart != null ? updateStart.value : this.updateStart),
       updateTag: (updateTag != null ? updateTag.value : this.updateTag),
@@ -5092,7 +6271,9 @@ extension $PatchEventExtension on PatchEvent {
       start: (start != null ? start.value : this.start),
       stop: (stop != null ? stop.value : this.stop),
       tag: (tag != null ? tag.value : this.tag),
-      notificationTime: (notificationTime != null ? notificationTime.value : this.notificationTime),
+      notificationTime: (notificationTime != null
+          ? notificationTime.value
+          : this.notificationTime),
       source: (source != null ? source.value : this.source),
       sourceId: (sourceId != null ? sourceId.value : this.sourceId),
     );
@@ -5116,7 +6297,8 @@ class PatchMetric {
     required this.sourceId,
   });
 
-  factory PatchMetric.fromJson(Map<String, dynamic> json) => _$PatchMetricFromJson(json);
+  factory PatchMetric.fromJson(Map<String, dynamic> json) =>
+      _$PatchMetricFromJson(json);
 
   static const toJsonFactory = _$PatchMetricToJson;
   Map<String, dynamic> toJson() => _$PatchMetricToJson(this);
@@ -5141,7 +6323,11 @@ class PatchMetric {
   final String? tag;
   @JsonKey(name: 'type')
   final int type;
-  @JsonKey(name: 'source', toJson: importTypesNullableToJson, fromJson: importTypesNullableFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesNullableToJson,
+    fromJson: importTypesNullableFromJson,
+  )
   final enums.ImportTypes? source;
   @JsonKey(name: 'sourceId')
   final String sourceId;
@@ -5152,21 +6338,44 @@ class PatchMetric {
     return identical(this, other) ||
         (other is PatchMetric &&
             (identical(other.updateValue, updateValue) ||
-                const DeepCollectionEquality().equals(other.updateValue, updateValue)) &&
+                const DeepCollectionEquality().equals(
+                  other.updateValue,
+                  updateValue,
+                )) &&
             (identical(other.updateDate, updateDate) ||
-                const DeepCollectionEquality().equals(other.updateDate, updateDate)) &&
+                const DeepCollectionEquality().equals(
+                  other.updateDate,
+                  updateDate,
+                )) &&
             (identical(other.updateTag, updateTag) ||
-                const DeepCollectionEquality().equals(other.updateTag, updateTag)) &&
+                const DeepCollectionEquality().equals(
+                  other.updateTag,
+                  updateTag,
+                )) &&
             (identical(other.updateSourceId, updateSourceId) ||
-                const DeepCollectionEquality().equals(other.updateSourceId, updateSourceId)) &&
-            (identical(other.ids, ids) || const DeepCollectionEquality().equals(other.ids, ids)) &&
-            (identical(other.unit, unit) || const DeepCollectionEquality().equals(other.unit, unit)) &&
-            (identical(other.date, date) || const DeepCollectionEquality().equals(other.date, date)) &&
-            (identical(other.value, value) || const DeepCollectionEquality().equals(other.value, value)) &&
-            (identical(other.tag, tag) || const DeepCollectionEquality().equals(other.tag, tag)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)) &&
-            (identical(other.sourceId, sourceId) || const DeepCollectionEquality().equals(other.sourceId, sourceId)));
+                const DeepCollectionEquality().equals(
+                  other.updateSourceId,
+                  updateSourceId,
+                )) &&
+            (identical(other.ids, ids) ||
+                const DeepCollectionEquality().equals(other.ids, ids)) &&
+            (identical(other.unit, unit) ||
+                const DeepCollectionEquality().equals(other.unit, unit)) &&
+            (identical(other.date, date) ||
+                const DeepCollectionEquality().equals(other.date, date)) &&
+            (identical(other.value, value) ||
+                const DeepCollectionEquality().equals(other.value, value)) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)) &&
+            (identical(other.sourceId, sourceId) ||
+                const DeepCollectionEquality().equals(
+                  other.sourceId,
+                  sourceId,
+                )));
   }
 
   @override
@@ -5238,7 +6447,9 @@ extension $PatchMetricExtension on PatchMetric {
       updateValue: (updateValue != null ? updateValue.value : this.updateValue),
       updateDate: (updateDate != null ? updateDate.value : this.updateDate),
       updateTag: (updateTag != null ? updateTag.value : this.updateTag),
-      updateSourceId: (updateSourceId != null ? updateSourceId.value : this.updateSourceId),
+      updateSourceId: (updateSourceId != null
+          ? updateSourceId.value
+          : this.updateSourceId),
       ids: (ids != null ? ids.value : this.ids),
       unit: (unit != null ? unit.value : this.unit),
       date: (date != null ? date.value : this.date),
@@ -5266,7 +6477,8 @@ class PatientSettings {
     this.groups,
   });
 
-  factory PatientSettings.fromJson(Map<String, dynamic> json) => _$PatientSettingsFromJson(json);
+  factory PatientSettings.fromJson(Map<String, dynamic> json) =>
+      _$PatientSettingsFromJson(json);
 
   static const toJsonFactory = _$PatientSettingsToJson;
   Map<String, dynamic> toJson() => _$PatientSettingsToJson(this);
@@ -5275,9 +6487,17 @@ class PatientSettings {
   final int? patientId;
   @JsonKey(name: 'version')
   final int? version;
-  @JsonKey(name: 'datePreset', toJson: datePresetNullableToJson, fromJson: datePresetNullableFromJson)
+  @JsonKey(
+    name: 'datePreset',
+    toJson: datePresetNullableToJson,
+    fromJson: datePresetNullableFromJson,
+  )
   final enums.DatePreset? datePreset;
-  @JsonKey(name: 'theme', toJson: interfaceThemeNullableToJson, fromJson: interfaceThemeNullableFromJson)
+  @JsonKey(
+    name: 'theme',
+    toJson: interfaceThemeNullableToJson,
+    fromJson: interfaceThemeNullableFromJson,
+  )
   final enums.InterfaceTheme? theme;
   @JsonKey(name: 'metrics', defaultValue: <OrderedItem>[])
   @deprecated
@@ -5302,20 +6522,46 @@ class PatientSettings {
     return identical(this, other) ||
         (other is PatientSettings &&
             (identical(other.patientId, patientId) ||
-                const DeepCollectionEquality().equals(other.patientId, patientId)) &&
-            (identical(other.version, version) || const DeepCollectionEquality().equals(other.version, version)) &&
+                const DeepCollectionEquality().equals(
+                  other.patientId,
+                  patientId,
+                )) &&
+            (identical(other.version, version) ||
+                const DeepCollectionEquality().equals(
+                  other.version,
+                  version,
+                )) &&
             (identical(other.datePreset, datePreset) ||
-                const DeepCollectionEquality().equals(other.datePreset, datePreset)) &&
-            (identical(other.theme, theme) || const DeepCollectionEquality().equals(other.theme, theme)) &&
-            (identical(other.metrics, metrics) || const DeepCollectionEquality().equals(other.metrics, metrics)) &&
+                const DeepCollectionEquality().equals(
+                  other.datePreset,
+                  datePreset,
+                )) &&
+            (identical(other.theme, theme) ||
+                const DeepCollectionEquality().equals(other.theme, theme)) &&
+            (identical(other.metrics, metrics) ||
+                const DeepCollectionEquality().equals(
+                  other.metrics,
+                  metrics,
+                )) &&
             (identical(other.metricGroups, metricGroups) ||
-                const DeepCollectionEquality().equals(other.metricGroups, metricGroups)) &&
-            (identical(other.events, events) || const DeepCollectionEquality().equals(other.events, events)) &&
+                const DeepCollectionEquality().equals(
+                  other.metricGroups,
+                  metricGroups,
+                )) &&
+            (identical(other.events, events) ||
+                const DeepCollectionEquality().equals(other.events, events)) &&
             (identical(other.eventSettings, eventSettings) ||
-                const DeepCollectionEquality().equals(other.eventSettings, eventSettings)) &&
+                const DeepCollectionEquality().equals(
+                  other.eventSettings,
+                  eventSettings,
+                )) &&
             (identical(other.metricSettings, metricSettings) ||
-                const DeepCollectionEquality().equals(other.metricSettings, metricSettings)) &&
-            (identical(other.groups, groups) || const DeepCollectionEquality().equals(other.groups, groups)));
+                const DeepCollectionEquality().equals(
+                  other.metricSettings,
+                  metricSettings,
+                )) &&
+            (identical(other.groups, groups) ||
+                const DeepCollectionEquality().equals(other.groups, groups)));
   }
 
   @override
@@ -5381,10 +6627,16 @@ extension $PatientSettingsExtension on PatientSettings {
       datePreset: (datePreset != null ? datePreset.value : this.datePreset),
       theme: (theme != null ? theme.value : this.theme),
       metrics: (metrics != null ? metrics.value : this.metrics),
-      metricGroups: (metricGroups != null ? metricGroups.value : this.metricGroups),
+      metricGroups: (metricGroups != null
+          ? metricGroups.value
+          : this.metricGroups),
       events: (events != null ? events.value : this.events),
-      eventSettings: (eventSettings != null ? eventSettings.value : this.eventSettings),
-      metricSettings: (metricSettings != null ? metricSettings.value : this.metricSettings),
+      eventSettings: (eventSettings != null
+          ? eventSettings.value
+          : this.eventSettings),
+      metricSettings: (metricSettings != null
+          ? metricSettings.value
+          : this.metricSettings),
       groups: (groups != null ? groups.value : this.groups),
     );
   }
@@ -5394,7 +6646,8 @@ extension $PatientSettingsExtension on PatientSettings {
 class PatientsSettings {
   const PatientsSettings({this.version, this.$default, this.patients});
 
-  factory PatientsSettings.fromJson(Map<String, dynamic> json) => _$PatientsSettingsFromJson(json);
+  factory PatientsSettings.fromJson(Map<String, dynamic> json) =>
+      _$PatientsSettingsFromJson(json);
 
   static const toJsonFactory = _$PatientsSettingsToJson;
   Map<String, dynamic> toJson() => _$PatientsSettingsToJson(this);
@@ -5411,9 +6664,21 @@ class PatientsSettings {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is PatientsSettings &&
-            (identical(other.version, version) || const DeepCollectionEquality().equals(other.version, version)) &&
-            (identical(other.$default, $default) || const DeepCollectionEquality().equals(other.$default, $default)) &&
-            (identical(other.patients, patients) || const DeepCollectionEquality().equals(other.patients, patients)));
+            (identical(other.version, version) ||
+                const DeepCollectionEquality().equals(
+                  other.version,
+                  version,
+                )) &&
+            (identical(other.$default, $default) ||
+                const DeepCollectionEquality().equals(
+                  other.$default,
+                  $default,
+                )) &&
+            (identical(other.patients, patients) ||
+                const DeepCollectionEquality().equals(
+                  other.patients,
+                  patients,
+                )));
   }
 
   @override
@@ -5428,7 +6693,11 @@ class PatientsSettings {
 }
 
 extension $PatientsSettingsExtension on PatientsSettings {
-  PatientsSettings copyWith({int? version, PatientSettings? $default, List<PatientSettings>? patients}) {
+  PatientsSettings copyWith({
+    int? version,
+    PatientSettings? $default,
+    List<PatientSettings>? patients,
+  }) {
     return PatientsSettings(
       version: version ?? this.version,
       $default: $default ?? this.$default,
@@ -5476,7 +6745,11 @@ class Person {
   final String? userName;
   @JsonKey(name: 'rights', defaultValue: <Right>[])
   final List<Right>? rights;
-  @JsonKey(name: 'types', toJson: userTypeListToJson, fromJson: userTypeListFromJson)
+  @JsonKey(
+    name: 'types',
+    toJson: userTypeListToJson,
+    fromJson: userTypeListFromJson,
+  )
   final List<enums.UserType>? types;
   @JsonKey(name: 'created')
   final DateTime? created;
@@ -5498,18 +6771,40 @@ class Person {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Person &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.userName, userName) || const DeepCollectionEquality().equals(other.userName, userName)) &&
-            (identical(other.rights, rights) || const DeepCollectionEquality().equals(other.rights, rights)) &&
-            (identical(other.types, types) || const DeepCollectionEquality().equals(other.types, types)) &&
-            (identical(other.created, created) || const DeepCollectionEquality().equals(other.created, created)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.surname, surname) || const DeepCollectionEquality().equals(other.surname, surname)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.userName, userName) ||
+                const DeepCollectionEquality().equals(
+                  other.userName,
+                  userName,
+                )) &&
+            (identical(other.rights, rights) ||
+                const DeepCollectionEquality().equals(other.rights, rights)) &&
+            (identical(other.types, types) ||
+                const DeepCollectionEquality().equals(other.types, types)) &&
+            (identical(other.created, created) ||
+                const DeepCollectionEquality().equals(
+                  other.created,
+                  created,
+                )) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.surname, surname) ||
+                const DeepCollectionEquality().equals(
+                  other.surname,
+                  surname,
+                )) &&
             (identical(other.identifier, identifier) ||
-                const DeepCollectionEquality().equals(other.identifier, identifier)) &&
-            (identical(other.birth, birth) || const DeepCollectionEquality().equals(other.birth, birth)) &&
-            (identical(other.email, email) || const DeepCollectionEquality().equals(other.email, email)) &&
-            (identical(other.phone, phone) || const DeepCollectionEquality().equals(other.phone, phone)));
+                const DeepCollectionEquality().equals(
+                  other.identifier,
+                  identifier,
+                )) &&
+            (identical(other.birth, birth) ||
+                const DeepCollectionEquality().equals(other.birth, birth)) &&
+            (identical(other.email, email) ||
+                const DeepCollectionEquality().equals(other.email, email)) &&
+            (identical(other.phone, phone) ||
+                const DeepCollectionEquality().equals(other.phone, phone)));
   }
 
   @override
@@ -5604,7 +6899,8 @@ class PersonCreation {
     this.phone,
   });
 
-  factory PersonCreation.fromJson(Map<String, dynamic> json) => _$PersonCreationFromJson(json);
+  factory PersonCreation.fromJson(Map<String, dynamic> json) =>
+      _$PersonCreationFromJson(json);
 
   static const toJsonFactory = _$PersonCreationToJson;
   Map<String, dynamic> toJson() => _$PersonCreationToJson(this);
@@ -5615,7 +6911,11 @@ class PersonCreation {
   final String? password;
   @JsonKey(name: 'profilePicture')
   final String? profilePicture;
-  @JsonKey(name: 'types', toJson: userTypeListToJson, fromJson: userTypeListFromJson)
+  @JsonKey(
+    name: 'types',
+    toJson: userTypeListToJson,
+    fromJson: userTypeListFromJson,
+  )
   final List<enums.UserType>? types;
   @JsonKey(name: 'name')
   final String? name;
@@ -5635,18 +6935,41 @@ class PersonCreation {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is PersonCreation &&
-            (identical(other.userName, userName) || const DeepCollectionEquality().equals(other.userName, userName)) &&
-            (identical(other.password, password) || const DeepCollectionEquality().equals(other.password, password)) &&
+            (identical(other.userName, userName) ||
+                const DeepCollectionEquality().equals(
+                  other.userName,
+                  userName,
+                )) &&
+            (identical(other.password, password) ||
+                const DeepCollectionEquality().equals(
+                  other.password,
+                  password,
+                )) &&
             (identical(other.profilePicture, profilePicture) ||
-                const DeepCollectionEquality().equals(other.profilePicture, profilePicture)) &&
-            (identical(other.types, types) || const DeepCollectionEquality().equals(other.types, types)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.surname, surname) || const DeepCollectionEquality().equals(other.surname, surname)) &&
+                const DeepCollectionEquality().equals(
+                  other.profilePicture,
+                  profilePicture,
+                )) &&
+            (identical(other.types, types) ||
+                const DeepCollectionEquality().equals(other.types, types)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.surname, surname) ||
+                const DeepCollectionEquality().equals(
+                  other.surname,
+                  surname,
+                )) &&
             (identical(other.identifier, identifier) ||
-                const DeepCollectionEquality().equals(other.identifier, identifier)) &&
-            (identical(other.birth, birth) || const DeepCollectionEquality().equals(other.birth, birth)) &&
-            (identical(other.email, email) || const DeepCollectionEquality().equals(other.email, email)) &&
-            (identical(other.phone, phone) || const DeepCollectionEquality().equals(other.phone, phone)));
+                const DeepCollectionEquality().equals(
+                  other.identifier,
+                  identifier,
+                )) &&
+            (identical(other.birth, birth) ||
+                const DeepCollectionEquality().equals(other.birth, birth)) &&
+            (identical(other.email, email) ||
+                const DeepCollectionEquality().equals(other.email, email)) &&
+            (identical(other.phone, phone) ||
+                const DeepCollectionEquality().equals(other.phone, phone)));
   }
 
   @override
@@ -5709,7 +7032,9 @@ extension $PersonCreationExtension on PersonCreation {
     return PersonCreation(
       userName: (userName != null ? userName.value : this.userName),
       password: (password != null ? password.value : this.password),
-      profilePicture: (profilePicture != null ? profilePicture.value : this.profilePicture),
+      profilePicture: (profilePicture != null
+          ? profilePicture.value
+          : this.profilePicture),
       types: (types != null ? types.value : this.types),
       name: (name != null ? name.value : this.name),
       surname: (surname != null ? surname.value : this.surname),
@@ -5725,7 +7050,8 @@ extension $PersonCreationExtension on PersonCreation {
 class ProfilePicture {
   const ProfilePicture({this.data});
 
-  factory ProfilePicture.fromJson(Map<String, dynamic> json) => _$ProfilePictureFromJson(json);
+  factory ProfilePicture.fromJson(Map<String, dynamic> json) =>
+      _$ProfilePictureFromJson(json);
 
   static const toJsonFactory = _$ProfilePictureToJson;
   Map<String, dynamic> toJson() => _$ProfilePictureToJson(this);
@@ -5738,14 +7064,16 @@ class ProfilePicture {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is ProfilePicture &&
-            (identical(other.data, data) || const DeepCollectionEquality().equals(other.data, data)));
+            (identical(other.data, data) ||
+                const DeepCollectionEquality().equals(other.data, data)));
   }
 
   @override
   String toString() => jsonEncode(this);
 
   @override
-  int get hashCode => const DeepCollectionEquality().hash(data) ^ runtimeType.hashCode;
+  int get hashCode =>
+      const DeepCollectionEquality().hash(data) ^ runtimeType.hashCode;
 }
 
 extension $ProfilePictureExtension on ProfilePicture {
@@ -5780,10 +7108,17 @@ class Proxy {
     return identical(this, other) ||
         (other is Proxy &&
             (identical(other.proxyAuth, proxyAuth) ||
-                const DeepCollectionEquality().equals(other.proxyAuth, proxyAuth)) &&
+                const DeepCollectionEquality().equals(
+                  other.proxyAuth,
+                  proxyAuth,
+                )) &&
             (identical(other.autoRegister, autoRegister) ||
-                const DeepCollectionEquality().equals(other.autoRegister, autoRegister)) &&
-            (identical(other.header, header) || const DeepCollectionEquality().equals(other.header, header)));
+                const DeepCollectionEquality().equals(
+                  other.autoRegister,
+                  autoRegister,
+                )) &&
+            (identical(other.header, header) ||
+                const DeepCollectionEquality().equals(other.header, header)));
   }
 
   @override
@@ -5806,10 +7141,16 @@ extension $ProxyExtension on Proxy {
     );
   }
 
-  Proxy copyWithWrapped({Wrapped<bool?>? proxyAuth, Wrapped<bool?>? autoRegister, Wrapped<String?>? header}) {
+  Proxy copyWithWrapped({
+    Wrapped<bool?>? proxyAuth,
+    Wrapped<bool?>? autoRegister,
+    Wrapped<String?>? header,
+  }) {
     return Proxy(
       proxyAuth: (proxyAuth != null ? proxyAuth.value : this.proxyAuth),
-      autoRegister: (autoRegister != null ? autoRegister.value : this.autoRegister),
+      autoRegister: (autoRegister != null
+          ? autoRegister.value
+          : this.autoRegister),
       header: (header != null ? header.value : this.header),
     );
   }
@@ -5832,7 +7173,11 @@ class Right {
   final DateTime? start;
   @JsonKey(name: 'stop')
   final DateTime? stop;
-  @JsonKey(name: 'type', toJson: rightTypeNullableToJson, fromJson: rightTypeNullableFromJson)
+  @JsonKey(
+    name: 'type',
+    toJson: rightTypeNullableToJson,
+    fromJson: rightTypeNullableFromJson,
+  )
   final enums.RightType? type;
   static const fromJsonFactory = _$RightFromJson;
 
@@ -5840,11 +7185,19 @@ class Right {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Right &&
-            (identical(other.personId, personId) || const DeepCollectionEquality().equals(other.personId, personId)) &&
-            (identical(other.userId, userId) || const DeepCollectionEquality().equals(other.userId, userId)) &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)));
+            (identical(other.personId, personId) ||
+                const DeepCollectionEquality().equals(
+                  other.personId,
+                  personId,
+                )) &&
+            (identical(other.userId, userId) ||
+                const DeepCollectionEquality().equals(other.userId, userId)) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)));
   }
 
   @override
@@ -5861,7 +7214,13 @@ class Right {
 }
 
 extension $RightExtension on Right {
-  Right copyWith({int? personId, int? userId, DateTime? start, DateTime? stop, enums.RightType? type}) {
+  Right copyWith({
+    int? personId,
+    int? userId,
+    DateTime? start,
+    DateTime? stop,
+    enums.RightType? type,
+  }) {
     return Right(
       personId: personId ?? this.personId,
       userId: userId ?? this.userId,
@@ -5890,9 +7249,17 @@ extension $RightExtension on Right {
 
 @JsonSerializable(explicitToJson: true)
 class SearchEvent {
-  const SearchEvent({required this.type, this.value, this.from, this.to, this.source, this.filterSource});
+  const SearchEvent({
+    required this.type,
+    this.value,
+    this.from,
+    this.to,
+    this.source,
+    this.filterSource,
+  });
 
-  factory SearchEvent.fromJson(Map<String, dynamic> json) => _$SearchEventFromJson(json);
+  factory SearchEvent.fromJson(Map<String, dynamic> json) =>
+      _$SearchEventFromJson(json);
 
   static const toJsonFactory = _$SearchEventToJson;
   Map<String, dynamic> toJson() => _$SearchEventToJson(this);
@@ -5905,7 +7272,11 @@ class SearchEvent {
   final DateTime? from;
   @JsonKey(name: 'to')
   final DateTime? to;
-  @JsonKey(name: 'source', toJson: importTypesNullableToJson, fromJson: importTypesNullableFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesNullableToJson,
+    fromJson: importTypesNullableFromJson,
+  )
   final enums.ImportTypes? source;
   @JsonKey(name: 'filterSource')
   final bool? filterSource;
@@ -5915,13 +7286,21 @@ class SearchEvent {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is SearchEvent &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.value, value) || const DeepCollectionEquality().equals(other.value, value)) &&
-            (identical(other.from, from) || const DeepCollectionEquality().equals(other.from, from)) &&
-            (identical(other.to, to) || const DeepCollectionEquality().equals(other.to, to)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.value, value) ||
+                const DeepCollectionEquality().equals(other.value, value)) &&
+            (identical(other.from, from) ||
+                const DeepCollectionEquality().equals(other.from, from)) &&
+            (identical(other.to, to) ||
+                const DeepCollectionEquality().equals(other.to, to)) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)) &&
             (identical(other.filterSource, filterSource) ||
-                const DeepCollectionEquality().equals(other.filterSource, filterSource)));
+                const DeepCollectionEquality().equals(
+                  other.filterSource,
+                  filterSource,
+                )));
   }
 
   @override
@@ -5971,7 +7350,9 @@ extension $SearchEventExtension on SearchEvent {
       from: (from != null ? from.value : this.from),
       to: (to != null ? to.value : this.to),
       source: (source != null ? source.value : this.source),
-      filterSource: (filterSource != null ? filterSource.value : this.filterSource),
+      filterSource: (filterSource != null
+          ? filterSource.value
+          : this.filterSource),
     );
   }
 }
@@ -5990,7 +7371,8 @@ class SearchMetric {
     this.filterSource,
   });
 
-  factory SearchMetric.fromJson(Map<String, dynamic> json) => _$SearchMetricFromJson(json);
+  factory SearchMetric.fromJson(Map<String, dynamic> json) =>
+      _$SearchMetricFromJson(json);
 
   static const toJsonFactory = _$SearchMetricToJson;
   Map<String, dynamic> toJson() => _$SearchMetricToJson(this);
@@ -6007,7 +7389,11 @@ class SearchMetric {
   final int? minValue;
   @JsonKey(name: 'maxValue')
   final int? maxValue;
-  @JsonKey(name: 'source', toJson: importTypesNullableToJson, fromJson: importTypesNullableFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesNullableToJson,
+    fromJson: importTypesNullableFromJson,
+  )
   final enums.ImportTypes? source;
   @JsonKey(name: 'isTrue')
   final bool? isTrue;
@@ -6019,16 +7405,33 @@ class SearchMetric {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is SearchMetric &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.value, value) || const DeepCollectionEquality().equals(other.value, value)) &&
-            (identical(other.from, from) || const DeepCollectionEquality().equals(other.from, from)) &&
-            (identical(other.to, to) || const DeepCollectionEquality().equals(other.to, to)) &&
-            (identical(other.minValue, minValue) || const DeepCollectionEquality().equals(other.minValue, minValue)) &&
-            (identical(other.maxValue, maxValue) || const DeepCollectionEquality().equals(other.maxValue, maxValue)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)) &&
-            (identical(other.isTrue, isTrue) || const DeepCollectionEquality().equals(other.isTrue, isTrue)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.value, value) ||
+                const DeepCollectionEquality().equals(other.value, value)) &&
+            (identical(other.from, from) ||
+                const DeepCollectionEquality().equals(other.from, from)) &&
+            (identical(other.to, to) ||
+                const DeepCollectionEquality().equals(other.to, to)) &&
+            (identical(other.minValue, minValue) ||
+                const DeepCollectionEquality().equals(
+                  other.minValue,
+                  minValue,
+                )) &&
+            (identical(other.maxValue, maxValue) ||
+                const DeepCollectionEquality().equals(
+                  other.maxValue,
+                  maxValue,
+                )) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)) &&
+            (identical(other.isTrue, isTrue) ||
+                const DeepCollectionEquality().equals(other.isTrue, isTrue)) &&
             (identical(other.filterSource, filterSource) ||
-                const DeepCollectionEquality().equals(other.filterSource, filterSource)));
+                const DeepCollectionEquality().equals(
+                  other.filterSource,
+                  filterSource,
+                )));
   }
 
   @override
@@ -6093,16 +7496,26 @@ extension $SearchMetricExtension on SearchMetric {
       maxValue: (maxValue != null ? maxValue.value : this.maxValue),
       source: (source != null ? source.value : this.source),
       isTrue: (isTrue != null ? isTrue.value : this.isTrue),
-      filterSource: (filterSource != null ? filterSource.value : this.filterSource),
+      filterSource: (filterSource != null
+          ? filterSource.value
+          : this.filterSource),
     );
   }
 }
 
 @JsonSerializable(explicitToJson: true)
 class Session {
-  const Session({required this.sessionId, this.ip, this.location, this.userAgent, this.start, this.stop});
+  const Session({
+    required this.sessionId,
+    this.ip,
+    this.location,
+    this.userAgent,
+    this.start,
+    this.stop,
+  });
 
-  factory Session.fromJson(Map<String, dynamic> json) => _$SessionFromJson(json);
+  factory Session.fromJson(Map<String, dynamic> json) =>
+      _$SessionFromJson(json);
 
   static const toJsonFactory = _$SessionToJson;
   Map<String, dynamic> toJson() => _$SessionToJson(this);
@@ -6126,13 +7539,26 @@ class Session {
     return identical(this, other) ||
         (other is Session &&
             (identical(other.sessionId, sessionId) ||
-                const DeepCollectionEquality().equals(other.sessionId, sessionId)) &&
-            (identical(other.ip, ip) || const DeepCollectionEquality().equals(other.ip, ip)) &&
-            (identical(other.location, location) || const DeepCollectionEquality().equals(other.location, location)) &&
+                const DeepCollectionEquality().equals(
+                  other.sessionId,
+                  sessionId,
+                )) &&
+            (identical(other.ip, ip) ||
+                const DeepCollectionEquality().equals(other.ip, ip)) &&
+            (identical(other.location, location) ||
+                const DeepCollectionEquality().equals(
+                  other.location,
+                  location,
+                )) &&
             (identical(other.userAgent, userAgent) ||
-                const DeepCollectionEquality().equals(other.userAgent, userAgent)) &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)));
+                const DeepCollectionEquality().equals(
+                  other.userAgent,
+                  userAgent,
+                )) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)));
   }
 
   @override
@@ -6224,15 +7650,41 @@ class Smtp {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Smtp &&
-            (identical(other.enabled, enabled) || const DeepCollectionEquality().equals(other.enabled, enabled)) &&
-            (identical(other.smtpHost, smtpHost) || const DeepCollectionEquality().equals(other.smtpHost, smtpHost)) &&
-            (identical(other.smtpPort, smtpPort) || const DeepCollectionEquality().equals(other.smtpPort, smtpPort)) &&
+            (identical(other.enabled, enabled) ||
+                const DeepCollectionEquality().equals(
+                  other.enabled,
+                  enabled,
+                )) &&
+            (identical(other.smtpHost, smtpHost) ||
+                const DeepCollectionEquality().equals(
+                  other.smtpHost,
+                  smtpHost,
+                )) &&
+            (identical(other.smtpPort, smtpPort) ||
+                const DeepCollectionEquality().equals(
+                  other.smtpPort,
+                  smtpPort,
+                )) &&
             (identical(other.enableSsl, enableSsl) ||
-                const DeepCollectionEquality().equals(other.enableSsl, enableSsl)) &&
+                const DeepCollectionEquality().equals(
+                  other.enableSsl,
+                  enableSsl,
+                )) &&
             (identical(other.fromEmail, fromEmail) ||
-                const DeepCollectionEquality().equals(other.fromEmail, fromEmail)) &&
-            (identical(other.userName, userName) || const DeepCollectionEquality().equals(other.userName, userName)) &&
-            (identical(other.password, password) || const DeepCollectionEquality().equals(other.password, password)));
+                const DeepCollectionEquality().equals(
+                  other.fromEmail,
+                  fromEmail,
+                )) &&
+            (identical(other.userName, userName) ||
+                const DeepCollectionEquality().equals(
+                  other.userName,
+                  userName,
+                )) &&
+            (identical(other.password, password) ||
+                const DeepCollectionEquality().equals(
+                  other.password,
+                  password,
+                )));
   }
 
   @override
@@ -6294,7 +7746,12 @@ extension $SmtpExtension on Smtp {
 
 @JsonSerializable(explicitToJson: true)
 class Status {
-  const Status({required this.init, required this.externalAuth, this.error, required this.oauths});
+  const Status({
+    required this.init,
+    required this.externalAuth,
+    this.error,
+    required this.oauths,
+  });
 
   factory Status.fromJson(Map<String, dynamic> json) => _$StatusFromJson(json);
 
@@ -6315,11 +7772,17 @@ class Status {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Status &&
-            (identical(other.init, init) || const DeepCollectionEquality().equals(other.init, init)) &&
+            (identical(other.init, init) ||
+                const DeepCollectionEquality().equals(other.init, init)) &&
             (identical(other.externalAuth, externalAuth) ||
-                const DeepCollectionEquality().equals(other.externalAuth, externalAuth)) &&
-            (identical(other.error, error) || const DeepCollectionEquality().equals(other.error, error)) &&
-            (identical(other.oauths, oauths) || const DeepCollectionEquality().equals(other.oauths, oauths)));
+                const DeepCollectionEquality().equals(
+                  other.externalAuth,
+                  externalAuth,
+                )) &&
+            (identical(other.error, error) ||
+                const DeepCollectionEquality().equals(other.error, error)) &&
+            (identical(other.oauths, oauths) ||
+                const DeepCollectionEquality().equals(other.oauths, oauths)));
   }
 
   @override
@@ -6335,7 +7798,12 @@ class Status {
 }
 
 extension $StatusExtension on Status {
-  Status copyWith({bool? init, bool? externalAuth, String? error, List<OauthConnection>? oauths}) {
+  Status copyWith({
+    bool? init,
+    bool? externalAuth,
+    String? error,
+    List<OauthConnection>? oauths,
+  }) {
     return Status(
       init: init ?? this.init,
       externalAuth: externalAuth ?? this.externalAuth,
@@ -6352,7 +7820,9 @@ extension $StatusExtension on Status {
   }) {
     return Status(
       init: (init != null ? init.value : this.init),
-      externalAuth: (externalAuth != null ? externalAuth.value : this.externalAuth),
+      externalAuth: (externalAuth != null
+          ? externalAuth.value
+          : this.externalAuth),
       error: (error != null ? error.value : this.error),
       oauths: (oauths != null ? oauths.value : this.oauths),
     );
@@ -6378,8 +7848,10 @@ class TaskId {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is TaskId &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.jobId, jobId) || const DeepCollectionEquality().equals(other.jobId, jobId)));
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.jobId, jobId) ||
+                const DeepCollectionEquality().equals(other.jobId, jobId)));
   }
 
   @override
@@ -6387,7 +7859,9 @@ class TaskId {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(id) ^ const DeepCollectionEquality().hash(jobId) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(jobId) ^
+      runtimeType.hashCode;
 }
 
 extension $TaskIdExtension on TaskId {
@@ -6396,7 +7870,10 @@ extension $TaskIdExtension on TaskId {
   }
 
   TaskId copyWithWrapped({Wrapped<String>? id, Wrapped<String>? jobId}) {
-    return TaskId(id: (id != null ? id.value : this.id), jobId: (jobId != null ? jobId.value : this.jobId));
+    return TaskId(
+      id: (id != null ? id.value : this.id),
+      jobId: (jobId != null ? jobId.value : this.jobId),
+    );
   }
 }
 
@@ -6413,7 +7890,8 @@ class TaskResult {
     required this.description,
   });
 
-  factory TaskResult.fromJson(Map<String, dynamic> json) => _$TaskResultFromJson(json);
+  factory TaskResult.fromJson(Map<String, dynamic> json) =>
+      _$TaskResultFromJson(json);
 
   static const toJsonFactory = _$TaskResultToJson;
   Map<String, dynamic> toJson() => _$TaskResultToJson(this);
@@ -6430,7 +7908,11 @@ class TaskResult {
   final DateTime start;
   @JsonKey(name: 'stop')
   final DateTime? stop;
-  @JsonKey(name: 'status', toJson: jobStatusNullableToJson, fromJson: jobStatusNullableFromJson)
+  @JsonKey(
+    name: 'status',
+    toJson: jobStatusNullableToJson,
+    fromJson: jobStatusNullableFromJson,
+  )
   final enums.JobStatus? status;
   @JsonKey(name: 'description')
   final String description;
@@ -6440,15 +7922,28 @@ class TaskResult {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is TaskResult &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.progress, progress) || const DeepCollectionEquality().equals(other.progress, progress)) &&
-            (identical(other.result, result) || const DeepCollectionEquality().equals(other.result, result)) &&
-            (identical(other.error, error) || const DeepCollectionEquality().equals(other.error, error)) &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)) &&
-            (identical(other.status, status) || const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.progress, progress) ||
+                const DeepCollectionEquality().equals(
+                  other.progress,
+                  progress,
+                )) &&
+            (identical(other.result, result) ||
+                const DeepCollectionEquality().equals(other.result, result)) &&
+            (identical(other.error, error) ||
+                const DeepCollectionEquality().equals(other.error, error)) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)));
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )));
   }
 
   @override
@@ -6515,7 +8010,13 @@ extension $TaskResultExtension on TaskResult {
 
 @JsonSerializable(explicitToJson: true)
 class Unit {
-  const Unit({required this.type, required this.id, required this.code, this.description, this.baseUnit});
+  const Unit({
+    required this.type,
+    required this.id,
+    required this.code,
+    this.description,
+    this.baseUnit,
+  });
 
   factory Unit.fromJson(Map<String, dynamic> json) => _$UnitFromJson(json);
 
@@ -6538,12 +8039,22 @@ class Unit {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is Unit &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.code, code) || const DeepCollectionEquality().equals(other.code, code)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.code, code) ||
+                const DeepCollectionEquality().equals(other.code, code)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
-            (identical(other.baseUnit, baseUnit) || const DeepCollectionEquality().equals(other.baseUnit, baseUnit)));
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.baseUnit, baseUnit) ||
+                const DeepCollectionEquality().equals(
+                  other.baseUnit,
+                  baseUnit,
+                )));
   }
 
   @override
@@ -6560,7 +8071,13 @@ class Unit {
 }
 
 extension $UnitExtension on Unit {
-  Unit copyWith({enums.UnitType? type, int? id, String? code, String? description, dynamic baseUnit}) {
+  Unit copyWith({
+    enums.UnitType? type,
+    int? id,
+    String? code,
+    String? description,
+    dynamic baseUnit,
+  }) {
     return Unit(
       type: type ?? this.type,
       id: id ?? this.id,
@@ -6601,7 +8118,8 @@ class UpdateEvent {
     required this.sourceId,
   });
 
-  factory UpdateEvent.fromJson(Map<String, dynamic> json) => _$UpdateEventFromJson(json);
+  factory UpdateEvent.fromJson(Map<String, dynamic> json) =>
+      _$UpdateEventFromJson(json);
 
   static const toJsonFactory = _$UpdateEventToJson;
   Map<String, dynamic> toJson() => _$UpdateEventToJson(this);
@@ -6620,7 +8138,11 @@ class UpdateEvent {
   final String? tag;
   @JsonKey(name: 'notificationTime')
   final DateTime? notificationTime;
-  @JsonKey(name: 'source', toJson: importTypesNullableToJson, fromJson: importTypesNullableFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesNullableToJson,
+    fromJson: importTypesNullableFromJson,
+  )
   final enums.ImportTypes? source;
   @JsonKey(name: 'sourceId')
   final String sourceId;
@@ -6630,17 +8152,33 @@ class UpdateEvent {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UpdateEvent &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)) &&
-            (identical(other.tag, tag) || const DeepCollectionEquality().equals(other.tag, tag)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
             (identical(other.notificationTime, notificationTime) ||
-                const DeepCollectionEquality().equals(other.notificationTime, notificationTime)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)) &&
-            (identical(other.sourceId, sourceId) || const DeepCollectionEquality().equals(other.sourceId, sourceId)));
+                const DeepCollectionEquality().equals(
+                  other.notificationTime,
+                  notificationTime,
+                )) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)) &&
+            (identical(other.sourceId, sourceId) ||
+                const DeepCollectionEquality().equals(
+                  other.sourceId,
+                  sourceId,
+                )));
   }
 
   @override
@@ -6703,7 +8241,9 @@ extension $UpdateEventExtension on UpdateEvent {
       start: (start != null ? start.value : this.start),
       stop: (stop != null ? stop.value : this.stop),
       tag: (tag != null ? tag.value : this.tag),
-      notificationTime: (notificationTime != null ? notificationTime.value : this.notificationTime),
+      notificationTime: (notificationTime != null
+          ? notificationTime.value
+          : this.notificationTime),
       source: (source != null ? source.value : this.source),
       sourceId: (sourceId != null ? sourceId.value : this.sourceId),
     );
@@ -6722,7 +8262,8 @@ class UpdateEventType {
     required this.groupId,
   });
 
-  factory UpdateEventType.fromJson(Map<String, dynamic> json) => _$UpdateEventTypeFromJson(json);
+  factory UpdateEventType.fromJson(Map<String, dynamic> json) =>
+      _$UpdateEventTypeFromJson(json);
 
   static const toJsonFactory = _$UpdateEventTypeToJson;
   Map<String, dynamic> toJson() => _$UpdateEventTypeToJson(this);
@@ -6747,16 +8288,32 @@ class UpdateEventType {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UpdateEventType &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
             (identical(other.standAlone, standAlone) ||
-                const DeepCollectionEquality().equals(other.standAlone, standAlone)) &&
-            (identical(other.visible, visible) || const DeepCollectionEquality().equals(other.visible, visible)) &&
+                const DeepCollectionEquality().equals(
+                  other.standAlone,
+                  standAlone,
+                )) &&
+            (identical(other.visible, visible) ||
+                const DeepCollectionEquality().equals(
+                  other.visible,
+                  visible,
+                )) &&
             (identical(other.timeDifference, timeDifference) ||
-                const DeepCollectionEquality().equals(other.timeDifference, timeDifference)) &&
-            (identical(other.groupId, groupId) || const DeepCollectionEquality().equals(other.groupId, groupId)));
+                const DeepCollectionEquality().equals(
+                  other.timeDifference,
+                  timeDifference,
+                )) &&
+            (identical(other.groupId, groupId) ||
+                const DeepCollectionEquality().equals(other.groupId, groupId)));
   }
 
   @override
@@ -6810,7 +8367,9 @@ extension $UpdateEventTypeExtension on UpdateEventType {
       description: (description != null ? description.value : this.description),
       standAlone: (standAlone != null ? standAlone.value : this.standAlone),
       visible: (visible != null ? visible.value : this.visible),
-      timeDifference: (timeDifference != null ? timeDifference.value : this.timeDifference),
+      timeDifference: (timeDifference != null
+          ? timeDifference.value
+          : this.timeDifference),
       groupId: (groupId != null ? groupId.value : this.groupId),
     );
   }
@@ -6828,7 +8387,8 @@ class UpdateFile {
     required this.description,
   });
 
-  factory UpdateFile.fromJson(Map<String, dynamic> json) => _$UpdateFileFromJson(json);
+  factory UpdateFile.fromJson(Map<String, dynamic> json) =>
+      _$UpdateFileFromJson(json);
 
   static const toJsonFactory = _$UpdateFileToJson;
   Map<String, dynamic> toJson() => _$UpdateFileToJson(this);
@@ -6837,7 +8397,11 @@ class UpdateFile {
   final int? id;
   @JsonKey(name: 'dataType')
   final String dataType;
-  @JsonKey(name: 'type', toJson: fileTypeNullableToJson, fromJson: fileTypeNullableFromJson)
+  @JsonKey(
+    name: 'type',
+    toJson: fileTypeNullableToJson,
+    fromJson: fileTypeNullableFromJson,
+  )
   final enums.FileType? type;
   @JsonKey(name: 'start')
   final DateTime? start;
@@ -6853,14 +8417,26 @@ class UpdateFile {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UpdateFile &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.dataType, dataType) || const DeepCollectionEquality().equals(other.dataType, dataType)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.start, start) || const DeepCollectionEquality().equals(other.start, start)) &&
-            (identical(other.stop, stop) || const DeepCollectionEquality().equals(other.stop, stop)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.dataType, dataType) ||
+                const DeepCollectionEquality().equals(
+                  other.dataType,
+                  dataType,
+                )) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.start, start) ||
+                const DeepCollectionEquality().equals(other.start, start)) &&
+            (identical(other.stop, stop) ||
+                const DeepCollectionEquality().equals(other.stop, stop)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)));
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )));
   }
 
   @override
@@ -6922,9 +8498,16 @@ extension $UpdateFileExtension on UpdateFile {
 
 @JsonSerializable(explicitToJson: true)
 class UpdateGroup {
-  const UpdateGroup({this.id, required this.name, required this.description, this.showOnDashboard, this.showTitle});
+  const UpdateGroup({
+    this.id,
+    required this.name,
+    required this.description,
+    this.showOnDashboard,
+    this.showTitle,
+  });
 
-  factory UpdateGroup.fromJson(Map<String, dynamic> json) => _$UpdateGroupFromJson(json);
+  factory UpdateGroup.fromJson(Map<String, dynamic> json) =>
+      _$UpdateGroupFromJson(json);
 
   static const toJsonFactory = _$UpdateGroupToJson;
   Map<String, dynamic> toJson() => _$UpdateGroupToJson(this);
@@ -6945,14 +8528,25 @@ class UpdateGroup {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UpdateGroup &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
             (identical(other.showOnDashboard, showOnDashboard) ||
-                const DeepCollectionEquality().equals(other.showOnDashboard, showOnDashboard)) &&
+                const DeepCollectionEquality().equals(
+                  other.showOnDashboard,
+                  showOnDashboard,
+                )) &&
             (identical(other.showTitle, showTitle) ||
-                const DeepCollectionEquality().equals(other.showTitle, showTitle)));
+                const DeepCollectionEquality().equals(
+                  other.showTitle,
+                  showTitle,
+                )));
   }
 
   @override
@@ -6969,7 +8563,13 @@ class UpdateGroup {
 }
 
 extension $UpdateGroupExtension on UpdateGroup {
-  UpdateGroup copyWith({int? id, String? name, String? description, bool? showOnDashboard, bool? showTitle}) {
+  UpdateGroup copyWith({
+    int? id,
+    String? name,
+    String? description,
+    bool? showOnDashboard,
+    bool? showTitle,
+  }) {
     return UpdateGroup(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -6990,7 +8590,9 @@ extension $UpdateGroupExtension on UpdateGroup {
       id: (id != null ? id.value : this.id),
       name: (name != null ? name.value : this.name),
       description: (description != null ? description.value : this.description),
-      showOnDashboard: (showOnDashboard != null ? showOnDashboard.value : this.showOnDashboard),
+      showOnDashboard: (showOnDashboard != null
+          ? showOnDashboard.value
+          : this.showOnDashboard),
       showTitle: (showTitle != null ? showTitle.value : this.showTitle),
     );
   }
@@ -7009,7 +8611,8 @@ class UpdateMetric {
     required this.sourceId,
   });
 
-  factory UpdateMetric.fromJson(Map<String, dynamic> json) => _$UpdateMetricFromJson(json);
+  factory UpdateMetric.fromJson(Map<String, dynamic> json) =>
+      _$UpdateMetricFromJson(json);
 
   static const toJsonFactory = _$UpdateMetricToJson;
   Map<String, dynamic> toJson() => _$UpdateMetricToJson(this);
@@ -7026,7 +8629,11 @@ class UpdateMetric {
   final String? tag;
   @JsonKey(name: 'type')
   final int type;
-  @JsonKey(name: 'source', toJson: importTypesNullableToJson, fromJson: importTypesNullableFromJson)
+  @JsonKey(
+    name: 'source',
+    toJson: importTypesNullableToJson,
+    fromJson: importTypesNullableFromJson,
+  )
   final enums.ImportTypes? source;
   @JsonKey(name: 'sourceId')
   final String sourceId;
@@ -7036,14 +8643,25 @@ class UpdateMetric {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UpdateMetric &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.unit, unit) || const DeepCollectionEquality().equals(other.unit, unit)) &&
-            (identical(other.date, date) || const DeepCollectionEquality().equals(other.date, date)) &&
-            (identical(other.value, value) || const DeepCollectionEquality().equals(other.value, value)) &&
-            (identical(other.tag, tag) || const DeepCollectionEquality().equals(other.tag, tag)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.source, source) || const DeepCollectionEquality().equals(other.source, source)) &&
-            (identical(other.sourceId, sourceId) || const DeepCollectionEquality().equals(other.sourceId, sourceId)));
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.unit, unit) ||
+                const DeepCollectionEquality().equals(other.unit, unit)) &&
+            (identical(other.date, date) ||
+                const DeepCollectionEquality().equals(other.date, date)) &&
+            (identical(other.value, value) ||
+                const DeepCollectionEquality().equals(other.value, value)) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.source, source) ||
+                const DeepCollectionEquality().equals(other.source, source)) &&
+            (identical(other.sourceId, sourceId) ||
+                const DeepCollectionEquality().equals(
+                  other.sourceId,
+                  sourceId,
+                )));
   }
 
   @override
@@ -7124,7 +8742,8 @@ class UpdateMetricType {
     this.timeDifference,
   });
 
-  factory UpdateMetricType.fromJson(Map<String, dynamic> json) => _$UpdateMetricTypeFromJson(json);
+  factory UpdateMetricType.fromJson(Map<String, dynamic> json) =>
+      _$UpdateMetricTypeFromJson(json);
 
   static const toJsonFactory = _$UpdateMetricTypeToJson;
   Map<String, dynamic> toJson() => _$UpdateMetricTypeToJson(this);
@@ -7135,11 +8754,19 @@ class UpdateMetricType {
   final int unit;
   @JsonKey(name: 'name')
   final String name;
-  @JsonKey(name: 'summaryType', toJson: metricSummaryNullableToJson, fromJson: metricSummaryNullableFromJson)
+  @JsonKey(
+    name: 'summaryType',
+    toJson: metricSummaryNullableToJson,
+    fromJson: metricSummaryNullableFromJson,
+  )
   final enums.MetricSummary? summaryType;
   @JsonKey(name: 'description')
   final String? description;
-  @JsonKey(name: 'type', toJson: metricDataTypeNullableToJson, fromJson: metricDataTypeNullableFromJson)
+  @JsonKey(
+    name: 'type',
+    toJson: metricDataTypeNullableToJson,
+    fromJson: metricDataTypeNullableFromJson,
+  )
   final enums.MetricDataType? type;
   @JsonKey(name: 'visible')
   final bool? visible;
@@ -7157,22 +8784,49 @@ class UpdateMetricType {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UpdateMetricType &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.unit, unit) || const DeepCollectionEquality().equals(other.unit, unit)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.unit, unit) ||
+                const DeepCollectionEquality().equals(other.unit, unit)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
             (identical(other.summaryType, summaryType) ||
-                const DeepCollectionEquality().equals(other.summaryType, summaryType)) &&
+                const DeepCollectionEquality().equals(
+                  other.summaryType,
+                  summaryType,
+                )) &&
             (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(other.description, description)) &&
-            (identical(other.type, type) || const DeepCollectionEquality().equals(other.type, type)) &&
-            (identical(other.visible, visible) || const DeepCollectionEquality().equals(other.visible, visible)) &&
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.visible, visible) ||
+                const DeepCollectionEquality().equals(
+                  other.visible,
+                  visible,
+                )) &&
             (identical(other.showOnDashboard, showOnDashboard) ||
-                const DeepCollectionEquality().equals(other.showOnDashboard, showOnDashboard)) &&
-            (identical(other.groupId, groupId) || const DeepCollectionEquality().equals(other.groupId, groupId)) &&
+                const DeepCollectionEquality().equals(
+                  other.showOnDashboard,
+                  showOnDashboard,
+                )) &&
+            (identical(other.groupId, groupId) ||
+                const DeepCollectionEquality().equals(
+                  other.groupId,
+                  groupId,
+                )) &&
             (identical(other.valueCount, valueCount) ||
-                const DeepCollectionEquality().equals(other.valueCount, valueCount)) &&
+                const DeepCollectionEquality().equals(
+                  other.valueCount,
+                  valueCount,
+                )) &&
             (identical(other.timeDifference, timeDifference) ||
-                const DeepCollectionEquality().equals(other.timeDifference, timeDifference)));
+                const DeepCollectionEquality().equals(
+                  other.timeDifference,
+                  timeDifference,
+                )));
   }
 
   @override
@@ -7244,19 +8898,31 @@ extension $UpdateMetricTypeExtension on UpdateMetricType {
       description: (description != null ? description.value : this.description),
       type: (type != null ? type.value : this.type),
       visible: (visible != null ? visible.value : this.visible),
-      showOnDashboard: (showOnDashboard != null ? showOnDashboard.value : this.showOnDashboard),
+      showOnDashboard: (showOnDashboard != null
+          ? showOnDashboard.value
+          : this.showOnDashboard),
       groupId: (groupId != null ? groupId.value : this.groupId),
       valueCount: (valueCount != null ? valueCount.value : this.valueCount),
-      timeDifference: (timeDifference != null ? timeDifference.value : this.timeDifference),
+      timeDifference: (timeDifference != null
+          ? timeDifference.value
+          : this.timeDifference),
     );
   }
 }
 
 @JsonSerializable(explicitToJson: true)
 class UpdatePatient {
-  const UpdatePatient({this.id, this.birth, this.profilePicture, this.name, this.surname, this.identifier});
+  const UpdatePatient({
+    this.id,
+    this.birth,
+    this.profilePicture,
+    this.name,
+    this.surname,
+    this.identifier,
+  });
 
-  factory UpdatePatient.fromJson(Map<String, dynamic> json) => _$UpdatePatientFromJson(json);
+  factory UpdatePatient.fromJson(Map<String, dynamic> json) =>
+      _$UpdatePatientFromJson(json);
 
   static const toJsonFactory = _$UpdatePatientToJson;
   Map<String, dynamic> toJson() => _$UpdatePatientToJson(this);
@@ -7279,14 +8945,27 @@ class UpdatePatient {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UpdatePatient &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.birth, birth) || const DeepCollectionEquality().equals(other.birth, birth)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.birth, birth) ||
+                const DeepCollectionEquality().equals(other.birth, birth)) &&
             (identical(other.profilePicture, profilePicture) ||
-                const DeepCollectionEquality().equals(other.profilePicture, profilePicture)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.surname, surname) || const DeepCollectionEquality().equals(other.surname, surname)) &&
+                const DeepCollectionEquality().equals(
+                  other.profilePicture,
+                  profilePicture,
+                )) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.surname, surname) ||
+                const DeepCollectionEquality().equals(
+                  other.surname,
+                  surname,
+                )) &&
             (identical(other.identifier, identifier) ||
-                const DeepCollectionEquality().equals(other.identifier, identifier)));
+                const DeepCollectionEquality().equals(
+                  other.identifier,
+                  identifier,
+                )));
   }
 
   @override
@@ -7333,7 +9012,9 @@ extension $UpdatePatientExtension on UpdatePatient {
     return UpdatePatient(
       id: (id != null ? id.value : this.id),
       birth: (birth != null ? birth.value : this.birth),
-      profilePicture: (profilePicture != null ? profilePicture.value : this.profilePicture),
+      profilePicture: (profilePicture != null
+          ? profilePicture.value
+          : this.profilePicture),
       name: (name != null ? name.value : this.name),
       surname: (surname != null ? surname.value : this.surname),
       identifier: (identifier != null ? identifier.value : this.identifier),
@@ -7355,7 +9036,8 @@ class UpdatePerson {
     this.phone,
   });
 
-  factory UpdatePerson.fromJson(Map<String, dynamic> json) => _$UpdatePersonFromJson(json);
+  factory UpdatePerson.fromJson(Map<String, dynamic> json) =>
+      _$UpdatePersonFromJson(json);
 
   static const toJsonFactory = _$UpdatePersonToJson;
   Map<String, dynamic> toJson() => _$UpdatePersonToJson(this);
@@ -7364,7 +9046,11 @@ class UpdatePerson {
   final int? id;
   @JsonKey(name: 'profilePicture')
   final String? profilePicture;
-  @JsonKey(name: 'types', toJson: userTypeListToJson, fromJson: userTypeListFromJson)
+  @JsonKey(
+    name: 'types',
+    toJson: userTypeListToJson,
+    fromJson: userTypeListFromJson,
+  )
   final List<enums.UserType>? types;
   @JsonKey(name: 'name')
   final String? name;
@@ -7384,17 +9070,33 @@ class UpdatePerson {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UpdatePerson &&
-            (identical(other.id, id) || const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
             (identical(other.profilePicture, profilePicture) ||
-                const DeepCollectionEquality().equals(other.profilePicture, profilePicture)) &&
-            (identical(other.types, types) || const DeepCollectionEquality().equals(other.types, types)) &&
-            (identical(other.name, name) || const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.surname, surname) || const DeepCollectionEquality().equals(other.surname, surname)) &&
+                const DeepCollectionEquality().equals(
+                  other.profilePicture,
+                  profilePicture,
+                )) &&
+            (identical(other.types, types) ||
+                const DeepCollectionEquality().equals(other.types, types)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.surname, surname) ||
+                const DeepCollectionEquality().equals(
+                  other.surname,
+                  surname,
+                )) &&
             (identical(other.identifier, identifier) ||
-                const DeepCollectionEquality().equals(other.identifier, identifier)) &&
-            (identical(other.birth, birth) || const DeepCollectionEquality().equals(other.birth, birth)) &&
-            (identical(other.email, email) || const DeepCollectionEquality().equals(other.email, email)) &&
-            (identical(other.phone, phone) || const DeepCollectionEquality().equals(other.phone, phone)));
+                const DeepCollectionEquality().equals(
+                  other.identifier,
+                  identifier,
+                )) &&
+            (identical(other.birth, birth) ||
+                const DeepCollectionEquality().equals(other.birth, birth)) &&
+            (identical(other.email, email) ||
+                const DeepCollectionEquality().equals(other.email, email)) &&
+            (identical(other.phone, phone) ||
+                const DeepCollectionEquality().equals(other.phone, phone)));
   }
 
   @override
@@ -7452,7 +9154,9 @@ extension $UpdatePersonExtension on UpdatePerson {
   }) {
     return UpdatePerson(
       id: (id != null ? id.value : this.id),
-      profilePicture: (profilePicture != null ? profilePicture.value : this.profilePicture),
+      profilePicture: (profilePicture != null
+          ? profilePicture.value
+          : this.profilePicture),
       types: (types != null ? types.value : this.types),
       name: (name != null ? name.value : this.name),
       surname: (surname != null ? surname.value : this.surname),
@@ -7468,7 +9172,8 @@ extension $UpdatePersonExtension on UpdatePerson {
 class UserCreationStats {
   const UserCreationStats({required this.userCount});
 
-  factory UserCreationStats.fromJson(Map<String, dynamic> json) => _$UserCreationStatsFromJson(json);
+  factory UserCreationStats.fromJson(Map<String, dynamic> json) =>
+      _$UserCreationStatsFromJson(json);
 
   static const toJsonFactory = _$UserCreationStatsToJson;
   Map<String, dynamic> toJson() => _$UserCreationStatsToJson(this);
@@ -7482,14 +9187,18 @@ class UserCreationStats {
     return identical(this, other) ||
         (other is UserCreationStats &&
             (identical(other.userCount, userCount) ||
-                const DeepCollectionEquality().equals(other.userCount, userCount)));
+                const DeepCollectionEquality().equals(
+                  other.userCount,
+                  userCount,
+                )));
   }
 
   @override
   String toString() => jsonEncode(this);
 
   @override
-  int get hashCode => const DeepCollectionEquality().hash(userCount) ^ runtimeType.hashCode;
+  int get hashCode =>
+      const DeepCollectionEquality().hash(userCount) ^ runtimeType.hashCode;
 }
 
 extension $UserCreationStatsExtension on UserCreationStats {
@@ -7498,7 +9207,9 @@ extension $UserCreationStatsExtension on UserCreationStats {
   }
 
   UserCreationStats copyWithWrapped({Wrapped<List<CountRecord>>? userCount}) {
-    return UserCreationStats(userCount: (userCount != null ? userCount.value : this.userCount));
+    return UserCreationStats(
+      userCount: (userCount != null ? userCount.value : this.userCount),
+    );
   }
 }
 
@@ -7521,8 +9232,10 @@ class UserId {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UserId &&
-            (identical(other.person, person) || const DeepCollectionEquality().equals(other.person, person)) &&
-            (identical(other.user, user) || const DeepCollectionEquality().equals(other.user, user)));
+            (identical(other.person, person) ||
+                const DeepCollectionEquality().equals(other.person, person)) &&
+            (identical(other.user, user) ||
+                const DeepCollectionEquality().equals(other.user, user)));
   }
 
   @override
@@ -7530,7 +9243,9 @@ class UserId {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(person) ^ const DeepCollectionEquality().hash(user) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(person) ^
+      const DeepCollectionEquality().hash(user) ^
+      runtimeType.hashCode;
 }
 
 extension $UserIdExtension on UserId {
@@ -7539,7 +9254,10 @@ extension $UserIdExtension on UserId {
   }
 
   UserId copyWithWrapped({Wrapped<int>? person, Wrapped<int?>? user}) {
-    return UserId(person: (person != null ? person.value : this.person), user: (user != null ? user.value : this.user));
+    return UserId(
+      person: (person != null ? person.value : this.person),
+      user: (user != null ? user.value : this.user),
+    );
   }
 }
 
@@ -7557,16 +9275,25 @@ class UserSettings {
     this.groups,
   });
 
-  factory UserSettings.fromJson(Map<String, dynamic> json) => _$UserSettingsFromJson(json);
+  factory UserSettings.fromJson(Map<String, dynamic> json) =>
+      _$UserSettingsFromJson(json);
 
   static const toJsonFactory = _$UserSettingsToJson;
   Map<String, dynamic> toJson() => _$UserSettingsToJson(this);
 
   @JsonKey(name: 'version')
   final int? version;
-  @JsonKey(name: 'datePreset', toJson: datePresetNullableToJson, fromJson: datePresetNullableFromJson)
+  @JsonKey(
+    name: 'datePreset',
+    toJson: datePresetNullableToJson,
+    fromJson: datePresetNullableFromJson,
+  )
   final enums.DatePreset? datePreset;
-  @JsonKey(name: 'theme', toJson: interfaceThemeNullableToJson, fromJson: interfaceThemeNullableFromJson)
+  @JsonKey(
+    name: 'theme',
+    toJson: interfaceThemeNullableToJson,
+    fromJson: interfaceThemeNullableFromJson,
+  )
   final enums.InterfaceTheme? theme;
   @JsonKey(name: 'metrics', defaultValue: <OrderedItem>[])
   @deprecated
@@ -7590,19 +9317,42 @@ class UserSettings {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UserSettings &&
-            (identical(other.version, version) || const DeepCollectionEquality().equals(other.version, version)) &&
+            (identical(other.version, version) ||
+                const DeepCollectionEquality().equals(
+                  other.version,
+                  version,
+                )) &&
             (identical(other.datePreset, datePreset) ||
-                const DeepCollectionEquality().equals(other.datePreset, datePreset)) &&
-            (identical(other.theme, theme) || const DeepCollectionEquality().equals(other.theme, theme)) &&
-            (identical(other.metrics, metrics) || const DeepCollectionEquality().equals(other.metrics, metrics)) &&
+                const DeepCollectionEquality().equals(
+                  other.datePreset,
+                  datePreset,
+                )) &&
+            (identical(other.theme, theme) ||
+                const DeepCollectionEquality().equals(other.theme, theme)) &&
+            (identical(other.metrics, metrics) ||
+                const DeepCollectionEquality().equals(
+                  other.metrics,
+                  metrics,
+                )) &&
             (identical(other.metricGroups, metricGroups) ||
-                const DeepCollectionEquality().equals(other.metricGroups, metricGroups)) &&
-            (identical(other.events, events) || const DeepCollectionEquality().equals(other.events, events)) &&
+                const DeepCollectionEquality().equals(
+                  other.metricGroups,
+                  metricGroups,
+                )) &&
+            (identical(other.events, events) ||
+                const DeepCollectionEquality().equals(other.events, events)) &&
             (identical(other.eventSettings, eventSettings) ||
-                const DeepCollectionEquality().equals(other.eventSettings, eventSettings)) &&
+                const DeepCollectionEquality().equals(
+                  other.eventSettings,
+                  eventSettings,
+                )) &&
             (identical(other.metricSettings, metricSettings) ||
-                const DeepCollectionEquality().equals(other.metricSettings, metricSettings)) &&
-            (identical(other.groups, groups) || const DeepCollectionEquality().equals(other.groups, groups)));
+                const DeepCollectionEquality().equals(
+                  other.metricSettings,
+                  metricSettings,
+                )) &&
+            (identical(other.groups, groups) ||
+                const DeepCollectionEquality().equals(other.groups, groups)));
   }
 
   @override
@@ -7663,10 +9413,16 @@ extension $UserSettingsExtension on UserSettings {
       datePreset: (datePreset != null ? datePreset.value : this.datePreset),
       theme: (theme != null ? theme.value : this.theme),
       metrics: (metrics != null ? metrics.value : this.metrics),
-      metricGroups: (metricGroups != null ? metricGroups.value : this.metricGroups),
+      metricGroups: (metricGroups != null
+          ? metricGroups.value
+          : this.metricGroups),
       events: (events != null ? events.value : this.events),
-      eventSettings: (eventSettings != null ? eventSettings.value : this.eventSettings),
-      metricSettings: (metricSettings != null ? metricSettings.value : this.metricSettings),
+      eventSettings: (eventSettings != null
+          ? eventSettings.value
+          : this.eventSettings),
+      metricSettings: (metricSettings != null
+          ? metricSettings.value
+          : this.metricSettings),
       groups: (groups != null ? groups.value : this.groups),
     );
   }
@@ -7690,23 +9446,28 @@ class ApiFilesDataIdPost$RequestBody {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is ApiFilesDataIdPost$RequestBody &&
-            (identical(other.file, file) || const DeepCollectionEquality().equals(other.file, file)));
+            (identical(other.file, file) ||
+                const DeepCollectionEquality().equals(other.file, file)));
   }
 
   @override
   String toString() => jsonEncode(this);
 
   @override
-  int get hashCode => const DeepCollectionEquality().hash(file) ^ runtimeType.hashCode;
+  int get hashCode =>
+      const DeepCollectionEquality().hash(file) ^ runtimeType.hashCode;
 }
 
-extension $ApiFilesDataIdPost$RequestBodyExtension on ApiFilesDataIdPost$RequestBody {
+extension $ApiFilesDataIdPost$RequestBodyExtension
+    on ApiFilesDataIdPost$RequestBody {
   ApiFilesDataIdPost$RequestBody copyWith({String? file}) {
     return ApiFilesDataIdPost$RequestBody(file: file ?? this.file);
   }
 
   ApiFilesDataIdPost$RequestBody copyWithWrapped({Wrapped<String>? file}) {
-    return ApiFilesDataIdPost$RequestBody(file: (file != null ? file.value : this.file));
+    return ApiFilesDataIdPost$RequestBody(
+      file: (file != null ? file.value : this.file),
+    );
   }
 }
 
@@ -7728,23 +9489,28 @@ class ApiImportTypePost$RequestBody {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is ApiImportTypePost$RequestBody &&
-            (identical(other.file, file) || const DeepCollectionEquality().equals(other.file, file)));
+            (identical(other.file, file) ||
+                const DeepCollectionEquality().equals(other.file, file)));
   }
 
   @override
   String toString() => jsonEncode(this);
 
   @override
-  int get hashCode => const DeepCollectionEquality().hash(file) ^ runtimeType.hashCode;
+  int get hashCode =>
+      const DeepCollectionEquality().hash(file) ^ runtimeType.hashCode;
 }
 
-extension $ApiImportTypePost$RequestBodyExtension on ApiImportTypePost$RequestBody {
+extension $ApiImportTypePost$RequestBodyExtension
+    on ApiImportTypePost$RequestBody {
   ApiImportTypePost$RequestBody copyWith({String? file}) {
     return ApiImportTypePost$RequestBody(file: file ?? this.file);
   }
 
   ApiImportTypePost$RequestBody copyWithWrapped({Wrapped<String>? file}) {
-    return ApiImportTypePost$RequestBody(file: (file != null ? file.value : this.file));
+    return ApiImportTypePost$RequestBody(
+      file: (file != null ? file.value : this.file),
+    );
   }
 }
 
@@ -7756,17 +9522,28 @@ String? datePresetToJson(enums.DatePreset datePreset) {
   return datePreset.value;
 }
 
-enums.DatePreset datePresetFromJson(Object? datePreset, [enums.DatePreset? defaultValue]) {
-  return enums.DatePreset.values.firstWhereOrNull((e) => e.value == datePreset) ??
+enums.DatePreset datePresetFromJson(
+  Object? datePreset, [
+  enums.DatePreset? defaultValue,
+]) {
+  return enums.DatePreset.values.firstWhereOrNull(
+        (e) => e.value == datePreset,
+      ) ??
       defaultValue ??
       enums.DatePreset.swaggerGeneratedUnknown;
 }
 
-enums.DatePreset? datePresetNullableFromJson(Object? datePreset, [enums.DatePreset? defaultValue]) {
+enums.DatePreset? datePresetNullableFromJson(
+  Object? datePreset, [
+  enums.DatePreset? defaultValue,
+]) {
   if (datePreset == null) {
     return null;
   }
-  return enums.DatePreset.values.firstWhereOrNull((e) => e.value == datePreset) ?? defaultValue;
+  return enums.DatePreset.values.firstWhereOrNull(
+        (e) => e.value == datePreset,
+      ) ??
+      defaultValue;
 }
 
 String datePresetExplodedListToJson(List<enums.DatePreset>? datePreset) {
@@ -7781,7 +9558,10 @@ List<String> datePresetListToJson(List<enums.DatePreset>? datePreset) {
   return datePreset.map((e) => e.value!).toList();
 }
 
-List<enums.DatePreset> datePresetListFromJson(List? datePreset, [List<enums.DatePreset>? defaultValue]) {
+List<enums.DatePreset> datePresetListFromJson(
+  List? datePreset, [
+  List<enums.DatePreset>? defaultValue,
+]) {
   if (datePreset == null) {
     return defaultValue ?? [];
   }
@@ -7789,7 +9569,10 @@ List<enums.DatePreset> datePresetListFromJson(List? datePreset, [List<enums.Date
   return datePreset.map((e) => datePresetFromJson(e.toString())).toList();
 }
 
-List<enums.DatePreset>? datePresetNullableListFromJson(List? datePreset, [List<enums.DatePreset>? defaultValue]) {
+List<enums.DatePreset>? datePresetNullableListFromJson(
+  List? datePreset, [
+  List<enums.DatePreset>? defaultValue,
+]) {
   if (datePreset == null) {
     return defaultValue;
   }
@@ -7805,17 +9588,24 @@ String? fileTypeToJson(enums.FileType fileType) {
   return fileType.value;
 }
 
-enums.FileType fileTypeFromJson(Object? fileType, [enums.FileType? defaultValue]) {
+enums.FileType fileTypeFromJson(
+  Object? fileType, [
+  enums.FileType? defaultValue,
+]) {
   return enums.FileType.values.firstWhereOrNull((e) => e.value == fileType) ??
       defaultValue ??
       enums.FileType.swaggerGeneratedUnknown;
 }
 
-enums.FileType? fileTypeNullableFromJson(Object? fileType, [enums.FileType? defaultValue]) {
+enums.FileType? fileTypeNullableFromJson(
+  Object? fileType, [
+  enums.FileType? defaultValue,
+]) {
   if (fileType == null) {
     return null;
   }
-  return enums.FileType.values.firstWhereOrNull((e) => e.value == fileType) ?? defaultValue;
+  return enums.FileType.values.firstWhereOrNull((e) => e.value == fileType) ??
+      defaultValue;
 }
 
 String fileTypeExplodedListToJson(List<enums.FileType>? fileType) {
@@ -7830,7 +9620,10 @@ List<String> fileTypeListToJson(List<enums.FileType>? fileType) {
   return fileType.map((e) => e.value!).toList();
 }
 
-List<enums.FileType> fileTypeListFromJson(List? fileType, [List<enums.FileType>? defaultValue]) {
+List<enums.FileType> fileTypeListFromJson(
+  List? fileType, [
+  List<enums.FileType>? defaultValue,
+]) {
   if (fileType == null) {
     return defaultValue ?? [];
   }
@@ -7838,7 +9631,10 @@ List<enums.FileType> fileTypeListFromJson(List? fileType, [List<enums.FileType>?
   return fileType.map((e) => fileTypeFromJson(e.toString())).toList();
 }
 
-List<enums.FileType>? fileTypeNullableListFromJson(List? fileType, [List<enums.FileType>? defaultValue]) {
+List<enums.FileType>? fileTypeNullableListFromJson(
+  List? fileType, [
+  List<enums.FileType>? defaultValue,
+]) {
   if (fileType == null) {
     return defaultValue;
   }
@@ -7854,17 +9650,24 @@ String? graphKindToJson(enums.GraphKind graphKind) {
   return graphKind.value;
 }
 
-enums.GraphKind graphKindFromJson(Object? graphKind, [enums.GraphKind? defaultValue]) {
+enums.GraphKind graphKindFromJson(
+  Object? graphKind, [
+  enums.GraphKind? defaultValue,
+]) {
   return enums.GraphKind.values.firstWhereOrNull((e) => e.value == graphKind) ??
       defaultValue ??
       enums.GraphKind.swaggerGeneratedUnknown;
 }
 
-enums.GraphKind? graphKindNullableFromJson(Object? graphKind, [enums.GraphKind? defaultValue]) {
+enums.GraphKind? graphKindNullableFromJson(
+  Object? graphKind, [
+  enums.GraphKind? defaultValue,
+]) {
   if (graphKind == null) {
     return null;
   }
-  return enums.GraphKind.values.firstWhereOrNull((e) => e.value == graphKind) ?? defaultValue;
+  return enums.GraphKind.values.firstWhereOrNull((e) => e.value == graphKind) ??
+      defaultValue;
 }
 
 String graphKindExplodedListToJson(List<enums.GraphKind>? graphKind) {
@@ -7879,7 +9682,10 @@ List<String> graphKindListToJson(List<enums.GraphKind>? graphKind) {
   return graphKind.map((e) => e.value!).toList();
 }
 
-List<enums.GraphKind> graphKindListFromJson(List? graphKind, [List<enums.GraphKind>? defaultValue]) {
+List<enums.GraphKind> graphKindListFromJson(
+  List? graphKind, [
+  List<enums.GraphKind>? defaultValue,
+]) {
   if (graphKind == null) {
     return defaultValue ?? [];
   }
@@ -7887,7 +9693,10 @@ List<enums.GraphKind> graphKindListFromJson(List? graphKind, [List<enums.GraphKi
   return graphKind.map((e) => graphKindFromJson(e.toString())).toList();
 }
 
-List<enums.GraphKind>? graphKindNullableListFromJson(List? graphKind, [List<enums.GraphKind>? defaultValue]) {
+List<enums.GraphKind>? graphKindNullableListFromJson(
+  List? graphKind, [
+  List<enums.GraphKind>? defaultValue,
+]) {
   if (graphKind == null) {
     return defaultValue;
   }
@@ -7903,17 +9712,28 @@ String? importTypesToJson(enums.ImportTypes importTypes) {
   return importTypes.value;
 }
 
-enums.ImportTypes importTypesFromJson(Object? importTypes, [enums.ImportTypes? defaultValue]) {
-  return enums.ImportTypes.values.firstWhereOrNull((e) => e.value == importTypes) ??
+enums.ImportTypes importTypesFromJson(
+  Object? importTypes, [
+  enums.ImportTypes? defaultValue,
+]) {
+  return enums.ImportTypes.values.firstWhereOrNull(
+        (e) => e.value == importTypes,
+      ) ??
       defaultValue ??
       enums.ImportTypes.swaggerGeneratedUnknown;
 }
 
-enums.ImportTypes? importTypesNullableFromJson(Object? importTypes, [enums.ImportTypes? defaultValue]) {
+enums.ImportTypes? importTypesNullableFromJson(
+  Object? importTypes, [
+  enums.ImportTypes? defaultValue,
+]) {
   if (importTypes == null) {
     return null;
   }
-  return enums.ImportTypes.values.firstWhereOrNull((e) => e.value == importTypes) ?? defaultValue;
+  return enums.ImportTypes.values.firstWhereOrNull(
+        (e) => e.value == importTypes,
+      ) ??
+      defaultValue;
 }
 
 String importTypesExplodedListToJson(List<enums.ImportTypes>? importTypes) {
@@ -7928,7 +9748,10 @@ List<String> importTypesListToJson(List<enums.ImportTypes>? importTypes) {
   return importTypes.map((e) => e.value!).toList();
 }
 
-List<enums.ImportTypes> importTypesListFromJson(List? importTypes, [List<enums.ImportTypes>? defaultValue]) {
+List<enums.ImportTypes> importTypesListFromJson(
+  List? importTypes, [
+  List<enums.ImportTypes>? defaultValue,
+]) {
   if (importTypes == null) {
     return defaultValue ?? [];
   }
@@ -7936,7 +9759,10 @@ List<enums.ImportTypes> importTypesListFromJson(List? importTypes, [List<enums.I
   return importTypes.map((e) => importTypesFromJson(e.toString())).toList();
 }
 
-List<enums.ImportTypes>? importTypesNullableListFromJson(List? importTypes, [List<enums.ImportTypes>? defaultValue]) {
+List<enums.ImportTypes>? importTypesNullableListFromJson(
+  List? importTypes, [
+  List<enums.ImportTypes>? defaultValue,
+]) {
   if (importTypes == null) {
     return defaultValue;
   }
@@ -7952,24 +9778,39 @@ String? interfaceThemeToJson(enums.InterfaceTheme interfaceTheme) {
   return interfaceTheme.value;
 }
 
-enums.InterfaceTheme interfaceThemeFromJson(Object? interfaceTheme, [enums.InterfaceTheme? defaultValue]) {
-  return enums.InterfaceTheme.values.firstWhereOrNull((e) => e.value == interfaceTheme) ??
+enums.InterfaceTheme interfaceThemeFromJson(
+  Object? interfaceTheme, [
+  enums.InterfaceTheme? defaultValue,
+]) {
+  return enums.InterfaceTheme.values.firstWhereOrNull(
+        (e) => e.value == interfaceTheme,
+      ) ??
       defaultValue ??
       enums.InterfaceTheme.swaggerGeneratedUnknown;
 }
 
-enums.InterfaceTheme? interfaceThemeNullableFromJson(Object? interfaceTheme, [enums.InterfaceTheme? defaultValue]) {
+enums.InterfaceTheme? interfaceThemeNullableFromJson(
+  Object? interfaceTheme, [
+  enums.InterfaceTheme? defaultValue,
+]) {
   if (interfaceTheme == null) {
     return null;
   }
-  return enums.InterfaceTheme.values.firstWhereOrNull((e) => e.value == interfaceTheme) ?? defaultValue;
+  return enums.InterfaceTheme.values.firstWhereOrNull(
+        (e) => e.value == interfaceTheme,
+      ) ??
+      defaultValue;
 }
 
-String interfaceThemeExplodedListToJson(List<enums.InterfaceTheme>? interfaceTheme) {
+String interfaceThemeExplodedListToJson(
+  List<enums.InterfaceTheme>? interfaceTheme,
+) {
   return interfaceTheme?.map((e) => e.value!).join(',') ?? '';
 }
 
-List<String> interfaceThemeListToJson(List<enums.InterfaceTheme>? interfaceTheme) {
+List<String> interfaceThemeListToJson(
+  List<enums.InterfaceTheme>? interfaceTheme,
+) {
   if (interfaceTheme == null) {
     return [];
   }
@@ -7985,7 +9826,9 @@ List<enums.InterfaceTheme> interfaceThemeListFromJson(
     return defaultValue ?? [];
   }
 
-  return interfaceTheme.map((e) => interfaceThemeFromJson(e.toString())).toList();
+  return interfaceTheme
+      .map((e) => interfaceThemeFromJson(e.toString()))
+      .toList();
 }
 
 List<enums.InterfaceTheme>? interfaceThemeNullableListFromJson(
@@ -7996,7 +9839,9 @@ List<enums.InterfaceTheme>? interfaceThemeNullableListFromJson(
     return defaultValue;
   }
 
-  return interfaceTheme.map((e) => interfaceThemeFromJson(e.toString())).toList();
+  return interfaceTheme
+      .map((e) => interfaceThemeFromJson(e.toString()))
+      .toList();
 }
 
 String? jobStatusNullableToJson(enums.JobStatus? jobStatus) {
@@ -8007,17 +9852,24 @@ String? jobStatusToJson(enums.JobStatus jobStatus) {
   return jobStatus.value;
 }
 
-enums.JobStatus jobStatusFromJson(Object? jobStatus, [enums.JobStatus? defaultValue]) {
+enums.JobStatus jobStatusFromJson(
+  Object? jobStatus, [
+  enums.JobStatus? defaultValue,
+]) {
   return enums.JobStatus.values.firstWhereOrNull((e) => e.value == jobStatus) ??
       defaultValue ??
       enums.JobStatus.swaggerGeneratedUnknown;
 }
 
-enums.JobStatus? jobStatusNullableFromJson(Object? jobStatus, [enums.JobStatus? defaultValue]) {
+enums.JobStatus? jobStatusNullableFromJson(
+  Object? jobStatus, [
+  enums.JobStatus? defaultValue,
+]) {
   if (jobStatus == null) {
     return null;
   }
-  return enums.JobStatus.values.firstWhereOrNull((e) => e.value == jobStatus) ?? defaultValue;
+  return enums.JobStatus.values.firstWhereOrNull((e) => e.value == jobStatus) ??
+      defaultValue;
 }
 
 String jobStatusExplodedListToJson(List<enums.JobStatus>? jobStatus) {
@@ -8032,7 +9884,10 @@ List<String> jobStatusListToJson(List<enums.JobStatus>? jobStatus) {
   return jobStatus.map((e) => e.value!).toList();
 }
 
-List<enums.JobStatus> jobStatusListFromJson(List? jobStatus, [List<enums.JobStatus>? defaultValue]) {
+List<enums.JobStatus> jobStatusListFromJson(
+  List? jobStatus, [
+  List<enums.JobStatus>? defaultValue,
+]) {
   if (jobStatus == null) {
     return defaultValue ?? [];
   }
@@ -8040,7 +9895,10 @@ List<enums.JobStatus> jobStatusListFromJson(List? jobStatus, [List<enums.JobStat
   return jobStatus.map((e) => jobStatusFromJson(e.toString())).toList();
 }
 
-List<enums.JobStatus>? jobStatusNullableListFromJson(List? jobStatus, [List<enums.JobStatus>? defaultValue]) {
+List<enums.JobStatus>? jobStatusNullableListFromJson(
+  List? jobStatus, [
+  List<enums.JobStatus>? defaultValue,
+]) {
   if (jobStatus == null) {
     return defaultValue;
   }
@@ -8056,24 +9914,39 @@ String? metricDataTypeToJson(enums.MetricDataType metricDataType) {
   return metricDataType.value;
 }
 
-enums.MetricDataType metricDataTypeFromJson(Object? metricDataType, [enums.MetricDataType? defaultValue]) {
-  return enums.MetricDataType.values.firstWhereOrNull((e) => e.value == metricDataType) ??
+enums.MetricDataType metricDataTypeFromJson(
+  Object? metricDataType, [
+  enums.MetricDataType? defaultValue,
+]) {
+  return enums.MetricDataType.values.firstWhereOrNull(
+        (e) => e.value == metricDataType,
+      ) ??
       defaultValue ??
       enums.MetricDataType.swaggerGeneratedUnknown;
 }
 
-enums.MetricDataType? metricDataTypeNullableFromJson(Object? metricDataType, [enums.MetricDataType? defaultValue]) {
+enums.MetricDataType? metricDataTypeNullableFromJson(
+  Object? metricDataType, [
+  enums.MetricDataType? defaultValue,
+]) {
   if (metricDataType == null) {
     return null;
   }
-  return enums.MetricDataType.values.firstWhereOrNull((e) => e.value == metricDataType) ?? defaultValue;
+  return enums.MetricDataType.values.firstWhereOrNull(
+        (e) => e.value == metricDataType,
+      ) ??
+      defaultValue;
 }
 
-String metricDataTypeExplodedListToJson(List<enums.MetricDataType>? metricDataType) {
+String metricDataTypeExplodedListToJson(
+  List<enums.MetricDataType>? metricDataType,
+) {
   return metricDataType?.map((e) => e.value!).join(',') ?? '';
 }
 
-List<String> metricDataTypeListToJson(List<enums.MetricDataType>? metricDataType) {
+List<String> metricDataTypeListToJson(
+  List<enums.MetricDataType>? metricDataType,
+) {
   if (metricDataType == null) {
     return [];
   }
@@ -8089,7 +9962,9 @@ List<enums.MetricDataType> metricDataTypeListFromJson(
     return defaultValue ?? [];
   }
 
-  return metricDataType.map((e) => metricDataTypeFromJson(e.toString())).toList();
+  return metricDataType
+      .map((e) => metricDataTypeFromJson(e.toString()))
+      .toList();
 }
 
 List<enums.MetricDataType>? metricDataTypeNullableListFromJson(
@@ -8100,7 +9975,9 @@ List<enums.MetricDataType>? metricDataTypeNullableListFromJson(
     return defaultValue;
   }
 
-  return metricDataType.map((e) => metricDataTypeFromJson(e.toString())).toList();
+  return metricDataType
+      .map((e) => metricDataTypeFromJson(e.toString()))
+      .toList();
 }
 
 String? metricSummaryNullableToJson(enums.MetricSummary? metricSummary) {
@@ -8111,20 +9988,33 @@ String? metricSummaryToJson(enums.MetricSummary metricSummary) {
   return metricSummary.value;
 }
 
-enums.MetricSummary metricSummaryFromJson(Object? metricSummary, [enums.MetricSummary? defaultValue]) {
-  return enums.MetricSummary.values.firstWhereOrNull((e) => e.value == metricSummary) ??
+enums.MetricSummary metricSummaryFromJson(
+  Object? metricSummary, [
+  enums.MetricSummary? defaultValue,
+]) {
+  return enums.MetricSummary.values.firstWhereOrNull(
+        (e) => e.value == metricSummary,
+      ) ??
       defaultValue ??
       enums.MetricSummary.swaggerGeneratedUnknown;
 }
 
-enums.MetricSummary? metricSummaryNullableFromJson(Object? metricSummary, [enums.MetricSummary? defaultValue]) {
+enums.MetricSummary? metricSummaryNullableFromJson(
+  Object? metricSummary, [
+  enums.MetricSummary? defaultValue,
+]) {
   if (metricSummary == null) {
     return null;
   }
-  return enums.MetricSummary.values.firstWhereOrNull((e) => e.value == metricSummary) ?? defaultValue;
+  return enums.MetricSummary.values.firstWhereOrNull(
+        (e) => e.value == metricSummary,
+      ) ??
+      defaultValue;
 }
 
-String metricSummaryExplodedListToJson(List<enums.MetricSummary>? metricSummary) {
+String metricSummaryExplodedListToJson(
+  List<enums.MetricSummary>? metricSummary,
+) {
   return metricSummary?.map((e) => e.value!).join(',') ?? '';
 }
 
@@ -8136,7 +10026,10 @@ List<String> metricSummaryListToJson(List<enums.MetricSummary>? metricSummary) {
   return metricSummary.map((e) => e.value!).toList();
 }
 
-List<enums.MetricSummary> metricSummaryListFromJson(List? metricSummary, [List<enums.MetricSummary>? defaultValue]) {
+List<enums.MetricSummary> metricSummaryListFromJson(
+  List? metricSummary, [
+  List<enums.MetricSummary>? defaultValue,
+]) {
   if (metricSummary == null) {
     return defaultValue ?? [];
   }
@@ -8163,17 +10056,24 @@ String? rightTypeToJson(enums.RightType rightType) {
   return rightType.value;
 }
 
-enums.RightType rightTypeFromJson(Object? rightType, [enums.RightType? defaultValue]) {
+enums.RightType rightTypeFromJson(
+  Object? rightType, [
+  enums.RightType? defaultValue,
+]) {
   return enums.RightType.values.firstWhereOrNull((e) => e.value == rightType) ??
       defaultValue ??
       enums.RightType.swaggerGeneratedUnknown;
 }
 
-enums.RightType? rightTypeNullableFromJson(Object? rightType, [enums.RightType? defaultValue]) {
+enums.RightType? rightTypeNullableFromJson(
+  Object? rightType, [
+  enums.RightType? defaultValue,
+]) {
   if (rightType == null) {
     return null;
   }
-  return enums.RightType.values.firstWhereOrNull((e) => e.value == rightType) ?? defaultValue;
+  return enums.RightType.values.firstWhereOrNull((e) => e.value == rightType) ??
+      defaultValue;
 }
 
 String rightTypeExplodedListToJson(List<enums.RightType>? rightType) {
@@ -8188,7 +10088,10 @@ List<String> rightTypeListToJson(List<enums.RightType>? rightType) {
   return rightType.map((e) => e.value!).toList();
 }
 
-List<enums.RightType> rightTypeListFromJson(List? rightType, [List<enums.RightType>? defaultValue]) {
+List<enums.RightType> rightTypeListFromJson(
+  List? rightType, [
+  List<enums.RightType>? defaultValue,
+]) {
   if (rightType == null) {
     return defaultValue ?? [];
   }
@@ -8196,7 +10099,10 @@ List<enums.RightType> rightTypeListFromJson(List? rightType, [List<enums.RightTy
   return rightType.map((e) => rightTypeFromJson(e.toString())).toList();
 }
 
-List<enums.RightType>? rightTypeNullableListFromJson(List? rightType, [List<enums.RightType>? defaultValue]) {
+List<enums.RightType>? rightTypeNullableListFromJson(
+  List? rightType, [
+  List<enums.RightType>? defaultValue,
+]) {
   if (rightType == null) {
     return defaultValue;
   }
@@ -8212,17 +10118,24 @@ String? unitTypeToJson(enums.UnitType unitType) {
   return unitType.value;
 }
 
-enums.UnitType unitTypeFromJson(Object? unitType, [enums.UnitType? defaultValue]) {
+enums.UnitType unitTypeFromJson(
+  Object? unitType, [
+  enums.UnitType? defaultValue,
+]) {
   return enums.UnitType.values.firstWhereOrNull((e) => e.value == unitType) ??
       defaultValue ??
       enums.UnitType.swaggerGeneratedUnknown;
 }
 
-enums.UnitType? unitTypeNullableFromJson(Object? unitType, [enums.UnitType? defaultValue]) {
+enums.UnitType? unitTypeNullableFromJson(
+  Object? unitType, [
+  enums.UnitType? defaultValue,
+]) {
   if (unitType == null) {
     return null;
   }
-  return enums.UnitType.values.firstWhereOrNull((e) => e.value == unitType) ?? defaultValue;
+  return enums.UnitType.values.firstWhereOrNull((e) => e.value == unitType) ??
+      defaultValue;
 }
 
 String unitTypeExplodedListToJson(List<enums.UnitType>? unitType) {
@@ -8237,7 +10150,10 @@ List<String> unitTypeListToJson(List<enums.UnitType>? unitType) {
   return unitType.map((e) => e.value!).toList();
 }
 
-List<enums.UnitType> unitTypeListFromJson(List? unitType, [List<enums.UnitType>? defaultValue]) {
+List<enums.UnitType> unitTypeListFromJson(
+  List? unitType, [
+  List<enums.UnitType>? defaultValue,
+]) {
   if (unitType == null) {
     return defaultValue ?? [];
   }
@@ -8245,7 +10161,10 @@ List<enums.UnitType> unitTypeListFromJson(List? unitType, [List<enums.UnitType>?
   return unitType.map((e) => unitTypeFromJson(e.toString())).toList();
 }
 
-List<enums.UnitType>? unitTypeNullableListFromJson(List? unitType, [List<enums.UnitType>? defaultValue]) {
+List<enums.UnitType>? unitTypeNullableListFromJson(
+  List? unitType, [
+  List<enums.UnitType>? defaultValue,
+]) {
   if (unitType == null) {
     return defaultValue;
   }
@@ -8261,17 +10180,24 @@ String? userTypeToJson(enums.UserType userType) {
   return userType.value;
 }
 
-enums.UserType userTypeFromJson(Object? userType, [enums.UserType? defaultValue]) {
+enums.UserType userTypeFromJson(
+  Object? userType, [
+  enums.UserType? defaultValue,
+]) {
   return enums.UserType.values.firstWhereOrNull((e) => e.value == userType) ??
       defaultValue ??
       enums.UserType.swaggerGeneratedUnknown;
 }
 
-enums.UserType? userTypeNullableFromJson(Object? userType, [enums.UserType? defaultValue]) {
+enums.UserType? userTypeNullableFromJson(
+  Object? userType, [
+  enums.UserType? defaultValue,
+]) {
   if (userType == null) {
     return null;
   }
-  return enums.UserType.values.firstWhereOrNull((e) => e.value == userType) ?? defaultValue;
+  return enums.UserType.values.firstWhereOrNull((e) => e.value == userType) ??
+      defaultValue;
 }
 
 String userTypeExplodedListToJson(List<enums.UserType>? userType) {
@@ -8286,7 +10212,10 @@ List<String> userTypeListToJson(List<enums.UserType>? userType) {
   return userType.map((e) => e.value!).toList();
 }
 
-List<enums.UserType> userTypeListFromJson(List? userType, [List<enums.UserType>? defaultValue]) {
+List<enums.UserType> userTypeListFromJson(
+  List? userType, [
+  List<enums.UserType>? defaultValue,
+]) {
   if (userType == null) {
     return defaultValue ?? [];
   }
@@ -8294,7 +10223,10 @@ List<enums.UserType> userTypeListFromJson(List? userType, [List<enums.UserType>?
   return userType.map((e) => userTypeFromJson(e.toString())).toList();
 }
 
-List<enums.UserType>? userTypeNullableListFromJson(List? userType, [List<enums.UserType>? defaultValue]) {
+List<enums.UserType>? userTypeNullableListFromJson(
+  List? userType, [
+  List<enums.UserType>? defaultValue,
+]) {
   if (userType == null) {
     return defaultValue;
   }
@@ -8342,12 +10274,15 @@ class $CustomJsonDecoder {
     return jsonFactory(values);
   }
 
-  List<T> _decodeList<T>(Iterable values) => values.where((v) => v != null).map<T>((v) => decode<T>(v) as T).toList();
+  List<T> _decodeList<T>(Iterable values) =>
+      values.where((v) => v != null).map<T>((v) => decode<T>(v) as T).toList();
 }
 
 class $JsonSerializableConverter extends chopper.JsonConverter {
   @override
-  FutureOr<chopper.Response<ResultType>> convertResponse<ResultType, Item>(chopper.Response response) async {
+  FutureOr<chopper.Response<ResultType>> convertResponse<ResultType, Item>(
+    chopper.Response response,
+  ) async {
     if (response.bodyString.isEmpty) {
       // In rare cases, when let's say 204 (no content) is returned -
       // we cannot decode the missing json with the result type specified
@@ -8359,11 +10294,17 @@ class $JsonSerializableConverter extends chopper.JsonConverter {
     }
 
     if (ResultType == DateTime) {
-      return response.copyWith(body: DateTime.parse((response.body as String).replaceAll('"', '')) as ResultType);
+      return response.copyWith(
+        body: DateTime.parse(
+          (response.body as String).replaceAll('"', ''),
+        ) as ResultType,
+      );
     }
 
     final jsonRes = await super.convertResponse(response);
-    return jsonRes.copyWith<ResultType>(body: $jsonDecoder.decode<Item>(jsonRes.body) as ResultType);
+    return jsonRes.copyWith<ResultType>(
+      body: $jsonDecoder.decode<Item>(jsonRes.body) as ResultType,
+    );
   }
 }
 

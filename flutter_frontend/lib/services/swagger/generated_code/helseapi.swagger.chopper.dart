@@ -941,6 +941,66 @@ final class _$Helseapi extends Helseapi {
   }
 
   @override
+  Future<Response<dynamic>> _apiMetricsIdHistoryHistoryIdRevertPost({
+    required int? metricId,
+    required int? historyId,
+    required IMetricService? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["MetricsLogic"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/api/metrics/{id}/history/${historyId}/revert');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'metricId': metricId,
+    };
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      parameters: $params,
+      tag: swaggerMetaData,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<List<AuditHistory>>> _apiMetricsIdHistoryGet({
+    required int? metricId,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["MetricsLogic"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/api/metrics/{id}/history');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'metricId': metricId,
+    };
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      tag: swaggerMetaData,
+    );
+    return client.send<List<AuditHistory>, AuditHistory>($request);
+  }
+
+  @override
   Future<Response<MetricSummaries>> _apiMetricsSummaryGet({
     required int? tile,
     required int? type,
@@ -1425,6 +1485,66 @@ final class _$Helseapi extends Helseapi {
       tag: swaggerMetaData,
     );
     return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiEventsIdHistoryHistoryIdRevertPost({
+    required int? eventId,
+    required int? historyId,
+    int? personId,
+    required IEventService? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["EventsLogic"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/api/events/{id}/history/${historyId}/revert');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'eventId': eventId,
+      'personId': personId,
+    };
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      parameters: $params,
+      tag: swaggerMetaData,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<List<AuditHistory>>> _apiEventsIdHistoryGet({
+    required int? eventId,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["EventsLogic"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/api/events/{id}/history');
+    final Map<String, dynamic> $params = <String, dynamic>{'eventId': eventId};
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      tag: swaggerMetaData,
+    );
+    return client.send<List<AuditHistory>, AuditHistory>($request);
   }
 
   @override
@@ -2001,7 +2121,7 @@ final class _$Helseapi extends Helseapi {
   }
 
   @override
-  Future<Response<UserCreationStats>> _apiAdminStatsUsersGet({
+  Future<Response<UserCreationStats>> _apiAdminStatsRequestGet({
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -2013,7 +2133,7 @@ final class _$Helseapi extends Helseapi {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/api/admin/stats/users');
+    final Uri $url = Uri.parse('/api/admin/stats/request');
     final Request $request = Request(
       'GET',
       $url,
