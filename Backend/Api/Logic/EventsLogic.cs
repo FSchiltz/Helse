@@ -1,6 +1,5 @@
 using System.Net;
 using Helse.Api.Data;
-using Helse.Api.Data.Models.History;
 using Helse.Api.Helpers;
 using Helse.Api.Mappers;
 using Helse.Api.Services;
@@ -29,7 +28,7 @@ internal static class EventsLogic
         .Produces((int)HttpStatusCode.NotFound);
 
         events.MapGet("/{eventId:long}/history", GetHistoryAsync)
-        .Produces<AuditHistory[]>((int)HttpStatusCode.OK)
+        .Produces<EventHistory[]>((int)HttpStatusCode.OK)
         .Produces((int)HttpStatusCode.Unauthorized);
 
         events.MapGet("/summary", GetSummaryAsync)

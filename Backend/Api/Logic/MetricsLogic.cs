@@ -1,7 +1,6 @@
 using System.Net;
 using Helse.Api.Data;
 using Helse.Api.Data.Models.Common;
-using Helse.Api.Data.Models.History;
 using Helse.Api.Mappers;
 using Helse.Api.Services;
 using Helse.Models.Common;
@@ -30,7 +29,7 @@ internal static class MetricsLogic
         .Produces((int)HttpStatusCode.NotFound);
 
         metrics.MapGet("/{metricId:long}/history", GetHistoryAsync)
-        .Produces<AuditHistory[]>((int)HttpStatusCode.OK)
+        .Produces<MetricHistory[]>((int)HttpStatusCode.OK)
         .Produces((int)HttpStatusCode.Unauthorized);
 
         metrics.MapGet("/summary", GetSummaryAsync)
