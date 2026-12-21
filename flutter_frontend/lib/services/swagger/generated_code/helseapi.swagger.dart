@@ -1037,29 +1037,26 @@ abstract class Helseapi extends ChopperService {
   ///
   ///@param metricId
   ///@param historyId
-  Future<chopper.Response> apiMetricsIdHistoryHistoryIdRevertPost({
+  Future<chopper.Response> apiMetricsMetricIdHistoryHistoryIdRevertPut({
     required int? metricId,
     required int? historyId,
-    required IMetricService? body,
   }) {
-    return _apiMetricsIdHistoryHistoryIdRevertPost(
+    return _apiMetricsMetricIdHistoryHistoryIdRevertPut(
       metricId: metricId,
       historyId: historyId,
-      body: body,
     );
   }
 
   ///
   ///@param metricId
   ///@param historyId
-  @POST(
-    path: '/api/metrics/{id}/history/{historyId}/revert',
+  @PUT(
+    path: '/api/metrics/{metricId}/history/{historyId}/revert',
     optionalBody: true,
   )
-  Future<chopper.Response> _apiMetricsIdHistoryHistoryIdRevertPost({
-    @Query('metricId') required int? metricId,
+  Future<chopper.Response> _apiMetricsMetricIdHistoryHistoryIdRevertPut({
+    @Path('metricId') required int? metricId,
     @Path('historyId') required int? historyId,
-    @Body() required IMetricService? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -1075,22 +1072,22 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param metricId
-  Future<chopper.Response<List<AuditHistory>>> apiMetricsIdHistoryGet({
+  Future<chopper.Response<List<MetricHistory>>> apiMetricsMetricIdHistoryGet({
     required int? metricId,
   }) {
     generatedMapping.putIfAbsent(
-      AuditHistory,
-      () => AuditHistory.fromJsonFactory,
+      MetricHistory,
+      () => MetricHistory.fromJsonFactory,
     );
 
-    return _apiMetricsIdHistoryGet(metricId: metricId);
+    return _apiMetricsMetricIdHistoryGet(metricId: metricId);
   }
 
   ///
   ///@param metricId
-  @GET(path: '/api/metrics/{id}/history')
-  Future<chopper.Response<List<AuditHistory>>> _apiMetricsIdHistoryGet({
-    @Query('metricId') required int? metricId,
+  @GET(path: '/api/metrics/{metricId}/history')
+  Future<chopper.Response<List<MetricHistory>>> _apiMetricsMetricIdHistoryGet({
+    @Path('metricId') required int? metricId,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -1610,17 +1607,15 @@ abstract class Helseapi extends ChopperService {
   ///@param eventId
   ///@param historyId
   ///@param personId
-  Future<chopper.Response> apiEventsIdHistoryHistoryIdRevertPost({
+  Future<chopper.Response> apiEventsEventIdHistoryHistoryIdRevertPut({
     required int? eventId,
     required int? historyId,
     int? personId,
-    required IEventService? body,
   }) {
-    return _apiEventsIdHistoryHistoryIdRevertPost(
+    return _apiEventsEventIdHistoryHistoryIdRevertPut(
       eventId: eventId,
       historyId: historyId,
       personId: personId,
-      body: body,
     );
   }
 
@@ -1628,12 +1623,14 @@ abstract class Helseapi extends ChopperService {
   ///@param eventId
   ///@param historyId
   ///@param personId
-  @POST(path: '/api/events/{id}/history/{historyId}/revert', optionalBody: true)
-  Future<chopper.Response> _apiEventsIdHistoryHistoryIdRevertPost({
-    @Query('eventId') required int? eventId,
+  @PUT(
+    path: '/api/events/{eventId}/history/{historyId}/revert',
+    optionalBody: true,
+  )
+  Future<chopper.Response> _apiEventsEventIdHistoryHistoryIdRevertPut({
+    @Path('eventId') required int? eventId,
     @Path('historyId') required int? historyId,
     @Query('personId') int? personId,
-    @Body() required IEventService? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -1649,22 +1646,22 @@ abstract class Helseapi extends ChopperService {
 
   ///
   ///@param eventId
-  Future<chopper.Response<List<AuditHistory>>> apiEventsIdHistoryGet({
+  Future<chopper.Response<List<EventHistory>>> apiEventsEventIdHistoryGet({
     required int? eventId,
   }) {
     generatedMapping.putIfAbsent(
-      AuditHistory,
-      () => AuditHistory.fromJsonFactory,
+      EventHistory,
+      () => EventHistory.fromJsonFactory,
     );
 
-    return _apiEventsIdHistoryGet(eventId: eventId);
+    return _apiEventsEventIdHistoryGet(eventId: eventId);
   }
 
   ///
   ///@param eventId
-  @GET(path: '/api/events/{id}/history')
-  Future<chopper.Response<List<AuditHistory>>> _apiEventsIdHistoryGet({
-    @Query('eventId') required int? eventId,
+  @GET(path: '/api/events/{eventId}/history')
+  Future<chopper.Response<List<EventHistory>>> _apiEventsEventIdHistoryGet({
+    @Path('eventId') required int? eventId,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -2246,18 +2243,18 @@ abstract class Helseapi extends ChopperService {
   });
 
   ///
-  Future<chopper.Response<UserCreationStats>> apiAdminStatsRequestGet() {
+  Future<chopper.Response<UserCreationStats>> apiAdminStatsUsersGet() {
     generatedMapping.putIfAbsent(
       UserCreationStats,
       () => UserCreationStats.fromJsonFactory,
     );
 
-    return _apiAdminStatsRequestGet();
+    return _apiAdminStatsUsersGet();
   }
 
   ///
-  @GET(path: '/api/admin/stats/request')
-  Future<chopper.Response<UserCreationStats>> _apiAdminStatsRequestGet({
+  @GET(path: '/api/admin/stats/users')
+  Future<chopper.Response<UserCreationStats>> _apiAdminStatsUsersGet({
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -2543,129 +2540,6 @@ abstract class Helseapi extends ChopperService {
       deprecated: false,
     ),
   });
-}
-
-@JsonSerializable(explicitToJson: true)
-class AuditHistory {
-  const AuditHistory({
-    this.id,
-    this.recordId,
-    this.personId,
-    this.userId,
-    required this.operation,
-    this.changedAt,
-    this.newData,
-  });
-
-  factory AuditHistory.fromJson(Map<String, dynamic> json) =>
-      _$AuditHistoryFromJson(json);
-
-  static const toJsonFactory = _$AuditHistoryToJson;
-  Map<String, dynamic> toJson() => _$AuditHistoryToJson(this);
-
-  @JsonKey(name: 'id')
-  final int? id;
-  @JsonKey(name: 'recordId')
-  final int? recordId;
-  @JsonKey(name: 'personId')
-  final int? personId;
-  @JsonKey(name: 'userId')
-  final int? userId;
-  @JsonKey(name: 'operation')
-  final String operation;
-  @JsonKey(name: 'changedAt')
-  final DateTime? changedAt;
-  @JsonKey(name: 'newData')
-  final String? newData;
-  static const fromJsonFactory = _$AuditHistoryFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is AuditHistory &&
-            (identical(other.id, id) ||
-                const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.recordId, recordId) ||
-                const DeepCollectionEquality().equals(
-                  other.recordId,
-                  recordId,
-                )) &&
-            (identical(other.personId, personId) ||
-                const DeepCollectionEquality().equals(
-                  other.personId,
-                  personId,
-                )) &&
-            (identical(other.userId, userId) ||
-                const DeepCollectionEquality().equals(other.userId, userId)) &&
-            (identical(other.operation, operation) ||
-                const DeepCollectionEquality().equals(
-                  other.operation,
-                  operation,
-                )) &&
-            (identical(other.changedAt, changedAt) ||
-                const DeepCollectionEquality().equals(
-                  other.changedAt,
-                  changedAt,
-                )) &&
-            (identical(other.newData, newData) ||
-                const DeepCollectionEquality().equals(other.newData, newData)));
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(id) ^
-      const DeepCollectionEquality().hash(recordId) ^
-      const DeepCollectionEquality().hash(personId) ^
-      const DeepCollectionEquality().hash(userId) ^
-      const DeepCollectionEquality().hash(operation) ^
-      const DeepCollectionEquality().hash(changedAt) ^
-      const DeepCollectionEquality().hash(newData) ^
-      runtimeType.hashCode;
-}
-
-extension $AuditHistoryExtension on AuditHistory {
-  AuditHistory copyWith({
-    int? id,
-    int? recordId,
-    int? personId,
-    int? userId,
-    String? operation,
-    DateTime? changedAt,
-    String? newData,
-  }) {
-    return AuditHistory(
-      id: id ?? this.id,
-      recordId: recordId ?? this.recordId,
-      personId: personId ?? this.personId,
-      userId: userId ?? this.userId,
-      operation: operation ?? this.operation,
-      changedAt: changedAt ?? this.changedAt,
-      newData: newData ?? this.newData,
-    );
-  }
-
-  AuditHistory copyWithWrapped({
-    Wrapped<int?>? id,
-    Wrapped<int?>? recordId,
-    Wrapped<int?>? personId,
-    Wrapped<int?>? userId,
-    Wrapped<String>? operation,
-    Wrapped<DateTime?>? changedAt,
-    Wrapped<String?>? newData,
-  }) {
-    return AuditHistory(
-      id: (id != null ? id.value : this.id),
-      recordId: (recordId != null ? recordId.value : this.recordId),
-      personId: (personId != null ? personId.value : this.personId),
-      userId: (userId != null ? userId.value : this.userId),
-      operation: (operation != null ? operation.value : this.operation),
-      changedAt: (changedAt != null ? changedAt.value : this.changedAt),
-      newData: (newData != null ? newData.value : this.newData),
-    );
-  }
 }
 
 @JsonSerializable(explicitToJson: true)
@@ -3970,6 +3844,129 @@ extension $EventCreationStatsExtension on EventCreationStats {
 }
 
 @JsonSerializable(explicitToJson: true)
+class EventHistory {
+  const EventHistory({
+    required this.id,
+    required this.recordId,
+    required this.personId,
+    required this.userId,
+    required this.operation,
+    required this.changedAt,
+    this.newData,
+  });
+
+  factory EventHistory.fromJson(Map<String, dynamic> json) =>
+      _$EventHistoryFromJson(json);
+
+  static const toJsonFactory = _$EventHistoryToJson;
+  Map<String, dynamic> toJson() => _$EventHistoryToJson(this);
+
+  @JsonKey(name: 'id')
+  final int id;
+  @JsonKey(name: 'recordId')
+  final int recordId;
+  @JsonKey(name: 'personId')
+  final int personId;
+  @JsonKey(name: 'userId')
+  final int userId;
+  @JsonKey(name: 'operation')
+  final String operation;
+  @JsonKey(name: 'changedAt')
+  final DateTime changedAt;
+  @JsonKey(name: 'newData')
+  final dynamic newData;
+  static const fromJsonFactory = _$EventHistoryFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is EventHistory &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.recordId, recordId) ||
+                const DeepCollectionEquality().equals(
+                  other.recordId,
+                  recordId,
+                )) &&
+            (identical(other.personId, personId) ||
+                const DeepCollectionEquality().equals(
+                  other.personId,
+                  personId,
+                )) &&
+            (identical(other.userId, userId) ||
+                const DeepCollectionEquality().equals(other.userId, userId)) &&
+            (identical(other.operation, operation) ||
+                const DeepCollectionEquality().equals(
+                  other.operation,
+                  operation,
+                )) &&
+            (identical(other.changedAt, changedAt) ||
+                const DeepCollectionEquality().equals(
+                  other.changedAt,
+                  changedAt,
+                )) &&
+            (identical(other.newData, newData) ||
+                const DeepCollectionEquality().equals(other.newData, newData)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(recordId) ^
+      const DeepCollectionEquality().hash(personId) ^
+      const DeepCollectionEquality().hash(userId) ^
+      const DeepCollectionEquality().hash(operation) ^
+      const DeepCollectionEquality().hash(changedAt) ^
+      const DeepCollectionEquality().hash(newData) ^
+      runtimeType.hashCode;
+}
+
+extension $EventHistoryExtension on EventHistory {
+  EventHistory copyWith({
+    int? id,
+    int? recordId,
+    int? personId,
+    int? userId,
+    String? operation,
+    DateTime? changedAt,
+    dynamic newData,
+  }) {
+    return EventHistory(
+      id: id ?? this.id,
+      recordId: recordId ?? this.recordId,
+      personId: personId ?? this.personId,
+      userId: userId ?? this.userId,
+      operation: operation ?? this.operation,
+      changedAt: changedAt ?? this.changedAt,
+      newData: newData ?? this.newData,
+    );
+  }
+
+  EventHistory copyWithWrapped({
+    Wrapped<int>? id,
+    Wrapped<int>? recordId,
+    Wrapped<int>? personId,
+    Wrapped<int>? userId,
+    Wrapped<String>? operation,
+    Wrapped<DateTime>? changedAt,
+    Wrapped<dynamic>? newData,
+  }) {
+    return EventHistory(
+      id: (id != null ? id.value : this.id),
+      recordId: (recordId != null ? recordId.value : this.recordId),
+      personId: (personId != null ? personId.value : this.personId),
+      userId: (userId != null ? userId.value : this.userId),
+      operation: (operation != null ? operation.value : this.operation),
+      changedAt: (changedAt != null ? changedAt.value : this.changedAt),
+      newData: (newData != null ? newData.value : this.newData),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class EventSettings {
   const EventSettings({
     required this.displaySettings,
@@ -4633,44 +4630,6 @@ extension $GroupExtension on Group {
 }
 
 @JsonSerializable(explicitToJson: true)
-class IEventService {
-  const IEventService();
-
-  factory IEventService.fromJson(Map<String, dynamic> json) =>
-      _$IEventServiceFromJson(json);
-
-  static const toJsonFactory = _$IEventServiceToJson;
-  Map<String, dynamic> toJson() => _$IEventServiceToJson(this);
-
-  static const fromJsonFactory = _$IEventServiceFromJson;
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-}
-
-@JsonSerializable(explicitToJson: true)
-class IMetricService {
-  const IMetricService();
-
-  factory IMetricService.fromJson(Map<String, dynamic> json) =>
-      _$IMetricServiceFromJson(json);
-
-  static const toJsonFactory = _$IMetricServiceToJson;
-  Map<String, dynamic> toJson() => _$IMetricServiceToJson(this);
-
-  static const fromJsonFactory = _$IMetricServiceFromJson;
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-}
-
-@JsonSerializable(explicitToJson: true)
 class ImportData {
   const ImportData({this.metrics, this.events, required this.source});
 
@@ -5251,6 +5210,129 @@ extension $MetricGroupSettingsExtension on MetricGroupSettings {
       displaySettings: (displaySettings != null
           ? displaySettings.value
           : this.displaySettings),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class MetricHistory {
+  const MetricHistory({
+    required this.id,
+    required this.recordId,
+    required this.personId,
+    required this.userId,
+    required this.operation,
+    required this.changedAt,
+    this.newData,
+  });
+
+  factory MetricHistory.fromJson(Map<String, dynamic> json) =>
+      _$MetricHistoryFromJson(json);
+
+  static const toJsonFactory = _$MetricHistoryToJson;
+  Map<String, dynamic> toJson() => _$MetricHistoryToJson(this);
+
+  @JsonKey(name: 'id')
+  final int id;
+  @JsonKey(name: 'recordId')
+  final int recordId;
+  @JsonKey(name: 'personId')
+  final int personId;
+  @JsonKey(name: 'userId')
+  final int userId;
+  @JsonKey(name: 'operation')
+  final String operation;
+  @JsonKey(name: 'changedAt')
+  final DateTime changedAt;
+  @JsonKey(name: 'newData')
+  final dynamic newData;
+  static const fromJsonFactory = _$MetricHistoryFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is MetricHistory &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.recordId, recordId) ||
+                const DeepCollectionEquality().equals(
+                  other.recordId,
+                  recordId,
+                )) &&
+            (identical(other.personId, personId) ||
+                const DeepCollectionEquality().equals(
+                  other.personId,
+                  personId,
+                )) &&
+            (identical(other.userId, userId) ||
+                const DeepCollectionEquality().equals(other.userId, userId)) &&
+            (identical(other.operation, operation) ||
+                const DeepCollectionEquality().equals(
+                  other.operation,
+                  operation,
+                )) &&
+            (identical(other.changedAt, changedAt) ||
+                const DeepCollectionEquality().equals(
+                  other.changedAt,
+                  changedAt,
+                )) &&
+            (identical(other.newData, newData) ||
+                const DeepCollectionEquality().equals(other.newData, newData)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(recordId) ^
+      const DeepCollectionEquality().hash(personId) ^
+      const DeepCollectionEquality().hash(userId) ^
+      const DeepCollectionEquality().hash(operation) ^
+      const DeepCollectionEquality().hash(changedAt) ^
+      const DeepCollectionEquality().hash(newData) ^
+      runtimeType.hashCode;
+}
+
+extension $MetricHistoryExtension on MetricHistory {
+  MetricHistory copyWith({
+    int? id,
+    int? recordId,
+    int? personId,
+    int? userId,
+    String? operation,
+    DateTime? changedAt,
+    dynamic newData,
+  }) {
+    return MetricHistory(
+      id: id ?? this.id,
+      recordId: recordId ?? this.recordId,
+      personId: personId ?? this.personId,
+      userId: userId ?? this.userId,
+      operation: operation ?? this.operation,
+      changedAt: changedAt ?? this.changedAt,
+      newData: newData ?? this.newData,
+    );
+  }
+
+  MetricHistory copyWithWrapped({
+    Wrapped<int>? id,
+    Wrapped<int>? recordId,
+    Wrapped<int>? personId,
+    Wrapped<int>? userId,
+    Wrapped<String>? operation,
+    Wrapped<DateTime>? changedAt,
+    Wrapped<dynamic>? newData,
+  }) {
+    return MetricHistory(
+      id: (id != null ? id.value : this.id),
+      recordId: (recordId != null ? recordId.value : this.recordId),
+      personId: (personId != null ? personId.value : this.personId),
+      userId: (userId != null ? userId.value : this.userId),
+      operation: (operation != null ? operation.value : this.operation),
+      changedAt: (changedAt != null ? changedAt.value : this.changedAt),
+      newData: (newData != null ? newData.value : this.newData),
     );
   }
 }

@@ -21,6 +21,10 @@ abstract interface class EventService {
 
   Future<void> deleteEvent(int event);
 
+  Future<List<EventHistory>> eventHistory(int id);
+
+  Future<void> revertEventHistory(int id, int historyId);
+
   Future<List<Event>?> searchEvents(int? person, SearchEvent search, int page, int pageSize);
 
   Future<int?> countEvents(int? person, SearchEvent search);

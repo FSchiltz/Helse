@@ -941,10 +941,9 @@ final class _$Helseapi extends Helseapi {
   }
 
   @override
-  Future<Response<dynamic>> _apiMetricsIdHistoryHistoryIdRevertPost({
+  Future<Response<dynamic>> _apiMetricsMetricIdHistoryHistoryIdRevertPut({
     required int? metricId,
     required int? historyId,
-    required IMetricService? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -956,24 +955,20 @@ final class _$Helseapi extends Helseapi {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/api/metrics/{id}/history/${historyId}/revert');
-    final Map<String, dynamic> $params = <String, dynamic>{
-      'metricId': metricId,
-    };
-    final $body = body;
+    final Uri $url = Uri.parse(
+      '/api/metrics/${metricId}/history/${historyId}/revert',
+    );
     final Request $request = Request(
-      'POST',
+      'PUT',
       $url,
       client.baseUrl,
-      body: $body,
-      parameters: $params,
       tag: swaggerMetaData,
     );
     return client.send<dynamic, dynamic>($request);
   }
 
   @override
-  Future<Response<List<AuditHistory>>> _apiMetricsIdHistoryGet({
+  Future<Response<List<MetricHistory>>> _apiMetricsMetricIdHistoryGet({
     required int? metricId,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -986,18 +981,14 @@ final class _$Helseapi extends Helseapi {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/api/metrics/{id}/history');
-    final Map<String, dynamic> $params = <String, dynamic>{
-      'metricId': metricId,
-    };
+    final Uri $url = Uri.parse('/api/metrics/${metricId}/history');
     final Request $request = Request(
       'GET',
       $url,
       client.baseUrl,
-      parameters: $params,
       tag: swaggerMetaData,
     );
-    return client.send<List<AuditHistory>, AuditHistory>($request);
+    return client.send<List<MetricHistory>, MetricHistory>($request);
   }
 
   @override
@@ -1488,11 +1479,10 @@ final class _$Helseapi extends Helseapi {
   }
 
   @override
-  Future<Response<dynamic>> _apiEventsIdHistoryHistoryIdRevertPost({
+  Future<Response<dynamic>> _apiEventsEventIdHistoryHistoryIdRevertPut({
     required int? eventId,
     required int? historyId,
     int? personId,
-    required IEventService? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -1504,17 +1494,16 @@ final class _$Helseapi extends Helseapi {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/api/events/{id}/history/${historyId}/revert');
+    final Uri $url = Uri.parse(
+      '/api/events/${eventId}/history/${historyId}/revert',
+    );
     final Map<String, dynamic> $params = <String, dynamic>{
-      'eventId': eventId,
       'personId': personId,
     };
-    final $body = body;
     final Request $request = Request(
-      'POST',
+      'PUT',
       $url,
       client.baseUrl,
-      body: $body,
       parameters: $params,
       tag: swaggerMetaData,
     );
@@ -1522,7 +1511,7 @@ final class _$Helseapi extends Helseapi {
   }
 
   @override
-  Future<Response<List<AuditHistory>>> _apiEventsIdHistoryGet({
+  Future<Response<List<EventHistory>>> _apiEventsEventIdHistoryGet({
     required int? eventId,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -1535,16 +1524,14 @@ final class _$Helseapi extends Helseapi {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/api/events/{id}/history');
-    final Map<String, dynamic> $params = <String, dynamic>{'eventId': eventId};
+    final Uri $url = Uri.parse('/api/events/${eventId}/history');
     final Request $request = Request(
       'GET',
       $url,
       client.baseUrl,
-      parameters: $params,
       tag: swaggerMetaData,
     );
-    return client.send<List<AuditHistory>, AuditHistory>($request);
+    return client.send<List<EventHistory>, EventHistory>($request);
   }
 
   @override
@@ -2121,7 +2108,7 @@ final class _$Helseapi extends Helseapi {
   }
 
   @override
-  Future<Response<UserCreationStats>> _apiAdminStatsRequestGet({
+  Future<Response<UserCreationStats>> _apiAdminStatsUsersGet({
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -2133,7 +2120,7 @@ final class _$Helseapi extends Helseapi {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/api/admin/stats/request');
+    final Uri $url = Uri.parse('/api/admin/stats/users');
     final Request $request = Request(
       'GET',
       $url,

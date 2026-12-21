@@ -6,29 +6,6 @@ part of 'helseapi.swagger.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-AuditHistory _$AuditHistoryFromJson(Map<String, dynamic> json) => AuditHistory(
-  id: (json['id'] as num?)?.toInt(),
-  recordId: (json['recordId'] as num?)?.toInt(),
-  personId: (json['personId'] as num?)?.toInt(),
-  userId: (json['userId'] as num?)?.toInt(),
-  operation: json['operation'] as String,
-  changedAt: json['changedAt'] == null
-      ? null
-      : DateTime.parse(json['changedAt'] as String),
-  newData: json['newData'] as String?,
-);
-
-Map<String, dynamic> _$AuditHistoryToJson(AuditHistory instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'recordId': instance.recordId,
-      'personId': instance.personId,
-      'userId': instance.userId,
-      'operation': instance.operation,
-      'changedAt': instance.changedAt?.toIso8601String(),
-      'newData': instance.newData,
-    };
-
 Connection _$ConnectionFromJson(Map<String, dynamic> json) => Connection(
   user: json['user'] as String,
   password: json['password'] as String,
@@ -265,6 +242,27 @@ Map<String, dynamic> _$EventCreationStatsToJson(EventCreationStats instance) =>
       'eventCounts': instance.eventCounts.map((e) => e.toJson()).toList(),
     };
 
+EventHistory _$EventHistoryFromJson(Map<String, dynamic> json) => EventHistory(
+  id: (json['id'] as num).toInt(),
+  recordId: (json['recordId'] as num).toInt(),
+  personId: (json['personId'] as num).toInt(),
+  userId: (json['userId'] as num).toInt(),
+  operation: json['operation'] as String,
+  changedAt: DateTime.parse(json['changedAt'] as String),
+  newData: json['newData'],
+);
+
+Map<String, dynamic> _$EventHistoryToJson(EventHistory instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'recordId': instance.recordId,
+      'personId': instance.personId,
+      'userId': instance.userId,
+      'operation': instance.operation,
+      'changedAt': instance.changedAt.toIso8601String(),
+      'newData': instance.newData,
+    };
+
 EventSettings _$EventSettingsFromJson(Map<String, dynamic> json) =>
     EventSettings(
       displaySettings:
@@ -399,18 +397,6 @@ Map<String, dynamic> _$GroupToJson(Group instance) => <String, dynamic>{
   'showTitle': instance.showTitle,
 };
 
-IEventService _$IEventServiceFromJson(Map<String, dynamic> json) =>
-    IEventService();
-
-Map<String, dynamic> _$IEventServiceToJson(IEventService instance) =>
-    <String, dynamic>{};
-
-IMetricService _$IMetricServiceFromJson(Map<String, dynamic> json) =>
-    IMetricService();
-
-Map<String, dynamic> _$IMetricServiceToJson(IMetricService instance) =>
-    <String, dynamic>{};
-
 ImportData _$ImportDataFromJson(Map<String, dynamic> json) => ImportData(
   metrics:
       (json['metrics'] as List<dynamic>?)
@@ -536,6 +522,28 @@ Map<String, dynamic> _$MetricGroupSettingsToJson(
 ) => <String, dynamic>{
   'displaySettings': instance.displaySettings.map((e) => e.toJson()).toList(),
 };
+
+MetricHistory _$MetricHistoryFromJson(Map<String, dynamic> json) =>
+    MetricHistory(
+      id: (json['id'] as num).toInt(),
+      recordId: (json['recordId'] as num).toInt(),
+      personId: (json['personId'] as num).toInt(),
+      userId: (json['userId'] as num).toInt(),
+      operation: json['operation'] as String,
+      changedAt: DateTime.parse(json['changedAt'] as String),
+      newData: json['newData'],
+    );
+
+Map<String, dynamic> _$MetricHistoryToJson(MetricHistory instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'recordId': instance.recordId,
+      'personId': instance.personId,
+      'userId': instance.userId,
+      'operation': instance.operation,
+      'changedAt': instance.changedAt.toIso8601String(),
+      'newData': instance.newData,
+    };
 
 MetricSettings _$MetricSettingsFromJson(Map<String, dynamic> json) =>
     MetricSettings(

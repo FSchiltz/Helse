@@ -107,6 +107,14 @@ class LocalMetricService extends LocalService implements MetricService {
   }
 
   @override
+  Future<List<MetricHistory>> metricHistory(int id, {int? person}) async => [];
+
+  @override
+  Future<void> revertMetricHistory(int id, int historyId, {int? person}) async {
+    throw UnsupportedError('Metric history rollback requires a connected server.');
+  }
+
+  @override
   Future<void> deleteMetric(int id) async {
     final row = await (database.select(database.metric)..where((metric) => metric.id.equals(id))).getSingleOrNull();
     if (row?.serverId case final serverId?) {
