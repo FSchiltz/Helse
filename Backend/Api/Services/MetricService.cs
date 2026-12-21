@@ -36,15 +36,7 @@ internal class MetricService(IMetricRepo db, IRequestService request, WideReques
             return TypedResults.NotFound();
         }
 
-        // Each entry stores only the state after that operation. The preceding entry
-        // is therefore the exact state immediately before the selected change.
-        var previous = await db.GetPreviousHistory(historyId, metricId);
-        if (previous is null)
-        {
-            return TypedResults.Conflict();
-        }
-
-        var targetJson = previous?.NewData;
+        var targetJson = selected?.NewData;
         if (targetJson is not null)
         {
             var restored = JsonSerializer.Deserialize<Data.Models.Health.Metric>(targetJson, _options);

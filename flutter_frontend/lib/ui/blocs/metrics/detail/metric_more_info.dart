@@ -70,8 +70,10 @@ class MetricMoreInfo extends StatelessWidget {
                           return AuditRecord(x.id, x.userId, item, x.operation, x.changedAt);
                         }).toList();
                       },
-                      onRevert: (historyId) => Dependencies.services.metric.revertMetricHistory(metric.id, historyId),
-                      onReverted: reset,
+                      onRevert: (historyId) async {
+                        await Dependencies.services.metric.revertMetricHistory(metric.id, historyId);
+                        reset();
+                      },
                       display: (item) {
                         if (item == null) {
                           return SizedBox.shrink();

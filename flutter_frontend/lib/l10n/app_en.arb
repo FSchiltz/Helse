@@ -375,8 +375,8 @@
     "@resetConfirm": {},
     "noHistory": "No history is available for this record.",
     "@noHistory": {},
-    "oldValue": "Previous value",
+    "oldValue": "Old value",
     "@oldValue": {},
-    "newValue": "Old value",
+    "newValue": "New value",
     "@newValue": {}
 }

@@ -457,8 +457,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noHistory => 'No history is available for this record.';
 
   @override
-  String get oldValue => 'Previous value';
+  String get oldValue => 'Old value';
 
   @override
-  String get newValue => 'Old value';
+  String get newValue => 'New value';
 }

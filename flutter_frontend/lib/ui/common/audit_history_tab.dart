@@ -14,17 +14,10 @@ class AuditRecord<T>(
 
 /// Displays audit entries and allows restoring the state immediately before an entry.
 class AuditHistoryTab<T> extends StatefulWidget {
-  const AuditHistoryTab({
-    super.key,
-    required this.loadHistory,
-    required this.onRevert,
-    this.onReverted,
-    required this.display,
-  });
+  const AuditHistoryTab({super.key, required this.loadHistory, required this.onRevert, required this.display});
 
   final Future<List<AuditRecord<T>>> Function() loadHistory;
   final Future<void> Function(int historyId) onRevert;
-  final VoidCallback? onReverted;
   final Widget Function(T? data) display;
 
   @override
@@ -59,7 +52,6 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
       await widget.onRevert(entry.id);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Version restored.')));
-      widget.onReverted?.call();
       _reload();
     } catch (error) {
       if (!mounted) return;
@@ -89,42 +81,21 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
           separatorBuilder: (_, _) => const Divider(height: 1),
           itemBuilder: (context, index) {
             final entry = entries[index];
-            final operation = entry.operation.toString().toUpperCase();
-            final oldData = index + 1 < entries.length ? entries[index + 1].newData : null;
-            final isLast = index == 0;
             return ExpansionTile(
-              leading: Icon(switch (operation) {
+              leading: Icon(switch (entry.operation.toUpperCase()) {
                 'REVERT' => Icons.history,
                 'DELETE' => Icons.delete_outline,
                 _ => Icons.edit_outlined,
               }),
-              title: Text(operation),
+              title: Text(entry.operation),
               subtitle: Text('${entry.changedAt.toLocal()} · User ID ${entry.userId.toString()}'),
               trailing: IconButton(
-                tooltip: 'Restore version before this change',
+                tooltip: 'Restore to this version',
                 icon: const Icon(Icons.restore),
-                onPressed: isLast ? null : () => _confirmRevert(entry, locale),
+                onPressed: index == 0 ? null : () => _confirmRevert(entry, locale),
               ),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              children: [
-                if (oldData != null) ...[
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(locale.oldValue, style: TextStyle(fontWeight: FontWeight.bold)),
-                  ),
-                  const SizedBox(height: 6),
-                  widget.display(oldData),
-                  const SizedBox(height: 12),
-                ],
-                if (entry.newData != null) ...[
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(locale.newValue, style: TextStyle(fontWeight: FontWeight.bold)),
-                  ),
-                  const SizedBox(height: 6),
-                  widget.display(entry.newData),
-                ],
-              ],
+              children: [if (entry.newData != null) widget.display(entry.newData)],
             );
           },
         );

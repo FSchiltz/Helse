@@ -920,13 +920,13 @@ abstract class AppLocalizations {
   /// No description provided for @oldValue.
   ///
   /// In en, this message translates to:
-  /// **'Previous value'**
+  /// **'Old value'**
   String get oldValue;
 
   /// No description provided for @newValue.
   ///
   /// In en, this message translates to:
-  /// **'Old value'**
+  /// **'New value'**
   String get newValue;
 }
 
