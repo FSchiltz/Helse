@@ -46,20 +46,7 @@ class EventMoreInfo extends StatelessWidget {
                         future: LocalCacheService(Account()).eventSynced(event.id),
                         builder: (context, snapshot) {
                           final syncLabel = snapshot.data == false ? locale.localOnlyCopy : locale.savedToServer;
-                          return KeyValueList([
-                            KeyValue(locale.id, value: event.id.toString()),
-                            KeyValue(locale.syncStatus, value: syncLabel),
-                            KeyValue(locale.description, value: event.description),
-                            KeyValue(locale.start, value: DateHelper.format(event.start, context: context)),
-                            KeyValue(locale.stop, value: DateHelper.format(event.stop, context: context)),
-                            KeyValue(locale.tag, value: event.tag),
-                            KeyValue(locale.source, value: event.source?.name),
-                            KeyValue("Source id", value: event.sourceId),
-                            KeyValue(
-                              locale.notificationTime,
-                              value: DateHelper.format(event.notificationTime, context: context),
-                            ),
-                          ]);
+                          return EventInfoList(event: event, syncLabel: syncLabel);
                         },
                       ),
                     ),
@@ -77,19 +64,7 @@ class EventMoreInfo extends StatelessWidget {
                           return SizedBox.shrink();
                         }
 
-                        return KeyValueList([
-                          KeyValue(locale.id, value: item.id.toString()),
-                          KeyValue(locale.description, value: item.description),
-                          KeyValue(locale.start, value: DateHelper.format(item.start, context: context)),
-                          KeyValue(locale.stop, value: DateHelper.format(item.stop, context: context)),
-                          KeyValue(locale.tag, value: item.tag),
-                          KeyValue(locale.source, value: item.source?.name),
-                          KeyValue("Source id", value: item.sourceId),
-                          KeyValue(
-                            locale.notificationTime,
-                            value: DateHelper.format(event.notificationTime, context: context),
-                          ),
-                        ]);
+                        return EventInfoList(event: item);
                       },
                     ),
                   ],
@@ -100,5 +75,27 @@ class EventMoreInfo extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class EventInfoList extends StatelessWidget {
+  const new({super.key, required this.event, this.syncLabel});
+  final Event event;
+  final String? syncLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = Translation.of(context);
+    return KeyValueList([
+      KeyValue(locale.id, value: event.id.toString()),
+      if (syncLabel != null) KeyValue(locale.syncStatus, value: syncLabel),
+      KeyValue(locale.description, value: event.description),
+      KeyValue(locale.start, value: DateHelper.format(event.start, context: context)),
+      KeyValue(locale.stop, value: DateHelper.format(event.stop, context: context)),
+      KeyValue(locale.tag, value: event.tag),
+      KeyValue(locale.source, value: event.source?.name),
+      KeyValue("Source id", value: event.sourceId),
+      KeyValue(locale.notificationTime, value: DateHelper.format(event.notificationTime, context: context)),
+    ]);
   }
 }

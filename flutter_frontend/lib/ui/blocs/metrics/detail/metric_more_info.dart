@@ -23,7 +23,6 @@ class MetricMoreInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locale = Translation.of(context);
-    final Unit unit = (metric.unit ?? type.unit) as Unit;
     return SquareDialog(
       actions: MetricHelper.getButtons(metric, type, reset, context: context, open: false),
       icon: const Icon(Icons.open_in_new_sharp),
@@ -53,23 +52,7 @@ class MetricMoreInfo extends StatelessWidget {
                             future: LocalCacheService(Account()).metricSynced(metric.id),
                             builder: (context, snapshot) {
                               final syncLabel = snapshot.data == false ? locale.localOnlyCopy : locale.savedToServer;
-                              return KeyValueList([
-                                KeyValue(locale.id, value: metric.id.toString()),
-                                KeyValue(locale.syncStatus, value: syncLabel),
-                                KeyValue(locale.value, value: metric.value),
-                                KeyValue(
-                                  locale.unit,
-                                  value: '',
-                                  children: [
-                                    KeyValue('Description', value: unit.description),
-                                    KeyValue('Unit', value: unit.code),
-                                  ],
-                                ),
-                                KeyValue(locale.date, value: DateHelper.format(metric.date, context: context)),
-                                KeyValue(locale.tag, value: metric.tag),
-                                KeyValue(locale.source, value: metric.source?.name),
-                                KeyValue("Source id", value: metric.sourceId),
-                              ]);
+                              return MetricInfoList(metric: metric, syncLabel: syncLabel, typeUnit: type.unit);
                             },
                           ),
                           MetricFileList(metric: metric.id, person: person, readonly: true),
@@ -90,23 +73,7 @@ class MetricMoreInfo extends StatelessWidget {
                           return SizedBox.shrink();
                         }
 
-                        final jsonUnit = (metric.unit ?? type.unit) as Unit;
-                        return KeyValueList([
-                          KeyValue(locale.id, value: item.id.toString()),
-                          KeyValue(locale.value, value: item.value),
-                          KeyValue(
-                            locale.unit,
-                            value: '',
-                            children: [
-                              KeyValue('Description', value: jsonUnit.description),
-                              KeyValue('Unit', value: jsonUnit.code),
-                            ],
-                          ),
-                          KeyValue(locale.date, value: DateHelper.format(item.date, context: context)),
-                          KeyValue(locale.tag, value: item.tag),
-                          KeyValue(locale.source, value: item.source?.name),
-                          KeyValue("Source id", value: item.sourceId),
-                        ]);
+                        return MetricInfoList(metric: metric, typeUnit: type.unit);
                       },
                     ),
                   ],
@@ -117,5 +84,36 @@ class MetricMoreInfo extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class MetricInfoList extends StatelessWidget {
+  const new({super.key, required this.metric, this.syncLabel, required this.typeUnit});
+
+  final Metric metric;
+  final String? syncLabel;
+  final Unit typeUnit;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = Translation.of(context);
+    final unit = (metric.unit ?? typeUnit) as Unit;
+    return KeyValueList([
+      KeyValue(locale.id, value: metric.id.toString()),
+      if (syncLabel != null) KeyValue(locale.syncStatus, value: syncLabel),
+      KeyValue(locale.value, value: metric.value),
+      KeyValue(
+        locale.unit,
+        value: '',
+        children: [
+          KeyValue('Description', value: unit.description),
+          KeyValue('Unit', value: unit.code),
+        ],
+      ),
+      KeyValue(locale.date, value: DateHelper.format(metric.date, context: context)),
+      KeyValue(locale.tag, value: metric.tag),
+      KeyValue(locale.source, value: metric.source?.name),
+      KeyValue("Source id", value: metric.sourceId),
+    ]);
   }
 }
