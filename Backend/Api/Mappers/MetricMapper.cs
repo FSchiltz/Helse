@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.History;
 using Helse.Models.Imports;
@@ -9,7 +10,14 @@ internal static class MetricMapper
 {
     internal static Helse.Models.Metrics.MetricHistory Map(MetricHistory x)
     {
-        var m = x.NewData is not null ? JsonSerializer.Deserialize<Metric>(x.NewData) : null;
+        var options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
+        options.Converters.Add(new RobustDateTimeConverter());
+
+        var m = x.NewData is not null ? JsonSerializer.Deserialize<Metric>(x.NewData, options) : null;
         return new()
         {
             Id = x.Id,

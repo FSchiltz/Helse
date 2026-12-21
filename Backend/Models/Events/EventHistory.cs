@@ -1,4 +1,4 @@
-using Helse.Models.Metrics;
+using Helse.Models.Common;
 
 namespace Helse.Models.Events;
 

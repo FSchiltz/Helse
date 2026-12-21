@@ -1,4 +1,4 @@
-namespace Helse.Models.Metrics;
+namespace Helse.Models.Common;
 
 public abstract class AuditHistory<T>
 {
