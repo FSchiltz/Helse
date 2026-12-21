@@ -79,7 +79,7 @@ class MetricMoreInfo extends StatelessWidget {
                           return SizedBox.shrink();
                         }
 
-                        return MetricInfoList(metric: metric, typeUnit: type.unit);
+                        return MetricInfoList(metric: item, typeUnit: type.unit);
                       },
                     ),
                   ],

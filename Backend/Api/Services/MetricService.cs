@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Helse.Api.Data;
+using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Persons;
 using Helse.Models.Imports;
 using Helse.Models.Persons;
@@ -39,6 +40,7 @@ internal class MetricService(IMetricRepo db, IRequestService request, WideReques
         var targetJson = selected?.NewData;
         if (targetJson is not null)
         {
+            _options.Converters.Add(new RobustDateTimeConverter());
             var restored = JsonSerializer.Deserialize<Data.Models.Health.Metric>(targetJson, _options);
             await using var transaction = await db.BeginTransactionAsync();
 
