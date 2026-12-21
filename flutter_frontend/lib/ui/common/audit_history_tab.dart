@@ -1,6 +1,7 @@
 import 'package:helse/helpers/translation.dart';
 import 'package:helse/l10n/app_localizations.dart';
 import 'package:helse/ui/common/layout/square_dialog.dart';
+import 'package:helse/ui/common/notification.dart';
 import 'package:helse/ui/common/square_button.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,12 +51,11 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
     if (confirmed != true || !mounted) return;
     try {
       await widget.onRevert(entry.id);
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Version restored.')));
+      Notify.showIcon(NotificationKind.success);
       _reload();
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Unable to restore version: $error')));
+      Notify.show('Unable to restore version: $error', context: context);
     }
   }
 
