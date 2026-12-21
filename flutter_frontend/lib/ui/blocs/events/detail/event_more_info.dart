@@ -53,9 +53,10 @@ class EventMoreInfo extends StatelessWidget {
                     AuditHistoryTab(
                       loadHistory: () async {
                         var history = await Dependencies.services.event.eventHistory(event.id);
-                        return history
-                            .map((x) => AuditRecord(x.id, x.userId, x.newData as Event?, x.operation, x.changedAt))
-                            .toList();
+                        return history.map((x) {
+                          final item = x.newData == null ? null : Event.fromJson(x.newData as Map<String, dynamic>);
+                          return AuditRecord(x.id, x.userId, item, x.operation, x.changedAt);
+                        }).toList();
                       },
                       onRevert: (historyId) => Dependencies.services.event.revertEventHistory(event.id, historyId),
                       onReverted: reset,

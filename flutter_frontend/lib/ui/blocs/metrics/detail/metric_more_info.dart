@@ -44,27 +44,31 @@ class MetricMoreInfo extends StatelessWidget {
                 child: TabBarView(
                   children: [
                     SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: UIConstants.formPad,
-                        children: [
-                          FutureBuilder<bool>(
-                            future: LocalCacheService(Account()).metricSynced(metric.id),
-                            builder: (context, snapshot) {
-                              final syncLabel = snapshot.data == false ? locale.localOnlyCopy : locale.savedToServer;
-                              return MetricInfoList(metric: metric, syncLabel: syncLabel, typeUnit: type.unit);
-                            },
-                          ),
-                          MetricFileList(metric: metric.id, person: person, readonly: true),
-                        ],
+                      child: Padding(
+                        padding: const EdgeInsets.all(UIConstants.formPad),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: UIConstants.formPad,
+                          children: [
+                            FutureBuilder<bool>(
+                              future: LocalCacheService(Account()).metricSynced(metric.id),
+                              builder: (context, snapshot) {
+                                final syncLabel = snapshot.data == false ? locale.localOnlyCopy : locale.savedToServer;
+                                return MetricInfoList(metric: metric, syncLabel: syncLabel, typeUnit: type.unit);
+                              },
+                            ),
+                            MetricFileList(metric: metric.id, person: person, readonly: true),
+                          ],
+                        ),
                       ),
                     ),
                     AuditHistoryTab(
                       loadHistory: () async {
                         final history = await Dependencies.services.metric.metricHistory(metric.id);
-                        return history
-                            .map((x) => AuditRecord(x.id, x.userId, x.newData as Metric?, x.operation, x.changedAt))
-                            .toList();
+                        return history.map((x) {
+                          final item = x.newData == null ? null : Metric.fromJson(x.newData as Map<String, dynamic>);
+                          return AuditRecord(x.id, x.userId, item, x.operation, x.changedAt);
+                        }).toList();
                       },
                       onRevert: (historyId) => Dependencies.services.metric.revertMetricHistory(metric.id, historyId),
                       onReverted: reset,

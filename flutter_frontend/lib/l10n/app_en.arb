@@ -357,7 +357,7 @@
     "@syncStatus": {},
     "export": "Export",
     "@export": {},
-    "keepConnected" : "Keep Connected",
+    "keepConnected": "Keep Connected",
     "@keepConnected": {},
     "repairLocalChanges": "Repair local changes",
     "@repairLocalChanges": {},
@@ -368,5 +368,15 @@
     "replaceMissingFile": "Select replacement file",
     "@replaceMissingFile": {},
     "retrySync": "Retry synchronization",
-    "@retrySync": {}
+    "@retrySync": {},
+    "resetAsk": "Restore this version?",
+    "@resetAsk": {},
+    "resetConfirm": "The record will be restored to the state immediately before this change.",
+    "@resetConfirm": {},
+    "noHistory": "No history is available for this record.",
+    "@noHistory": {},
+    "oldValue": "Previous value",
+    "@oldValue": {},
+    "newValue": "Old value",
+    "@newValue": {}
 }

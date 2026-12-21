@@ -1,3 +1,5 @@
+import 'package:helse/helpers/translation.dart';
+import 'package:helse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AuditRecord<T>(
@@ -38,16 +40,14 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
 
   void _reload() => setState(() => _history = widget.loadHistory());
 
-  Future<void> _confirmRevert(AuditRecord<T> entry) async {
+  Future<void> _confirmRevert(AuditRecord<T> entry, AppLocalizations locale) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Restore this version?'),
-        content: const Text(
-          'The record will be restored to the state immediately before this change. A new Revert history entry will be created; existing history will remain unchanged.',
-        ),
+        title: Text(locale.resetAsk),
+        content: Text(locale.resetConfirm),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(locale.cancel)),
           FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Restore version')),
         ],
       ),
@@ -70,6 +70,7 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
     return FutureBuilder(
       future: _history,
       builder: (context, snapshot) {
+        final locale = Translation.of(context);
         if (snapshot.connectionState != ConnectionState.done) {
           return const Center(child: CircularProgressIndicator());
         }
@@ -78,7 +79,7 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
         }
         final entries = snapshot.data ?? const [];
         if (entries.isEmpty) {
-          return const Center(child: Text('No history is available for this record.'));
+          return Center(child: Text(locale.noHistory));
         }
         return ListView.separated(
           padding: const EdgeInsets.symmetric(vertical: 8),
@@ -100,23 +101,23 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
               trailing: IconButton(
                 tooltip: 'Restore version before this change',
                 icon: const Icon(Icons.restore),
-                onPressed: historyId == null || oldData == null ? null : () => _confirmRevert(entry),
+                onPressed: historyId == null || oldData == null ? null : () => _confirmRevert(entry, locale),
               ),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               children: [
                 if (oldData != null) ...[
-                  const Align(
+                  Align(
                     alignment: Alignment.centerLeft,
-                    child: Text('Previous values', style: TextStyle(fontWeight: FontWeight.bold)),
+                    child: Text(locale.oldValue, style: TextStyle(fontWeight: FontWeight.bold)),
                   ),
                   const SizedBox(height: 6),
                   widget.display(oldData),
                   const SizedBox(height: 12),
                 ],
                 if (entry.newData != null) ...[
-                  const Align(
+                  Align(
                     alignment: Alignment.centerLeft,
-                    child: Text('New values', style: TextStyle(fontWeight: FontWeight.bold)),
+                    child: Text(locale.newValue, style: TextStyle(fontWeight: FontWeight.bold)),
                   ),
                   const SizedBox(height: 6),
                   widget.display(entry.newData),

@@ -898,6 +898,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry synchronization'**
   String get retrySync;
+
+  /// No description provided for @resetAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this version?'**
+  String get resetAsk;
+
+  /// No description provided for @resetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The record will be restored to the state immediately before this change.'**
+  String get resetConfirm;
+
+  /// No description provided for @noHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No history is available for this record.'**
+  String get noHistory;
+
+  /// No description provided for @oldValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous value'**
+  String get oldValue;
+
+  /// No description provided for @newValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Old value'**
+  String get newValue;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
