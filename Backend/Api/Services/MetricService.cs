@@ -15,7 +15,11 @@ internal interface IMetricService
 
 internal class MetricService(IMetricRepo db, IRequestService request, WideRequest log) : IMetricService
 {
-    private static readonly JsonSerializerOptions _options = new() { PropertyNameCaseInsensitive = true };
+    private static readonly JsonSerializerOptions _options = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        Converters = { new RobustDateTimeConverter() }
+    };
 
     public async Task<IResult> Revert(long metricId, long historyId, User user)
     {
@@ -40,7 +44,6 @@ internal class MetricService(IMetricRepo db, IRequestService request, WideReques
         var targetJson = selected?.NewData;
         if (targetJson is not null)
         {
-            _options.Converters.Add(new RobustDateTimeConverter());
             var restored = JsonSerializer.Deserialize<Data.Models.Health.Metric>(targetJson, _options);
             await using var transaction = await db.BeginTransactionAsync();
 

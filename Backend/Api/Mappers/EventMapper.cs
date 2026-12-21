@@ -8,16 +8,15 @@ namespace Helse.Api.Mappers;
 
 internal static class EventMapper
 {
+    private static readonly JsonSerializerOptions _options = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        Converters = { new RobustDateTimeConverter() }
+    };
+
     internal static Helse.Models.Events.EventHistory Map(EventHistory x)
     {
-        var options = new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true,
-        };
-
-        options.Converters.Add(new RobustDateTimeConverter());
-
-        var m = x.NewData is not null ? JsonSerializer.Deserialize<Event>(x.NewData, options) : null;
+        var m = x.NewData is not null ? JsonSerializer.Deserialize<Event>(x.NewData, _options) : null;
         return new()
         {
             Id = x.Id,

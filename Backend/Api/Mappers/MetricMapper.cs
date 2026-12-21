@@ -8,16 +8,15 @@ namespace Helse.Api.Mappers;
 
 internal static class MetricMapper
 {
+    private static readonly JsonSerializerOptions _options = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        Converters = { new RobustDateTimeConverter() }
+    };
+
     internal static Helse.Models.Metrics.MetricHistory Map(MetricHistory x)
     {
-        var options = new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true
-        };
-
-        options.Converters.Add(new RobustDateTimeConverter());
-
-        var m = x.NewData is not null ? JsonSerializer.Deserialize<Metric>(x.NewData, options) : null;
+        var m = x.NewData is not null ? JsonSerializer.Deserialize<Metric>(x.NewData, _options) : null;
         return new()
         {
             Id = x.Id,
