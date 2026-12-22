@@ -1,9 +1,9 @@
+import 'package:collection/collection.dart';
 import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:helse/helpers/translation.dart';
 import 'package:helse/l10n/app_localizations.dart';
 import 'package:helse/ui/common/layout/square_dialog.dart';
 import 'package:helse/ui/common/loading_builder.dart';
-import 'package:helse/ui/common/notification.dart';
 import 'package:helse/ui/common/popup_submit_state.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -53,6 +53,7 @@ class _AuditHistoryTabState<T> extends PopupSubmitState<AuditHistoryTab<T>> {
       builder: (context, entries, reset) {
         final locale = Translation.of(context);
 
+        entries.sortBy((x) => x.id);
         if (entries.isEmpty) {
           return Center(child: Text(locale.noHistory));
         }
@@ -66,6 +67,7 @@ class _AuditHistoryTabState<T> extends PopupSubmitState<AuditHistoryTab<T>> {
               leading: Icon(switch (entry.operation.toUpperCase()) {
                 'REVERT' => Icons.history,
                 'DELETE' => Icons.delete_outline,
+                'INSERT' => Icons.add_box_outlined,
                 _ => Icons.edit_outlined,
               }),
               title: Text(entry.operation),
@@ -73,7 +75,7 @@ class _AuditHistoryTabState<T> extends PopupSubmitState<AuditHistoryTab<T>> {
               trailing: IconButton(
                 tooltip: 'Restore to this version',
                 icon: const Icon(Icons.restore),
-                onPressed: index == 0 ? null : () => _confirmRevert(entry, locale, reset),
+                onPressed: index == entries.length - 1 ? null : () => _confirmRevert(entry, locale, reset),
               ),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               children: [if (entry.newData != null) widget.display(entry.newData)],
