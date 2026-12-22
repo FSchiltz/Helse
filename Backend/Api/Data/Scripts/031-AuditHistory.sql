@@ -6,8 +6,8 @@ CREATE TABLE health.MetricHistory (
     personId BIGINT NOT NULL,
     userId BIGINT NOT NULL,
     operation VARCHAR(10) NOT NULL,
-    changedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    newData JSONB NULL
+    changed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    new_data JSONB NULL
 );
 
 CREATE TABLE health.EventHistory (
@@ -16,8 +16,8 @@ CREATE TABLE health.EventHistory (
     personId BIGINT NOT NULL,
     userId BIGINT NOT NULL,
     operation VARCHAR(10) NOT NULL,
-    changedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    newData JSONB NULL
+    changed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    new_data JSONB NULL
 );
 
 CREATE INDEX MetricHistory_record_changedIdx ON health.MetricHistory (recordId, id DESC);
@@ -33,19 +33,19 @@ BEGIN
             RETURN NEW;
         END IF;
         IF NOT EXISTS (SELECT 1 FROM health.MetricHistory WHERE recordId = OLD.id) THEN
-            INSERT INTO health.MetricHistory (recordId, personId, userId, operation, newData)
+            INSERT INTO health.MetricHistory (recordId, personId, userId, operation, new_data)
             VALUES (OLD.id, OLD.personid, OLD.userid, 'INSERT', to_jsonb(OLD));
         END IF;
-        INSERT INTO health.MetricHistory (recordId, personId, userId, operation, newData)
+        INSERT INTO health.MetricHistory (recordId, personId, userId, operation, new_data)
         VALUES (NEW.id, NEW.personid, NEW.userid, 'UPDATE', to_jsonb(NEW));
         RETURN NEW;
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM health.MetricHistory WHERE recordId = OLD.id) THEN
-        INSERT INTO health.MetricHistory (recordId, personId, userId, operation, newData)
+        INSERT INTO health.MetricHistory (recordId, personId, userId, operation, new_data)
         VALUES (OLD.id, OLD.personid, OLD.userid, 'INSERT', to_jsonb(OLD));
     END IF;
-    INSERT INTO health.MetricHistory (recordId, personId, userId, operation, newData)
+    INSERT INTO health.MetricHistory (recordId, personId, userId, operation, new_data)
     VALUES (OLD.id, OLD.personid, OLD.userid, 'DELETE', NULL);
     RETURN OLD;
 END;
@@ -59,19 +59,19 @@ BEGIN
             RETURN NEW;
         END IF;
         IF NOT EXISTS (SELECT 1 FROM health.EventHistory WHERE recordId = OLD.id) THEN
-            INSERT INTO health.EventHistory (recordId, personId, userId, operation, newData)
+            INSERT INTO health.EventHistory (recordId, personId, userId, operation, new_data)
             VALUES (OLD.id, OLD.personid, OLD.userid, 'INSERT', to_jsonb(OLD));
         END IF;
-        INSERT INTO health.EventHistory (recordId, personId, userId, operation, newData)
+        INSERT INTO health.EventHistory (recordId, personId, userId, operation, new_data)
         VALUES (NEW.id, NEW.personid, NEW.userid, 'UPDATE', to_jsonb(NEW));
         RETURN NEW;
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM health.EventHistory WHERE recordId = OLD.id) THEN
-        INSERT INTO health.EventHistory (recordId, personId, userId, operation, newData)
+        INSERT INTO health.EventHistory (recordId, personId, userId, operation, new_data)
         VALUES (OLD.id, OLD.personid, OLD.userid, 'INSERT', to_jsonb(OLD));
     END IF;
-    INSERT INTO health.EventHistory (recordId, personId, userId, operation, newData)
+    INSERT INTO health.EventHistory (recordId, personId, userId, operation, new_data)
     VALUES (OLD.id, OLD.personid, OLD.userid, 'DELETE', NULL);
     RETURN OLD;
 END;
