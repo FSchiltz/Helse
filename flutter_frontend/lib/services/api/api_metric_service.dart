@@ -22,6 +22,20 @@ class ApiMetricService extends CachedApiService implements MetricService {
   }
 
   @override
+  Future<List<MetricHistory>> metricHistory(int id) async {
+    final api = await getService();
+    final serverId = await cache.metricServerId(id);
+    return await call(() => api.apiMetricsMetricIdHistoryGet(metricId: serverId)) ?? [];
+  }
+
+  @override
+  Future<void> revertMetricHistory(int id, int historyId) async {
+    final api = await getService();
+    final serverId = await cache.metricServerId(id);
+    await call(() => api.apiMetricsMetricIdHistoryHistoryIdRevertPut(metricId: serverId, historyId: historyId));
+  }
+
+  @override
   Future<void> deleteMetric(int id) async {
     final api = await getService();
     final serverId = await cache.metricServerId(id);

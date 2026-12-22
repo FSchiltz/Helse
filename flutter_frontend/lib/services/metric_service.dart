@@ -27,6 +27,10 @@ abstract interface class MetricService {
 
   Future<void> deleteMetric(int id);
 
+  Future<List<MetricHistory>> metricHistory(int id);
+
+  Future<void> revertMetricHistory(int id, int historyId);
+
   Future<void> deleteMetrics(List<Metric> metrics, {int? person});
 
   Future<List<Metric>?> searchMetrics(int? person, SearchMetric search, int page, int pageSize);

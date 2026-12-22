@@ -99,6 +99,14 @@ class LocalEventService extends LocalService implements EventService {
   }
 
   @override
+  Future<List<EventHistory>> eventHistory(int id, {int? person}) async => [];
+
+  @override
+  Future<void> revertEventHistory(int id, int historyId, {int? person}) async {
+    throw UnsupportedError('Event history rollback requires a connected server.');
+  }
+
+  @override
   Future<void> deleteEvent(int event) async {
     final row = await (database.select(database.event)..where((item) => item.id.equals(event))).getSingleOrNull();
     if (row?.serverId case final serverId?) {

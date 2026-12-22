@@ -941,6 +941,57 @@ final class _$Helseapi extends Helseapi {
   }
 
   @override
+  Future<Response<dynamic>> _apiMetricsMetricIdHistoryHistoryIdRevertPut({
+    required int? metricId,
+    required int? historyId,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["MetricsLogic"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse(
+      '/api/metrics/${metricId}/history/${historyId}/revert',
+    );
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<List<MetricHistory>>> _apiMetricsMetricIdHistoryGet({
+    required int? metricId,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["MetricsLogic"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/api/metrics/${metricId}/history');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<List<MetricHistory>, MetricHistory>($request);
+  }
+
+  @override
   Future<Response<MetricSummaries>> _apiMetricsSummaryGet({
     required int? tile,
     required int? type,
@@ -1425,6 +1476,62 @@ final class _$Helseapi extends Helseapi {
       tag: swaggerMetaData,
     );
     return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiEventsEventIdHistoryHistoryIdRevertPut({
+    required int? eventId,
+    required int? historyId,
+    int? personId,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["EventsLogic"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse(
+      '/api/events/${eventId}/history/${historyId}/revert',
+    );
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'personId': personId,
+    };
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      tag: swaggerMetaData,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<List<EventHistory>>> _apiEventsEventIdHistoryGet({
+    required int? eventId,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["EventsLogic"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/api/events/${eventId}/history');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<List<EventHistory>, EventHistory>($request);
   }
 
   @override

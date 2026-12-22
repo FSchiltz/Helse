@@ -116,6 +116,20 @@ class ApiEventService extends CachedApiService implements EventService {
   }
 
   @override
+  Future<List<EventHistory>> eventHistory(int id) async {
+    final api = await getService();
+    final serverId = await cache.eventServerId(id);
+    return await call(() => api.apiEventsEventIdHistoryGet(eventId: serverId)) ?? [];
+  }
+
+  @override
+  Future<void> revertEventHistory(int id, int historyId) async {
+    final api = await getService();
+    final serverId = await cache.eventServerId(id);
+    await call(() => api.apiEventsEventIdHistoryHistoryIdRevertPut(eventId: serverId, historyId: historyId));
+  }
+
+  @override
   Future<void> deleteEvent(int event) async {
     final api = await getService();
     final serverId = await cache.eventServerId(event);

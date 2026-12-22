@@ -57,7 +57,9 @@ builder.Services.AddSingleton<TokenService>()
 
 builder.Services.AddTransient<IRequestService, RequestService>()
     .AddTransient<ITokenService, TokenService>()
-    .AddTransient<IUserService, UserService>();
+    .AddTransient<IUserService, UserService>()
+    .AddTransient<IEventService, EventService>()
+    .AddTransient<IMetricService, MetricService>();
 
 builder.Services.AddTransient<IAuthenticator, Authenticator>()
     .AddTransient<IProxyAuthenticator, ProxyAuthenticator>()

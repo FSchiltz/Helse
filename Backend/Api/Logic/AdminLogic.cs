@@ -48,7 +48,7 @@ internal static class AdminLogic
             .Produces((int)HttpStatusCode.Unauthorized);
 
         var stats = admin.MapGroup("/stats").RequireAuthorization();
-        stats.MapGet("/request", GetUsersStatsAsync)
+        stats.MapGet("/users", GetUsersStatsAsync)
             .Produces<UserCreationStats>((int)HttpStatusCode.OK)
             .Produces((int)HttpStatusCode.Unauthorized);
 

@@ -1,4 +1,3 @@
-using Helse.Api.Data.Models.File;
 using Helse.Api.Data.Models.Persons;
 using LinqToDB.Mapping;
 

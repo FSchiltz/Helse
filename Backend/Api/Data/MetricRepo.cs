@@ -1,6 +1,7 @@
 using System.Data;
 using Helse.Api.Data.Helpers;
 using Helse.Api.Data.Models.Health;
+using Helse.Api.Data.Models.History;
 using Helse.Models.Common;
 using LinqToDB;
 using LinqToDB.Async;
@@ -329,5 +330,23 @@ internal class MetricRepo(DataConnection db, WideRequest log) : BaseRepo(db, log
         }
 
         return query.UpdateAsync();
+    }
+
+    public Task<MetricHistory[]> GetHistories(long metricId)
+    {
+        LogCall();
+        return Db.GetTable<MetricHistory>().Where(x => x.RecordId == metricId).ToArrayAsync();
+    }
+
+    public Task<MetricHistory?> GetHistory(long historyId, long metricId)
+    {
+        LogCall();
+        return Db.GetTable<MetricHistory>().Where(x => x.RecordId == metricId && x.Id == historyId).FirstOrDefaultAsync();
+    }
+
+    public Task<MetricHistory?> GetPreviousHistory(long historyId, long metricId)
+    {
+        LogCall();
+        return Db.GetTable<MetricHistory>().Where(x => x.RecordId == metricId && x.Id < historyId).OrderByDescending(x => x.Id).FirstOrDefaultAsync();
     }
 }

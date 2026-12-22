@@ -1,4 +1,5 @@
 using Helse.Api.Data.Models.Health;
+using Helse.Api.Data.Models.History;
 using Helse.Models.Common;
 
 namespace Helse.Api.Data;
@@ -59,4 +60,10 @@ internal interface IMetricRepo : IRepository
     Task DeleteMetrics(long[] ids, long person);
 
     Task UpdateBulk(Helse.Models.Metrics.PatchMetric metric, long value);
+
+    Task<MetricHistory[]> GetHistories(long metricId);
+
+    Task<MetricHistory?> GetHistory(long historyId, long metricId);
+
+    Task<MetricHistory?> GetPreviousHistory(long historyId, long metricId);
 }

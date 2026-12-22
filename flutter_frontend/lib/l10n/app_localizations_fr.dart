@@ -446,4 +446,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get retrySync => 'Relancer la synchronisation';
+
+  @override
+  String get resetAsk => 'Restore this version?';
+
+  @override
+  String get resetConfirm => 'The record will be restored to the state immediately before this change.';
+
+  @override
+  String get noHistory => 'No history is available for this record.';
+
+  @override
+  String get oldValue => 'Old value';
+
+  @override
+  String get newValue => 'New value';
 }

@@ -1,4 +1,5 @@
 using Helse.Api.Data.Models.Health;
+using Helse.Api.Data.Models.History;
 using Helse.Models.Common;
 using Helse.Models.Persons;
 
@@ -74,4 +75,10 @@ internal interface IEventRepo : IRepository
     Task DeleteEvents(long[] ids, long person);
 
     Task UpdateBulk(Helse.Models.Events.PatchEvent patch, long person);
+
+    Task<EventHistory[]> GetHistory(long eventId);
+
+    Task<EventHistory?> GetHistory(long historyId, long eventId);
+
+    Task<EventHistory?> GetPreviousHistory(long historyId, long eventId);
 }
