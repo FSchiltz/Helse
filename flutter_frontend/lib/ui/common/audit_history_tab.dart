@@ -1,8 +1,10 @@
+import 'package:helse/helpers/tracing/profiler.dart';
 import 'package:helse/helpers/translation.dart';
 import 'package:helse/l10n/app_localizations.dart';
 import 'package:helse/ui/common/layout/square_dialog.dart';
+import 'package:helse/ui/common/loading_builder.dart';
 import 'package:helse/ui/common/notification.dart';
-import 'package:helse/ui/common/square_button.dart';
+import 'package:helse/ui/common/popup_submit_state.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AuditRecord<T>(
@@ -25,53 +27,32 @@ class AuditHistoryTab<T> extends StatefulWidget {
   State<AuditHistoryTab<T>> createState() => _AuditHistoryTabState<T>();
 }
 
-class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
-  late Future<List<AuditRecord<T>>> _history;
+class _AuditHistoryTabState<T> extends PopupSubmitState<AuditHistoryTab<T>> {
+  Future<List<AuditRecord<T>>> _loadHistory(bool change) => Profiler.measure('history.load', widget.loadHistory);
 
-  @override
-  void initState() {
-    super.initState();
-    _history = widget.loadHistory();
-  }
-
-  void _reload() => setState(() => _history = widget.loadHistory());
-
-  Future<void> _confirmRevert(AuditRecord<T> entry, AppLocalizations locale) async {
-    final confirmed = await showDialog<bool>(
+  Future<void> _confirmRevert(AuditRecord<T> entry, AppLocalizations locale, void Function() reset) async {
+    await showDialog<bool>(
       context: context,
       builder: (dialogContext) => SquareDialog(
         title: Text(locale.resetAsk),
         content: Text(locale.resetConfirm),
-        actions: [
-          SquareButton(locale.cancel, () => Navigator.pop(dialogContext, false)),
-          SquareButton('Restore version', () => Navigator.pop(dialogContext, true)),
-        ],
+        actions: [submitButton('Restore version', () => _submit(entry.id, reset))],
       ),
     );
-    if (confirmed != true || !mounted) return;
-    try {
-      await widget.onRevert(entry.id);
-      Notify.showIcon(NotificationKind.success);
-      _reload();
-    } catch (error) {
-      if (!mounted) return;
-      Notify.show('Unable to restore version: $error', context: context);
-    }
+  }
+
+  Future<void> _submit(int id, void Function() reset) async {
+    await widget.onRevert(id);
+    reset();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: _history,
-      builder: (context, snapshot) {
+    return LoadingBuilder(
+      _loadHistory,
+      builder: (context, entries, reset) {
         final locale = Translation.of(context);
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        if (snapshot.hasError) {
-          return Center(child: Text('Unable to load history: ${snapshot.error}'));
-        }
-        final entries = snapshot.data ?? const [];
+
         if (entries.isEmpty) {
           return Center(child: Text(locale.noHistory));
         }
@@ -92,7 +73,7 @@ class _AuditHistoryTabState<T> extends State<AuditHistoryTab<T>> {
               trailing: IconButton(
                 tooltip: 'Restore to this version',
                 icon: const Icon(Icons.restore),
-                onPressed: index == 0 ? null : () => _confirmRevert(entry, locale),
+                onPressed: index == 0 ? null : () => _confirmRevert(entry, locale, reset),
               ),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               children: [if (entry.newData != null) widget.display(entry.newData)],
