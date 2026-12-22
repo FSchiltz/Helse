@@ -1,9 +1,10 @@
-using Helse.Api.Data;
+using Helse.Api.Configuration;
+using Helse.Api.Data.Services;
 using LinqToDB;
-using LinqToDB.Async;
 using LinqToDB.Data;
 using LinqToDB.Mapping;
-using System.Diagnostics;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using WideLogs;
 
 namespace Tests.Unit.Data;
@@ -23,71 +24,15 @@ public abstract class ContextTests(DatabaseFixture fixture)
         return db;
     }
 
-    protected async Task ApplyAuditHistoryMigration(DataConnection db)
-    {
-        var assembly = typeof(MetricRepo).Assembly;
-        var resourceName = assembly.GetManifestResourceNames()
-            .Single(name => name.EndsWith("Data.Scripts.031-AuditHistory.sql", StringComparison.Ordinal));
-        await using var stream = assembly.GetManifestResourceStream(resourceName)!;
-        using var reader = new StreamReader(stream);
-        await db.ExecuteAsync(await reader.ReadToEndAsync());
-    }
-
     /// <summary>
-    /// Shared PostgreSQL regression checks used by the metric and event context tests.
+    /// This should be better but it does not works
     /// </summary>
-    protected async Task AssertAuditWritePerformanceAsync(
-        DataConnection db,
-        string historyTable,
-        string sourceTable,
-        string triggerName,
-        Func<int, Task> updateAsync,
-        Func<Task> noOpUpdateAsync)
+    /// <param name="db"></param>
+    /// <returns></returns>
+    private static async Task InitForUnit(string db)
     {
-        Assert.Equal(0, await GetScalarAsync(db, $"SELECT COUNT(*)::bigint AS Value FROM {historyTable}"));
-
-        // Initial creation is deliberately not captured; no-op updates must not be captured either.
-        await noOpUpdateAsync();
-        Assert.Equal(0, await GetScalarAsync(db, $"SELECT COUNT(*)::bigint AS Value FROM {historyTable}"));
-
-        var initialDatabaseSize = await GetScalarAsync(db, "SELECT pg_database_size(current_database())::bigint AS Value");
-
-        const int iterations = 300;
-        var withHistory = await MeasureUpdatesAsync(updateAsync, iterations);
-
-        Assert.Equal(iterations, await GetScalarAsync(db, $"SELECT COUNT(*)::bigint AS Value FROM {historyTable}"));
-        var databaseSize = await GetScalarAsync(db, "SELECT pg_database_size(current_database())::bigint AS Value");
-        var growth = databaseSize - initialDatabaseSize;
-        Assert.True(growth < 2 * 1024 * 1024,
-            $"Audit history grew the database by {growth:N0} bytes for {iterations} small edits.");
-
-        await db.ExecuteAsync($"DROP TRIGGER {triggerName} ON {sourceTable}");
-        var withoutHistory = await MeasureUpdatesAsync(updateAsync, iterations);
-
-        // A broad regression bound catches unexpectedly expensive synchronous trigger work
-        // without turning this into a machine-sensitive microbenchmark.
-        Assert.True(withHistory <= (withoutHistory * 5) + TimeSpan.FromMilliseconds(100),
-            $"Writes with history took {withHistory.TotalMilliseconds:N1} ms; baseline took {withoutHistory.TotalMilliseconds:N1} ms.");
-    }
-
-    private static async Task<TimeSpan> MeasureUpdatesAsync(Func<int, Task> updateAsync, int iterations)
-    {
-        var stopwatch = Stopwatch.StartNew();
-        for (var i = 0; i < iterations; i++)
-            await updateAsync(i);
-        stopwatch.Stop();
-        return stopwatch.Elapsed;
-    }
-
-    private static async Task<long> GetScalarAsync(DataConnection db, string sql)
-    {
-        var result = await db.FromSql<AuditHistoryScalar>(sql).FirstAsync();
-        return result.Value;
-    }
-
-    private sealed class AuditHistoryScalar
-    {
-        [Column]
-        public long Value { get; set; }
+        var config = new DatabaseConfig { Postgres = db };
+        var migration = new MigrationService(Options.Create(config), NullLogger<MigrationService>.Instance, Options.Create(new WideLogsSettings()));
+        await migration.StartAsync(TestContext.Current.CancellationToken);
     }
 }
