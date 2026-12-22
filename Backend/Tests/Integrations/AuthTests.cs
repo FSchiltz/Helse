@@ -1,16 +1,19 @@
-using Helse.Api.Logic;
 using Helse.Models;
 using Helse.Models.Admin;
 using Helse.Models.Persons;
 using Microsoft.AspNetCore.Mvc.Testing;
 using System.Net;
-using System.Net.Http.Json;
 using System.Text.Json;
 
 namespace Tests.Integrations;
 
-[Collection("Database collection")]
-public class AuthTests(WebApplicationFactory<Program> factory, DatabaseFixture fixture) : IntegrationTest(factory, fixture)
+[Collection("Postgres")]
+public class PGAuthTests(WebApplicationFactory<Program> factory, PostgresFixture fixture) : AuthTests(factory, fixture);
+
+[Collection("SqlLite")]
+public class SqlLiteAuthTests(WebApplicationFactory<Program> factory, SqlLiteFixture fixture) : AuthTests(factory, fixture);
+
+public abstract class AuthTests(WebApplicationFactory<Program> factory, IDatabaseFixture fixture) : IntegrationTest(factory, fixture)
 {
     [Theory]
     [InlineData("/api/admin/settings/oauth")]

@@ -4,7 +4,6 @@ using Helse.Api.Configuration;
 using Helse.Api.Logic;
 using Helse.Models;
 using Helse.Models.Persons;
-using LinqToDB;
 using LinqToDB.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -25,11 +24,11 @@ public abstract class IntegrationTest : IClassFixture<WebApplicationFactory<Prog
     protected const string statusUrl = "/api/status";
     protected const string authUrl = "/api/auth";
     private readonly WebApplicationFactory<Program> factory;
-    private readonly DatabaseFixture fixture;
+    private readonly IDatabaseFixture fixture;
 
     protected readonly JsonSerializerOptions options;
 
-    protected IntegrationTest(WebApplicationFactory<Program> factory, DatabaseFixture fixture)
+    protected IntegrationTest(WebApplicationFactory<Program> factory, IDatabaseFixture fixture)
     {
         this.factory = factory;
         this.fixture = fixture;
@@ -42,16 +41,12 @@ public abstract class IntegrationTest : IClassFixture<WebApplicationFactory<Prog
 
     public async Task<HttpClient> ClientAsync()
     {
-        var connection = await fixture.GetTempDB();
+        var dataConnection = await fixture.GetDb();
         return factory
                  .WithWebHostBuilder(builder =>
                     builder.ConfigureTestServices(services =>
                     {
-                        services.Configure<DatabaseConfig>(database =>
-                        {
-                            database.Postgres = connection;
-                            database.Sqlite = "";
-                        });
+                        services.Configure<DatabaseConfig>(fixture.Configure);
 
                         var tokenKey = AuthLogic.GenerateKey(TestKey);
                         services.RemoveAll<TokenConfig>();
@@ -70,11 +65,7 @@ public abstract class IntegrationTest : IClassFixture<WebApplicationFactory<Prog
 
                         var db = services.Single(d => d.ServiceType == typeof(DataConnection));
                         services.Remove(db);
-                        // Keep the API connection pointed at this test's PostgreSQL database.
-                        services.AddSingleton(new DataConnection(new DataOptions().UsePostgreSQL(connection, LinqToDB.DataProvider.PostgreSQL.PostgreSQLVersion.v15, (x) => new()
-                        {
-                            IdentifierQuoteMode = LinqToDB.DataProvider.PostgreSQL.PostgreSQLIdentifierQuoteMode.None
-                        })));
+                        services.AddSingleton(dataConnection);
                     }))
                  .CreateClient();
     }

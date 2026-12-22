@@ -7,8 +7,8 @@ using LinqToDB.Data;
 
 namespace Tests.Unit.Data;
 
-[Collection("Database collection")]
-public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
+[Collection("Postgres")]
+public class MetricContextTests(PostgresFixture fixture) : ContextTests(fixture)
 {
     [Fact]
     public async Task GetMetricTypes_ReturnsEmpty_WhenNoneExist()

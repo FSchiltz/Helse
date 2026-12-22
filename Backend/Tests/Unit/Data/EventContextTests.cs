@@ -3,12 +3,16 @@ using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;
-using LinqToDB.Data;
 
 namespace Tests.Unit.Data;
 
-[Collection("Database collection")]
-public class EventContextTests(DatabaseFixture fixture) : ContextTests(fixture)
+[Collection("SqlLite")]
+public class SqlLiteEventContextTests(SqlLiteFixture fixture) : EventContextTests(fixture);
+
+[Collection("Postgres")]
+public class PostgresEventContextTests(PostgresFixture fixture) : EventContextTests(fixture);
+
+public abstract class EventContextTests(IDatabaseFixture fixture) : ContextTests(fixture)
 {
     [Fact]
     public async Task GetEventTypes_ReturnsEmpty_WhenNoneExist()

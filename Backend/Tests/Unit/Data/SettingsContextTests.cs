@@ -6,8 +6,8 @@ using LinqToDB.Async;
 
 namespace Tests.Unit.Data;
 
-[Collection("Database collection")]
-public class SettingsContextTests(DatabaseFixture fixture) : ContextTests(fixture)
+[Collection("Postgres")]
+public class SettingsContextTests(PostgresFixture fixture) : ContextTests(fixture)
 {
     [Fact]
     public async Task GetSettings_ReturnsDefault_WhenNotFound()

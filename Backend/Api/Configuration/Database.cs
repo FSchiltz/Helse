@@ -1,12 +1,12 @@
 namespace Helse.Api.Configuration;
 
-internal enum DatabaseProvider
+public enum DatabaseProvider
 {
     Sqlite,
     Postgres,
 }
 
-internal sealed class DatabaseConfig
+public sealed class DatabaseConfig
 {
     public const string Name = "Database";
 

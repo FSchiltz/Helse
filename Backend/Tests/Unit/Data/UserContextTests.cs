@@ -6,8 +6,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Tests.Unit.Data;
 
-[Collection("Database collection")]
-public class UserContextTests(DatabaseFixture fixture) : ContextTests(fixture), IDisposable
+[Collection("Postgres")]
+public class UserContextTests(PostgresFixture fixture) : ContextTests(fixture), IDisposable
 {
     private readonly ServiceProvider _services = CreateServices();
 

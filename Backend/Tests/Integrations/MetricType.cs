@@ -1,10 +1,9 @@
 using Microsoft.AspNetCore.Mvc.Testing;
-using System.Net.Http.Json;
 
 namespace Tests.Integrations;
 
-[Collection("Database collection")]
-public class MetricType(WebApplicationFactory<Program> factory, DatabaseFixture fixture) : IntegrationTest(factory, fixture)
+[Collection("Postgres")]
+public class MetricType(WebApplicationFactory<Program> factory, PostgresFixture fixture) : IntegrationTest(factory, fixture)
 {
     const string groupsUrl = "/api/metrics/type";
 

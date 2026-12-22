@@ -7,6 +7,6 @@ using LinqToDB.Async;
 namespace Tests.Unit.Data;
 
 [Collection("Database collection")]
-public class HealthContextTests(DatabaseFixture fixture) : ContextTests(fixture)
+public class HealthContextTests(PostgresFixture fixture) : ContextTests(fixture)
 {
 }

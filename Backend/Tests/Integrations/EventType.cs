@@ -1,10 +1,9 @@
 using Microsoft.AspNetCore.Mvc.Testing;
-using System.Net.Http.Json;
 
 namespace Tests.Integrations;
 
-[Collection("Database collection")]
-public class EventType(WebApplicationFactory<Program> factory, DatabaseFixture fixture) : IntegrationTest(factory, fixture)
+[Collection("Postgres")]
+public class EventType(WebApplicationFactory<Program> factory, PostgresFixture fixture) : IntegrationTest(factory, fixture)
 {
     const string groupsUrl = "/api/events/type";
 
