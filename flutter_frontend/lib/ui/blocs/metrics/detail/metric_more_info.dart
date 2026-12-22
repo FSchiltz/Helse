@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:helse/helpers/date_helper.dart';
 import 'package:helse/helpers/metrics/metric_helper.dart';
@@ -65,10 +66,14 @@ class MetricMoreInfo extends StatelessWidget {
                     AuditHistoryTab(
                       loadHistory: () async {
                         final history = await Dependencies.services.metric.metricHistory(metric.id);
-                        return history.map((x) {
-                          final item = x.newData == null ? null : Metric.fromJson(x.newData as Map<String, dynamic>);
-                          return AuditRecord(x.id, x.userId, item, x.operation, x.changedAt);
-                        }).toList();
+                        return history
+                            .map((x) {
+                              final item = x.newData == null
+                                  ? null
+                                  : Metric.fromJson(x.newData as Map<String, dynamic>);
+                              return AuditRecord(x.id, x.userId, item, x.operation, x.changedAt);
+                            })
+                            .toList();
                       },
                       onRevert: (historyId) async {
                         await Dependencies.services.metric.revertMetricHistory(metric.id, historyId);
