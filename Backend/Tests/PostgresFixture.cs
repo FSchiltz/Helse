@@ -1,6 +1,3 @@
-using Helse.Api.Data.Models.Common;
-using Helse.Api.Data.Models.Health;
-using Helse.Api.Data.Models.Persons;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Configurations;
 using LinqToDB;
@@ -8,10 +5,6 @@ using LinqToDB.Data;
 using Testcontainers.PostgreSql;
 using LinqToDB.Mapping;
 using Helse.Api.Configuration;
-using Helse.Api.Data.Services;
-using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Options;
-using WideLogs;
 
 namespace Tests;
 
@@ -23,13 +16,7 @@ public class PostgresFixture : IAsyncLifetime, IDatabaseFixture
 
     private string? ConnectionString { get; set; }
 
-    public async ValueTask DisposeAsync()
-    {
-        if (container is not null)
-        {
-            await container.StopAsync();
-        }
-    }
+    public async ValueTask DisposeAsync() => await container?.StopAsync();
 
     public async ValueTask InitializeAsync()
     {
@@ -51,13 +38,16 @@ public class PostgresFixture : IAsyncLifetime, IDatabaseFixture
 
     public async Task<DataConnection> GetDb()
     {
-        var temp = await GetTempDB();
+        var connection = await InitializeDB();
         var mapper = new MappingSchema();
         mapper.SetConverter<DateTime, DateTime>(x => DateTime.SpecifyKind(x, DateTimeKind.Utc));
 
-        var db = new DataConnection(new DataOptions().UsePostgreSQL(temp).UseMappingSchema(mapper));
+        var db = new DataConnection(new DataOptions().UsePostgreSQL(connection, LinqToDB.DataProvider.PostgreSQL.PostgreSQLVersion.v15, (x) => new()
+        {
+            IdentifierQuoteMode = LinqToDB.DataProvider.PostgreSQL.PostgreSQLIdentifierQuoteMode.None
+        }).UseMappingSchema(mapper));
 
-        ConnectionString = temp;
+        ConnectionString = connection;
         return db;
     }
 
@@ -74,7 +64,7 @@ public class PostgresFixture : IAsyncLifetime, IDatabaseFixture
         return new string([.. Enumerable.Repeat(chars, length).Select(s => s[random.Next(s.Length)])]);
     }
 
-    private async Task<string> GetTempDB()
+    private async Task<string> InitializeDB()
     {
         string name = RandomString(10);
         await using var _db = new DataConnection(new DataOptions().UsePostgreSQL(GetDatabaseConnection(null)));
