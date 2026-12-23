@@ -22,12 +22,15 @@ public abstract class ContextTests(IDatabaseFixture fixture)
         return db;
     }
 
-    private static async Task InitForUnit(DataConnection db)
+    private async Task InitForUnit(DataConnection db)
     {
-        await db.ExecuteAsync("CREATE SCHEMA health;");
-        await db.ExecuteAsync("CREATE SCHEMA person;");
-        await db.ExecuteAsync("CREATE SCHEMA common;");
-        await db.ExecuteAsync("CREATE SCHEMA admin;");
+        if (fixture.SupportSchema)
+        {
+            await db.ExecuteAsync("CREATE SCHEMA health;");
+            await db.ExecuteAsync("CREATE SCHEMA person;");
+            await db.ExecuteAsync("CREATE SCHEMA common;");
+            await db.ExecuteAsync("CREATE SCHEMA admin;");
+        }
         await db.CreateTableAsync<Event>();
         await db.CreateTableAsync<EventType>();
         await db.CreateTableAsync<Metric>();

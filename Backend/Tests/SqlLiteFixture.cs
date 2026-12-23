@@ -10,9 +10,11 @@ public class SqlLiteFixture : IAsyncLifetime, IDatabaseFixture
 {
     private string? connection;
 
+    public bool SupportSchema => false;
+
     public void Configure(DatabaseConfig config)
     {
-
+        config.Sqlite = connection ?? throw new InvalidOperationException("Database not initialized");
     }
 
     public ValueTask DisposeAsync()

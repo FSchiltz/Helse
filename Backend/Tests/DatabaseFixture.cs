@@ -21,6 +21,8 @@ public class SqlLiteCollection : ICollectionFixture<SqlLiteFixture>
 
 public interface IDatabaseFixture
 {
+    bool SupportSchema { get; }
+
     void Configure(DatabaseConfig config);
     ValueTask DisposeAsync();
     Task<DataConnection> GetDb();

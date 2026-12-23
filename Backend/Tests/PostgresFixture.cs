@@ -16,6 +16,8 @@ public class PostgresFixture : IAsyncLifetime, IDatabaseFixture
 
     private string? ConnectionString { get; set; }
 
+    public bool SupportSchema => true;
+
     public async ValueTask DisposeAsync() => await container?.StopAsync();
 
     public async ValueTask InitializeAsync()
