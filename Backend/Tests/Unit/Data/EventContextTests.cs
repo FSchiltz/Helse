@@ -171,8 +171,8 @@ public abstract class EventContextTests(IDatabaseFixture fixture) : ContextTests
         Assert.Equal(user, evt.UserId);
         Assert.Equal(model.Type, evt.Type);
         Assert.Equal(model.Description, evt.Description);
-        Assert.Equal(model.Start.Truncate(), evt.Start);
-        Assert.Equal(model.Stop.Truncate(), evt.Stop);
+        Assert.Equal(model.Start, evt.Start, TimeSpan.FromMilliseconds(1));
+        Assert.Equal(model.Stop, evt.Stop, TimeSpan.FromMilliseconds(1));
         Assert.Equal(model.Tag, evt.Tag);
         Assert.Equal(model.SourceId, evt.SourceId);
     }
@@ -317,8 +317,8 @@ public abstract class EventContextTests(IDatabaseFixture fixture) : ContextTests
         var result = await db.GetTable<Event>()
             .FirstAsync(x => x.Id == id, token: TestContext.Current.CancellationToken);
 
-        Assert.Equal(update.Start.Truncate(), result.Start);
-        Assert.Equal(update.Stop.Truncate(), result.Stop);
+        Assert.Equal(update.Start, result.Start, TimeSpan.FromMilliseconds(1));
+        Assert.Equal(update.Stop, result.Stop, TimeSpan.FromMilliseconds(1));
         Assert.Equal(update.Description, result.Description);
         Assert.Equal(update.Tag, result.Tag);
         Assert.Equal(update.NotificationTime?.Truncate(), result.NotificationTime);

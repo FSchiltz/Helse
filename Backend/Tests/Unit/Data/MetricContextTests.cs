@@ -215,7 +215,7 @@ public class MetricContextTests(PostgresFixture fixture) : ContextTests(fixture)
         Assert.Equal(user, metric.UserId);
         Assert.Equal(metricTypeId, metric.Type);
         Assert.Equal(model.Value, metric.Value);
-        Assert.Equal(model.Date.Truncate(), metric.Date);
+        Assert.Equal(model.Date, metric.Date, TimeSpan.FromMicroseconds(1));
         Assert.Equal(model.Tag, metric.Tag);
         Assert.Equal(model.SourceId, metric.SourceId);
     }
@@ -366,7 +366,7 @@ public class MetricContextTests(PostgresFixture fixture) : ContextTests(fixture)
             .FirstAsync(x => x.Id == id, token: TestContext.Current.CancellationToken);
 
         Assert.Equal(update.Value, result.Value);
-        Assert.Equal(update.Date.Truncate(), result.Date);
+        Assert.Equal(update.Date, result.Date);
         Assert.Equal(update.Tag, result.Tag);
         Assert.Equal(update.SourceId, result.SourceId);
     }

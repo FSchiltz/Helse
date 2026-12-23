@@ -18,9 +18,7 @@ public static class SqliteHelper
         mappings.Entity<Metric>().HasSchemaName(string.Empty);
         mappings.Entity<MetricType>().HasSchemaName(string.Empty);
         mappings.Entity<MetricGroup>().HasSchemaName(string.Empty);
-        mappings.Entity<Settings>()
-            .HasSchemaName(string.Empty)
-            .HasTableName("PersonSettings");
+        mappings.Entity<Settings>().HasSchemaName(string.Empty).HasTableName("PersonSettings");
         mappings.Entity<Data.Models.Admin.Settings>().HasSchemaName(string.Empty);
         mappings.Entity<Right>().HasSchemaName(string.Empty);
         mappings.Entity<Settings>().HasSchemaName(string.Empty).HasTableName("PersonSettings");

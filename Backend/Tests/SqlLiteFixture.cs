@@ -1,4 +1,5 @@
 using Helse.Api.Configuration;
+using Helse.Api.Data.Helpers;
 using LinqToDB;
 using LinqToDB.Data;
 using LinqToDB.Mapping;
@@ -34,7 +35,8 @@ public class SqlLiteFixture : IAsyncLifetime, IDatabaseFixture
         var mapper = new MappingSchema();
         mapper.SetConverter<DateTime, DateTime>(x => DateTime.SpecifyKind(x, DateTimeKind.Utc));
 
-        var db = new DataConnection(new DataOptions().UseSQLite(connection).UseMappingSchema(mapper));
+        var db = new DataConnection(new DataOptions().UseSQLite(connection)
+                    .UseMappingSchema(mapper.GetSqliteMappingSchema()));
         return Task.FromResult(db);
     }
 
