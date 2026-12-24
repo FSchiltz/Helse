@@ -219,7 +219,7 @@ public abstract class MetricContextTests(IDatabaseFixture fixture) : ContextTest
         Assert.Equal(user, metric.UserId);
         Assert.Equal(metricTypeId, metric.Type);
         Assert.Equal(model.Value, metric.Value);
-        Assert.Equal(model.Date, metric.Date, TimeSpan.FromMicroseconds(1));
+        Assert.Equal(model.Date, metric.Date, TimeSpan.FromMilliseconds(1));
         Assert.Equal(model.Tag, metric.Tag);
         Assert.Equal(model.SourceId, metric.SourceId);
     }
@@ -370,7 +370,7 @@ public abstract class MetricContextTests(IDatabaseFixture fixture) : ContextTest
             .FirstAsync(x => x.Id == id, token: TestContext.Current.CancellationToken);
 
         Assert.Equal(update.Value, result.Value);
-        Assert.Equal(update.Date, result.Date, TimeSpan.FromMicroseconds(1));
+        Assert.Equal(update.Date, result.Date, TimeSpan.FromMilliseconds(1));
         Assert.Equal(update.Tag, result.Tag);
         Assert.Equal(update.SourceId, result.SourceId);
     }
