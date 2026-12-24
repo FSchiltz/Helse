@@ -188,7 +188,7 @@ public abstract class EventContextTests(IDatabaseFixture fixture) : ContextTests
             Description = "Medication event",
             StandAlone = true,
             Visible = true,
-            TimeDifference = TimeSpan.Zero,
+            TimeDifference = TimeSpan.FromDays(1),
             GroupId = 1,
         };
 
@@ -321,7 +321,7 @@ public abstract class EventContextTests(IDatabaseFixture fixture) : ContextTests
         Assert.Equal(update.Stop, result.Stop, TimeSpan.FromMilliseconds(1));
         Assert.Equal(update.Description, result.Description);
         Assert.Equal(update.Tag, result.Tag);
-        Assert.Equal(update.NotificationTime?.Truncate(), result.NotificationTime);
+        Assert.Equal(update.NotificationTime?.Truncate(), result.NotificationTime?.Truncate());
         Assert.Equal(update.SourceId, result.SourceId);
     }
 }

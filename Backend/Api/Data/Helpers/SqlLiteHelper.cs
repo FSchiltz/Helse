@@ -25,7 +25,12 @@ public static class SqliteHelper
         mappings.Entity<Sessions>().HasSchemaName(string.Empty);
         mappings.Entity<OauthUser>().HasSchemaName(string.Empty);
         mappings.Entity<Event>().HasSchemaName(string.Empty);
-        mappings.Entity<EventType>().HasSchemaName(string.Empty);
+        mappings.Entity<EventType>().HasSchemaName(string.Empty)
+            .Property(e => e.TimeDifference)
+            .HasConversion<string?>(
+                ts => ts == null ? null : ts.Value.ToString(),
+                s => string.IsNullOrEmpty(s) ? null : TimeSpan.Parse(s),
+                handlesNulls: true);
         mappings.Entity<Prescription>().HasSchemaName(string.Empty);
         mappings.Entity<Files>().HasSchemaName(string.Empty);
         mappings.Entity<MetricFiles>().HasSchemaName(string.Empty);
