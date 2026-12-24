@@ -3,7 +3,12 @@ using Microsoft.AspNetCore.Mvc.Testing;
 namespace Tests.Integrations;
 
 [Collection("Postgres")]
-public class EventType(WebApplicationFactory<Program> factory, PostgresFixture fixture) : IntegrationTest(factory, fixture)
+public class PostgresEventType(WebApplicationFactory<Program> factory, PostgresFixture fixture) : EventType(factory, fixture);
+
+[Collection("SqlLite")]
+public class SqlLiteEventType(WebApplicationFactory<Program> factory, SqlLiteFixture fixture) : EventType(factory, fixture);
+
+public abstract class EventType(WebApplicationFactory<Program> factory, IDatabaseFixture fixture) : IntegrationTest(factory, fixture)
 {
     const string groupsUrl = "/api/events/type";
 

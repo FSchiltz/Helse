@@ -3,7 +3,12 @@ using Microsoft.AspNetCore.Mvc.Testing;
 namespace Tests.Integrations;
 
 [Collection("Postgres")]
-public class MetricType(WebApplicationFactory<Program> factory, PostgresFixture fixture) : IntegrationTest(factory, fixture)
+public class PostgresMetricType(WebApplicationFactory<Program> factory, PostgresFixture fixture) : MetricType(factory, fixture);
+
+[Collection("SqlLite")]
+public class SqliteMetricType(WebApplicationFactory<Program> factory, SqlLiteFixture fixture) : MetricType(factory, fixture);
+
+public abstract class MetricType(WebApplicationFactory<Program> factory, IDatabaseFixture fixture) : IntegrationTest(factory, fixture)
 {
     const string groupsUrl = "/api/metrics/type";
 

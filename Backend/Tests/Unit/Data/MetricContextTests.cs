@@ -3,12 +3,16 @@ using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;
-using LinqToDB.Data;
 
 namespace Tests.Unit.Data;
 
 [Collection("Postgres")]
-public class MetricContextTests(PostgresFixture fixture) : ContextTests(fixture)
+public class PostgresMetricContextTests(PostgresFixture fixture) : MetricContextTests(fixture);
+
+[Collection("SqlLite")]
+public class SqlLiteMetricContextTests(SqlLiteFixture fixture) : MetricContextTests(fixture);
+
+public abstract class MetricContextTests(IDatabaseFixture fixture) : ContextTests(fixture)
 {
     [Fact]
     public async Task GetMetricTypes_ReturnsEmpty_WhenNoneExist()
