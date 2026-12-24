@@ -11,6 +11,6 @@ public static class TestHelpers
     {
         if (dateTime == DateTime.MinValue || dateTime == DateTime.MaxValue) return dateTime; // do not modify "guard" values
 
-        return dateTime.AddTicks(-(dateTime.Ticks % TimeSpan.FromMicroseconds(1).Ticks));
+        return dateTime.AddTicks(-(dateTime.Ticks % TimeSpan.FromMilliseconds(1).Ticks));
     }
 }

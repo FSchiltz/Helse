@@ -16,18 +16,26 @@ public static class SqliteHelper
         mappings.Entity<User>().HasSchemaName(string.Empty);
         mappings.Entity<Address>().HasSchemaName(string.Empty);
         mappings.Entity<Metric>().HasSchemaName(string.Empty);
-        mappings.Entity<MetricType>().HasSchemaName(string.Empty);
+        mappings.Entity<MetricType>().HasSchemaName(string.Empty)
+            .Property(e => e.TimeDifference)
+            .HasConversion<string?>(
+                ts => ts == null ? null : ts.Value.ToString(),
+                s => string.IsNullOrEmpty(s) ? null : TimeSpan.Parse(s),
+                handlesNulls: true); 
         mappings.Entity<MetricGroup>().HasSchemaName(string.Empty);
-        mappings.Entity<Settings>()
-            .HasSchemaName(string.Empty)
-            .HasTableName("PersonSettings");
+        mappings.Entity<Settings>().HasSchemaName(string.Empty).HasTableName("PersonSettings");
         mappings.Entity<Data.Models.Admin.Settings>().HasSchemaName(string.Empty);
         mappings.Entity<Right>().HasSchemaName(string.Empty);
         mappings.Entity<Settings>().HasSchemaName(string.Empty).HasTableName("PersonSettings");
         mappings.Entity<Sessions>().HasSchemaName(string.Empty);
         mappings.Entity<OauthUser>().HasSchemaName(string.Empty);
         mappings.Entity<Event>().HasSchemaName(string.Empty);
-        mappings.Entity<EventType>().HasSchemaName(string.Empty);
+        mappings.Entity<EventType>().HasSchemaName(string.Empty)
+            .Property(e => e.TimeDifference)
+            .HasConversion<string?>(
+                ts => ts == null ? null : ts.Value.ToString(),
+                s => string.IsNullOrEmpty(s) ? null : TimeSpan.Parse(s),
+                handlesNulls: true);
         mappings.Entity<Prescription>().HasSchemaName(string.Empty);
         mappings.Entity<Files>().HasSchemaName(string.Empty);
         mappings.Entity<MetricFiles>().HasSchemaName(string.Empty);

@@ -3,12 +3,16 @@ using Helse.Api.Data.Models.Health;
 using Helse.Api.Data.Models.Persons;
 using LinqToDB;
 using LinqToDB.Async;
-using LinqToDB.Data;
 
 namespace Tests.Unit.Data;
 
-[Collection("Database collection")]
-public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
+[Collection("Postgres")]
+public class PostgresMetricContextTests(PostgresFixture fixture) : MetricContextTests(fixture);
+
+[Collection("SqlLite")]
+public class SqlLiteMetricContextTests(SqlLiteFixture fixture) : MetricContextTests(fixture);
+
+public abstract class MetricContextTests(IDatabaseFixture fixture) : ContextTests(fixture)
 {
     [Fact]
     public async Task GetMetricTypes_ReturnsEmpty_WhenNoneExist()
@@ -215,7 +219,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
         Assert.Equal(user, metric.UserId);
         Assert.Equal(metricTypeId, metric.Type);
         Assert.Equal(model.Value, metric.Value);
-        Assert.Equal(model.Date.Truncate(), metric.Date);
+        Assert.Equal(model.Date, metric.Date, TimeSpan.FromMilliseconds(1));
         Assert.Equal(model.Tag, metric.Tag);
         Assert.Equal(model.SourceId, metric.SourceId);
     }
@@ -366,7 +370,7 @@ public class MetricContextTests(DatabaseFixture fixture) : ContextTests(fixture)
             .FirstAsync(x => x.Id == id, token: TestContext.Current.CancellationToken);
 
         Assert.Equal(update.Value, result.Value);
-        Assert.Equal(update.Date.Truncate(), result.Date);
+        Assert.Equal(update.Date, result.Date, TimeSpan.FromMilliseconds(1));
         Assert.Equal(update.Tag, result.Tag);
         Assert.Equal(update.SourceId, result.SourceId);
     }
