@@ -57,7 +57,7 @@ dependencies:
   table_calendar: ^3.3.0
   graphic: ^2.7.0
   web: ^1.1.2
-  workmanager: ^0.10.10
+  workmanager: ^0.10.11
   simple_icons: ^16.23.0
   flutter_colorpicker: ^1.1.0
   flutter_local_notifications: ^23.2.0
